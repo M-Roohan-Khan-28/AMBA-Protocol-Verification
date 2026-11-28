@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "arguments": [
+        "diff",
+        "--name-only",
+        "4ca72a17e0dca3ffed9edf5b65ffa025ee8740af",
+        "cfa22d34d5a14caf25c6ffc0e613c6d6264f1fbd"
+      ],
+      "exit_code": 0,
+      "stdout": ""
+    },
+    {
+      "arguments": [
+        "rev-parse",
+        "--is-shallow-repository"
+      ],
+      "exit_code": 0,
+      "stdout": "false"
+    },
+    {
+      "arguments": [
+        "config",
+        "--get",
+        "core.sparseCheckout"
+      ],
+      "exit_code": 0,
+      "stdout": "true"
+    },
+    {
+      "arguments": [
+        "status",
+        "--porcelain=v1"
+      ],
+      "exit_code": 0,
+      "stdout": ""
+    }
+  ],
+  "independent_objects": true,
+  "full_history": true,
+  "materialization": "Sparse workingtree of reviewed execution inputs; full objects/history retained"
+}

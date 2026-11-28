@@ -125,12 +125,44 @@ per owner confirmation. Existing licences, notices, source history and attributi
 are retained; no new licence is assigned to inherited material. The VGA source
 repository SOURCE_PROVENANCE.json and SOURCE_README.md retain extraction history.
 
-## Executed review package
+## Historical executed review package — 11 November 2026
 
 Fresh detached environment `3afa2912076b6e7dadf6c958d444e2dc9a2a87f4`, runner `20c9eaa4d79209fb46323451be0783f1d8fe6df2` and
 inventory `20c9eaa4d79209fb46323451be0783f1d8fe6df2` passed **37/37 required**,
 aggregate and actual wrapper exit 0. The [new report](../reports/vga-uvm-2026-11-11/SUMMARY.md) contains
 the exact named outcomes, measured counts, all fault/fixture evidence, raw logs,
 input hashes, captures and byte provenance. [Reproduce](../reports/vga-uvm-2026-11-11/REPRODUCE.md)
-using an ordinary clone and explicit detached SHA. Technical PRs are open;
-these results do not claim a merged-main release or alter earlier evidence.
+using an ordinary clone and explicit detached SHA. Those technical PRs were open when that historical report was published.
+They have since merged at the exact identities in the separate merged-source
+closeout below; the old report remains evidence for its own tested revision.
+
+## Executed merged-source closeout — 28 November 2026
+
+The [new merged-source summary](../reports/vga-uvm-merged-2026-11-28/SUMMARY.md) records actual
+**37/37 required PASS**, aggregate exit **0**
+and actual outer wrapper exit **0**, from fresh detached AMBA source
+`cfa22d34d5a14caf25c6ffc0e613c6d6264f1fbd`. Reviewed source inputs remain unchanged; executable VGA remains locked
+at `8e257d11b1964fe82d4d4f3c3192b6a315d3b93d`. The workingtree materialized only the required execution inputs using
+sparse checkout while retaining full Git objects/history.
+
+Actual principal results: **30 scenarios**, **8,622,612
+settled observations**, **51,735,672 independent comparisons**,
+**9,882 valid writes** and **14 ignored attempts**.
+An additional **8 unmodified control scenarios** are separate.
+The run passed **49 synthetic runner/write-accounting fixtures**,
+**6 negative + 4 legal SVA controls** and **14 real fault
+parents**. Expected fault children exit 1 while each underlying tool exits0;
+neither synthetic fixtures nor failed children are counted as passing DUT tests.
+The preserved portable gate records **7 legacy**, **8 reset-edge** and
+**29,588,940 raster comparisons**, separately from UVM procedural measures.
+
+[Reproduction](../reports/vga-uvm-merged-2026-11-28/REPRODUCE.md), [source/input locks](../reports/vga-uvm-merged-2026-11-28/SOURCE_LOCKS.json),
+[actual merge/checkout receipts](../reports/vga-uvm-merged-2026-11-28/MERGES.json),
+[raw results](../reports/vga-uvm-merged-2026-11-28/run/results.json), measured VCD figures/frame and
+[separate byte-audit status](../reports/vga-uvm-merged-2026-11-28/AUDIT_SUMMARY.md) identify their own scope and exact revisions.
+Byte verification passed against immutable content `215f7e3958b46eb36dfd7fde09f0d607d35ee400`: 470 Git/checkout files, 450 original captures and 66 public raw downloads, including all 25 VCDs. The receipt states its exact subset; later audit metadata is outside that immutable snapshot.
+The prior review report and all historical reports remain unchanged.
+
+Functional coverage, constrained randomization and original advanced ALU/APB
+remain **NOT RUN**. The earlier bounded contract, licence/attribution statements
+and all physical implementation limitations above remain in force.
