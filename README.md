@@ -161,14 +161,14 @@ outer wrapper exits **0/0**:
 51,735,672 independent comparisons**, **9,882 valid
 write edges**, **14 ignored attempts**, **49 synthetic
 runner/write-accounting fixtures**, **6 negative + 4 legal SVA controls**,
-and **14 qualified real fault parents** (child wrappers exit1; underlying
-tools exit0). **8 unmodified control scenarios** and the separate
+and **14 qualified real fault parents** (child wrappers exit 1; underlying
+tools exit 0). **8 unmodified control scenarios** and the separate
 **7 legacy / 8 reset-edge / 29,588,940 raster** portable result remain distinct.
 All 14 reviewed execution inputs match the tested source. [Reviewed input proof](reports/vga-uvm-merged-2026-11-28/REVIEWED_INPUT_MATCH.json) also records six DUT and four installed qualified input matches.
 The execution workingtree was sparse while retaining full Git objects/history.
 [Reproduce](reports/vga-uvm-merged-2026-11-28/REPRODUCE.md) with a fresh sparse detached checkout.
-Measured actual-pin figures/frame and the [separate byte-audit status](reports/vga-uvm-merged-2026-11-28/SUMMARY.md#measured-captures-and-deliberate-byte-policy) are separate evidence.
-The public byte audit is pending at this content commit; no expected hash is presented as an observed public match.
+Measured actual-pin figures/frame and the [separate byte-audit status](reports/vga-uvm-merged-2026-11-28/AUDIT_SUMMARY.md) are separate evidence.
+Byte verification passed against immutable content `215f7e3958b46eb36dfd7fde09f0d607d35ee400`: 470 Git/checkout files, 450 original captures and 66 public raw downloads, including all 25 VCDs. The receipt states its exact subset; later audit metadata is outside that immutable snapshot.
 The [historical review report](reports/vga-uvm-2026-11-11/SUMMARY.md) and all earlier releases remain unchanged.
 Coverage, randomization and original advanced ALU/APB remain **NOT RUN**; no external
 SRAM, physical display/board clock, synthesis, timing, FPGA or hardware result is claimed.

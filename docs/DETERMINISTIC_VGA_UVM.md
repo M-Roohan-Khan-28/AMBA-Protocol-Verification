@@ -151,7 +151,7 @@ settled observations**, **51,735,672 independent comparisons**,
 An additional **8 unmodified control scenarios** are separate.
 The run passed **49 synthetic runner/write-accounting fixtures**,
 **6 negative + 4 legal SVA controls** and **14 real fault
-parents**. Expected fault children exit1 while each underlying tool exits0;
+parents**. Expected fault children exit 1 while each underlying tool exits0;
 neither synthetic fixtures nor failed children are counted as passing DUT tests.
 The preserved portable gate records **7 legacy**, **8 reset-edge** and
 **29,588,940 raster comparisons**, separately from UVM procedural measures.
@@ -159,8 +159,8 @@ The preserved portable gate records **7 legacy**, **8 reset-edge** and
 [Reproduction](../reports/vga-uvm-merged-2026-11-28/REPRODUCE.md), [source/input locks](../reports/vga-uvm-merged-2026-11-28/SOURCE_LOCKS.json),
 [actual merge/checkout receipts](../reports/vga-uvm-merged-2026-11-28/MERGES.json),
 [raw results](../reports/vga-uvm-merged-2026-11-28/run/results.json), measured VCD figures/frame and
-[separate byte-audit status](../reports/vga-uvm-merged-2026-11-28/SUMMARY.md#measured-captures-and-deliberate-byte-policy) identify their own scope and exact revisions.
-The public byte audit is pending at this content commit; no expected hash is presented as an observed public match.
+[separate byte-audit status](../reports/vga-uvm-merged-2026-11-28/AUDIT_SUMMARY.md) identify their own scope and exact revisions.
+Byte verification passed against immutable content `215f7e3958b46eb36dfd7fde09f0d607d35ee400`: 470 Git/checkout files, 450 original captures and 66 public raw downloads, including all 25 VCDs. The receipt states its exact subset; later audit metadata is outside that immutable snapshot.
 The prior review report and all historical reports remain unchanged.
 
 Functional coverage, constrained randomization and original advanced ALU/APB

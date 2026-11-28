@@ -76,6 +76,6 @@ process exit 0 and source identities. Reuse evidence only for its exact inputs.
 No HDL rerun is needed solely for later documentation/byte-audit commits when
 the tested execution inputs remain unchanged.
 
-Public byte audit is PENDING at this content commit. A later audit receipt must
-record actual Git/raw/fresh-checkout scope/results. Coverage, randomization and
+Byte verification passed against immutable content `215f7e3958b46eb36dfd7fde09f0d607d35ee400`: 470 Git/checkout files, 450 original captures and 66 public raw downloads, including all 25 VCDs. The receipt states its exact subset; later audit metadata is outside that immutable snapshot.
+See [audit scope/results](AUDIT_SUMMARY.md). Coverage, randomization and
 original advanced ALU/APB execution remain NOT RUN.
