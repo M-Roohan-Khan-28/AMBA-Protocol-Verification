@@ -150,16 +150,25 @@ The [original review evidence](reports/cache-uvm-2026-11-10/SUMMARY.md) remains 
 Functional coverage, randomization and original advanced ALU/APB remain **NOT RUN**.
 No replacement, refill, writeback, coherence or physical implementation is claimed.
 
-## Deterministic VGA timing/framebuffer UVM/SVA — review milestone
+## Deterministic VGA timing/framebuffer UVM/SVA — merged-source closeout
 
-The [separate bounded environment](docs/DETERMINISTIC_VGA_UVM.md) tests unchanged
-VGA source `8e257d11b1964fe82d4d4f3c3192b6a315d3b93d` with public-pin raster/memory oracles and independent write
-intent accounting. A fresh detached GitHub run at `3afa2912076b6e7dadf6c958d444e2dc9a2a87f4` passed
-**37/37 required**, aggregate and actual wrapper exit 0:
-30 principal scenarios, 8,622,612 observations /
-51,735,672 comparisons, 14 strict fault parents, 49 runner
-fixtures, ten SVA controls, and the preserved **7 / 8 / 29,588,940** portable gate.
-[Raw evidence, measured waveforms and simulation-reconstructed frame](reports/vga-uvm-2026-11-11/SUMMARY.md)
-and [one-command reproduction](reports/vga-uvm-2026-11-11/REPRODUCE.md) accompany the open review package.
-Earlier releases/locks remain unchanged. Coverage, randomization and original
-advanced ALU/APB remain **NOT RUN**; physical display/FPGA/hardware remain separate.
+The [bounded public-pin environment](docs/DETERMINISTIC_VGA_UVM.md) retains VGA
+executable lock `8e257d11b1964fe82d4d4f3c3192b6a315d3b93d`. Both reviewed implementation/adapter-documentation PRs
+merged normally. The [new merged-source result](reports/vga-uvm-merged-2026-11-28/SUMMARY.md) at AMBA merge
+`cfa22d34d5a14caf25c6ffc0e613c6d6264f1fbd` records **37/37 required PASS**, aggregate and actual
+outer wrapper exits **0/0**:
+**30 principal scenarios**, **8,622,612 observations /
+51,735,672 independent comparisons**, **9,882 valid
+write edges**, **14 ignored attempts**, **49 synthetic
+runner/write-accounting fixtures**, **6 negative + 4 legal SVA controls**,
+and **14 qualified real fault parents** (child wrappers exit1; underlying
+tools exit0). **8 unmodified control scenarios** and the separate
+**7 legacy / 8 reset-edge / 29,588,940 raster** portable result remain distinct.
+All 14 reviewed execution inputs match the tested source. [Reviewed input proof](reports/vga-uvm-merged-2026-11-28/REVIEWED_INPUT_MATCH.json) also records six DUT and four installed qualified input matches.
+The execution workingtree was sparse while retaining full Git objects/history.
+[Reproduce](reports/vga-uvm-merged-2026-11-28/REPRODUCE.md) with a fresh sparse detached checkout.
+Measured actual-pin figures/frame and the [separate byte-audit status](reports/vga-uvm-merged-2026-11-28/SUMMARY.md#measured-captures-and-deliberate-byte-policy) are separate evidence.
+The public byte audit is pending at this content commit; no expected hash is presented as an observed public match.
+The [historical review report](reports/vga-uvm-2026-11-11/SUMMARY.md) and all earlier releases remain unchanged.
+Coverage, randomization and original advanced ALU/APB remain **NOT RUN**; no external
+SRAM, physical display/board clock, synthesis, timing, FPGA or hardware result is claimed.

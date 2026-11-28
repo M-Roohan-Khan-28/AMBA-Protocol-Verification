@@ -1,0 +1,123 @@
+[
+  {
+    "command": [
+      "git",
+      "--no-optional-locks",
+      "-c",
+      "gc.auto=0",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "http.version=HTTP/1.1",
+      "clone",
+      "--no-checkout",
+      "--no-hardlinks",
+      "--reference-if-able",
+      "D:\\rk-vga-261128-513af4\\vga-merged-source-20261128-r1",
+      "--dissociate",
+      "--config",
+      "core.longpaths=true",
+      "--config",
+      "core.autocrlf=false",
+      "https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification.git",
+      "D:\\rk-vga-261128-513af4\\vga-merged-source-20261128-sparse"
+    ],
+    "exit_code": 0,
+    "log": "merged-source-clone.log",
+    "sha256": "ac4d5368411747a188e7cb8d1152e37fc118fe07a1ca5a4abdd78114db4cb989"
+  },
+  {
+    "command": [
+      "git",
+      "--no-optional-locks",
+      "-c",
+      "gc.auto=0",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "http.version=HTTP/1.1",
+      "-C",
+      "D:\\rk-vga-261128-513af4\\vga-merged-source-20261128-sparse",
+      "sparse-checkout",
+      "set",
+      "--no-cone",
+      "--",
+      "/scripts/advanced_sim.py",
+      "/scripts/qualify_vga_runner.py",
+      "/scripts/run_vga_uvm.py",
+      "/scripts/vga_mutations.py",
+      "/scripts/vga_write_receipts.py",
+      "/tools/render_vga_evidence.py",
+      "/tools/vcd_to_svg.py",
+      "/verification/vga_uvm/inventory.json",
+      "/verification/vga_uvm/sources.json",
+      "/verification/vga_uvm/vga_assertions.sv",
+      "/verification/vga_uvm/vga_bus.sv",
+      "/verification/vga_uvm/vga_sva_control.sv",
+      "/verification/vga_uvm/vga_uvm_pkg.sv",
+      "/verification/vga_uvm/vga_uvm_top.sv",
+      "/.gitignore"
+    ],
+    "exit_code": 0,
+    "log": "merged-source-sparse.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": [
+      "git",
+      "--no-optional-locks",
+      "-c",
+      "gc.auto=0",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "http.version=HTTP/1.1",
+      "-C",
+      "D:\\rk-vga-261128-513af4\\vga-merged-source-20261128-sparse",
+      "checkout",
+      "--detach",
+      "cfa22d34d5a14caf25c6ffc0e613c6d6264f1fbd"
+    ],
+    "exit_code": 0,
+    "log": "merged-source-checkout.log",
+    "sha256": "508261cd5d74efb05642cca3daa30826cb86fba334f73b75b86ca96667eb8ecb"
+  },
+  {
+    "command": [
+      "git",
+      "--no-optional-locks",
+      "-c",
+      "gc.auto=0",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "http.version=HTTP/1.1",
+      "-C",
+      "D:\\rk-vga-261128-513af4\\vga-merged-source-20261128-sparse",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "log": "merged-source-head.log",
+    "sha256": "918587d82c5b1330db3b83561f82e639e820b07c64e59462409426355ee480cb"
+  },
+  {
+    "command": [
+      "git",
+      "--no-optional-locks",
+      "-c",
+      "gc.auto=0",
+      "-c",
+      "maintenance.auto=false",
+      "-c",
+      "http.version=HTTP/1.1",
+      "-C",
+      "D:\\rk-vga-261128-513af4\\vga-merged-source-20261128-sparse",
+      "status",
+      "--porcelain=v1"
+    ],
+    "exit_code": 0,
+    "log": "merged-source-status.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

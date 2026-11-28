@@ -1,0 +1,232 @@
+{
+  "status": "ACTUAL_COMPLETED_MERGES",
+  "scope": "VGA implementation and adapter documentation only",
+  "merges": [
+    {
+      "repository": "M-Roohan-Khan-28/AMBA-Protocol-Verification",
+      "pr": 18,
+      "url": "https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/pull/18",
+      "approved_head": "4ca72a17e0dca3ffed9edf5b65ffa025ee8740af",
+      "actual_merge_sha": "cfa22d34d5a14caf25c6ffc0e613c6d6264f1fbd",
+      "merged_at": "2026-11-28T07:45:40Z",
+      "merge_exit": 0,
+      "owner": {
+        "login": "M-Roohan-Khan-28",
+        "id": 270144410
+      },
+      "command": [
+        "C:/Program Files/GitHub CLI/gh.exe",
+        "pr",
+        "merge",
+        "18",
+        "--repo",
+        "M-Roohan-Khan-28/AMBA-Protocol-Verification",
+        "--merge",
+        "--match-head-commit",
+        "4ca72a17e0dca3ffed9edf5b65ffa025ee8740af"
+      ],
+      "receipt_sha256": "3e8787888b1ca9834fbbb5527a3b0a6f669d282ecfde999782dcab03ea479c6e"
+    },
+    {
+      "repository": "M-Roohan-Khan-28/VGA-SRAM-Framebuffer",
+      "pr": 3,
+      "url": "https://github.com/M-Roohan-Khan-28/VGA-SRAM-Framebuffer/pull/3",
+      "approved_head": "5d72b9b79e1b3323e56441cdbd5b3616965d269a",
+      "actual_merge_sha": "f962b006680522c5be4b5b035848f48146b34545",
+      "merged_at": "2026-11-28T07:46:01Z",
+      "merge_exit": 0,
+      "owner": {
+        "login": "M-Roohan-Khan-28",
+        "id": 270144410
+      },
+      "command": [
+        "C:/Program Files/GitHub CLI/gh.exe",
+        "pr",
+        "merge",
+        "3",
+        "--repo",
+        "M-Roohan-Khan-28/VGA-SRAM-Framebuffer",
+        "--merge",
+        "--match-head-commit",
+        "5d72b9b79e1b3323e56441cdbd5b3616965d269a"
+      ],
+      "receipt_sha256": "8e6688a3aa694e74c17d561c5577c8395190fa92a5d50f5146a956845d3a6c25"
+    }
+  ],
+  "actual_execution_checkout": {
+    "commands": [
+      {
+        "command": [
+          "git",
+          "--no-optional-locks",
+          "-c",
+          "gc.auto=0",
+          "-c",
+          "maintenance.auto=false",
+          "-c",
+          "http.version=HTTP/1.1",
+          "clone",
+          "--no-checkout",
+          "--no-hardlinks",
+          "--reference-if-able",
+          "D:\\rk-vga-261128-513af4\\vga-merged-source-20261128-r1",
+          "--dissociate",
+          "--config",
+          "core.longpaths=true",
+          "--config",
+          "core.autocrlf=false",
+          "https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification.git",
+          "D:\\rk-vga-261128-513af4\\vga-merged-source-20261128-sparse"
+        ],
+        "exit_code": 0,
+        "sha256": "ac4d5368411747a188e7cb8d1152e37fc118fe07a1ca5a4abdd78114db4cb989",
+        "log": "merged-source-clone.log"
+      },
+      {
+        "command": [
+          "git",
+          "--no-optional-locks",
+          "-c",
+          "gc.auto=0",
+          "-c",
+          "maintenance.auto=false",
+          "-c",
+          "http.version=HTTP/1.1",
+          "-C",
+          "D:\\rk-vga-261128-513af4\\vga-merged-source-20261128-sparse",
+          "sparse-checkout",
+          "set",
+          "--no-cone",
+          "--",
+          "/scripts/advanced_sim.py",
+          "/scripts/qualify_vga_runner.py",
+          "/scripts/run_vga_uvm.py",
+          "/scripts/vga_mutations.py",
+          "/scripts/vga_write_receipts.py",
+          "/tools/render_vga_evidence.py",
+          "/tools/vcd_to_svg.py",
+          "/verification/vga_uvm/inventory.json",
+          "/verification/vga_uvm/sources.json",
+          "/verification/vga_uvm/vga_assertions.sv",
+          "/verification/vga_uvm/vga_bus.sv",
+          "/verification/vga_uvm/vga_sva_control.sv",
+          "/verification/vga_uvm/vga_uvm_pkg.sv",
+          "/verification/vga_uvm/vga_uvm_top.sv",
+          "/.gitignore"
+        ],
+        "exit_code": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log": "merged-source-sparse.log"
+      },
+      {
+        "command": [
+          "git",
+          "--no-optional-locks",
+          "-c",
+          "gc.auto=0",
+          "-c",
+          "maintenance.auto=false",
+          "-c",
+          "http.version=HTTP/1.1",
+          "-C",
+          "D:\\rk-vga-261128-513af4\\vga-merged-source-20261128-sparse",
+          "checkout",
+          "--detach",
+          "cfa22d34d5a14caf25c6ffc0e613c6d6264f1fbd"
+        ],
+        "exit_code": 0,
+        "sha256": "508261cd5d74efb05642cca3daa30826cb86fba334f73b75b86ca96667eb8ecb",
+        "log": "merged-source-checkout.log"
+      },
+      {
+        "command": [
+          "git",
+          "--no-optional-locks",
+          "-c",
+          "gc.auto=0",
+          "-c",
+          "maintenance.auto=false",
+          "-c",
+          "http.version=HTTP/1.1",
+          "-C",
+          "D:\\rk-vga-261128-513af4\\vga-merged-source-20261128-sparse",
+          "rev-parse",
+          "HEAD"
+        ],
+        "exit_code": 0,
+        "sha256": "918587d82c5b1330db3b83561f82e639e820b07c64e59462409426355ee480cb",
+        "log": "merged-source-head.log"
+      },
+      {
+        "command": [
+          "git",
+          "--no-optional-locks",
+          "-c",
+          "gc.auto=0",
+          "-c",
+          "maintenance.auto=false",
+          "-c",
+          "http.version=HTTP/1.1",
+          "-C",
+          "D:\\rk-vga-261128-513af4\\vga-merged-source-20261128-sparse",
+          "status",
+          "--porcelain=v1"
+        ],
+        "exit_code": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log": "merged-source-status.log"
+      }
+    ],
+    "command_receipt_sha256": "b89088585f5b2ebd9a6580269d64619f277164436e00e1c333eea5167ccac9aa",
+    "head_log_sha256": "918587d82c5b1330db3b83561f82e639e820b07c64e59462409426355ee480cb",
+    "status_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "observed_head": "cfa22d34d5a14caf25c6ffc0e613c6d6264f1fbd",
+    "observed_status": "clean",
+    "transport": "GitHub HTTPS",
+    "failed_checkout_commands": 0,
+    "workingtree": "sparse:14 execution inputs plus .gitignore materialized",
+    "object_history": "Full Git objects retained; sparse materialization is not history removal",
+    "sparse_commands": [
+      {
+        "command": [
+          "git",
+          "--no-optional-locks",
+          "-c",
+          "gc.auto=0",
+          "-c",
+          "maintenance.auto=false",
+          "-c",
+          "http.version=HTTP/1.1",
+          "-C",
+          "D:\\rk-vga-261128-513af4\\vga-merged-source-20261128-sparse",
+          "sparse-checkout",
+          "set",
+          "--no-cone",
+          "--",
+          "/scripts/advanced_sim.py",
+          "/scripts/qualify_vga_runner.py",
+          "/scripts/run_vga_uvm.py",
+          "/scripts/vga_mutations.py",
+          "/scripts/vga_write_receipts.py",
+          "/tools/render_vga_evidence.py",
+          "/tools/vcd_to_svg.py",
+          "/verification/vga_uvm/inventory.json",
+          "/verification/vga_uvm/sources.json",
+          "/verification/vga_uvm/vga_assertions.sv",
+          "/verification/vga_uvm/vga_bus.sv",
+          "/verification/vga_uvm/vga_sva_control.sv",
+          "/verification/vga_uvm/vga_uvm_pkg.sv",
+          "/verification/vga_uvm/vga_uvm_top.sv",
+          "/.gitignore"
+        ],
+        "exit_code": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log": "merged-source-sparse.log"
+      }
+    ],
+    "object_reuse": "Actual --reference-if-able/--dissociate flags remain in exact clone command"
+  },
+  "execution_source_revision": "cfa22d34d5a14caf25c6ffc0e613c6d6264f1fbd",
+  "executable_dut_lock": "8e257d11b1964fe82d4d4f3c3192b6a315d3b93d",
+  "privacy": "Curated public identities/commands/outcomes only; auth, network diagnostic, header and private receipt fields are not copied"
+}
