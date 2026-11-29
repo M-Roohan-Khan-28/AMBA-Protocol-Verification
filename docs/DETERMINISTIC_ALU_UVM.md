@@ -1,3 +1,29 @@
+## Native process-exit diagnostic: failure NOT REPRODUCED; recovery gate remains blocked
+
+Three minimal native conditions passed their original bounds, and one original
+cleanup-deadline fixture passed its expected-failure qualification. Both enclosing
+wrappers exited 0. The original intentional native cleanup failure was preserved;
+no late observation upgraded it. Newly observed additional members were verified
+as conhost.exe; the historical unidentified member remains unknown.
+
+No concrete production defect or causal host explanation was demonstrated, so
+production code and deadlines are unchanged. The single next diagnostic is a
+separately scoped OS-level process-exit/scheduling trace under the existing bounds.
+Full 26-case lifecycle qualification, both integrated selections, optimizer work
+and ALU closeout remain incomplete; repeatability is not established.
+
+Tested diagnostic revisions: `1ef11064098259be522635e6f5f2d27563dbb3d1` (minimal)
+and `67696a52c7762f5898343f711333c18f057ac23d` (original fixture). All 14 production
+execution-input hashes still match candidate `a0e7b6dcb5b0af9786edf66b10979587f134320f`.
+[Separate measured evidence](../reports/alu-native-exit-2026-11-29/SUMMARY.md)
+preserves every prior failure. No simulator, optimizer, smoke or full HDL run was
+performed. Functional coverage, constrained randomization and original advanced
+ALU/APB remain NOT RUN; physical-implementation limits are unchanged.
+
+The prior sections below are historical records.
+
+---
+
 ## ALU native cleanup observation: failure reporting qualified, gate blocked
 
 Candidate `a0e7b6dcb5b0af9786edf66b10979587f134320f` preserves the READY/IPC handshake, serialized lifecycle,

@@ -1,0 +1,1983 @@
+{
+  "name": "explicit-terminate-job",
+  "count": 1,
+  "status": "PASS",
+  "original_bound_result": {
+    "passed": true,
+    "deadline_seconds": 1.2918302002362907,
+    "observed_seconds": 0.3187017999589443,
+    "expected_root_exit_code": 1,
+    "snapshot": {
+      "stage": "original-bound",
+      "seconds": 0.3186212000437081,
+      "probes": [
+        {
+          "role": "original-root",
+          "handle_token": 476,
+          "pid": 5420,
+          "creation_time_100ns": 134404327277750977,
+          "observed_creation_time_100ns": 134404327277750977,
+          "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "started_seconds": 0.3184927999973297,
+          "finished_seconds": 0.31852960027754307,
+          "wait_result": 0,
+          "wait_error": null,
+          "raw_exit_code": 1,
+          "get_exit_code_error": null,
+          "get_process_times_error": null,
+          "exit_time_100ns": 134404327280655885,
+          "identity_valid": true
+        },
+        {
+          "role": "retained-member",
+          "handle_token": 492,
+          "pid": 5420,
+          "creation_time_100ns": 134404327277750977,
+          "observed_creation_time_100ns": 134404327277750977,
+          "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "started_seconds": 0.31853820011019707,
+          "finished_seconds": 0.3185506002046168,
+          "wait_result": 0,
+          "wait_error": null,
+          "raw_exit_code": 1,
+          "get_exit_code_error": null,
+          "get_process_times_error": null,
+          "exit_time_100ns": 134404327280655885,
+          "identity_valid": true
+        },
+        {
+          "role": "retained-member",
+          "handle_token": 472,
+          "pid": 46620,
+          "creation_time_100ns": 134404327277877706,
+          "observed_creation_time_100ns": 134404327277877706,
+          "image": "C:\\Windows\\System32\\conhost.exe",
+          "started_seconds": 0.31855340022593737,
+          "finished_seconds": 0.3185642999596894,
+          "wait_result": 0,
+          "wait_error": null,
+          "raw_exit_code": 1,
+          "get_exit_code_error": null,
+          "get_process_times_error": null,
+          "exit_time_100ns": 134404327280683531,
+          "identity_valid": true
+        }
+      ],
+      "accounting": {
+        "active_processes": 0,
+        "total_processes": 2,
+        "terminated_processes": 0
+      },
+      "all_observed_handles_signalled": true,
+      "identity_errors": [],
+      "completion_scope": "Retained observed handles; live-job accounting also required when available"
+    }
+  },
+  "late_observation": {
+    "started_seconds": 0.3188676000572741,
+    "deadline_seconds": 11.29183020023629,
+    "completed_seconds": 0.3188694999553263,
+    "additional_window_limit_seconds": 10.0,
+    "snapshot": {
+      "stage": "original-bound",
+      "seconds": 0.3186212000437081,
+      "probes": [
+        {
+          "role": "original-root",
+          "handle_token": 476,
+          "pid": 5420,
+          "creation_time_100ns": 134404327277750977,
+          "observed_creation_time_100ns": 134404327277750977,
+          "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "started_seconds": 0.3184927999973297,
+          "finished_seconds": 0.31852960027754307,
+          "wait_result": 0,
+          "wait_error": null,
+          "raw_exit_code": 1,
+          "get_exit_code_error": null,
+          "get_process_times_error": null,
+          "exit_time_100ns": 134404327280655885,
+          "identity_valid": true
+        },
+        {
+          "role": "retained-member",
+          "handle_token": 492,
+          "pid": 5420,
+          "creation_time_100ns": 134404327277750977,
+          "observed_creation_time_100ns": 134404327277750977,
+          "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "started_seconds": 0.31853820011019707,
+          "finished_seconds": 0.3185506002046168,
+          "wait_result": 0,
+          "wait_error": null,
+          "raw_exit_code": 1,
+          "get_exit_code_error": null,
+          "get_process_times_error": null,
+          "exit_time_100ns": 134404327280655885,
+          "identity_valid": true
+        },
+        {
+          "role": "retained-member",
+          "handle_token": 472,
+          "pid": 46620,
+          "creation_time_100ns": 134404327277877706,
+          "observed_creation_time_100ns": 134404327277877706,
+          "image": "C:\\Windows\\System32\\conhost.exe",
+          "started_seconds": 0.31855340022593737,
+          "finished_seconds": 0.3185642999596894,
+          "wait_result": 0,
+          "wait_error": null,
+          "raw_exit_code": 1,
+          "get_exit_code_error": null,
+          "get_process_times_error": null,
+          "exit_time_100ns": 134404327280683531,
+          "identity_valid": true
+        }
+      ],
+      "accounting": {
+        "active_processes": 0,
+        "total_processes": 2,
+        "terminated_processes": 0
+      },
+      "all_observed_handles_signalled": true,
+      "identity_errors": [],
+      "completion_scope": "Retained observed handles; live-job accounting also required when available"
+    },
+    "completion_confirmed_within_window": true,
+    "original_result_unchanged": true,
+    "interpretation": "Late signalling is latency evidence only; finite natural exit/self-expiry may also occur"
+  },
+  "action": {
+    "started_seconds": 0.2918302002362907,
+    "kind": "explicit-terminate-job",
+    "native_api": "TerminateJobObject",
+    "success": true,
+    "error": null,
+    "native_api_called": true,
+    "returned_seconds": 0.29251010017469525
+  },
+  "handle_closes": [
+    {
+      "handle_token": 492,
+      "pid": 5420,
+      "creation_time_100ns": 134404327277750977,
+      "started_seconds": 0.3190072001889348,
+      "finished_seconds": 0.31901710014790297,
+      "success": true,
+      "error": null
+    },
+    {
+      "handle_token": 472,
+      "pid": 46620,
+      "creation_time_100ns": 134404327277877706,
+      "started_seconds": 0.31901840027421713,
+      "finished_seconds": 0.31919070007279515,
+      "success": true,
+      "error": null
+    }
+  ],
+  "command": [
+    "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-B",
+    "-c",
+    "\nimport ctypes,json,os,sys,threading,time\nfrom ctypes import wintypes as w\np=json.loads(sys.argv[1]); start=time.monotonic_ns()\nt=threading.Timer(9.0,lambda:os._exit(88));t.daemon=True;t.start()\ntimer_armed=time.monotonic_ns()\nk=ctypes.WinDLL('kernel32',use_last_error=True)\nk.OpenEventW.argtypes=[w.DWORD,w.BOOL,w.LPCWSTR];k.OpenEventW.restype=w.HANDLE\nk.SetEvent.argtypes=[w.HANDLE];k.SetEvent.restype=w.BOOL\nk.CloseHandle.argtypes=[w.HANDLE];k.CloseHandle.restype=w.BOOL\nh=k.OpenEventW(2,False,p['event'])\nif not h:raise ctypes.WinError(ctypes.get_last_error())\nprint('NATIVE_EXIT_START '+json.dumps(dict(pid=os.getpid(),startup_ns=start,timer_armed_ns=timer_armed,marker_write_ns=time.monotonic_ns(),hold=p['hold']),sort_keys=True),flush=True)\nflushed=time.monotonic_ns()\nprint('NATIVE_EXIT_SIGNAL '+json.dumps(dict(pid=os.getpid(),start_flush_return_ns=flushed),sort_keys=True),flush=True)\nif not k.SetEvent(h):raise ctypes.WinError(ctypes.get_last_error())\nk.CloseHandle(h)\ntime.sleep(p['hold'])\nprint('NATIVE_EXIT_END '+str(os.getpid()),flush=True)\n",
+    "{\"event\": \"Local\\\\RoohanNativeExit_ad2f0d570557419d9f326a66f967fcdb\", \"hold\": 8.0}"
+  ],
+  "stop_remaining": false,
+  "notification_monotonic_ns": 3295798404018900,
+  "notification_seconds": 0.0914580998942256,
+  "original_snapshot_sha256": "e5b5d536422eeaa50b6a48852f5669aec9d56b2f580f70463f74dfb02abb7a8e",
+  "observations": {
+    "identities": [
+      {
+        "handle_token": 476,
+        "role": "original-root",
+        "pid": 5420,
+        "creation_time_100ns": 134404327277750977,
+        "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "identity_valid": true,
+        "observed_seconds": 0.014336100313812494,
+        "get_process_id_error": null,
+        "get_process_times_error": null,
+        "membership_error": null,
+        "image_error": null,
+        "in_owned_job": true
+      },
+      {
+        "handle_token": 492,
+        "role": "retained-member",
+        "pid": 5420,
+        "creation_time_100ns": 134404327277750977,
+        "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "identity_valid": true,
+        "observed_seconds": 0.014389900024980307,
+        "get_process_id_error": null,
+        "get_process_times_error": null,
+        "membership_error": null,
+        "image_error": null,
+        "in_owned_job": true
+      },
+      {
+        "handle_token": 472,
+        "role": "retained-member",
+        "pid": 46620,
+        "creation_time_100ns": 134404327277877706,
+        "image": "C:\\Windows\\System32\\conhost.exe",
+        "identity_valid": true,
+        "observed_seconds": 0.03995650028809905,
+        "get_process_id_error": null,
+        "get_process_times_error": null,
+        "membership_error": null,
+        "image_error": null,
+        "in_owned_job": true
+      }
+    ],
+    "event_limit": 128,
+    "first_event_limit": 8,
+    "events": [
+      {
+        "stage": "suspended-and-owned",
+        "seconds": 0.014439300168305635,
+        "probes": [
+          {
+            "role": "original-root",
+            "handle_token": 476,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.01439290028065443,
+            "finished_seconds": 0.014401100110262632,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 492,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.014403400011360645,
+            "finished_seconds": 0.01440910017117858,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          }
+        ],
+        "accounting": {
+          "active_processes": 1,
+          "total_processes": 1,
+          "terminated_processes": 0
+        },
+        "all_observed_handles_signalled": false,
+        "identity_errors": [],
+        "completion_scope": "Retained observed handles; live-job accounting also required when available"
+      },
+      {
+        "stage": "setup",
+        "seconds": 0.014512999914586544,
+        "probes": [
+          {
+            "role": "original-root",
+            "handle_token": 476,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.014490900095552206,
+            "finished_seconds": 0.014497400261461735,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 492,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.014498800039291382,
+            "finished_seconds": 0.014503899961709976,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          }
+        ],
+        "accounting": {
+          "active_processes": 1,
+          "total_processes": 1,
+          "terminated_processes": 0
+        },
+        "all_observed_handles_signalled": false,
+        "identity_errors": [],
+        "completion_scope": "Retained observed handles; live-job accounting also required when available"
+      },
+      {
+        "stage": "setup",
+        "seconds": 0.04002450034022331,
+        "probes": [
+          {
+            "role": "original-root",
+            "handle_token": 476,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.039961700327694416,
+            "finished_seconds": 0.0399723001755774,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 492,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.03997910022735596,
+            "finished_seconds": 0.039985000155866146,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 472,
+            "pid": 46620,
+            "creation_time_100ns": 134404327277877706,
+            "observed_creation_time_100ns": 134404327277877706,
+            "image": "C:\\Windows\\System32\\conhost.exe",
+            "started_seconds": 0.039985999930649996,
+            "finished_seconds": 0.039991000201553106,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          }
+        ],
+        "accounting": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        },
+        "all_observed_handles_signalled": false,
+        "identity_errors": [],
+        "completion_scope": "Retained observed handles; live-job accounting also required when available"
+      },
+      {
+        "stage": "setup",
+        "seconds": 0.06559950020164251,
+        "probes": [
+          {
+            "role": "original-root",
+            "handle_token": 476,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.06544989999383688,
+            "finished_seconds": 0.06549130007624626,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 492,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.0655005001462996,
+            "finished_seconds": 0.06552230007946491,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 472,
+            "pid": 46620,
+            "creation_time_100ns": 134404327277877706,
+            "observed_creation_time_100ns": 134404327277877706,
+            "image": "C:\\Windows\\System32\\conhost.exe",
+            "started_seconds": 0.06552670011296868,
+            "finished_seconds": 0.06554570002481341,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          }
+        ],
+        "accounting": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        },
+        "all_observed_handles_signalled": false,
+        "identity_errors": [],
+        "completion_scope": "Retained observed handles; live-job accounting also required when available"
+      },
+      {
+        "stage": "setup",
+        "seconds": 0.09143200004473329,
+        "probes": [
+          {
+            "role": "original-root",
+            "handle_token": 476,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.09129799995571375,
+            "finished_seconds": 0.09133419999852777,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 492,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.0913515998981893,
+            "finished_seconds": 0.09136909991502762,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 472,
+            "pid": 46620,
+            "creation_time_100ns": 134404327277877706,
+            "observed_creation_time_100ns": 134404327277877706,
+            "image": "C:\\Windows\\System32\\conhost.exe",
+            "started_seconds": 0.09137210017070174,
+            "finished_seconds": 0.09138680016621947,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          }
+        ],
+        "accounting": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        },
+        "all_observed_handles_signalled": false,
+        "identity_errors": [],
+        "completion_scope": "Retained observed handles; live-job accounting also required when available"
+      },
+      {
+        "stage": "before-action",
+        "seconds": 0.09155540028586984,
+        "probes": [
+          {
+            "role": "original-root",
+            "handle_token": 476,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.09148330008611083,
+            "finished_seconds": 0.09149960009381175,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 492,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.0915029002353549,
+            "finished_seconds": 0.09151650033891201,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 472,
+            "pid": 46620,
+            "creation_time_100ns": 134404327277877706,
+            "observed_creation_time_100ns": 134404327277877706,
+            "image": "C:\\Windows\\System32\\conhost.exe",
+            "started_seconds": 0.09151900000870228,
+            "finished_seconds": 0.09153160033747554,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          }
+        ],
+        "accounting": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        },
+        "all_observed_handles_signalled": false,
+        "identity_errors": [],
+        "completion_scope": "Retained observed handles; live-job accounting also required when available"
+      },
+      {
+        "stage": "before-action",
+        "seconds": 0.11725000012665987,
+        "probes": [
+          {
+            "role": "original-root",
+            "handle_token": 476,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.11718950001522899,
+            "finished_seconds": 0.11720929993316531,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 492,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.11721350019797683,
+            "finished_seconds": 0.11721980012953281,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 472,
+            "pid": 46620,
+            "creation_time_100ns": 134404327277877706,
+            "observed_creation_time_100ns": 134404327277877706,
+            "image": "C:\\Windows\\System32\\conhost.exe",
+            "started_seconds": 0.1172210001386702,
+            "finished_seconds": 0.1172269000671804,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          }
+        ],
+        "accounting": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        },
+        "all_observed_handles_signalled": false,
+        "identity_errors": [],
+        "completion_scope": "Retained observed handles; live-job accounting also required when available"
+      },
+      {
+        "stage": "before-action",
+        "seconds": 0.14293160010129213,
+        "probes": [
+          {
+            "role": "original-root",
+            "handle_token": 476,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.14283710019662976,
+            "finished_seconds": 0.1428626999258995,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 492,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.14287220034748316,
+            "finished_seconds": 0.14288000017404556,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 472,
+            "pid": 46620,
+            "creation_time_100ns": 134404327277877706,
+            "observed_creation_time_100ns": 134404327277877706,
+            "image": "C:\\Windows\\System32\\conhost.exe",
+            "started_seconds": 0.1428813999518752,
+            "finished_seconds": 0.14288780000060797,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          }
+        ],
+        "accounting": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        },
+        "all_observed_handles_signalled": false,
+        "identity_errors": [],
+        "completion_scope": "Retained observed handles; live-job accounting also required when available"
+      },
+      {
+        "stage": "before-action",
+        "seconds": 0.16882640030235052,
+        "probes": [
+          {
+            "role": "original-root",
+            "handle_token": 476,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.16855890024453402,
+            "finished_seconds": 0.1686315000988543,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 492,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.16864769998937845,
+            "finished_seconds": 0.16868739994242787,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 472,
+            "pid": 46620,
+            "creation_time_100ns": 134404327277877706,
+            "observed_creation_time_100ns": 134404327277877706,
+            "image": "C:\\Windows\\System32\\conhost.exe",
+            "started_seconds": 0.16869419999420643,
+            "finished_seconds": 0.16872989991679788,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          }
+        ],
+        "accounting": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        },
+        "all_observed_handles_signalled": false,
+        "identity_errors": [],
+        "completion_scope": "Retained observed handles; live-job accounting also required when available"
+      },
+      {
+        "stage": "before-action",
+        "seconds": 0.19444019999355078,
+        "probes": [
+          {
+            "role": "original-root",
+            "handle_token": 476,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.19436229998245835,
+            "finished_seconds": 0.19438680028542876,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 492,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.19439190020784736,
+            "finished_seconds": 0.19440050004050136,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 472,
+            "pid": 46620,
+            "creation_time_100ns": 134404327277877706,
+            "observed_creation_time_100ns": 134404327277877706,
+            "image": "C:\\Windows\\System32\\conhost.exe",
+            "started_seconds": 0.19440210005268455,
+            "finished_seconds": 0.19440940022468567,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          }
+        ],
+        "accounting": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        },
+        "all_observed_handles_signalled": false,
+        "identity_errors": [],
+        "completion_scope": "Retained observed handles; live-job accounting also required when available"
+      },
+      {
+        "stage": "before-action",
+        "seconds": 0.2200330002233386,
+        "probes": [
+          {
+            "role": "original-root",
+            "handle_token": 476,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.21983850002288818,
+            "finished_seconds": 0.21989129995927215,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 492,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.2199031999334693,
+            "finished_seconds": 0.21992570022121072,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 472,
+            "pid": 46620,
+            "creation_time_100ns": 134404327277877706,
+            "observed_creation_time_100ns": 134404327277877706,
+            "image": "C:\\Windows\\System32\\conhost.exe",
+            "started_seconds": 0.21994590014219284,
+            "finished_seconds": 0.21996570006012917,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          }
+        ],
+        "accounting": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        },
+        "all_observed_handles_signalled": false,
+        "identity_errors": [],
+        "completion_scope": "Retained observed handles; live-job accounting also required when available"
+      },
+      {
+        "stage": "before-action",
+        "seconds": 0.2460978999733925,
+        "probes": [
+          {
+            "role": "original-root",
+            "handle_token": 476,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.24593330034986138,
+            "finished_seconds": 0.2459820001386106,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 492,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.24599230010062456,
+            "finished_seconds": 0.24601490003988147,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 472,
+            "pid": 46620,
+            "creation_time_100ns": 134404327277877706,
+            "observed_creation_time_100ns": 134404327277877706,
+            "image": "C:\\Windows\\System32\\conhost.exe",
+            "started_seconds": 0.2460190001875162,
+            "finished_seconds": 0.24603800009936094,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          }
+        ],
+        "accounting": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        },
+        "all_observed_handles_signalled": false,
+        "identity_errors": [],
+        "completion_scope": "Retained observed handles; live-job accounting also required when available"
+      },
+      {
+        "stage": "before-action",
+        "seconds": 0.2718064999207854,
+        "probes": [
+          {
+            "role": "original-root",
+            "handle_token": 476,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.2716419999487698,
+            "finished_seconds": 0.27168940007686615,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 492,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.2716998001560569,
+            "finished_seconds": 0.27172210020944476,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 472,
+            "pid": 46620,
+            "creation_time_100ns": 134404327277877706,
+            "observed_creation_time_100ns": 134404327277877706,
+            "image": "C:\\Windows\\System32\\conhost.exe",
+            "started_seconds": 0.271726599894464,
+            "finished_seconds": 0.27174640027806163,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          }
+        ],
+        "accounting": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        },
+        "all_observed_handles_signalled": false,
+        "identity_errors": [],
+        "completion_scope": "Retained observed handles; live-job accounting also required when available"
+      },
+      {
+        "stage": "immediately-before-action",
+        "seconds": 0.2922175000421703,
+        "probes": [
+          {
+            "role": "original-root",
+            "handle_token": 476,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.29198280023410916,
+            "finished_seconds": 0.29204729991033673,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 492,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.29206170001998544,
+            "finished_seconds": 0.2920943000353873,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 472,
+            "pid": 46620,
+            "creation_time_100ns": 134404327277877706,
+            "observed_creation_time_100ns": 134404327277877706,
+            "image": "C:\\Windows\\System32\\conhost.exe",
+            "started_seconds": 0.29210059996694326,
+            "finished_seconds": 0.29212919995188713,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          }
+        ],
+        "accounting": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        },
+        "all_observed_handles_signalled": false,
+        "identity_errors": [],
+        "completion_scope": "Retained observed handles; live-job accounting also required when available"
+      },
+      {
+        "stage": "original-bound",
+        "seconds": 0.29278550017625093,
+        "probes": [
+          {
+            "role": "original-root",
+            "handle_token": 476,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.29259390011429787,
+            "finished_seconds": 0.2926366999745369,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 1,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 492,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.29265520023182034,
+            "finished_seconds": 0.2926783002912998,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 1,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 472,
+            "pid": 46620,
+            "creation_time_100ns": 134404327277877706,
+            "observed_creation_time_100ns": 134404327277877706,
+            "image": "C:\\Windows\\System32\\conhost.exe",
+            "started_seconds": 0.29268250009045005,
+            "finished_seconds": 0.2927018003538251,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 1,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          }
+        ],
+        "accounting": {
+          "active_processes": 0,
+          "total_processes": 2,
+          "terminated_processes": 0
+        },
+        "all_observed_handles_signalled": false,
+        "identity_errors": [],
+        "completion_scope": "Retained observed handles; live-job accounting also required when available"
+      },
+      {
+        "stage": "original-bound",
+        "seconds": 0.3186212000437081,
+        "probes": [
+          {
+            "role": "original-root",
+            "handle_token": 476,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.3184927999973297,
+            "finished_seconds": 0.31852960027754307,
+            "wait_result": 0,
+            "wait_error": null,
+            "raw_exit_code": 1,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 134404327280655885,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 492,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.31853820011019707,
+            "finished_seconds": 0.3185506002046168,
+            "wait_result": 0,
+            "wait_error": null,
+            "raw_exit_code": 1,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 134404327280655885,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 472,
+            "pid": 46620,
+            "creation_time_100ns": 134404327277877706,
+            "observed_creation_time_100ns": 134404327277877706,
+            "image": "C:\\Windows\\System32\\conhost.exe",
+            "started_seconds": 0.31855340022593737,
+            "finished_seconds": 0.3185642999596894,
+            "wait_result": 0,
+            "wait_error": null,
+            "raw_exit_code": 1,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 134404327280683531,
+            "identity_valid": true
+          }
+        ],
+        "accounting": {
+          "active_processes": 0,
+          "total_processes": 2,
+          "terminated_processes": 0
+        },
+        "all_observed_handles_signalled": true,
+        "identity_errors": [],
+        "completion_scope": "Retained observed handles; live-job accounting also required when available"
+      }
+    ],
+    "dropped_events": 0,
+    "transition_limit": 32,
+    "transitions": [
+      {
+        "stage": "suspended-and-owned",
+        "seconds": 0.014439300168305635,
+        "probes": [
+          {
+            "role": "original-root",
+            "handle_token": 476,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.01439290028065443,
+            "finished_seconds": 0.014401100110262632,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 492,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.014403400011360645,
+            "finished_seconds": 0.01440910017117858,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          }
+        ],
+        "accounting": {
+          "active_processes": 1,
+          "total_processes": 1,
+          "terminated_processes": 0
+        },
+        "all_observed_handles_signalled": false,
+        "identity_errors": [],
+        "completion_scope": "Retained observed handles; live-job accounting also required when available"
+      },
+      {
+        "stage": "setup",
+        "seconds": 0.04002450034022331,
+        "probes": [
+          {
+            "role": "original-root",
+            "handle_token": 476,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.039961700327694416,
+            "finished_seconds": 0.0399723001755774,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 492,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.03997910022735596,
+            "finished_seconds": 0.039985000155866146,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 472,
+            "pid": 46620,
+            "creation_time_100ns": 134404327277877706,
+            "observed_creation_time_100ns": 134404327277877706,
+            "image": "C:\\Windows\\System32\\conhost.exe",
+            "started_seconds": 0.039985999930649996,
+            "finished_seconds": 0.039991000201553106,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 259,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          }
+        ],
+        "accounting": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        },
+        "all_observed_handles_signalled": false,
+        "identity_errors": [],
+        "completion_scope": "Retained observed handles; live-job accounting also required when available"
+      },
+      {
+        "stage": "original-bound",
+        "seconds": 0.29278550017625093,
+        "probes": [
+          {
+            "role": "original-root",
+            "handle_token": 476,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.29259390011429787,
+            "finished_seconds": 0.2926366999745369,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 1,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 492,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.29265520023182034,
+            "finished_seconds": 0.2926783002912998,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 1,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 472,
+            "pid": 46620,
+            "creation_time_100ns": 134404327277877706,
+            "observed_creation_time_100ns": 134404327277877706,
+            "image": "C:\\Windows\\System32\\conhost.exe",
+            "started_seconds": 0.29268250009045005,
+            "finished_seconds": 0.2927018003538251,
+            "wait_result": 258,
+            "wait_error": null,
+            "raw_exit_code": 1,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 0,
+            "identity_valid": true
+          }
+        ],
+        "accounting": {
+          "active_processes": 0,
+          "total_processes": 2,
+          "terminated_processes": 0
+        },
+        "all_observed_handles_signalled": false,
+        "identity_errors": [],
+        "completion_scope": "Retained observed handles; live-job accounting also required when available"
+      },
+      {
+        "stage": "original-bound",
+        "seconds": 0.3186212000437081,
+        "probes": [
+          {
+            "role": "original-root",
+            "handle_token": 476,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.3184927999973297,
+            "finished_seconds": 0.31852960027754307,
+            "wait_result": 0,
+            "wait_error": null,
+            "raw_exit_code": 1,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 134404327280655885,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 492,
+            "pid": 5420,
+            "creation_time_100ns": 134404327277750977,
+            "observed_creation_time_100ns": 134404327277750977,
+            "image": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "started_seconds": 0.31853820011019707,
+            "finished_seconds": 0.3185506002046168,
+            "wait_result": 0,
+            "wait_error": null,
+            "raw_exit_code": 1,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 134404327280655885,
+            "identity_valid": true
+          },
+          {
+            "role": "retained-member",
+            "handle_token": 472,
+            "pid": 46620,
+            "creation_time_100ns": 134404327277877706,
+            "observed_creation_time_100ns": 134404327277877706,
+            "image": "C:\\Windows\\System32\\conhost.exe",
+            "started_seconds": 0.31855340022593737,
+            "finished_seconds": 0.3185642999596894,
+            "wait_result": 0,
+            "wait_error": null,
+            "raw_exit_code": 1,
+            "get_exit_code_error": null,
+            "get_process_times_error": null,
+            "exit_time_100ns": 134404327280683531,
+            "identity_valid": true
+          }
+        ],
+        "accounting": {
+          "active_processes": 0,
+          "total_processes": 2,
+          "terminated_processes": 0
+        },
+        "all_observed_handles_signalled": true,
+        "identity_errors": [],
+        "completion_scope": "Retained observed handles; live-job accounting also required when available"
+      }
+    ],
+    "dropped_transitions": 0,
+    "identity_errors": [],
+    "error_limit": 32,
+    "error_count": 0,
+    "dropped_errors": 0,
+    "total_handle_limit": 17
+  },
+  "native_helper_trace": {
+    "event_limit": 96,
+    "first_event_limit": 16,
+    "events": [
+      {
+        "event": "job-accounting",
+        "seconds": 0.014418700244277716,
+        "thread_ident": 24528,
+        "started_seconds": 0.014411000069230795,
+        "finished_seconds": 0.0144168003462255,
+        "job_handle_token": 496,
+        "success": true,
+        "error": null,
+        "accounting": {
+          "active_processes": 1,
+          "total_processes": 1,
+          "terminated_processes": 0
+        }
+      },
+      {
+        "event": "handle-close-begin",
+        "seconds": 0.014476200100034475,
+        "thread_ident": 24528,
+        "role": "primary-thread-after-resume",
+        "handle_token": 472
+      },
+      {
+        "event": "handle-close-return",
+        "seconds": 0.014480500016361475,
+        "thread_ident": 24528,
+        "role": "primary-thread-after-resume",
+        "handle_token": 472,
+        "started_seconds": 0.014475100208073854,
+        "finished_seconds": 0.014479800127446651,
+        "success": true,
+        "error": null
+      },
+      {
+        "event": "job-accounting",
+        "seconds": 0.014509100001305342,
+        "thread_ident": 24528,
+        "started_seconds": 0.01450520008802414,
+        "finished_seconds": 0.014508299995213747,
+        "job_handle_token": 496,
+        "success": true,
+        "error": null,
+        "accounting": {
+          "active_processes": 1,
+          "total_processes": 1,
+          "terminated_processes": 0
+        }
+      },
+      {
+        "event": "job-accounting",
+        "seconds": 0.04000260028988123,
+        "thread_ident": 24528,
+        "started_seconds": 0.03999300021678209,
+        "finished_seconds": 0.0400008000433445,
+        "job_handle_token": 496,
+        "success": true,
+        "error": null,
+        "accounting": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        }
+      },
+      {
+        "event": "job-accounting",
+        "seconds": 0.06557530025020242,
+        "thread_ident": 24528,
+        "started_seconds": 0.06555180018767715,
+        "finished_seconds": 0.06557000009343028,
+        "job_handle_token": 496,
+        "success": true,
+        "error": null,
+        "accounting": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        }
+      },
+      {
+        "event": "job-accounting",
+        "seconds": 0.09141080034896731,
+        "thread_ident": 24528,
+        "started_seconds": 0.0913909999653697,
+        "finished_seconds": 0.0914066000841558,
+        "job_handle_token": 496,
+        "success": true,
+        "error": null,
+        "accounting": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        }
+      },
+      {
+        "event": "job-accounting",
+        "seconds": 0.0915454002097249,
+        "thread_ident": 24528,
+        "started_seconds": 0.09153460012748837,
+        "finished_seconds": 0.09154319996014237,
+        "job_handle_token": 496,
+        "success": true,
+        "error": null,
+        "accounting": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        }
+      },
+      {
+        "event": "job-accounting",
+        "seconds": 0.11723900027573109,
+        "thread_ident": 24528,
+        "started_seconds": 0.11722879996523261,
+        "finished_seconds": 0.11723709991201758,
+        "job_handle_token": 496,
+        "success": true,
+        "error": null,
+        "accounting": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        }
+      },
+      {
+        "event": "job-accounting",
+        "seconds": 0.14290610002353787,
+        "thread_ident": 24528,
+        "started_seconds": 0.1428904002532363,
+        "finished_seconds": 0.14289910020306706,
+        "job_handle_token": 496,
+        "success": true,
+        "error": null,
+        "accounting": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        }
+      },
+      {
+        "event": "job-accounting",
+        "seconds": 0.16878250008448958,
+        "thread_ident": 24528,
+        "started_seconds": 0.16874090023338795,
+        "finished_seconds": 0.16877279989421368,
+        "job_handle_token": 496,
+        "success": true,
+        "error": null,
+        "accounting": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        }
+      },
+      {
+        "event": "job-accounting",
+        "seconds": 0.19442549999803305,
+        "thread_ident": 24528,
+        "started_seconds": 0.19441180024296045,
+        "finished_seconds": 0.1944225002080202,
+        "job_handle_token": 496,
+        "success": true,
+        "error": null,
+        "accounting": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        }
+      },
+      {
+        "event": "job-accounting",
+        "seconds": 0.22000150009989738,
+        "thread_ident": 24528,
+        "started_seconds": 0.2199726002290845,
+        "finished_seconds": 0.21999530028551817,
+        "job_handle_token": 496,
+        "success": true,
+        "error": null,
+        "accounting": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        }
+      },
+      {
+        "event": "job-accounting",
+        "seconds": 0.2460698001086712,
+        "thread_ident": 24528,
+        "started_seconds": 0.24604379991069436,
+        "finished_seconds": 0.24606420006603003,
+        "job_handle_token": 496,
+        "success": true,
+        "error": null,
+        "accounting": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        }
+      },
+      {
+        "event": "job-accounting",
+        "seconds": 0.27177860029041767,
+        "thread_ident": 24528,
+        "started_seconds": 0.271751900203526,
+        "finished_seconds": 0.2717726998962462,
+        "job_handle_token": 496,
+        "success": true,
+        "error": null,
+        "accounting": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        }
+      },
+      {
+        "event": "job-accounting",
+        "seconds": 0.2921807002276182,
+        "thread_ident": 24528,
+        "started_seconds": 0.29214400006458163,
+        "finished_seconds": 0.2921723001636565,
+        "job_handle_token": 496,
+        "success": true,
+        "error": null,
+        "accounting": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        }
+      },
+      {
+        "event": "termination-begin",
+        "seconds": 0.292276400141418,
+        "thread_ident": 24528,
+        "api": "TerminateJobObject",
+        "handle_token": 496
+      },
+      {
+        "event": "termination-return",
+        "seconds": 0.29240099992603064,
+        "thread_ident": 24528,
+        "api": "TerminateJobObject",
+        "started_seconds": 0.2922685001976788,
+        "finished_seconds": 0.292395300231874,
+        "success": true,
+        "error": null
+      },
+      {
+        "event": "job-accounting",
+        "seconds": 0.2927256999537349,
+        "thread_ident": 24528,
+        "started_seconds": 0.29270710004493594,
+        "finished_seconds": 0.2927200999110937,
+        "job_handle_token": 496,
+        "success": true,
+        "error": null,
+        "accounting": {
+          "active_processes": 0,
+          "total_processes": 2,
+          "terminated_processes": 0
+        }
+      },
+      {
+        "event": "job-accounting",
+        "seconds": 0.31859449995681643,
+        "thread_ident": 24528,
+        "started_seconds": 0.3185809999704361,
+        "finished_seconds": 0.31859060004353523,
+        "job_handle_token": 496,
+        "success": true,
+        "error": null,
+        "accounting": {
+          "active_processes": 0,
+          "total_processes": 2,
+          "terminated_processes": 0
+        }
+      },
+      {
+        "event": "handle-close-begin",
+        "seconds": 0.31895750015974045,
+        "thread_ident": 24528,
+        "role": "job:KILL_ON_JOB_CLOSE",
+        "handle_token": 496
+      },
+      {
+        "event": "handle-close-return",
+        "seconds": 0.3189810002222657,
+        "thread_ident": 24528,
+        "role": "job:KILL_ON_JOB_CLOSE",
+        "handle_token": 496,
+        "started_seconds": 0.3189558000303805,
+        "finished_seconds": 0.3189795003272593,
+        "success": true,
+        "error": null
+      },
+      {
+        "event": "handle-close-begin",
+        "seconds": 0.3190084001980722,
+        "thread_ident": 24528,
+        "role": "diagnostic-retained-member",
+        "handle_token": 492
+      },
+      {
+        "event": "handle-close-return",
+        "seconds": 0.3190138000063598,
+        "thread_ident": 24528,
+        "role": "diagnostic-retained-member",
+        "handle_token": 492,
+        "started_seconds": 0.31900770030915737,
+        "finished_seconds": 0.3190125999972224,
+        "success": true,
+        "error": null
+      },
+      {
+        "event": "handle-close-begin",
+        "seconds": 0.3190192999318242,
+        "thread_ident": 24528,
+        "role": "diagnostic-retained-member",
+        "handle_token": 472
+      },
+      {
+        "event": "handle-close-return",
+        "seconds": 0.31918680015951395,
+        "thread_ident": 24528,
+        "role": "diagnostic-retained-member",
+        "handle_token": 472,
+        "started_seconds": 0.31901870016008615,
+        "finished_seconds": 0.31918490026146173,
+        "success": true,
+        "error": null
+      },
+      {
+        "event": "handle-close-begin",
+        "seconds": 0.31919820001348853,
+        "thread_ident": 24528,
+        "role": "process",
+        "handle_token": 476
+      },
+      {
+        "event": "handle-close-return",
+        "seconds": 0.31932180002331734,
+        "thread_ident": 24528,
+        "role": "process",
+        "handle_token": 476,
+        "started_seconds": 0.31919769989326596,
+        "finished_seconds": 0.31932020001113415,
+        "success": true,
+        "error": null
+      },
+      {
+        "event": "handle-close-begin",
+        "seconds": 0.3193284999579191,
+        "thread_ident": 24528,
+        "role": "diagnostic-start-event",
+        "handle_token": 512
+      },
+      {
+        "event": "handle-close-return",
+        "seconds": 0.3193387999199331,
+        "thread_ident": 24528,
+        "role": "diagnostic-start-event",
+        "handle_token": 512,
+        "started_seconds": 0.31932800030335784,
+        "finished_seconds": 0.31933780014514923,
+        "success": true,
+        "error": null
+      }
+    ],
+    "dropped_events": 0,
+    "transition_limit": 32,
+    "transitions": [
+      {
+        "event": "job-accounting",
+        "seconds": 0.014418700244277716,
+        "thread_ident": 24528,
+        "started_seconds": 0.014411000069230795,
+        "finished_seconds": 0.0144168003462255,
+        "job_handle_token": 496,
+        "success": true,
+        "error": null,
+        "accounting": {
+          "active_processes": 1,
+          "total_processes": 1,
+          "terminated_processes": 0
+        },
+        "transition_key": "job-accounting",
+        "previous": null,
+        "current": {
+          "active_processes": 1,
+          "total_processes": 1,
+          "terminated_processes": 0
+        }
+      },
+      {
+        "event": "job-accounting",
+        "seconds": 0.04000260028988123,
+        "thread_ident": 24528,
+        "started_seconds": 0.03999300021678209,
+        "finished_seconds": 0.0400008000433445,
+        "job_handle_token": 496,
+        "success": true,
+        "error": null,
+        "accounting": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        },
+        "transition_key": "job-accounting",
+        "previous": {
+          "active_processes": 1,
+          "total_processes": 1,
+          "terminated_processes": 0
+        },
+        "current": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        }
+      },
+      {
+        "event": "job-accounting",
+        "seconds": 0.2927256999537349,
+        "thread_ident": 24528,
+        "started_seconds": 0.29270710004493594,
+        "finished_seconds": 0.2927200999110937,
+        "job_handle_token": 496,
+        "success": true,
+        "error": null,
+        "accounting": {
+          "active_processes": 0,
+          "total_processes": 2,
+          "terminated_processes": 0
+        },
+        "transition_key": "job-accounting",
+        "previous": {
+          "active_processes": 2,
+          "total_processes": 2,
+          "terminated_processes": 0
+        },
+        "current": {
+          "active_processes": 0,
+          "total_processes": 2,
+          "terminated_processes": 0
+        }
+      }
+    ],
+    "dropped_transitions": 0,
+    "identity_probe_handle_limit": 16,
+    "identity_stage_limit": 4,
+    "identity_stages": {},
+    "captured_seconds": 0.3195676002651453
+  },
+  "seconds": 0.32668500021100044,
+  "log_sha256": "5387b59b3f7185bebd56feaf6f37180d12b16a9fe85ec81ec4d0084f568aee87",
+  "log_bytes": 228,
+  "log_state": "FINAL: observed handles signalled",
+  "marker_validation": {
+    "status": "PASS",
+    "start": {
+      "hold": 8.0,
+      "marker_write_ns": 3295798400341300,
+      "pid": 5420,
+      "startup_ns": 3295798399652000,
+      "timer_armed_ns": 3295798400252500
+    },
+    "signal": {
+      "pid": 5420,
+      "start_flush_return_ns": 3295798400461900
+    },
+    "notification_monotonic_ns": 3295798404018900,
+    "scope": "START flush precedes observed named-event notification; fixed child sets event only after both marker flushes"
+  },
+  "image_hashes": {
+    "C:\\Windows\\System32\\conhost.exe": {
+      "sha256": "c86146188b78e484f32cc29e2331689659943b47689a85570342044f499938ac",
+      "bytes": 1003520
+    },
+    "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe": {
+      "sha256": "cce21c0e8710e304273e98ac4b2b0f5aceb639acbcd2343cbaa5c4e81619c45b",
+      "bytes": 106328
+    }
+  }
+}

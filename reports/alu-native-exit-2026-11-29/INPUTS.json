@@ -1,0 +1,125 @@
+{
+  "scope": "Native exit diagnostic inputs and packaging paths; not lifecycle or HDL qualification status.",
+  "previous_reviewed_pr22_head": "11922b4156df35eadef6c3f6cb2157379d4c9607",
+  "preserved_production_candidate": "a0e7b6dcb5b0af9786edf66b10979587f134320f",
+  "minimal_diagnostic_tested_revision": "1ef11064098259be522635e6f5f2d27563dbb3d1",
+  "packaging_revision_declared": "67696a52c7762f5898343f711333c18f057ac23d",
+  "revision_verification": "Caller must independently verify Git revision and blobs; helper invokes no Git or subprocess.",
+  "saved_execution_input_checks": [
+    {
+      "source_path": "scripts/diagnose_native_exit.py",
+      "sha256": "7c44f8a36a1ac139480d0c7b7fb61c7409fd737b8dcb81bb4b1e9bf671ba7919",
+      "matches_saved_preflight": true
+    },
+    {
+      "source_path": "docs/ALU_NATIVE_EXIT_DIAGNOSTIC.md",
+      "sha256": "3198e068f93b57ce750c54cac17ee09e99cb6e7839d3fa407bf798cd461b5aa4",
+      "matches_saved_preflight": true
+    },
+    {
+      "source_path": "scripts/process_lifecycle.py",
+      "sha256": "2d8d3d3b67690a68ec499a41e484a97711c77ac23ea88c55dafbf0f53bf148c7",
+      "matches_saved_preflight": true
+    },
+    {
+      "source_path": "scripts/qualify_process_lifecycle.py",
+      "sha256": "31727351394c09cc9059f2ff3591703b6c5635c8d4c19d1a8aa31cbc42f86bbc",
+      "matches_saved_preflight": true
+    },
+    {
+      "source_path": "scripts/run_alu_uvm.py",
+      "sha256": "4e35e96705a2570d8bcba1d02ab029b15a9fd20a28594388e5017ec3efd44aaa",
+      "matches_saved_preflight": true
+    },
+    {
+      "source_path": "verification/alu_uvm/sources.json",
+      "sha256": "3ff037f08447662dc17a8182c709ae4aa962be4c7c11f3fc81f47b0261bb52df",
+      "matches_saved_preflight": true
+    },
+    {
+      "source_path": "verification/alu_uvm/inventory.json",
+      "sha256": "b0732e72a16dd91fc58564801ed4325e07689b65fdfac7e021f30d5b2dde7406",
+      "matches_saved_preflight": true
+    }
+  ],
+  "executable_preflight": "provenance/executable-preflight.json",
+  "predeclared_plan": "provenance/PREDECLARED_PLAN.md",
+  "addenda": [
+    "provenance/PRODUCTION_COMPARISON_PLAN.md"
+  ],
+  "runs": {
+    "minimal-native": {
+      "plans": [
+        {
+          "path": "runs/minimal-native/PLAN.json",
+          "sha256": "1e270f3c5cbfb4c928d0260c9e1196629732372b7b3ff62f482db286e0b027a6",
+          "source_revision_declared": "1ef11064098259be522635e6f5f2d27563dbb3d1",
+          "input_sha256": {
+            "diagnose_native_exit.py": "7c44f8a36a1ac139480d0c7b7fb61c7409fd737b8dcb81bb4b1e9bf671ba7919",
+            "process_lifecycle.py": "2d8d3d3b67690a68ec499a41e484a97711c77ac23ea88c55dafbf0f53bf148c7"
+          },
+          "command": [
+            "scripts/diagnose_native_exit.py",
+            "--source-revision",
+            "1ef11064098259be522635e6f5f2d27563dbb3d1",
+            "--output",
+            "D:\\rk-alu-261129-3b13c9\\native-exit-261129-4f2c8d\\minimal-native"
+          ]
+        }
+      ],
+      "outer_record": "outer/minimal-native.json",
+      "outer_record_sha256": "802ec018c7056aa91ca6bf6c337a4a1724e938fbbdd2b97cd8ad7f9ea35c7711",
+      "actual_outer_exit": 0,
+      "outer_timed_out": false,
+      "outer_process_tree_complete": true,
+      "outer_finished_utc": "2026-11-29T13:32:19.030968+00:00",
+      "command": [
+        "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-B",
+        "scripts/diagnose_native_exit.py",
+        "--source-revision",
+        "1ef11064098259be522635e6f5f2d27563dbb3d1",
+        "--output",
+        "D:\\rk-alu-261129-3b13c9\\native-exit-261129-4f2c8d\\minimal-native"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\native-exit-261129-4f2c8d\\repo",
+      "scope": "Enclosing runner stability only; no original-bound result is upgraded."
+    },
+    "production-native": {
+      "plans": [
+        {
+          "path": "runs/production-native/PLAN.json",
+          "sha256": "ab1aa60588f16d50001f0e7e26b964e29b4901c577bad031b6c23a98922fc8ef",
+          "source_revision_declared": "67696a52c7762f5898343f711333c18f057ac23d",
+          "input_sha256": null,
+          "command": [
+            "scripts/diagnose_native_fixture.py",
+            "--source-revision",
+            "67696a52c7762f5898343f711333c18f057ac23d",
+            "--output",
+            "D:\\rk-alu-261129-3b13c9\\native-exit-261129-4f2c8d\\production-native"
+          ]
+        }
+      ],
+      "outer_record": "outer/production-native.json",
+      "outer_record_sha256": "248d0a44878f8f7b1b0ba21454723fe8a584be917a0ef0348ab8535ab91e85a4",
+      "actual_outer_exit": 0,
+      "outer_timed_out": false,
+      "outer_process_tree_complete": true,
+      "outer_finished_utc": "2026-11-29T13:42:24.785122+00:00",
+      "command": [
+        "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-B",
+        "scripts/diagnose_native_fixture.py",
+        "--source-revision",
+        "67696a52c7762f5898343f711333c18f057ac23d",
+        "--output",
+        "D:\\rk-alu-261129-3b13c9\\native-exit-261129-4f2c8d\\production-native"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\native-exit-261129-4f2c8d\\repo",
+      "scope": "Enclosing runner stability only; no original-bound result is upgraded."
+    }
+  },
+  "limits": "Original-bound and separate late-observation results remain unchanged in raw files. No pass interpretation is generated.",
+  "packaged_utc": "2026-11-29T13:44:03.940789+00:00"
+}
