@@ -1,5 +1,44 @@
 # AMBA Protocol Verification
 
+## Lifecycle readiness correction: repeatability remains BLOCKED
+
+The [separate lifecycle report](reports/alu-lifecycle-readiness-2026-11-29/SUMMARY.md)
+records candidate `2574f0051688bfc06c265899273c147663dfb840`. The five focused
+controls passed (outer exit 0), and all 79 existing predicate checks passed
+(outer exit 0). The committed-candidate lifecycle run then finished with
+**16 PASS, 1 FAIL and 2 NOT RUN**, wrapper/outer exits **1/1**.
+`focus-ready-cleanup-deadline` failed `FOCUSED_CONTROL_SETUP_TIMED_OUT`:
+resume occurred at 0.011884 s, READY was not established, the unchanged
+3 s invocation deadline was observed at 3.052147 s, the actual job was empty
+at 3.254327 s, and persistence was acknowledged at 3.310563 s. Final captured
+START/PARTIAL markers do not establish when readiness could have been observed.
+No USB, RTL or optimizer cause is inferred. All observed fixture identities
+and the enclosing owned tree were independently confirmed complete.
+
+The two fresh-detached integrated selections are **NOT RUN** because the
+committed-candidate prerequisite failed; no repeated unchanged attempt was made.
+Lifecycle repeatability is unproven and is **not eligible** to gate optimizer
+diagnosis. No Questa/ModelSim command, version probe, smoke or full 27-substep
+regression ran in this task. The earlier optimizer blocker remains unresolved.
+
+This correction serializes resume and terminal transitions, separates durable
+receipt persistence from native monitoring, and requires verified flushed markers
+and identities before cleanup injections. The real cleanup loop is exercised
+with termination deliberately withheld (never labelled native success); removing
+its deadline fails an independent timing check, with a separate native failsafe.
+The named lifecycle inventory retains all 14 prior cases and adds five focused
+controls. Production invocation/global deadlines remain unchanged. The separate
+15 s persistence-acknowledgement limit is finite and does not restart the command
+clock. Pending on-disk receipts are linked to the actual acknowledgement and hash
+in enclosing results. Missing acknowledgement remains nonpassing.
+
+DUT lock `d87cb160e86f50f74b2836d247d3384e0c03fdba`, source locks, historical
+reports, other milestone runners, licences and attribution remain unchanged.
+Functional coverage, constrained randomization and original advanced ALU/APB
+remain **NOT RUN**. No synthesis, timing, FPGA or hardware result is claimed.
+[Actual commands and unexecuted gated reproduction](reports/alu-lifecycle-readiness-2026-11-29/REPRODUCE.md).
+
+
 ## ALU runner recovery: candidate correction; repeatability and HDL blocked
 
 The [new recovery evidence](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/4d8fc62b5075079e5576f7dfe1bad31499db3999/reports/alu-uvm-recovery-2026-11-29/SUMMARY.md) records a candidate Windows

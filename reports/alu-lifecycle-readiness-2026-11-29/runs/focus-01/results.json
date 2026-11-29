@@ -1,0 +1,560 @@
+{
+  "scope": "finite Windows process lifecycle and synthetic production predicates; no HDL",
+  "run_id": "564757a448d44fefbf997e0cda78fdfe",
+  "started_utc": "2026-11-29T09:28:34.784037+00:00",
+  "expected_fixtures": [
+    "success",
+    "intentional-nonzero",
+    "timeout-owned-descendants",
+    "delayed-receipt-watchdog",
+    "parent-exit-finite-drain",
+    "parent-exit-drain-timeout",
+    "cleanup-terminate-error",
+    "cleanup-deadline",
+    "missing-executable-unknown-exit",
+    "suppress-later-launch",
+    "expected-fault-continuation",
+    "reject-library-lock",
+    "reject-library-optimizer-lock",
+    "legacy-cleanup-timeout-escape",
+    "focus-pre-resume-persistence",
+    "focus-ready-terminate-error",
+    "focus-ready-cleanup-deadline",
+    "focus-cleanup-deadline-removal",
+    "focus-ready-delayed-persistence"
+  ],
+  "required_selected": [
+    "focus-pre-resume-persistence",
+    "focus-ready-terminate-error",
+    "focus-ready-cleanup-deadline",
+    "focus-cleanup-deadline-removal",
+    "focus-ready-delayed-persistence"
+  ],
+  "complete_inventory_requested": false,
+  "cases": [
+    {
+      "name": "focus-pre-resume-persistence",
+      "status": "FAIL",
+      "passed": false,
+      "launch_attempts": [
+        {
+          "receipt": {
+            "schema": 2,
+            "run_id": "45463461a6c34c7696e2891dbf988f24",
+            "command": [
+              "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+              "-B",
+              "D:\\rk-alu-261129-3b13c9\\lifecycle-261129-b8c4e2\\repo\\scripts\\qualify_process_lifecycle.py",
+              "--fixture",
+              "{\"identity\": \"77a9a658eed74e1ba1ba6d5dd7f3dfd0\", \"family\": \"77a9a658eed74e1ba1ba6d5dd7f3dfd0\", \"role\": \"command\", \"mode\": \"normal\", \"expires_unix\": 1795944526.7867212, \"hold\": 9, \"exit\": 0, \"depth\": 0, \"child_hold\": 0.1}"
+            ],
+            "cwd": "D:\\rk-alu-261129-3b13c9\\lifecycle-261129-b8c4e2\\focus-01\\focus-pre-resume-persistence",
+            "exit_code": 1,
+            "native_exit_observed": true,
+            "timed_out": true,
+            "log": "command.log",
+            "receipt": "command.log.receipt.json",
+            "started_utc": "2026-11-29T09:28:34.787429+00:00",
+            "finished_utc": "2026-11-29T09:28:37.851684+00:00",
+            "seconds": 3.064654099754989,
+            "timeout_seconds": 1.5,
+            "drain_timeout_seconds": 2.0,
+            "cleanup_timeout_seconds": 1.0,
+            "persistence_timeout_seconds": 15.0,
+            "process": {
+              "pid": 14168,
+              "tid": 33556,
+              "creation_time_100ns": 134404181147902063,
+              "executable": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe"
+            },
+            "job_identity": "45463461a6c34c7696e2891dbf988f24",
+            "ownership": "suspended root assigned to private job before serialized resume",
+            "cleanup_attempts": [
+              {
+                "started_utc": "2026-11-29T09:28:36.307362+00:00",
+                "started_seconds": 1.520319199655205,
+                "deadline_seconds": 1.0,
+                "strategy": "TerminateJobObject",
+                "success": true,
+                "status": "COMPLETE",
+                "native_termination_invoked": true,
+                "injection_armed": false,
+                "timing_scope": "common cleanup loop; no evidence I/O",
+                "api_success": true,
+                "loop_observations": 2,
+                "finished_seconds": 1.5713597000576556,
+                "finished_utc": "2026-11-29T09:28:36.358410+00:00",
+                "seconds": 0.05106480000540614
+              }
+            ],
+            "cleanup_complete": true,
+            "process_tree_complete": true,
+            "persistence_complete": true,
+            "infrastructure_failure": true,
+            "status": "INFRASTRUCTURE_FAILURE",
+            "reason": "COMMAND_TIMEOUT",
+            "events": [
+              {
+                "event": "preparation-started",
+                "utc": "2026-11-29T09:28:34.787446+00:00",
+                "seconds": 0.00040239980444312096
+              },
+              {
+                "event": "created-suspended-and-assigned",
+                "utc": "2026-11-29T09:28:34.799622+00:00",
+                "seconds": 0.012584500014781952
+              },
+              {
+                "event": "resumed",
+                "utc": "2026-11-29T09:28:34.800533+00:00",
+                "seconds": 0.01349229970946908,
+                "monitor_event": true
+              },
+              {
+                "event": "terminal-command_timeout",
+                "utc": "2026-11-29T09:28:36.307341+00:00",
+                "seconds": 1.520310000050813,
+                "monitor_event": true
+              },
+              {
+                "event": "resume-refused-terminal-or-expired",
+                "utc": "2026-11-29T09:28:36.358589+00:00",
+                "seconds": 1.5715556000359356,
+                "monitor_event": true
+              },
+              {
+                "event": "native-lifecycle-finished",
+                "utc": "2026-11-29T09:28:36.359053+00:00",
+                "seconds": 1.5720098996534944
+              }
+            ],
+            "receipt_errors": [],
+            "observed_job_members": [
+              {
+                "pid": 14168,
+                "creation_time_100ns": 134404181147902063,
+                "verified_in_owned_job": true
+              }
+            ],
+            "sha256": "dadf2d881a203c3b8688314d1f9a965b84b43d43cbcf1212a3253a6327ff544c",
+            "log_complete": true,
+            "watchdog": {
+              "thread_complete": true,
+              "timed_out": true,
+              "infrastructure_failure": true,
+              "reason": "COMMAND_TIMEOUT",
+              "native_exit_code": 1,
+              "process_tree_complete": true,
+              "cleanup_complete": true,
+              "cleanup_attempts": [
+                {
+                  "started_utc": "2026-11-29T09:28:36.307362+00:00",
+                  "started_seconds": 1.520319199655205,
+                  "deadline_seconds": 1.0,
+                  "strategy": "TerminateJobObject",
+                  "success": true,
+                  "status": "COMPLETE",
+                  "native_termination_invoked": true,
+                  "injection_armed": false,
+                  "timing_scope": "common cleanup loop; no evidence I/O",
+                  "api_success": true,
+                  "loop_observations": 2,
+                  "finished_seconds": 1.5713597000576556,
+                  "finished_utc": "2026-11-29T09:28:36.358410+00:00",
+                  "seconds": 0.05106480000540614
+                }
+              ],
+              "terminal": true,
+              "phase": "CLEANUP",
+              "events": [
+                {
+                  "event": "resumed",
+                  "utc": "2026-11-29T09:28:34.800533+00:00",
+                  "seconds": 0.01349229970946908
+                },
+                {
+                  "event": "terminal-command_timeout",
+                  "utc": "2026-11-29T09:28:36.307341+00:00",
+                  "seconds": 1.520310000050813
+                },
+                {
+                  "event": "resume-refused-terminal-or-expired",
+                  "utc": "2026-11-29T09:28:36.358589+00:00",
+                  "seconds": 1.5715556000359356
+                }
+              ],
+              "readiness": null,
+              "started_utc": "2026-11-29T09:28:34.800222+00:00",
+              "started_seconds": 0.013184899929910898,
+              "job_accounting": {
+                "active_processes": 0,
+                "total_processes": 2,
+                "terminated_processes": 0
+              },
+              "timeout_observed_seconds": 1.5202774996869266,
+              "cleanup_started_seconds": 1.520319199655205,
+              "terminate_api_started_seconds": 1.5205447999760509,
+              "terminate_api_returned_seconds": 1.5205916999839246,
+              "native_exit_observed_seconds": 1.5713500999845564,
+              "process_tree_complete_seconds": 1.5713566998019814,
+              "cleanup_finished_seconds": 1.5713825998827815,
+              "finished_utc": "2026-11-29T09:28:36.358440+00:00",
+              "finished_seconds": 1.5713960998691618
+            },
+            "job_accounting": {
+              "active_processes": 0,
+              "total_processes": 2,
+              "terminated_processes": 0
+            },
+            "test_late_resume_accepted": false,
+            "watchdog_join": {
+              "completed": true,
+              "seconds": 8.699996396899223e-05,
+              "configured_bound": 4.0
+            },
+            "persistence_state": "ACKNOWLEDGED",
+            "persistence": {
+              "delay_started_seconds": 0.013439799658954144,
+              "delay_finished_seconds": 3.013806500006467,
+              "complete": true,
+              "completed_seconds": 3.0393240000121295,
+              "receipt_sha256": "23d3528b8801a056fa2ef4680f9b81741cf891013d50d0df37a46fd317e2e307",
+              "log_sha256": "dadf2d881a203c3b8688314d1f9a965b84b43d43cbcf1212a3253a6327ff544c",
+              "log_bytes": 306,
+              "writer_thread_complete": true,
+              "wait_seconds": 1.4881806001067162,
+              "configured_wait_seconds": 15.0
+            },
+            "log_bytes": 306,
+            "receipt_sha256": "23d3528b8801a056fa2ef4680f9b81741cf891013d50d0df37a46fd317e2e307",
+            "test_receipt_delay_started_seconds": 0.013439799658954144,
+            "test_receipt_delay_finished_seconds": 3.013806500006467
+          },
+          "identities": [
+            {
+              "creation_time_100ns": 134404181147902063,
+              "expires_unix": 1795944526.7867212,
+              "family": "77a9a658eed74e1ba1ba6d5dd7f3dfd0",
+              "identity": "77a9a658eed74e1ba1ba6d5dd7f3dfd0",
+              "pid": 14168,
+              "ppid": 25012,
+              "role": "command"
+            }
+          ]
+        }
+      ],
+      "receipt": {
+        "schema": 2,
+        "run_id": "45463461a6c34c7696e2891dbf988f24",
+        "command": [
+          "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "-B",
+          "D:\\rk-alu-261129-3b13c9\\lifecycle-261129-b8c4e2\\repo\\scripts\\qualify_process_lifecycle.py",
+          "--fixture",
+          "{\"identity\": \"77a9a658eed74e1ba1ba6d5dd7f3dfd0\", \"family\": \"77a9a658eed74e1ba1ba6d5dd7f3dfd0\", \"role\": \"command\", \"mode\": \"normal\", \"expires_unix\": 1795944526.7867212, \"hold\": 9, \"exit\": 0, \"depth\": 0, \"child_hold\": 0.1}"
+        ],
+        "cwd": "D:\\rk-alu-261129-3b13c9\\lifecycle-261129-b8c4e2\\focus-01\\focus-pre-resume-persistence",
+        "exit_code": 1,
+        "native_exit_observed": true,
+        "timed_out": true,
+        "log": "command.log",
+        "receipt": "command.log.receipt.json",
+        "started_utc": "2026-11-29T09:28:34.787429+00:00",
+        "finished_utc": "2026-11-29T09:28:37.851684+00:00",
+        "seconds": 3.064654099754989,
+        "timeout_seconds": 1.5,
+        "drain_timeout_seconds": 2.0,
+        "cleanup_timeout_seconds": 1.0,
+        "persistence_timeout_seconds": 15.0,
+        "process": {
+          "pid": 14168,
+          "tid": 33556,
+          "creation_time_100ns": 134404181147902063,
+          "executable": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe"
+        },
+        "job_identity": "45463461a6c34c7696e2891dbf988f24",
+        "ownership": "suspended root assigned to private job before serialized resume",
+        "cleanup_attempts": [
+          {
+            "started_utc": "2026-11-29T09:28:36.307362+00:00",
+            "started_seconds": 1.520319199655205,
+            "deadline_seconds": 1.0,
+            "strategy": "TerminateJobObject",
+            "success": true,
+            "status": "COMPLETE",
+            "native_termination_invoked": true,
+            "injection_armed": false,
+            "timing_scope": "common cleanup loop; no evidence I/O",
+            "api_success": true,
+            "loop_observations": 2,
+            "finished_seconds": 1.5713597000576556,
+            "finished_utc": "2026-11-29T09:28:36.358410+00:00",
+            "seconds": 0.05106480000540614
+          }
+        ],
+        "cleanup_complete": true,
+        "process_tree_complete": true,
+        "persistence_complete": true,
+        "infrastructure_failure": true,
+        "status": "INFRASTRUCTURE_FAILURE",
+        "reason": "COMMAND_TIMEOUT",
+        "events": [
+          {
+            "event": "preparation-started",
+            "utc": "2026-11-29T09:28:34.787446+00:00",
+            "seconds": 0.00040239980444312096
+          },
+          {
+            "event": "created-suspended-and-assigned",
+            "utc": "2026-11-29T09:28:34.799622+00:00",
+            "seconds": 0.012584500014781952
+          },
+          {
+            "event": "resumed",
+            "utc": "2026-11-29T09:28:34.800533+00:00",
+            "seconds": 0.01349229970946908,
+            "monitor_event": true
+          },
+          {
+            "event": "terminal-command_timeout",
+            "utc": "2026-11-29T09:28:36.307341+00:00",
+            "seconds": 1.520310000050813,
+            "monitor_event": true
+          },
+          {
+            "event": "resume-refused-terminal-or-expired",
+            "utc": "2026-11-29T09:28:36.358589+00:00",
+            "seconds": 1.5715556000359356,
+            "monitor_event": true
+          },
+          {
+            "event": "native-lifecycle-finished",
+            "utc": "2026-11-29T09:28:36.359053+00:00",
+            "seconds": 1.5720098996534944
+          }
+        ],
+        "receipt_errors": [],
+        "observed_job_members": [
+          {
+            "pid": 14168,
+            "creation_time_100ns": 134404181147902063,
+            "verified_in_owned_job": true
+          }
+        ],
+        "sha256": "dadf2d881a203c3b8688314d1f9a965b84b43d43cbcf1212a3253a6327ff544c",
+        "log_complete": true,
+        "watchdog": {
+          "thread_complete": true,
+          "timed_out": true,
+          "infrastructure_failure": true,
+          "reason": "COMMAND_TIMEOUT",
+          "native_exit_code": 1,
+          "process_tree_complete": true,
+          "cleanup_complete": true,
+          "cleanup_attempts": [
+            {
+              "started_utc": "2026-11-29T09:28:36.307362+00:00",
+              "started_seconds": 1.520319199655205,
+              "deadline_seconds": 1.0,
+              "strategy": "TerminateJobObject",
+              "success": true,
+              "status": "COMPLETE",
+              "native_termination_invoked": true,
+              "injection_armed": false,
+              "timing_scope": "common cleanup loop; no evidence I/O",
+              "api_success": true,
+              "loop_observations": 2,
+              "finished_seconds": 1.5713597000576556,
+              "finished_utc": "2026-11-29T09:28:36.358410+00:00",
+              "seconds": 0.05106480000540614
+            }
+          ],
+          "terminal": true,
+          "phase": "CLEANUP",
+          "events": [
+            {
+              "event": "resumed",
+              "utc": "2026-11-29T09:28:34.800533+00:00",
+              "seconds": 0.01349229970946908
+            },
+            {
+              "event": "terminal-command_timeout",
+              "utc": "2026-11-29T09:28:36.307341+00:00",
+              "seconds": 1.520310000050813
+            },
+            {
+              "event": "resume-refused-terminal-or-expired",
+              "utc": "2026-11-29T09:28:36.358589+00:00",
+              "seconds": 1.5715556000359356
+            }
+          ],
+          "readiness": null,
+          "started_utc": "2026-11-29T09:28:34.800222+00:00",
+          "started_seconds": 0.013184899929910898,
+          "job_accounting": {
+            "active_processes": 0,
+            "total_processes": 2,
+            "terminated_processes": 0
+          },
+          "timeout_observed_seconds": 1.5202774996869266,
+          "cleanup_started_seconds": 1.520319199655205,
+          "terminate_api_started_seconds": 1.5205447999760509,
+          "terminate_api_returned_seconds": 1.5205916999839246,
+          "native_exit_observed_seconds": 1.5713500999845564,
+          "process_tree_complete_seconds": 1.5713566998019814,
+          "cleanup_finished_seconds": 1.5713825998827815,
+          "finished_utc": "2026-11-29T09:28:36.358440+00:00",
+          "finished_seconds": 1.5713960998691618
+        },
+        "job_accounting": {
+          "active_processes": 0,
+          "total_processes": 2,
+          "terminated_processes": 0
+        },
+        "test_late_resume_accepted": false,
+        "watchdog_join": {
+          "completed": true,
+          "seconds": 8.699996396899223e-05,
+          "configured_bound": 4.0
+        },
+        "persistence_state": "ACKNOWLEDGED",
+        "persistence": {
+          "delay_started_seconds": 0.013439799658954144,
+          "delay_finished_seconds": 3.013806500006467,
+          "complete": true,
+          "completed_seconds": 3.0393240000121295,
+          "receipt_sha256": "23d3528b8801a056fa2ef4680f9b81741cf891013d50d0df37a46fd317e2e307",
+          "log_sha256": "dadf2d881a203c3b8688314d1f9a965b84b43d43cbcf1212a3253a6327ff544c",
+          "log_bytes": 306,
+          "writer_thread_complete": true,
+          "wait_seconds": 1.4881806001067162,
+          "configured_wait_seconds": 15.0
+        },
+        "log_bytes": 306,
+        "receipt_sha256": "23d3528b8801a056fa2ef4680f9b81741cf891013d50d0df37a46fd317e2e307",
+        "test_receipt_delay_started_seconds": 0.013439799658954144,
+        "test_receipt_delay_finished_seconds": 3.013806500006467
+      },
+      "identities": [
+        {
+          "creation_time_100ns": 134404181147902063,
+          "expires_unix": 1795944526.7867212,
+          "family": "77a9a658eed74e1ba1ba6d5dd7f3dfd0",
+          "identity": "77a9a658eed74e1ba1ba6d5dd7f3dfd0",
+          "pid": 14168,
+          "ppid": 25012,
+          "role": "command"
+        }
+      ],
+      "final_process_observations": [
+        {
+          "fixture": {
+            "creation_time_100ns": 134404181147902063,
+            "expires_unix": 1795944526.7867212,
+            "family": "77a9a658eed74e1ba1ba6d5dd7f3dfd0",
+            "identity": "77a9a658eed74e1ba1ba6d5dd7f3dfd0",
+            "pid": 14168,
+            "ppid": 25012,
+            "role": "command"
+          },
+          "observed": {
+            "pid": 14168,
+            "present": false
+          },
+          "complete": true
+        }
+      ],
+      "configured_budgets": {
+        "invocation_seconds": 1.5,
+        "cleanup_seconds": 1.0,
+        "drain_seconds": 2.0,
+        "setup_absolute_invocation_seconds": 1.5,
+        "scheduling_tolerance_seconds": 0.5,
+        "independent_self_expiry_seconds": 12.0
+      },
+      "readiness_expected_processes": 1,
+      "diagnostic": "KeyError: 'readiness'",
+      "failure_process_observations": [
+        {
+          "fixture": {
+            "creation_time_100ns": 134404181147902063,
+            "expires_unix": 1795944526.7867212,
+            "family": "77a9a658eed74e1ba1ba6d5dd7f3dfd0",
+            "identity": "77a9a658eed74e1ba1ba6d5dd7f3dfd0",
+            "pid": 14168,
+            "ppid": 25012,
+            "role": "command"
+          },
+          "observed": {
+            "pid": 14168,
+            "present": false
+          },
+          "complete": true
+        }
+      ],
+      "elapsed_seconds": 3.0657458999194205
+    },
+    {
+      "name": "focus-ready-terminate-error",
+      "status": "NOT RUN",
+      "passed": false,
+      "diagnostic": "PRIOR_FIXTURE_PROCESS_STATE_UNRESOLVED",
+      "elapsed_seconds": 0.0
+    },
+    {
+      "name": "focus-ready-cleanup-deadline",
+      "status": "NOT RUN",
+      "passed": false,
+      "diagnostic": "PRIOR_FIXTURE_PROCESS_STATE_UNRESOLVED",
+      "elapsed_seconds": 0.0
+    },
+    {
+      "name": "focus-cleanup-deadline-removal",
+      "status": "NOT RUN",
+      "passed": false,
+      "diagnostic": "PRIOR_FIXTURE_PROCESS_STATE_UNRESOLVED",
+      "elapsed_seconds": 0.0
+    },
+    {
+      "name": "focus-ready-delayed-persistence",
+      "status": "NOT RUN",
+      "passed": false,
+      "diagnostic": "PRIOR_FIXTURE_PROCESS_STATE_UNRESOLVED",
+      "elapsed_seconds": 0.0
+    }
+  ],
+  "status": "FAIL",
+  "exit_code": 1,
+  "input_sha256": {
+    "scripts\\qualify_process_lifecycle.py": "43230ad3a0fd565731801f8400f94327c0364c12549469ceb56b465890951037",
+    "scripts\\process_lifecycle.py": "ea9ee0c00103865a5084096ee91ed4593f7cad4f2ba72e3cdeecb0c78d2043e0",
+    "scripts\\advanced_sim.py": "94170c9d30d48fb96ab698832062d078a7659f66b6b23c82c711d50b7d163d93",
+    "scripts\\run_alu_uvm.py": "4e35e96705a2570d8bcba1d02ab029b15a9fd20a28594388e5017ec3efd44aaa"
+  },
+  "checks": 5,
+  "passed": 0,
+  "failures": 5,
+  "processes_complete": false,
+  "final_process_observations": [
+    {
+      "fixture": {
+        "creation_time_100ns": 134404181147902063,
+        "expires_unix": 1795944526.7867212,
+        "family": "77a9a658eed74e1ba1ba6d5dd7f3dfd0",
+        "identity": "77a9a658eed74e1ba1ba6d5dd7f3dfd0",
+        "pid": 14168,
+        "ppid": 25012,
+        "role": "command"
+      },
+      "observed": {
+        "pid": 14168,
+        "present": false
+      },
+      "complete": true
+    }
+  ],
+  "real_fixture_processes": 1,
+  "unique_fixture_process_identities": 1,
+  "elapsed_seconds": 3.189330500084907,
+  "finished_utc": "2026-11-29T09:28:37.973346+00:00"
+}
