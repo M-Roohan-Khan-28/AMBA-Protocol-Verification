@@ -1,0 +1,22 @@
+{
+  "fixture_invocations": 0,
+  "failures": [
+    {
+      "operation": "initial freeze",
+      "exit": 1,
+      "reason": "CRLF working bytes failed first execution-input hash"
+    },
+    {
+      "operation": "checkout-index normalization postcheck",
+      "exit": 1,
+      "reason": "Git returned 0 but retained CRLF; exact-byte postcheck rejected it"
+    },
+    {
+      "operation": "direct blob restore clean-status check",
+      "exit": 1,
+      "reason": "Raw input hashes matched but index refresh still reported modifications; no fixture ran"
+    }
+  ],
+  "completion": "git add --renormalize of verified input paths refreshed index; cached diff empty; all 14 raw bytes match; detached clean freeze succeeded",
+  "source_or_deadline_changes": false
+}

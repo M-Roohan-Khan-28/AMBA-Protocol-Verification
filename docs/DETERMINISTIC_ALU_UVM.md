@@ -1,3 +1,10 @@
+## Current ALU OS-trace diagnostic: blocked before capture
+
+The [separate preflight report](../reports/alu-os-trace-preflight-2026-11-29/SUMMARY.md)
+records an unelevated token without the kernel profiling privilege. No recording or
+fixture ran. The stopped campaign remains failed; no production fix or repeatability
+is claimed. PR22 stays open; see the report for the prepared capture plan.
+
 ## Fixed runner-qualification campaign: BLOCKED at Stage A
 
 At frozen source `99786fd90edca1e623c1d1d873a5dd87efd1c812`, the complete26-case lifecycle
