@@ -13,6 +13,7 @@ import datetime
 import hashlib
 import inspect
 import json
+import math
 import os
 import re
 import socket
@@ -37,10 +38,11 @@ EXPECTED_FIXTURES = (
     'focus-ready-delayed-persistence', 'focus-missing-readiness',
     'persistence-fast-final', 'persistence-busy-final', 'persistence-expiry-late',
     'persistence-late-after-return',
+    'native-cleanup-reporting-guard', 'failure-finalization',
 )
 
 FOCUSED_FIXTURES = EXPECTED_FIXTURES[14:20]
-PERSISTENCE_FIXTURES = EXPECTED_FIXTURES[20:]
+PERSISTENCE_FIXTURES = EXPECTED_FIXTURES[20:24]
 # This is measurement tolerance, not extra command/cleanup budget. The mutant
 # deliberately exceeds the same predicate used by the passing deadline control.
 SCHEDULING_TOLERANCE_SECONDS = 0.5
@@ -52,7 +54,73 @@ def require(condition, diagnostic):
 
 
 def write_json(path, value):
-    Path(path).write_text(json.dumps(value, indent=2) + '\n', encoding='utf-8')
+    started = time.monotonic()
+    text = json.dumps(value, indent=2) + '\n'
+    serialized = time.monotonic()
+    Path(path).write_text(text, encoding='utf-8')
+    written = time.monotonic()
+    return {'serialization_seconds': serialized-started,
+            'write_text_seconds': written-serialized,
+            'total_seconds': written-started,
+            'captured_bytes': Path(path).stat().st_size}
+
+
+def require_native_completion(receipt):
+    """Report unconfirmed native cleanup before inspecting optional timing."""
+    require(receipt.get('native_exit_observed') is True and
+            receipt.get('cleanup_complete') is True and
+            receipt.get('process_tree_complete') is True,
+            'NATIVE_CLEANUP_UNCONFIRMED')
+    value = receipt.get('watchdog', {}).get('process_tree_complete_seconds')
+    require(isinstance(value, (int, float)) and not isinstance(value, bool) and
+            math.isfinite(value) and value >= 0,
+            'NATIVE_COMPLETION_TIMESTAMP_MISSING')
+    return value
+
+
+def native_completion_proof(receipt):
+    complete = require_native_completion(receipt)
+    trace = receipt.get('native_observations', {})
+    require(trace.get('event_limit') == 96 and trace.get('transition_limit') == 32 and
+            trace.get('identity_probe_handle_limit') == 16 and trace.get('identity_stage_limit') == 4,
+            'NATIVE_OBSERVATION_CAPS_CHANGED')
+    events = trace.get('events', [])
+    require(len(events) <= 96 and len(trace.get('transitions', [])) <= 32 and
+            len(trace.get('identity_stages', {})) <= 4 and
+            all(isinstance(e.get('seconds'), (int, float)) and math.isfinite(e['seconds']) and e['seconds'] >= 0 for e in events),
+            'NATIVE_OBSERVATION_BOUNDS_OR_ORDER')
+    pairs = [e for e in events if e['event'] == 'paired-root-and-job-observation' and
+             e.get('raw_root_wait') == 0 and e.get('root_exit_code') is not None and
+             e.get('accounting', {}).get('active_processes') == 0 and e['seconds'] <= complete]
+    require(pairs, 'PAIRED_NATIVE_COMPLETION_PROOF_MISSING')
+    pair = pairs[-1]
+    times = [pair[k] for k in ('root_wait_started_seconds', 'root_wait_finished_seconds',
+                              'accounting_started_seconds', 'accounting_finished_seconds', 'seconds')]
+    require(all(isinstance(t, (int, float)) and math.isfinite(t) for t in times) and
+            times == sorted(times) and times[-1] <= complete,
+            'PAIRED_NATIVE_API_TIMES_INVALID')
+    stages = trace['identity_stages']
+    for stage_name in ('cleanup-entry', 'final-before-handle-close'):
+        stage = stages.get(stage_name, {})
+        probes = stage.get('probes', [])
+        require(probes and len(probes) <= 16 and stage.get('omitted_handles') == 0,
+                'NATIVE_IDENTITY_PROBES_INCOMPLETE')
+        require(any(p['role'] == 'root' for p in probes) and
+                any(p['role'] == 'retained-member' for p in probes), 'NATIVE_ROOT_OR_RETAINED_PROBE_MISSING')
+        for probe in probes:
+            require(probe['expected_pid'] == probe['observed_pid'] and
+                    probe['expected_creation_time_100ns'] == probe['observed_creation_time_100ns'] and
+                    probe['get_process_times_success'] and probe['get_exit_code_success'] and
+                    probe['membership_success'] and probe['in_owned_job'] and
+                    all(probe.get(k) is None for k in ('get_process_id_error', 'get_process_times_error',
+                        'get_exit_code_error', 'wait_error', 'membership_error')) and
+                    stage['started_seconds'] <= probe['started_seconds'] <= probe['finished_seconds'] <= stage['finished_seconds'],
+                    'NATIVE_HANDLE_IDENTITY_OR_API_ERROR')
+    require(stages['final-before-handle-close']['finished_seconds'] <=
+            receipt['native_before_handle_close']['captured_seconds'], 'NATIVE_FINAL_PROBE_AFTER_CAPTURE')
+    return {'paired_observation': pair, 'completion_seconds': complete,
+            'checked_identity_stages': ['cleanup-entry', 'final-before-handle-close'],
+            'handle_policy': 'PID and creation identity per owned handle; numeric handle reuse is allowed'}
 
 
 def sha(path):
@@ -429,6 +497,8 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--select', nargs='+', choices=EXPECTED_FIXTURES,
                         help='Run only named finite controls, in inventory order')
+    parser.add_argument('--test-failure-after-success', action='store_true',
+                        help=argparse.SUPPRESS)
     args = parser.parse_args()
     requested = args.select or list(EXPECTED_FIXTURES)
     require(len(requested) == len(set(requested)), 'DUPLICATE_SELECTED_FIXTURE')
@@ -436,6 +506,8 @@ def main():
         require('timeout-owned-descendants' in requested,
                 'SELECT_REQUIRES_TIMEOUT_CONTROL_FOR_SUPPRESSION')
     selected = [name for name in EXPECTED_FIXTURES if name in requested]
+    require(not args.test_failure_after_success or selected == ['success', 'intentional-nonzero'],
+            'TEST_FAILURE_SELECTION_MUST_BE_TWO_KNOWN_CASES')
     require(os.name == 'nt', 'WINDOWS_REQUIRED')
     require(not args.output.exists(), 'FRESH_OUTPUT_REQUIRED')
     args.output.mkdir(parents=True)
@@ -445,19 +517,66 @@ def main():
     import advanced_sim
     repo = Path(__file__).resolve().parents[1]
     start = time.monotonic()
-    cases = []
+    cases = [{'name': name, 'status': 'NOT RUN', 'passed': False,
+              'executed': False, 'execution_state': 'PLANNED',
+              'diagnostic': 'NOT_STARTED', 'elapsed_seconds': 0.0} for name in selected]
     all_rows = []
     unsafe_to_continue = False
+    reporting_writes = []
+    process_observation_timings = []
+    process_observation_errors = []
     result = {'scope': 'finite Windows process lifecycle and synthetic production predicates; no HDL',
               'run_id': uuid.uuid4().hex, 'started_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
               'expected_fixtures': list(EXPECTED_FIXTURES), 'required_selected': selected,
               'complete_inventory_requested': selected == list(EXPECTED_FIXTURES),
               'cases': cases,
               'status': 'FAIL', 'exit_code': 1,
+              'report_complete': False,
+              'test_failure_after_success': args.test_failure_after_success,
               'input_sha256': {str(p.relative_to(repo)): sha(p) for p in
                   [Path(__file__).resolve(), repo/'scripts/process_lifecycle.py',
                    repo/'scripts/advanced_sim.py', repo/'scripts/run_alu_uvm.py']}}
     timeout_receipt = None
+
+    def record_write(path, value, phase):
+        row = write_json(path, value)
+        row.update(path=str(path.relative_to(args.output)), phase=phase,
+                   finished_seconds=time.monotonic()-start)
+        reporting_writes.append(row)
+        return row
+
+    def checkpoint(phase):
+        compact = {'scope': 'Compact qualification progress; raw receipts remain in executed case files',
+                   'run_id': result['run_id'], 'required_selected': selected,
+                   'expected_fixtures': list(EXPECTED_FIXTURES),
+                   'status': result['status'], 'exit_code': result['exit_code'],
+                   'report_complete': result['report_complete'], 'phase': phase,
+                   'updated_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                   'cases': [{key: row[key] for key in ('name', 'status', 'passed', 'executed',
+                              'execution_state', 'diagnostic', 'elapsed_seconds') if key in row}
+                             for row in cases]}
+        record_write(args.output/'progress.json', compact, 'progress:'+phase)
+
+    def observe(rows, phase):
+        nonlocal unsafe_to_continue
+        begun = time.monotonic()
+        try:
+            return confirm_expired(rows)
+        except Exception as exc:
+            unsafe_to_continue = True
+            process_observation_errors.append({'phase': phase, 'diagnostic': type(exc).__name__+': '+str(exc)})
+            return []
+        finally:
+            process_observation_timings.append({'phase': phase, 'identity_count': len(rows),
+                                               'seconds': time.monotonic()-begun})
+
+    def suppress_remaining(index):
+        for row in cases[index+1:]:
+            row.update(status='NOT RUN', passed=False, executed=False, execution_state='SUPPRESSED',
+                       diagnostic='PRIOR_QUALIFICATION_FAILURE_OR_PROCESS_STATE_UNRESOLVED',
+                       elapsed_seconds=0.0)
+
+    checkpoint('inventory-planned')
 
     def remember(rows):
         for row in rows:
@@ -519,9 +638,10 @@ def main():
             unsafe_to_continue = True
             raise ValueError('FIXTURE_PROCESS_IDENTITY_UNKNOWN')
         remember(observed_rows)
-        observations = confirm_expired(observed_rows)
-        unsafe_to_continue = not all(x['complete'] for x in observations)
-        require(all(x['complete'] for x in observations), 'FINITE_FIXTURE_STILL_RUNNING_OR_UNKNOWN')
+        observations = observe(observed_rows, 'launch:'+item['name'])
+        complete = len(observations) == len(observed_rows) and all(x['complete'] for x in observations)
+        unsafe_to_continue = not complete
+        require(complete, 'FINITE_FIXTURE_STILL_RUNNING_OR_UNKNOWN')
         require(rows and rows[0]['identity'] == identity, 'MISSING_FIXTURE_START')
         require(all(r['family'] == identity and r['creation_time_100ns'] for r in rows),
                 'FIXTURE_OWNERSHIP_METADATA')
@@ -639,7 +759,8 @@ def main():
                 require(a['deadline_observed_seconds'] <= f['started_seconds'], 'FALLBACK_PRECEDED_DEADLINE')
 
     def delayed_writer(item, before_resume=False):
-        c=item['receipt'];r=ready(item,1);w=c['watchdog']
+        c=item['receipt'];require_native_completion(c);r=ready(item,1);w=c['watchdog']
+        item['native_completion_proof'] = native_completion_proof(c)
         begin=c['test_receipt_delay_started_seconds'];end=c['test_receipt_delay_finished_seconds']
         resume=item['readiness_timeline']['resumed_seconds']
         if before_resume:
@@ -698,10 +819,10 @@ def main():
         rows=[{'identity':c['run_id']+':'+str(pid),'family':c['run_id'],'role':'persistence-git',
                'pid':pid,'creation_time_100ns':creation,'expires_unix':time.time()}
               for pid,creation in members]
-        remember(rows);observations=confirm_expired(rows)
+        remember(rows);observations=observe(rows, 'persistence:'+name)
         item.update(identities=rows,final_process_observations=observations,
                     writer_thread_complete_before_file_inspection=not control.writer.thread.is_alive())
-        require(all(x['complete'] for x in observations),'PERSISTENCE_COMMAND_PROCESS_REMAINS')
+        require(len(observations)==len(rows) and all(x['complete'] for x in observations),'PERSISTENCE_COMMAND_PROCESS_REMAINS')
         require(c['exit_code']==0 and c['native_exit_observed'] and not c['timed_out'] and
                 c['process_tree_complete'] and c['cleanup_complete'],'PERSISTENCE_NATIVE_COMMAND_FAILED')
         require(control.writer.done.is_set() and not control.writer.thread.is_alive(),
@@ -799,18 +920,73 @@ def main():
             'final_sequence':final_sequence,'writer_state':late_state,
             'scope':'Observed only after writer-thread exit; late hashes never upgrade an expired command result'}
 
-    for name in selected:
+    def qualify_failure_finalization(folder):
+        nonlocal unsafe_to_continue
+        child_output = folder/'child'
+        identity = uuid.uuid4().hex
+        expires = time.time()+35.0
+        command = [sys.executable, '-B', str(Path(__file__).resolve()), '--output', str(child_output),
+                   '--select', 'success', 'intentional-nonzero', '--test-failure-after-success']
+        c, text = run(command, repo, 30.0, folder/'child.log', cleanup_timeout=1.0, drain_timeout=2.0)
+        item.update(receipt=c, child_command=command,
+                    scope='One bounded real qualifier child; precise private post-success fault; no following fixture launch')
+        process = c.get('process') or {}
+        require(process.get('pid') and process.get('creation_time_100ns'), 'FINALIZATION_CHILD_IDENTITY_UNKNOWN')
+        wrapper = {'identity': identity, 'family': identity, 'role': 'failure-finalization-wrapper',
+                   'pid': process['pid'], 'creation_time_100ns': process['creation_time_100ns'], 'expires_unix': expires}
+        remember([wrapper])
+        observations = observe([wrapper], 'failure-finalization-child')
+        require(len(observations) == 1 and observations[0]['complete'], 'FINALIZATION_CHILD_STILL_ACTIVE')
+        healthy({'receipt': c}, 1)
+        require(c.get('cleanup_complete') is True and c.get('native_exit_observed') is True and
+                c.get('persistence_complete') is True, 'FINALIZATION_CHILD_NOT_CONTAINED')
+        require(sha(folder/'child.log') == c['sha256'] and
+                sha(folder/c['receipt']) == c['receipt_sha256'], 'FINALIZATION_CHILD_CAPTURE_HASH')
+        child = json.loads((child_output/'results.json').read_bytes())
+        progress = json.loads((child_output/'progress.json').read_bytes())
+        timing = json.loads((child_output/'finalization-timing.json').read_bytes())
+        item.update(child_result=child, child_progress=progress, child_finalization_timing=timing)
+        require(child.get('finished_utc') and child.get('report_complete') is True and
+                child.get('status') == 'FAIL' and child.get('exit_code') == 1 and
+                child.get('checks') == 2 and child.get('passed') == 0 and child.get('failures') == 2 and
+                child.get('executed_checks') == 1 and child.get('failed_checks') == 1 and child.get('not_run_checks') == 1,
+                'FAILURE_CHILD_NOT_FINALIZED_OR_WRONG_COUNTS')
+        require(child.get('input_sha256') == result['input_sha256'] and
+                child.get('required_selected') == ['success', 'intentional-nonzero'] and
+                child.get('test_failure_after_success') is True and child.get('processes_complete') is True,
+                'FAILURE_CHILD_SOURCE_OR_SELECTION')
+        first, second = child['cases']
+        require(first['name'] == 'success' and first['status'] == 'FAIL' and first['executed'] is True and
+                first.get('diagnostic') == 'ValueError: TEST_INTENTIONAL_AFTER_SUCCESS_FAILURE' and
+                first.get('test_intentional_failure_applied') is True and
+                first['receipt']['exit_code'] == 0 and first['receipt']['process_tree_complete'] is True,
+                'FAILURE_CHILD_UNRELATED_FAILURE')
+        require(second['name'] == 'intentional-nonzero' and second['status'] == 'NOT RUN' and
+                second['executed'] is False and second['execution_state'] == 'SUPPRESSED' and
+                not second.get('launch_attempts') and not (child_output/'intentional-nonzero').exists(),
+                'FAILURE_CHILD_LATER_LAUNCH_OR_UNACCOUNTED_CASE')
+        require(progress.get('phase') == 'finalized' and progress.get('report_complete') is True and
+                [x['status'] for x in progress['cases']] == ['FAIL', 'NOT RUN'] and
+                timing.get('full_result_write_count') == 1 and timing.get('case_write_count') == 1 and
+                timing.get('finished_utc'), 'FAILURE_CHILD_REPORTING_NOT_COMPLETE')
+        require(re.findall(r'^(PROCESS_LIFECYCLE_QUALIFICATION_FAIL checks=2 failures=2)\s*$', text, re.M) ==
+                ['PROCESS_LIFECYCLE_QUALIFICATION_FAIL checks=2 failures=2'], 'FAILURE_CHILD_MARKER')
+        child_rows = [x['fixture'] for x in child['final_process_observations']]
+        require(len(child_rows) == 1, 'FAILURE_CHILD_UNEXPECTED_FIXTURE_COUNT')
+        remember(child_rows)
+        item['child_artifact_sha256'] = {name: sha(child_output/name) for name in
+                                        ('results.json', 'progress.json', 'finalization-timing.json')}
+
+    for index, name in enumerate(selected):
         folder = args.output/name
         folder.mkdir()
+        item = cases[index]
+        item.update(status='FAIL', passed=False, executed=True, execution_state='RUNNING',
+                    diagnostic='EXECUTION_NOT_COMPLETED')
+        checkpoint('case-start:'+name)
         begun = time.monotonic()
-        item = {'name': name, 'status': 'FAIL', 'passed': False}
-        cases.append(item)
-        if unsafe_to_continue:
-            item.update(status='NOT RUN', diagnostic='PRIOR_QUALIFICATION_FAILURE_OR_PROCESS_STATE_UNRESOLVED',
-                        elapsed_seconds=0.0)
-            write_json(folder/'qualification.json', item)
-            write_json(args.output/'results.json', result)
-            continue
+        writes_before = sum(x['total_seconds'] for x in reporting_writes)
+        observations_before = sum(x['seconds'] for x in process_observation_timings)
         try:
             if name in ('success', 'intentional-nonzero'):
                 item.update(launch(folder, code=0 if name == 'success' else 7))
@@ -828,6 +1004,8 @@ def main():
                 item.update(launch(folder, hold=9, timeout=1.5, receipt_delay=3.0,
                                    ready_processes=1))
                 c = item['receipt']
+                require_native_completion(c)
+                item['native_completion_proof'] = native_completion_proof(c)
                 ready(item, 1)
                 w = c['watchdog']
                 begin = c['test_receipt_delay_started_seconds']
@@ -991,7 +1169,7 @@ def main():
                 (folder/'collected-after-finite-expiry.log').write_bytes(data)
                 rows = identities(data.decode('utf-8', errors='replace'))
                 remember(rows)
-                observations = confirm_expired(rows)
+                observations = observe(rows, 'legacy-control')
                 item.update(escaped_exception=escaped, injected_cleanup=cleanup_calls,
                             communicate_calls=communicate_calls,
                             old_helper_log_created=(folder/'old-helper.log').exists(),
@@ -1005,7 +1183,7 @@ def main():
                         all(x['outcome']=='TimeoutExpired' for x in communicate_calls) and
                         cleanup_calls and not item['old_helper_log_created'],
                         'OLD_HELPER_WEAKNESS_NOT_REPRODUCED')
-                require(len(rows) == 2 and all(x['complete'] for x in observations),
+                require(len(rows) == len(observations) == 2 and all(x['complete'] for x in observations),
                         'LEGACY_FINITE_DESCENDANT_NOT_CONFIRMED_COMPLETE')
             elif name in ('focus-pre-resume-persistence','focus-ready-delayed-persistence'):
                 before=name=='focus-pre-resume-persistence'
@@ -1049,37 +1227,91 @@ def main():
                             scope='Notification deliberately omitted after timer/marker flush; actual child exit1 and gate rejection; no late-notification claim')
             elif name in PERSISTENCE_FIXTURES:
                 persistence_case(folder,name)
+            elif name == 'native-cleanup-reporting-guard':
+                legal = {'native_exit_observed': True, 'cleanup_complete': True,
+                         'process_tree_complete': True,
+                         'watchdog': {'process_tree_complete_seconds': 0.5}}
+                controls = [
+                    ('job-empty-root-unobserved', dict(legal, native_exit_observed=False, watchdog={},
+                                                     job_accounting={'active_processes': 0}), 'NATIVE_CLEANUP_UNCONFIRMED'),
+                    ('cleanup-unconfirmed', dict(legal, cleanup_complete=False, watchdog={}), 'NATIVE_CLEANUP_UNCONFIRMED'),
+                    ('completion-timestamp-missing', dict(legal, watchdog={}), 'NATIVE_COMPLETION_TIMESTAMP_MISSING'),
+                ]
+                item['guard_controls'] = []
+                for control_name, control, expected_diagnostic in controls:
+                    diagnostic = None
+                    try: require_native_completion(control)
+                    except ValueError as exc: diagnostic = str(exc)
+                    require(diagnostic == expected_diagnostic, 'NATIVE_COMPLETION_GUARD_WRONG_DIAGNOSTIC')
+                    item['guard_controls'].append({'name': control_name, 'diagnostic': diagnostic, 'expected': expected_diagnostic})
+                require(require_native_completion(legal) == 0.5, 'LEGAL_NATIVE_COMPLETION_REJECTED')
+                item.update(legal_control_passed=True, scope='Synthetic records exercise the production qualifier guard; no process launched')
+            elif name == 'failure-finalization':
+                qualify_failure_finalization(folder)
             else:raise ValueError('UNIMPLEMENTED_REQUIRED_FIXTURE: '+name)
-            item.update(status='PASS', passed=True)
+            if args.test_failure_after_success and index == 0:
+                item['test_intentional_failure_applied'] = True
+                raise ValueError('TEST_INTENTIONAL_AFTER_SUCCESS_FAILURE')
+            item.update(status='PASS', passed=True, execution_state='FINISHED')
+            item.pop('diagnostic', None)
         except Exception as exc:
             unsafe_to_continue=True
-            item.update(status='FAIL', diagnostic=type(exc).__name__+': '+str(exc))
+            item.update(status='FAIL', execution_state='FINISHED', diagnostic=type(exc).__name__+': '+str(exc))
+            suppress_remaining(index)
+            # Account every later case before any potentially slow observation
+            # or full receipt serialization. Do not iterate suppressed cases.
+            checkpoint('failure-inventory-complete:'+name)
             # In particular, an old-helper demonstration still has only finite
             # synthetic children. Independently observe them before returning.
-            observations = confirm_expired(all_rows)
+            observations = observe(all_rows, 'after-failure:'+name)
             if not all(x['complete'] for x in observations):
                 unsafe_to_continue = True
             item['failure_process_observations'] = observations
         item.pop('text', None)
         item['elapsed_seconds'] = time.monotonic()-begun
-        write_json(folder/'qualification.json', item)
-        write_json(args.output/'results.json', result)
+        item['process_observation_seconds'] = sum(x['seconds'] for x in process_observation_timings)-observations_before
+        item['reporting_seconds_during_case'] = sum(x['total_seconds'] for x in reporting_writes)-writes_before
+        item['fixture_and_predicate_seconds'] = max(0.0, item['elapsed_seconds']-
+            item['process_observation_seconds']-item['reporting_seconds_during_case'])
+        record_write(folder/'qualification.json', item, 'case')
+        checkpoint('case-complete:'+name)
+        if unsafe_to_continue:
+            break
 
-    final_observations = confirm_expired(all_rows)
-    processes_complete = bool(all_rows) and all(x['complete'] for x in final_observations)
+    final_observations = observe(all_rows, 'final')
+    processes_complete = (len(final_observations) == len(all_rows) and
+                          all(x['complete'] for x in final_observations) and not process_observation_errors)
     result.update(checks=len(cases), passed=sum(x['status']=='PASS' for x in cases),
                   failures=sum(x['status']!='PASS' for x in cases),
+                  executed_checks=sum(x['executed'] for x in cases),
+                  failed_checks=sum(x['status']=='FAIL' for x in cases),
+                  not_run_checks=sum(x['status']=='NOT RUN' for x in cases),
                   processes_complete=processes_complete,
                   final_process_observations=final_observations,
                   real_fixture_processes=len(all_rows),
                   unique_fixture_process_identities=len({x['identity'] for x in all_rows}),
+                  process_observation_errors=process_observation_errors,
+                  report_complete=True,
+                  finalization_timing_file='finalization-timing.json',
                   elapsed_seconds=time.monotonic()-start,
                   finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
     good = (len(cases)==len(selected) and [x['name'] for x in cases]==selected
             and all(x['status']=='PASS' for x in cases)
             and len(all_rows)==len({x['identity'] for x in all_rows}) and processes_complete)
     result.update(status='PASS' if good else 'FAIL', exit_code=0 if good else 1)
-    write_json(args.output/'results.json', result)
+    record_write(args.output/'results.json', result, 'full-results')
+    checkpoint('finalized')
+    finalization = {'scope': 'Reporting/observation timings; final timing-file write is not self-measured',
+        'run_id': result['run_id'], 'full_result_write_count': sum(x['phase']=='full-results' for x in reporting_writes),
+        'case_write_count': sum(x['phase']=='case' for x in reporting_writes),
+        'progress_write_count': sum(x['phase'].startswith('progress:') for x in reporting_writes),
+        'writes': reporting_writes, 'process_observations': process_observation_timings,
+        'fixture_and_predicate_seconds': sum(x.get('fixture_and_predicate_seconds', 0) for x in cases),
+        'reporting_serialization_seconds': sum(x['serialization_seconds'] for x in reporting_writes),
+        'reporting_write_text_seconds': sum(x['write_text_seconds'] for x in reporting_writes),
+        'elapsed_seconds_before_timing_file_write': time.monotonic()-start,
+        'finished_utc': datetime.datetime.now(datetime.timezone.utc).isoformat()}
+    write_json(args.output/'finalization-timing.json', finalization)
     print(f'PROCESS_LIFECYCLE_QUALIFICATION_{result["status"]} checks={len(cases)} failures={result["failures"]}')
     return result['exit_code']
 
