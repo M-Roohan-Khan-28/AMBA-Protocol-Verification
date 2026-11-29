@@ -117,7 +117,7 @@ def validate_fault(entry, outer, child, log, parent, build):
     require('+RUN_ID=' + child['run_id'] in command['command'] and '+CASE=smoke' in command['command'], 'CHILD_PLUSARGS')
     require(re.findall(r'^# ALU_RUN_ID (\S+)\s*$', log, re.M) == [child['run_id']], 'CHILD_RUN_ID')
     require(command['command'] == result['expected_command'], 'CHILD_EXACT_COMMAND')
-    require('-modelsimini' in command['command'] and 'work.alu_uvm_top' in command['command'], 'CHILD_LIBRARY_MAPPING')
+    require('-ini' in command['command'] and 'work.alu_uvm_top' in command['command'], 'CHILD_LIBRARY_MAPPING')
     require(result['modelsim_ini_sha256'] == build['modelsim_ini_sha256'], 'CHILD_INI_IDENTITY')
     require(result['library_before_sha256'] == outer['expected_library_sha256'] and bool(result['library_after_sha256']), 'CHILD_LIBRARY_BYTES')
     require(not re.search(r'ALU_PROGRESS_TIMEOUT|^# ALU_SVA_DETECTED', log, re.M), 'UNRELATED_DETECTION')
@@ -223,7 +223,7 @@ def main():
                   'compiled_input_sha256': {str(p): digest(p) for p in sv}, 'commands': [], 'work_library': str(wd/'work'),
                   'modelsim_ini':str(ini),'modelsim_ini_sha256':digest(ini)}
         for label, cmd in [('vlib', [tool(args.sim_bin,'vlib'), str(wd/'work')]),
-                           ('vlog', [tool(args.sim_bin,'vlog'), '-sv', '-modelsimini',str(ini),'-work', 'work', *extra, *sv])]:
+                           ('vlog', [tool(args.sim_bin,'vlog'), '-sv', '-ini',ini.as_posix(),'-work', 'work', *extra, *sv])]:
             command, log = invoke(cmd, wd, wd/(label+'.log'))
             result['commands'].append(command)
             clean_command(command, log)
@@ -333,7 +333,7 @@ def main():
                     command_do='onerror {quit -force -code 1}; vcd file capture.vcd; vcd add /alu_uvm_top/bus/a /alu_uvm_top/bus/b /alu_uvm_top/bus/op /alu_uvm_top/bus/y /alu_uvm_top/bus/carry /alu_uvm_top/bus/zero /alu_uvm_top/bus/sample /alu_uvm_top/bus/serial_id; run -all; vcd flush; quit -force -code 0'
                 cmd=[tool(args.sim_bin,'vsim'),'-c','-onfinish','exit','-voptargs=+acc','-sv_seed',str(SEED)]
                 if not is_sva:cmd+=['-L',str(args.uvm_lib)]
-                cmd+=['-modelsimini',build_info['modelsim_ini'],'work.'+top,*plus,'-do',command_do]
+                cmd+=['-ini',Path(build_info['modelsim_ini']).as_posix(),'work.'+top,*plus,'-do',command_do]
                 s['expected_command']=[str(x) for x in cmd]
                 s['modelsim_ini_sha256']=digest(Path(build_info['modelsim_ini']))
                 require(s['modelsim_ini_sha256']==build_info['modelsim_ini_sha256'],'LIBRARY_MAPPING_CHANGED')

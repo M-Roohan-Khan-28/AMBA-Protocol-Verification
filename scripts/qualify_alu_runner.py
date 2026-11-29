@@ -63,7 +63,7 @@ def main():
     lock={'observed_revision':'a'*40,'execution_files_sha256':{'rtl/design.sv':'b'*64},'clean_after_execution':True}
     build={'receipt_sha256':'c'*64,'modelsim_ini_sha256':'e'*64}
     parent={'source_revision':'d'*40,'input_sha256':inputs,'source_lock':lock}
-    argv=['vsim.exe','-modelsimini','fixture/modelsim.ini','work.alu_uvm_top','+RUN_ID='+nonce,'+CASE=smoke','+FAULT=result','-do',DO]
+    argv=['vsim.exe','-ini','fixture/modelsim.ini','work.alu_uvm_top','+RUN_ID='+nonce,'+CASE=smoke','+FAULT=result','-do',DO]
     fault_command={'exit_code':0,'timed_out':False,'command':argv}
     faultlog=f'# ALU_RUN_ID {nonce}\n# UVM_FATAL file @ 1: [ALU_RESULT_MISMATCH] wrong\n# UVM_FATAL : 1\n'
     result={'name':entry['name'],'status':'FAIL','reason':'UVM_FATAL','commands':[fault_command],'expected_command':argv,
