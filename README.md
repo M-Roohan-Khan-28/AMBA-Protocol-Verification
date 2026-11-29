@@ -1,3 +1,26 @@
+## Fixed runner-qualification campaign: BLOCKED at Stage A
+
+At frozen source `99786fd90edca1e623c1d1d873a5dd87efd1c812`, the complete26-case lifecycle
+inventory was invoked once: **0 PASS, 1 FAIL, 25 NOT RUN**, qualifier and outer
+exits 1. The first `success` fixture exceeded its unchanged 3s invocation bound;
+native cleanup and persistence subsequently completed without upgrading the failure.
+Stages B (79 predicates), C and D (both selected integrated runs) were NOT RUN.
+All 14 production inputs remained unchanged in the clean detached checkout.
+
+The historical native signalling cause remains unresolved. This run showed an
+active process before termination, rather than the earlier populated-exit-fields
+condition. Next is one separately scoped bounded OS process/thread and file-I/O
+trace of this normal fixture under unchanged bounds. No retry or source correction
+was made. Optimizer investigation remains ineligible; the ALU milestone is incomplete.
+
+[Separate campaign evidence](reports/alu-runner-campaign-2026-11-29/SUMMARY.md)
+retains the exact plan, raw failure, full inventory accounting and source hashes.
+No simulator/HDL execution occurred. Coverage, constrained randomization and
+original advanced environments remain NOT RUN; physical implementation is separate.
+The earlier sections below are historical records.
+
+---
+
 ## Native process-exit diagnostic: failure NOT REPRODUCED; recovery gate remains blocked
 
 Three minimal native conditions passed their original bounds, and one original
