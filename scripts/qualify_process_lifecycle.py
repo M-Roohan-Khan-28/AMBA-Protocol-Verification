@@ -36,6 +36,7 @@ EXPECTED_FIXTURES = (
     'focus-ready-cleanup-deadline', 'focus-cleanup-deadline-removal',
     'focus-ready-delayed-persistence', 'focus-missing-readiness',
     'persistence-fast-final', 'persistence-busy-final', 'persistence-expiry-late',
+    'persistence-late-after-return',
 )
 
 FOCUSED_FIXTURES = EXPECTED_FIXTURES[14:20]
@@ -91,7 +92,7 @@ class PersistenceControl:
 
     def before_operation(self, writer, name, sequence, final):
         wanted=(self.mode=='busy' and name=='receipt-fsync' and not final or
-                self.mode=='expiry' and name=='receipt-readback' and final)
+                self.mode in ('expiry','after-return') and name=='receipt-readback' and final)
         if not wanted or self.entered.is_set():return
         with self.lock:self.state.update(held_operation=name,held_sequence=sequence,held_final=bool(final))
         self.note('operation-held',operation=name,sequence=sequence,final=bool(final))
@@ -113,13 +114,14 @@ class PersistenceControl:
             require(self.entered.wait(5.0),'BUSY_INTERIM_WRITE_NOT_ENTERED')
 
     def after_wait(self, writer, wait_result):
-        if self.mode!='expiry':return
+        if self.mode not in ('expiry','after-return'):return
         expiry_observation=writer.diagnostics(budget_expired=not wait_result)
         with self.lock:
             self.state.update(wait_returned_signalled=bool(wait_result),
                               at_wait_return=copy.deepcopy(expiry_observation),
                               at_wait_return_sha256=hashlib.sha256(canonical(expiry_observation)).hexdigest())
         self.note('caller-wait-returned',wait_returned_signalled=bool(wait_result))
+        if self.mode=='after-return':return
         self.release.set();self.note('late-writer-released')
         writer.thread.join(5.0)
         complete=not writer.thread.is_alive()
@@ -664,10 +666,10 @@ def main():
     def persistence_case(folder, name):
         nonlocal unsafe_to_continue
         mode={'persistence-fast-final':'fast','persistence-busy-final':'busy',
-              'persistence-expiry-late':'expiry'}[name]
+              'persistence-expiry-late':'expiry','persistence-late-after-return':'after-return'}[name]
         control=PersistenceControl(mode)
         log=folder/'command.log'
-        budget=1.0 if mode=='expiry' else 15.0
+        budget=1.0 if mode in ('expiry','after-return') else 15.0
         item['scope']='Real bounded git command; production writer and durability calls; finite explicitly test-only writer gate'
         item['configured_budgets']={'invocation_seconds':30.0,'persistence_seconds':budget,
                                    'production_persistence_default_seconds':15.0,'test_gate_seconds':5.0}
@@ -675,6 +677,14 @@ def main():
             c,text=run(['git','--no-optional-locks','-C',str(repo),'rev-parse','HEAD'],
                        repo,30.0,log,persistence_timeout=budget,_test_persistence=control)
             item['receipt']=c
+            if mode=='after-return':
+                returned_failed_bytes=canonical(c)
+                item['returned_failure_observation']=dict(
+                    returned_seconds=time.monotonic()-control.writer.started,
+                    writer_alive=control.writer.thread.is_alive(),
+                    record_sha256=hashlib.sha256(returned_failed_bytes).hexdigest(),
+                    persistence_complete=c['persistence_complete'],
+                    pending_operation=c['persistence_diagnostics']['pending_operation'])
         finally:
             writer_complete=control.finish()
             item['persistence_control']=control.snapshot()
@@ -697,7 +707,7 @@ def main():
         require(control.writer.done.is_set() and not control.writer.thread.is_alive(),
                 'PERSISTENCE_WRITER_THREAD_EXIT_UNCONFIRMED')
         state=control.snapshot();writer=control.writer
-        if mode=='expiry':
+        if mode in ('expiry','after-return'):
             require(state.get('held_operation')=='receipt-readback' and state.get('held_final') is True,
                     'EXPECTED_READBACK_STAGE_NOT_ENTERED')
             require(state.get('wait_returned_signalled') is False,'TEST_ACK_DEADLINE_DID_NOT_EXPIRE')
@@ -724,6 +734,15 @@ def main():
                     late['available_writer_state'].get('complete') is True,'LATE_WRITER_DID_NOT_COMPLETE')
             require(late['available_writer_state']['completed_seconds']>wait['deadline_seconds'],
                     'LATE_WRITER_COMPLETION_NOT_AFTER_EXPIRED_BUDGET')
+            if mode=='after-return':
+                returned=item['returned_failure_observation']
+                require(returned['writer_alive'] and returned['persistence_complete'] is False and
+                        returned['pending_operation']['operation']=='receipt-readback',
+                        'FAILED_RESULT_DID_NOT_RETURN_WHILE_WRITER_PENDING')
+                require(late['available_writer_state']['completed_seconds']>returned['returned_seconds'],
+                        'LATE_WRITER_NOT_AFTER_HELPER_RETURN')
+                require(canonical(c)==returned_failed_bytes,'RETURNED_FAILURE_MUTATED_BY_LATE_WRITER')
+                item['returned_failure_preserved_after_late_completion']=True
             require(hashlib.sha256(canonical(state['at_wait_return'])).hexdigest()==state['at_wait_return_sha256'],
                     'WAIT_EXPIRY_OBSERVATION_MUTATED')
             frozen=c['persistence_wait_return_observation']
@@ -772,7 +791,7 @@ def main():
             submitted=next(e['monotonic_seconds'] for e in state['events'] if e['event']=='snapshot-submitted' and e['final'])
             released=next(e['monotonic_seconds'] for e in state['events'] if e['event']=='operation-released')
             require(held<=submitted<=released,'INTERIM_BUSY_FINAL_SUBMIT_ORDER')
-        if mode!='expiry':
+        if mode not in ('expiry','after-return'):
             require(c['sha256']==hashlib.sha256(raw).hexdigest() and c['receipt_sha256']==sha(receipt_path),
                     'CALLER_ACK_HASHES_DIFFER')
         item['stable_final_files']={'log_sha256':hashlib.sha256(raw).hexdigest(),

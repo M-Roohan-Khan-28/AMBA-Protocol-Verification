@@ -845,7 +845,19 @@ def run(command,cwd,timeout,log,*,cleanup_timeout=5.0,drain_timeout=2.0,poll_int
                 final_sequence=writer.submit(record,final=True);writer.thread.start()
             else:final_sequence=writer.submit(record,final=True)
             wait_started=time.monotonic();wait_deadline=wait_started+persistence_timeout
-            wait_result=writer.done.wait(max(0,wait_deadline-time.monotonic()))
+            wait_result=False;wait_observations=[]
+            # A platform timed wait can return unsignalled slightly before the
+            # monotonic deadline. Recheck that same deadline; never restart it.
+            for ordinal in range(64):
+                remaining=wait_deadline-time.monotonic()
+                if remaining<=0:break
+                attempt_started=time.monotonic()
+                wait_result=writer.done.wait(remaining)
+                attempt_returned=time.monotonic()
+                wait_observations.append(dict(started_seconds=attempt_started-started,
+                    returned_seconds=attempt_returned-started,signalled=bool(wait_result)))
+                if wait_result or attempt_returned>=wait_deadline:break
+                time.sleep(min(0.001,max(0,wait_deadline-time.monotonic())))
             wait_returned=time.monotonic()
             record['persistence_wait_return_observation']=writer.diagnostics(
                 budget_expired=not wait_result or wait_returned>wait_deadline)
@@ -872,6 +884,7 @@ def run(command,cwd,timeout,log,*,cleanup_timeout=5.0,drain_timeout=2.0,poll_int
                 started_seconds=wait_started-started,deadline_seconds=wait_started-started+persistence_timeout,
                 returned_seconds=wait_returned-started,wait_returned_signalled=bool(wait_result),
                 observed_wait_seconds=wait_returned-wait_started,
+                wait_attempts=wait_observations,wait_attempt_limit=64,
                 acknowledged=bool(acknowledged))
             if acknowledged:
                 data=writer.data;record.update(sha256=hashlib.sha256(data).hexdigest(),log_bytes=len(data),
