@@ -19,6 +19,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import threading
 import time
 import uuid
@@ -533,44 +534,145 @@ class _EvidenceWriter:
         self.ready_event=ready_event;self.pre_delay=pre_delay;self.ready_delay=ready_delay
         self.condition=threading.Condition();self.latest=None;self.final=False
         self.done=threading.Event();self.delay_started=threading.Event();self.state={};self.data=b''
+        # Diagnostic state only: no file I/O or native lifecycle operation is
+        # performed while this short-lived observation lock is held.
+        self.observation_lock=threading.Lock()
+        self.sequence=0;self.latest_sequence=None
+        self.observation=dict(event_limit=128,events=[],dropped_events=0,
+                              submitted_sequence=0,final_submitted_sequence=None,
+                              pending_sequence=None,in_flight_sequence=None,
+                              last_done_sequence=None,pending_operation=None)
         self.thread=threading.Thread(target=self._run,name='command-evidence-writer',daemon=True)
+
+    def _trace(self,event,**fields):
+        row=dict(event=event,seconds=time.monotonic()-self.started,
+                 thread_ident=threading.get_ident(),native_thread_id=threading.get_native_id(),**fields)
+        with self.observation_lock:
+            events=self.observation['events'];events.append(row)
+            if len(events)>self.observation['event_limit']:
+                events.pop(0);self.observation['dropped_events']+=1
+            if event=='submitted':
+                self.observation.update(submitted_sequence=fields['sequence'],
+                                        pending_sequence=fields['sequence'])
+                if fields['final']:self.observation['final_submitted_sequence']=fields['sequence']
+            elif event=='consumed':
+                self.observation.update(pending_sequence=None,in_flight_sequence=fields['sequence'])
+            elif event=='snapshot-finished':
+                self.observation.update(last_done_sequence=fields['sequence'],in_flight_sequence=None)
+            elif event=='operation-begin':
+                self.observation['pending_operation']=copy.deepcopy(row)
+            elif event in ('operation-return','operation-error'):
+                self.observation['last_operation']=copy.deepcopy(row)
+                self.observation['pending_operation']=None
+            return row
+
+    def _operation(self,name,operation,*,sequence=None,final=None,**fields):
+        self._trace('operation-begin',operation=name,sequence=sequence,final=final,**fields)
+        try:
+            value=operation()
+        except BaseException as exc:
+            self._trace('operation-error',operation=name,sequence=sequence,final=final,
+                        error=repr(exc)[:1000],**fields)
+            raise
+        self._trace('operation-return',operation=name,sequence=sequence,final=final,**fields)
+        return value
+
+    def diagnostics(self,budget_expired=False):
+        # Snapshot inspection is bounded and contains no frame locals or data
+        # buffers. In particular it never waits for the writer's filesystem I/O.
+        with self.observation_lock:result=copy.deepcopy(self.observation)
+        result.update(captured_seconds=time.monotonic()-self.started,
+                      writer_thread_ident=self.thread.ident,
+                      writer_native_thread_id=self.thread.native_id,
+                      writer_alive=self.thread.is_alive(),done_event_set=self.done.is_set(),
+                      available_writer_state=copy.deepcopy(self.state),
+                      budget_expired=bool(budget_expired))
+        if budget_expired:
+            frame=sys._current_frames().get(self.thread.ident)
+            stack=[]
+            while frame is not None and len(stack)<16:
+                stack.append(dict(file=frame.f_code.co_filename,function=frame.f_code.co_name,
+                                  line=frame.f_lineno))
+                frame=frame.f_back
+            result.update(writer_stack=stack,writer_stack_limit=16,
+                          writer_stack_truncated=frame is not None)
+            del frame
+        return result
+
     def submit(self,record,final=False):
         with self.condition:
-            self.latest=copy.deepcopy(record);self.final|=final;self.condition.notify()
+            self.latest=copy.deepcopy(record);self.final|=final
+            self.sequence+=1;self.latest_sequence=self.sequence
+            self._trace('submitted',sequence=self.sequence,final=bool(final),
+                        coalesced_final=bool(self.final))
+            self.condition.notify()
     def _run(self):
         reserved=False
         try:
+            self._trace('writer-started')
             if self.ready_delay is not None:
                 # Test-only barrier. Timeout monitoring continues while this
                 # writer waits; the independent setup guard can cancel startup.
-                if not self.ready_event.wait(10):raise TimeoutError('TEST_WRITER_READINESS_NOT_REACHED')
+                if not self._operation('test-ready-event-wait',lambda:self.ready_event.wait(10)):
+                    raise TimeoutError('TEST_WRITER_READINESS_NOT_REACHED')
             delay=self.pre_delay if self.pre_delay is not None else self.ready_delay
             if delay is not None:
                 self.state['delay_started_seconds']=time.monotonic()-self.started;self.delay_started.set()
-                time.sleep(delay)
+                self._operation('test-receipt-delay',lambda:time.sleep(delay),configured_seconds=delay)
                 self.state['delay_finished_seconds']=time.monotonic()-self.started
             while True:
                 with self.condition:
-                    while self.latest is None:self.condition.wait()
-                    row=self.latest;self.latest=None;final=self.final
+                    while self.latest is None:
+                        self._trace('queue-wait-begin')
+                        self.condition.wait()
+                        self._trace('queue-wait-return')
+                    row=self.latest;self.latest=None;final=self.final;sequence=self.latest_sequence
+                    self._trace('consumed',sequence=sequence,final=bool(final))
                 if final:
-                    self.output.flush();os.fsync(self.output.fileno())
-                    self.data=self.log.read_bytes()
-                    row.update(sha256=hashlib.sha256(self.data).hexdigest(),log_bytes=len(self.data),
+                    self._operation('output-flush',self.output.flush,sequence=sequence,final=final)
+                    self._operation('output-fsync',lambda:os.fsync(self.output.fileno()),sequence=sequence,final=final)
+                    self.data=self._operation('output-read',self.log.read_bytes,sequence=sequence,final=final,path=str(self.log))
+                    log_hash=self._operation('output-hash',lambda:hashlib.sha256(self.data).hexdigest(),sequence=sequence,final=final)
+                    row.update(sha256=log_hash,log_bytes=len(self.data),
                                log_complete=bool(row['process_tree_complete']))
                 row.update(persistence_complete=None,persistence_state='ACK_PENDING',
                            persistence_acknowledgement='Actual completion is recorded by caller; this receipt does not attest its own write')
                 path=self.receipt if not reserved else self.receipt.with_name(self.receipt.name+'.pending-'+row['run_id'])
-                with path.open('x' if not reserved else 'w',encoding='utf-8',newline='\n') as stream:
-                    json.dump(row,stream,indent=2);stream.write('\n');stream.flush();os.fsync(stream.fileno())
-                if reserved:os.replace(path,self.receipt)
+                stream=self._operation('receipt-open',lambda:path.open('x' if not reserved else 'w',encoding='utf-8',newline='\n'),
+                                       sequence=sequence,final=final,path=str(path),mode='x' if not reserved else 'w')
+                try:
+                    # json.dump serializes and writes incrementally; keep that
+                    # behavior unchanged and label this operation accordingly.
+                    self._operation('receipt-json-serialize-and-write',lambda:json.dump(row,stream,indent=2),sequence=sequence,final=final)
+                    self._operation('receipt-newline-write',lambda:stream.write('\n'),sequence=sequence,final=final)
+                    self._operation('receipt-flush',stream.flush,sequence=sequence,final=final)
+                    self._operation('receipt-fsync',lambda:os.fsync(stream.fileno()),sequence=sequence,final=final)
+                finally:
+                    self._operation('receipt-close',stream.close,sequence=sequence,final=final)
+                if reserved:
+                    self._operation('receipt-replace',lambda:os.replace(path,self.receipt),sequence=sequence,final=final,
+                                    source=str(path),destination=str(self.receipt))
                 reserved=True
                 if final:
-                    self.state.update(complete=True,completed_seconds=time.monotonic()-self.started,
-                                      receipt_sha256=hashlib.sha256(self.receipt.read_bytes()).hexdigest(),
-                                      log_sha256=row['sha256'],log_bytes=len(self.data));break
-        except BaseException as exc:self.state.update(complete=False,error=repr(exc),failed_seconds=time.monotonic()-self.started)
-        finally:self.done.set()
+                    # Preserve the existing completion-candidate timestamp's
+                    # position before readback. This diagnostic change does not
+                    # repair the acknowledgement decision or its timing yet.
+                    completed_seconds=time.monotonic()-self.started
+                    self._trace('legacy-completion-time-captured',sequence=sequence,final=final,
+                                legacy_completed_seconds=completed_seconds)
+                    receipt_bytes=self._operation('receipt-readback',self.receipt.read_bytes,sequence=sequence,final=final,path=str(self.receipt))
+                    receipt_hash=self._operation('receipt-hash',lambda:hashlib.sha256(receipt_bytes).hexdigest(),sequence=sequence,final=final)
+                    self._operation('ack-state-publication',lambda:self.state.update(
+                        complete=True,completed_seconds=completed_seconds,receipt_sha256=receipt_hash,
+                        log_sha256=row['sha256'],log_bytes=len(self.data)),sequence=sequence,final=final)
+                    self._trace('snapshot-finished',sequence=sequence,final=final)
+                    break
+                self._trace('snapshot-finished',sequence=sequence,final=final)
+        except BaseException as exc:
+            self._trace('writer-exception',error=repr(exc)[:1000])
+            self.state.update(complete=False,error=repr(exc),failed_seconds=time.monotonic()-self.started)
+        finally:
+            self._operation('done-event-signal',self.done.set)
 
 
 def run(command,cwd,timeout,log,*,cleanup_timeout=5.0,drain_timeout=2.0,poll_interval=0.05,
@@ -740,10 +842,19 @@ def run(command,cwd,timeout,log,*,cleanup_timeout=5.0,drain_timeout=2.0,poll_int
                 writer=_EvidenceWriter(receipt,log,output,started,threading.Event(),None,None)
                 writer.submit(record,final=True);writer.thread.start()
             else:writer.submit(record,final=True)
-            wait_started=time.monotonic();writer.done.wait(persistence_timeout)
+            wait_started=time.monotonic();wait_result=writer.done.wait(persistence_timeout)
+            wait_returned=time.monotonic()
             acknowledged=writer.done.is_set() and writer.state.get('complete') is True
             record.update(persistence_complete=acknowledged,persistence_state='ACKNOWLEDGED' if acknowledged else 'UNCONFIRMED',
                           persistence=dict(writer.state,writer_thread_complete=writer.done.is_set(),wait_seconds=time.monotonic()-wait_started,configured_wait_seconds=persistence_timeout))
+            # Observation only: preserve the existing acceptance predicate above
+            # and expose whether it disagrees with the bounded wait result.
+            record['persistence_diagnostics']=writer.diagnostics(budget_expired=not wait_result)
+            record['persistence_diagnostics']['caller_wait']=dict(
+                started_seconds=wait_started-started,deadline_seconds=wait_started-started+persistence_timeout,
+                returned_seconds=wait_returned-started,wait_returned_signalled=bool(wait_result),
+                observed_wait_seconds=wait_returned-wait_started,
+                legacy_acknowledged=bool(acknowledged))
             if acknowledged:
                 data=writer.data;record.update(sha256=hashlib.sha256(data).hexdigest(),log_bytes=len(data),
                                              log_complete=record['process_tree_complete'])
