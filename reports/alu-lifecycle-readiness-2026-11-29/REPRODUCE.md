@@ -1,5 +1,7 @@
 # Commands and reproduction
 
+Recorded working directory for every executed command below: `D:\rk-alu-261129-3b13c9\lifecycle-261129-b8c4e2\repo`. Relative `scripts/...` arguments resolve there.
+
 These are the actual captured child-wrapper command arguments. Outer receipts/logs are retained under `outer/`; no missing command is reconstructed as executed.
 
 ## focus-01
@@ -47,6 +49,8 @@ Actual outer native exit: `NOT RUN / unavailable`.
 No actual command receipt is available; this run is NOT RUN or incomplete.
 
 ## Fresh detached reproduction (not executed at these example paths)
+
+**Prerequisite BLOCKED:** resolve and requalify the failed lifecycle readiness gate before attempting integrated qualification. Do not rerun this unchanged candidate hoping for a pass. The pinned example below identifies the recorded candidate; it is not a tested or authorized repeatability PASS command. A future correction requires its own exact source SHA and passing prerequisite evidence.
 
 Choose unused USB paths. This command runs only the two lifecycle/predicate substeps; it does not launch a simulator or establish the full ALU milestone. Reproduce twice serially with different output directories and require both results and outer executions to succeed.
 
