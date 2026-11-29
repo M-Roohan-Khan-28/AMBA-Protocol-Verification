@@ -117,6 +117,8 @@ def validate_fault(entry, outer, child, log, parent, build):
     require('+RUN_ID=' + child['run_id'] in command['command'] and '+CASE=smoke' in command['command'], 'CHILD_PLUSARGS')
     require(re.findall(r'^# ALU_RUN_ID (\S+)\s*$', log, re.M) == [child['run_id']], 'CHILD_RUN_ID')
     require(command['command'] == result['expected_command'], 'CHILD_EXACT_COMMAND')
+    require('-modelsimini' in command['command'] and 'work.alu_uvm_top' in command['command'], 'CHILD_LIBRARY_MAPPING')
+    require(result['modelsim_ini_sha256'] == build['modelsim_ini_sha256'], 'CHILD_INI_IDENTITY')
     require(result['library_before_sha256'] == outer['expected_library_sha256'] and bool(result['library_after_sha256']), 'CHILD_LIBRARY_BYTES')
     require(not re.search(r'ALU_PROGRESS_TIMEOUT|^# ALU_SVA_DETECTED', log, re.M), 'UNRELATED_DETECTION')
     expected_mutation = mutation_receipt(entry, parent['input_sha256'], parent['source_lock'], build)
@@ -193,7 +195,7 @@ def main():
     report['input_sha256'] = {p.relative_to(repo).as_posix(): digest(p) for p in files if p.is_file()}
     for kind, path in [('runner', 'scripts/run_alu_uvm.py'), ('inventory', 'verification/alu_uvm/inventory.json')]:
         report[kind + '_revision'] = git(repo, 'log', '-1', '--format=%H', '--', path) or 'UNCOMMITTED_DEBUG'
-    vendor_files = [args.uvm_include/'uvm_pkg.sv', args.uvm_include/'uvm_macros.svh', tool(args.sim_bin,'vlog'), tool(args.sim_bin,'vsim')]
+    vendor_files = [args.uvm_include/'uvm_pkg.sv', args.uvm_include/'uvm_macros.svh', tool(args.sim_bin,'vlog'), tool(args.sim_bin,'vsim'), args.sim_bin.parent/'modelsim.ini']
     report['configuration'] = {'sim_bin': str(args.sim_bin), 'uvm_lib': str(args.uvm_lib), 'uvm_include': str(args.uvm_include),
                                'timeout_per_command': args.timeout, 'exhaustive_timeout': args.exhaustive_timeout,
                                'global_timeout': args.global_timeout, 'python_version': sys.version,
@@ -208,6 +210,8 @@ def main():
     def build(kind, source):
         wd = out/('build-' + kind)
         wd.mkdir()
+        ini=wd/'modelsim.ini'
+        ini.write_text('[Library]\nwork = '+(wd/'work').as_posix()+'\nothers = '+(args.sim_bin.parent/'modelsim.ini').as_posix()+'\n',encoding='utf-8',newline='\n')
         sv = [src/'alu_bus.sv', src/'alu_assertions.sv']
         extra = []
         if kind == 'uvm':
@@ -216,9 +220,10 @@ def main():
         else:
             sv += [src/'alu_sva_control.sv']
         result = {'kind': kind, 'environment_revision': report['source_revision'], 'input_sha256': report['input_sha256'],
-                  'compiled_input_sha256': {str(p): digest(p) for p in sv}, 'commands': [], 'work_library': str(wd/'work')}
+                  'compiled_input_sha256': {str(p): digest(p) for p in sv}, 'commands': [], 'work_library': str(wd/'work'),
+                  'modelsim_ini':str(ini),'modelsim_ini_sha256':digest(ini)}
         for label, cmd in [('vlib', [tool(args.sim_bin,'vlib'), str(wd/'work')]),
-                           ('vlog', [tool(args.sim_bin,'vlog'), '-sv', '-work', str(wd/'work'), *extra, *sv])]:
+                           ('vlog', [tool(args.sim_bin,'vlog'), '-sv', '-modelsimini',str(ini),'-work', 'work', *extra, *sv])]:
             command, log = invoke(cmd, wd, wd/(label+'.log'))
             result['commands'].append(command)
             clean_command(command, log)
@@ -235,7 +240,7 @@ def main():
         c, t = invoke([tool(args.sim_bin,'vsim'), '-version'], out, out/'version.log')
         clean_command(c,t)
         report['version_command'], report['simulator_version'] = c, t.strip()
-        require(len(report['configuration']['vendor_input_sha256']) == 4, 'MISSING_QUALIFIED_VENDOR_INPUT')
+        require(len(report['configuration']['vendor_input_sha256']) == 5, 'MISSING_QUALIFIED_VENDOR_INPUT')
         if any(x['kind'] in ('functional', 'fault', 'portable') for x in selected):
             url = 'https://github.com/' + lock['owner'] + '/' + lock['repository'] + '.git'
             receipt = {**lock, 'supplier': str(args.source_cache) if args.source_cache else url, 'commands': []}
@@ -256,6 +261,7 @@ def main():
             p = args.compiled_build.resolve()
             b = json.loads(p.read_bytes())
             require(b['environment_revision'] == report['source_revision'] and b['input_sha256'] == report['input_sha256'], 'REUSED_BUILD_INPUT_MISMATCH')
+            require(digest(Path(b['modelsim_ini']))==b['modelsim_ini_sha256'],'REUSED_LIBRARY_MAPPING_CHANGED')
             require(all(digest(Path(p)) == h for p,h in b['compiled_input_sha256'].items()), 'COMPILED_SOURCE_CHANGED')
             require(len(b['commands']) == 2 and all(c['exit_code'] == 0 and not c['timed_out'] for c in b['commands']), 'REUSED_BUILD_TOOL_FAILURE')
             snapshot=json.loads(args.build_snapshot.read_bytes())
@@ -327,8 +333,10 @@ def main():
                     command_do='onerror {quit -force -code 1}; vcd file capture.vcd; vcd add /alu_uvm_top/bus/a /alu_uvm_top/bus/b /alu_uvm_top/bus/op /alu_uvm_top/bus/y /alu_uvm_top/bus/carry /alu_uvm_top/bus/zero /alu_uvm_top/bus/sample /alu_uvm_top/bus/serial_id; run -all; vcd flush; quit -force -code 0'
                 cmd=[tool(args.sim_bin,'vsim'),'-c','-onfinish','exit','-voptargs=+acc','-sv_seed',str(SEED)]
                 if not is_sva:cmd+=['-L',str(args.uvm_lib)]
-                cmd+=['-lib',build_info['work_library'],top,*plus,'-do',command_do]
+                cmd+=['-modelsimini',build_info['modelsim_ini'],'work.'+top,*plus,'-do',command_do]
                 s['expected_command']=[str(x) for x in cmd]
+                s['modelsim_ini_sha256']=digest(Path(build_info['modelsim_ini']))
+                require(s['modelsim_ini_sha256']==build_info['modelsim_ini_sha256'],'LIBRARY_MAPPING_CHANGED')
                 s['library_before_sha256']=library_hashes(Path(build_info['work_library']))
                 c,t=invoke(cmd,wd,wd/'simulation.log',args.exhaustive_timeout if entry.get('case')=='exhaustive' else args.timeout)
                 s['commands'].append(c)

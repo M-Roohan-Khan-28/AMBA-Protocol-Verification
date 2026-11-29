@@ -161,7 +161,7 @@ package alu_uvm_pkg;
         // sample low, then two ns settle before the verification-only sample.
         vif.a=t.a;vif.b=t.b;vif.op=t.op;vif.serial_id=t.ordinal;
         if(fault=="driver_operand")vif.a=t.a^8'h01;
-        if(fault=="driver_opcode")vif.op=t.op^3'h01;
+        if(fault=="driver_opcode")vif.op=t.op^3'h1;
         vif.applied++;#2;vif.sample=1;#1;vif.sample=0;#1;
         seq_item_port.item_done();
       end

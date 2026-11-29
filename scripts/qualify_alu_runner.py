@@ -61,13 +61,13 @@ def main():
     entry=entries['fault-result']
     inputs={'path':'digest'}
     lock={'observed_revision':'a'*40,'execution_files_sha256':{'rtl/design.sv':'b'*64},'clean_after_execution':True}
-    build={'receipt_sha256':'c'*64}
+    build={'receipt_sha256':'c'*64,'modelsim_ini_sha256':'e'*64}
     parent={'source_revision':'d'*40,'input_sha256':inputs,'source_lock':lock}
-    argv=['vsim.exe','-lib','fixture/work','alu_uvm_top','+RUN_ID='+nonce,'+CASE=smoke','+FAULT=result','-do',DO]
+    argv=['vsim.exe','-modelsimini','fixture/modelsim.ini','work.alu_uvm_top','+RUN_ID='+nonce,'+CASE=smoke','+FAULT=result','-do',DO]
     fault_command={'exit_code':0,'timed_out':False,'command':argv}
     faultlog=f'# ALU_RUN_ID {nonce}\n# UVM_FATAL file @ 1: [ALU_RESULT_MISMATCH] wrong\n# UVM_FATAL : 1\n'
     result={'name':entry['name'],'status':'FAIL','reason':'UVM_FATAL','commands':[fault_command],'expected_command':argv,
-            'mutation':mutation_receipt(entry,inputs,lock,build),'library_before_sha256':{'file':'h'},'library_after_sha256':{'file':'h'}}
+            'mutation':mutation_receipt(entry,inputs,lock,build),'library_before_sha256':{'file':'h'},'library_after_sha256':{'file':'h'},'modelsim_ini_sha256':'e'*64}
     child={'aggregate_exit_code':1,'raw_fault':True,'milestone_pass':False,'source_revision':parent['source_revision'],'input_sha256':inputs,
            'run_id':nonce,'required_selected':[entry['name']],'environment_inputs_unchanged':True,'source_lock':lock,
            'builds':{'uvm':build},'suites':[result]}
