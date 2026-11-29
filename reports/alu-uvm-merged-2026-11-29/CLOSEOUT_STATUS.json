@@ -1,0 +1,726 @@
+{
+  "status": "BLOCKED / INCOMPLETE \u2014 NOT A SUCCESSFUL CLOSEOUT",
+  "run_id": "e819a4351827481384f790bbcd8a1c9c",
+  "attempted_environment": "b91fbc60d3a37d89a071aa0fe9d0199f1a08a51c",
+  "required_inventory_size": 26,
+  "inventory": [
+    {
+      "name": "runner-qualification",
+      "kind": "runner",
+      "status": "PASS",
+      "basis": "Completed receipt and exact raw result revalidated"
+    },
+    {
+      "name": "sva-result",
+      "kind": "sva",
+      "status": "PASS",
+      "basis": "Completed receipt and exact raw result revalidated"
+    },
+    {
+      "name": "sva-legal_result",
+      "kind": "sva",
+      "status": "PASS",
+      "basis": "Completed receipt and exact raw result revalidated"
+    },
+    {
+      "name": "sva-add_carry",
+      "kind": "sva",
+      "status": "PASS",
+      "basis": "Completed receipt and exact raw result revalidated"
+    },
+    {
+      "name": "sva-legal_add_carry",
+      "kind": "sva",
+      "status": "PASS",
+      "basis": "Completed receipt and exact raw result revalidated"
+    },
+    {
+      "name": "sva-nonadd_carry",
+      "kind": "sva",
+      "status": "PASS",
+      "basis": "Completed receipt and exact raw result revalidated"
+    },
+    {
+      "name": "sva-legal_nonadd_carry",
+      "kind": "sva",
+      "status": "PASS",
+      "basis": "Completed receipt and exact raw result revalidated"
+    },
+    {
+      "name": "sva-zero_flag",
+      "kind": "sva",
+      "status": "PASS",
+      "basis": "Completed receipt and exact raw result revalidated"
+    },
+    {
+      "name": "sva-legal_zero_flag",
+      "kind": "sva",
+      "status": "PASS",
+      "basis": "Completed receipt and exact raw result revalidated"
+    },
+    {
+      "name": "sva-known_outputs",
+      "kind": "sva",
+      "status": "PASS",
+      "basis": "Completed receipt and exact raw result revalidated"
+    },
+    {
+      "name": "sva-legal_known_outputs",
+      "kind": "sva",
+      "status": "PASS",
+      "basis": "Completed receipt and exact raw result revalidated"
+    },
+    {
+      "name": "smoke",
+      "kind": "functional",
+      "status": "FAIL",
+      "basis": "Command '['C:\\\\MXR\\\\Quartus\\\\25.1\\\\questa_fse\\\\win64\\\\vsim.exe', '-c', '-onfinish', 'exit', '-voptargs=+acc', '-sv_seed', '682016495', '-L', 'C:\\\\MXR\\\\Quartus\\\\25.1\\\\questa_fse\\\\uvm-1.2', '-ini', 'D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/modelsim.ini', 'work.alu_uvm_top', '+RUN_ID=e819a4351827481384f790bbcd8a1c9c', '+CASE=smoke', '-do', 'onerror {quit -force -code 1}; run -all; quit -force -code 0']' timed out after 15 seconds",
+      "actual_commands": [],
+      "native_exit_status": "NOT CAPTURED; no simulator command receipt or complete log returned"
+    },
+    {
+      "name": "directed",
+      "kind": "functional",
+      "status": "FAIL",
+      "basis": "TOOL_EXIT_OR_TIMEOUT",
+      "actual_commands": [
+        {
+          "command": [
+            "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe",
+            "-c",
+            "-onfinish",
+            "exit",
+            "-voptargs=+acc",
+            "-sv_seed",
+            "682016495",
+            "-L",
+            "C:\\MXR\\Quartus\\25.1\\questa_fse\\uvm-1.2",
+            "-ini",
+            "D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/modelsim.ini",
+            "work.alu_uvm_top",
+            "+RUN_ID=e819a4351827481384f790bbcd8a1c9c",
+            "+CASE=directed",
+            "-do",
+            "onerror {quit -force -code 1}; vcd file capture.vcd; vcd add /alu_uvm_top/bus/a /alu_uvm_top/bus/b /alu_uvm_top/bus/op /alu_uvm_top/bus/y /alu_uvm_top/bus/carry /alu_uvm_top/bus/zero /alu_uvm_top/bus/sample /alu_uvm_top/bus/serial_id; run -all; vcd flush; quit -force -code 0"
+          ],
+          "cwd": "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\run\\directed",
+          "exit_code": 1,
+          "timed_out": true,
+          "log": "simulation.log",
+          "sha256": "38fc10041e197e96dbbb409cd1a31adb9a3247c1172eb2d7e8ff35cf269d4518"
+        }
+      ]
+    },
+    {
+      "name": "exhaustive",
+      "kind": "functional",
+      "status": "FAIL",
+      "basis": "TOOL_EXIT_OR_TIMEOUT",
+      "actual_commands": [
+        {
+          "command": [
+            "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe",
+            "-c",
+            "-onfinish",
+            "exit",
+            "-voptargs=+acc",
+            "-sv_seed",
+            "682016495",
+            "-L",
+            "C:\\MXR\\Quartus\\25.1\\questa_fse\\uvm-1.2",
+            "-ini",
+            "D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/modelsim.ini",
+            "work.alu_uvm_top",
+            "+RUN_ID=e819a4351827481384f790bbcd8a1c9c",
+            "+CASE=exhaustive",
+            "-do",
+            "onerror {quit -force -code 1}; run -all; quit -force -code 0"
+          ],
+          "cwd": "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\run\\exhaustive",
+          "exit_code": 1,
+          "timed_out": true,
+          "log": "simulation.log",
+          "sha256": "db07d2925b4aa703d04a09539b556a7c26e0477dd2110884f7272e10cf60b700"
+        }
+      ]
+    },
+    {
+      "name": "fault-result",
+      "kind": "fault",
+      "status": "FAIL",
+      "basis": "TOOL_EXIT_OR_TIMEOUT",
+      "actual_commands": [
+        {
+          "command": [
+            "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "-B",
+            "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\source\\scripts\\run_alu_uvm.py",
+            "--output",
+            "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\run\\fault-result\\child",
+            "--expected-env-sha",
+            "b91fbc60d3a37d89a071aa0fe9d0199f1a08a51c",
+            "--select",
+            "fault-result",
+            "--raw-fault",
+            "--source-cache",
+            "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\run\\source",
+            "--compiled-build",
+            "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\run\\build-uvm\\build.json",
+            "--build-snapshot",
+            "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\run\\fault-result\\build-snapshot.json",
+            "--run-id",
+            "6f09d2b8991349b4ba71d2393d62842c",
+            "--sim-bin",
+            "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64",
+            "--uvm-lib",
+            "C:\\MXR\\Quartus\\25.1\\questa_fse\\uvm-1.2",
+            "--uvm-include",
+            "C:\\MXR\\Quartus\\25.1\\questa_fse\\verilog_src\\uvm-1.2\\src",
+            "--timeout",
+            "180",
+            "--global-timeout",
+            "1452"
+          ],
+          "cwd": "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\source",
+          "exit_code": 1,
+          "timed_out": false,
+          "log": "child-wrapper.log",
+          "sha256": "c7e7bb0a2734617a472db5f1561fc00c41f1c49d0cee5d08220ef1c69a8ddc91",
+          "child_run_id": "6f09d2b8991349b4ba71d2393d62842c",
+          "expected_library_sha256": {
+            "@_opt/_data/exempt975cgx": "74906a3bd85379465b70c76ae8528d63a44d42db3082a4da28a12dd9049dfaba",
+            "@_opt/_data/exemptezmg4i": "dd6b9bed4006ecdee1ec42d60a220201f9df1f844bd10cfaacb8db3785329fc8",
+            "@_opt/_lib.qdb": "06501af5b64d1a53100b172aefcd29ac964429cc24571631adbb1c93953054ab",
+            "@_opt/_lib1_0.qdb": "150e623609fe051e20c4d7a66bf56b8b707e4237002f01bb5184ca12969c34e1",
+            "@_opt/_lib1_0.qpg": "1714ff144477286ea0aac5a7850c83c5c491446658f6f6cbf9b3267301ea8232",
+            "@_opt/_lib1_0.qtl": "9b1f3cba9659e9d7d1d0902967de5ebb872715163e1b398fb4b2cafb238d0610",
+            "@_opt/_lib2_0.qdb": "1caa426a9eaeee7bb1a9342620cfa5e50347af5263f77bcdb7c5c0bc6fcb9141",
+            "@_opt/_lib2_0.qpg": "3e280649600e81330de650739c5123715010a9ae9f63c74eba2f67b692efc78a",
+            "@_opt/_lib2_0.qtl": "6e368109218ae594ddcc1869365a29e170d6aa87f68fa9b58445d4936cc4032b",
+            "@_opt/_lib3_0.qdb": "aea13b8521e9e92fc180e77b51036f6b7383f143e630c0ba4cb589f75ea0e578",
+            "@_opt/_lib3_0.qpg": "01e9e7893adec99add1b70e1cecf0466431512350e469db60a72c1582bc09f91",
+            "@_opt/_lib3_0.qtl": "f6664e03e47a57ef28ff9520e93efc93571255dee6ad727a6915b1bc519d20de",
+            "@_opt/_lib4_0.qdb": "e369d600171a07b1b81a929cce101d0ae6d3c1b08d7da9d880db10f983cd703a",
+            "@_opt/_lib4_0.qdx": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "@_opt/_lib4_0.qpg": "88fd8174d13bf494a98e6ff47d87a959a5fd376b1f748c7cdc8faa5615559c91",
+            "@_opt/_lib4_0.qtl": "50d4ed50965a753399115e17e9fe7acb51f70391dc8d73be0771cf952c11feca",
+            "@_opt/href.log": "f5b413988157c35f395764a9cfe268d5d649de39cd5e60d55ee184a09b5254c2",
+            "_info": "35370a9c7ceaaa21fe9073dad8e34ca2ab2a44158f0d230b0d3e526e8b67056c",
+            "_lib.qdb": "293dbfc200b1671214632e782bf358ed308964420c73f595b5312bc278b0a246",
+            "_lib1_0.qdb": "45f012b27a4514b54d956ae4a37bd30070beb1f533b477d34d7038b0ed28a8c7",
+            "_lib1_0.qpg": "774a09491603d2ba876c34ae647f47888b161a45b0d0bcf075cca366194f351a",
+            "_lib1_0.qtl": "3ac25c479874426c2cedd3ad90532a6d0462f2e0fafe9215e9675c11c69032c7",
+            "_lock": "fac502c144bb68853cecbf15266fbe2aca4c35ee84dd80c03d89f85de7c1f443",
+            "_opt__lock": "fac502c144bb68853cecbf15266fbe2aca4c35ee84dd80c03d89f85de7c1f443",
+            "_temp/_typestn0ek3": "9643f0f7caa09650983f218ab3328f008904cb7e4d430ef41cd0f1c1f56b2e90",
+            "_temp/_zzvintf_lib_.txt": "478d403c36104e0c302ddc6555f85d008d18da5e5eefad83be92126659004b56",
+            "_vmake": "d287f8a335408d3f94fea840ad628f2cbed3775952c49131049ef8f60fd337c9"
+          }
+        }
+      ]
+    },
+    {
+      "name": "fault-logic_result",
+      "kind": "fault",
+      "status": "ABORTED / NOT COMPLETED",
+      "basis": "Output directory was entered; controlled stop left no qualified completed result. No executed vector count is claimed."
+    },
+    {
+      "name": "fault-carry",
+      "kind": "fault",
+      "status": "NOT RUN",
+      "basis": "Not reached before controlled stop"
+    },
+    {
+      "name": "fault-zero",
+      "kind": "fault",
+      "status": "NOT RUN",
+      "basis": "Not reached before controlled stop"
+    },
+    {
+      "name": "fault-shift_alias",
+      "kind": "fault",
+      "status": "NOT RUN",
+      "basis": "Not reached before controlled stop"
+    },
+    {
+      "name": "fault-driver_operand",
+      "kind": "fault",
+      "status": "NOT RUN",
+      "basis": "Not reached before controlled stop"
+    },
+    {
+      "name": "fault-driver_opcode",
+      "kind": "fault",
+      "status": "NOT RUN",
+      "basis": "Not reached before controlled stop"
+    },
+    {
+      "name": "fault-missing_observation",
+      "kind": "fault",
+      "status": "NOT RUN",
+      "basis": "Not reached before controlled stop"
+    },
+    {
+      "name": "fault-duplicate_observation",
+      "kind": "fault",
+      "status": "NOT RUN",
+      "basis": "Not reached before controlled stop"
+    },
+    {
+      "name": "fault-premature_completion",
+      "kind": "fault",
+      "status": "NOT RUN",
+      "basis": "Not reached before controlled stop"
+    },
+    {
+      "name": "fault-missing_marker",
+      "kind": "fault",
+      "status": "NOT RUN",
+      "basis": "Not reached before controlled stop"
+    },
+    {
+      "name": "portable",
+      "kind": "portable",
+      "status": "NOT RUN",
+      "basis": "Not reached before controlled stop"
+    }
+  ],
+  "counts": {
+    "PASS": 11,
+    "FAIL": 4,
+    "ABORTED / NOT COMPLETED": 1,
+    "NOT RUN": 10
+  },
+  "actual_completed_counts": {
+    "synthetic_fixtures": 79
+  },
+  "sva_controls": [
+    {
+      "name": "sva-result",
+      "expected_detection": "RESULT",
+      "counts": {
+        "domain": 17,
+        "result": 17,
+        "add": 4,
+        "nonadd": 13,
+        "zero": 17,
+        "known": 17
+      }
+    },
+    {
+      "name": "sva-legal_result",
+      "expected_detection": "",
+      "counts": {
+        "domain": 17,
+        "result": 17,
+        "add": 4,
+        "nonadd": 13,
+        "zero": 17,
+        "known": 17
+      }
+    },
+    {
+      "name": "sva-add_carry",
+      "expected_detection": "ADD_CARRY",
+      "counts": {
+        "domain": 17,
+        "result": 17,
+        "add": 5,
+        "nonadd": 12,
+        "zero": 17,
+        "known": 17
+      }
+    },
+    {
+      "name": "sva-legal_add_carry",
+      "expected_detection": "",
+      "counts": {
+        "domain": 17,
+        "result": 17,
+        "add": 5,
+        "nonadd": 12,
+        "zero": 17,
+        "known": 17
+      }
+    },
+    {
+      "name": "sva-nonadd_carry",
+      "expected_detection": "NONADD_CARRY",
+      "counts": {
+        "domain": 17,
+        "result": 17,
+        "add": 4,
+        "nonadd": 13,
+        "zero": 17,
+        "known": 17
+      }
+    },
+    {
+      "name": "sva-legal_nonadd_carry",
+      "expected_detection": "",
+      "counts": {
+        "domain": 17,
+        "result": 17,
+        "add": 4,
+        "nonadd": 13,
+        "zero": 17,
+        "known": 17
+      }
+    },
+    {
+      "name": "sva-zero_flag",
+      "expected_detection": "ZERO_FLAG",
+      "counts": {
+        "domain": 17,
+        "result": 17,
+        "add": 5,
+        "nonadd": 12,
+        "zero": 17,
+        "known": 17
+      }
+    },
+    {
+      "name": "sva-legal_zero_flag",
+      "expected_detection": "",
+      "counts": {
+        "domain": 17,
+        "result": 17,
+        "add": 5,
+        "nonadd": 12,
+        "zero": 17,
+        "known": 17
+      }
+    },
+    {
+      "name": "sva-known_outputs",
+      "expected_detection": "KNOWN_OUTPUTS",
+      "counts": {
+        "domain": 17,
+        "result": 16,
+        "add": 4,
+        "nonadd": 12,
+        "zero": 16,
+        "known": 17
+      }
+    },
+    {
+      "name": "sva-legal_known_outputs",
+      "expected_detection": "",
+      "counts": {
+        "domain": 17,
+        "result": 17,
+        "add": 5,
+        "nonadd": 12,
+        "zero": 17,
+        "known": 17
+      }
+    }
+  ],
+  "saved_aggregate_exit_code": 1,
+  "saved_milestone_pass": false,
+  "runner_final_completion_recorded": false,
+  "actual_outer_wrapper_exit": 4294967295,
+  "outer_timed_out": false,
+  "controlled_stop_receipt": "CONTROLLED_STOP.json",
+  "command_logs_verified": [
+    {
+      "path": "version.log",
+      "exit_code": 0,
+      "timed_out": false,
+      "sha256": "a71963f93ee03a54d74604e817138348f3e2b38e53b985413fe97aa62e2e077f"
+    },
+    {
+      "path": "source-0.log",
+      "exit_code": 0,
+      "timed_out": false,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "source-1.log",
+      "exit_code": 0,
+      "timed_out": false,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "source-2.log",
+      "exit_code": 0,
+      "timed_out": false,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build-uvm/vlib.log",
+      "exit_code": 0,
+      "timed_out": false,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build-uvm/vlog.log",
+      "exit_code": 0,
+      "timed_out": false,
+      "sha256": "731bfd44f75e493105801b473d307979fbae200338e1211776e3da39814eaae7"
+    },
+    {
+      "path": "build-sva/vlib.log",
+      "exit_code": 0,
+      "timed_out": false,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build-sva/vlog.log",
+      "exit_code": 0,
+      "timed_out": false,
+      "sha256": "ce7858ee8b2be4b934c33e993b48547ca2c3eed0afedc6ba8e5a8e2bc4b4d825"
+    },
+    {
+      "path": "runner-qualification/fixtures.log",
+      "exit_code": 0,
+      "timed_out": false,
+      "sha256": "4291e03f858589e777627b55748688b88e9e7ad134e8a3af5cf5362234fea207"
+    },
+    {
+      "path": "sva-result/simulation.log",
+      "exit_code": 0,
+      "timed_out": false,
+      "sha256": "6920016ee637459a77e0f85b324c67bc4d1b18d09835cb0db2152abe30ec9345"
+    },
+    {
+      "path": "sva-legal_result/simulation.log",
+      "exit_code": 0,
+      "timed_out": false,
+      "sha256": "4fa8f4e74bcec38973bd251d6526f55e39a9defb640a882e0a3e17101def73e8"
+    },
+    {
+      "path": "sva-add_carry/simulation.log",
+      "exit_code": 0,
+      "timed_out": false,
+      "sha256": "d3f40d40832c72966d92cc232bb72ec1ddfaddfa9066c1cad4e067e5ba6016b3"
+    },
+    {
+      "path": "sva-legal_add_carry/simulation.log",
+      "exit_code": 0,
+      "timed_out": false,
+      "sha256": "2f46e8a623f2e5aadd4b438616d561109199a2e68550ec3ca68f9593c5fe241e"
+    },
+    {
+      "path": "sva-nonadd_carry/simulation.log",
+      "exit_code": 0,
+      "timed_out": false,
+      "sha256": "81f93dce335cb3f5aa10767ba1df2e3aaed053f13a6c9c947343b069daec47aa"
+    },
+    {
+      "path": "sva-legal_nonadd_carry/simulation.log",
+      "exit_code": 0,
+      "timed_out": false,
+      "sha256": "f317218277d58b702236c62273afdce401c5ea53b9d7b0ee0fb3178ce44bb41b"
+    },
+    {
+      "path": "sva-zero_flag/simulation.log",
+      "exit_code": 0,
+      "timed_out": false,
+      "sha256": "361e25d8fdc036c3ac285831b2803073ce1ff7a5ec156b28f690e09e601aee71"
+    },
+    {
+      "path": "sva-legal_zero_flag/simulation.log",
+      "exit_code": 0,
+      "timed_out": false,
+      "sha256": "b8818b5a3ee538c064009b86ef4956e2e412aabf5a6341ed45c7b72698899477"
+    },
+    {
+      "path": "sva-known_outputs/simulation.log",
+      "exit_code": 0,
+      "timed_out": false,
+      "sha256": "c291e1ed19ba10e7e8fda094ccefb91bc3d17b306fb374776f73ff5802c7d515"
+    },
+    {
+      "path": "sva-legal_known_outputs/simulation.log",
+      "exit_code": 0,
+      "timed_out": false,
+      "sha256": "ffff5656ebdd76bd4120bf5bf3175f85cba464c9e6bc05d72dbc73cbc5488a77"
+    },
+    {
+      "path": "directed/simulation.log",
+      "exit_code": 1,
+      "timed_out": true,
+      "sha256": "38fc10041e197e96dbbb409cd1a31adb9a3247c1172eb2d7e8ff35cf269d4518"
+    },
+    {
+      "path": "exhaustive/simulation.log",
+      "exit_code": 1,
+      "timed_out": true,
+      "sha256": "db07d2925b4aa703d04a09539b556a7c26e0477dd2110884f7272e10cf60b700"
+    },
+    {
+      "path": "fault-result/child-wrapper.log",
+      "exit_code": 1,
+      "timed_out": false,
+      "sha256": "c7e7bb0a2734617a472db5f1561fc00c41f1c49d0cee5d08220ef1c69a8ddc91"
+    }
+  ],
+  "optimizer_lock_diagnostic": {
+    "log": "run/directed/simulation.log",
+    "sha256": "38fc10041e197e96dbbb409cd1a31adb9a3247c1172eb2d7e8ff35cf269d4518",
+    "selected_lines": [
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\".",
+      "# ** Warning: (vopt-6) -- Waiting for lock by \"CG@DESKTOP-9KOU2NO, pid = 29048",
+      "# \". Lockfile is \"D:/rk-alu-261129-3b13c9/closeout-261129-a61f3c/run/build-uvm/work/_lock\"."
+    ]
+  },
+  "uvm_runtime_markers_in_directed_log": [],
+  "input_hash_counts": {
+    "environment": 12,
+    "dut": 4,
+    "installed": 5
+  },
+  "no_completed_current_functional_result": true,
+  "separate_standalone_gate": {
+    "result": {
+      "repository": "ALU-RTL-Verification",
+      "source_revision": "d87cb160e86f50f74b2836d247d3384e0c03fdba",
+      "source_dirty": false,
+      "sources": [
+        {
+          "path": "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\run\\source\\rtl\\design.sv",
+          "sha256": "326336abda3260fbe79991f3e851ef2eb492f0d449704906b3fba56496c49c4f"
+        },
+        {
+          "path": "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\run\\source\\tb\\tb_portable.sv",
+          "sha256": "821b1af8fbd8ae637d23e2be82dcfb191d71b4280f2cd5fd9405e0f61b7bf26a"
+        },
+        {
+          "path": "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\run\\source\\tb\\tb_exhaustive.sv",
+          "sha256": "0adf4650fcab6f20b98cbfefcbd4b6d2c05bd232f20237c7a8c124506891050a"
+        }
+      ],
+      "seed": "none; deterministic two-state enumeration",
+      "timeout_seconds_per_command": 120,
+      "simulations": [
+        {
+          "name": "portable",
+          "top": "tb_alu_portable",
+          "argv": [
+            "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+            "-c",
+            "-onfinish",
+            "exit",
+            "tb_alu_portable",
+            "-do",
+            "run -all; quit -code 0"
+          ],
+          "simulator_exit_code": 0,
+          "status": "PASS",
+          "marker": "PORTABLE_TEST_PASS ALU checks=1380"
+        },
+        {
+          "name": "exhaustive",
+          "top": "tb_alu_exhaustive",
+          "argv": [
+            "C:\\intelFPGA\\20.1\\modelsim_ase\\win32aloem\\vsim.exe",
+            "-c",
+            "-onfinish",
+            "exit",
+            "tb_alu_exhaustive",
+            "-do",
+            "run -all; quit -code 0"
+          ],
+          "simulator_exit_code": 0,
+          "status": "PASS",
+          "marker": "ALU_EXHAUSTIVE_PASS tuples=524288 directed=254 identities=1792 comparisons=1579002"
+        }
+      ],
+      "overall": "PASS",
+      "simulator_version": "Model Technology ModelSim - INTEL FPGA STARTER EDITION vsim 2020.1 Simulator 2020.02 Feb 28 2020",
+      "elapsed_seconds": 8.016
+    },
+    "outer_wrapper": {
+      "command": [
+        "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-B",
+        "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\source\\scripts\\run_alu_uvm.py",
+        "--output",
+        "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\portable-independent",
+        "--expected-env-sha",
+        "b91fbc60d3a37d89a071aa0fe9d0199f1a08a51c",
+        "--select",
+        "portable",
+        "--source-cache",
+        "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\run\\source"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\source",
+      "started_utc": "2026-11-29T06:35:36.128977+00:00",
+      "timeout_seconds": 7200,
+      "serial": true,
+      "exit_code": 0,
+      "timed_out": false,
+      "elapsed_seconds": 10.19773400016129,
+      "log": "portable-independent-wrapper.log",
+      "sha256": "01d276f2386fe74f6549a7e2a7104e749d13c9f6ba9bb1b761171a15a7fa9c0b"
+    },
+    "counted_in_full_26": "NO; this is a separate gate after the interrupted aggregate",
+    "status": "PASS",
+    "actual_markers": [
+      "PORTABLE_TEST_PASS ALU checks=1380",
+      "ALU_EXHAUSTIVE_PASS tuples=524288 directed=254 identities=1792 comparisons=1579002"
+    ]
+  },
+  "functional_coverage": "NOT RUN",
+  "constrained_randomization": "NOT RUN",
+  "original_advanced_alu_apb": "NOT RUN"
+}
