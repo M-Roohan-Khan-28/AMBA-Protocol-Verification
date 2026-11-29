@@ -23,6 +23,7 @@ import uuid
 
 EXPECTED_FIXTURES = (
     'success', 'intentional-nonzero', 'timeout-owned-descendants',
+    'delayed-receipt-watchdog',
     'parent-exit-finite-drain', 'parent-exit-drain-timeout',
     'cleanup-terminate-error', 'cleanup-deadline',
     'missing-executable-unknown-exit', 'suppress-later-launch',
@@ -85,8 +86,10 @@ def fixture_process(payload):
            'pid': os.getpid(), 'ppid': os.getppid(), 'role': payload['role'],
            'expires_unix': payload['expires_unix'],
            'creation_time_100ns': own.get('creation_time_100ns')}
-    print('LIFECYCLE_FIXTURE_START ' + json.dumps(row, sort_keys=True), flush=True)
-    print('LIFECYCLE_PARTIAL_OUTPUT ' + payload['identity'], flush=True)
+    # One buffered write/flush prevents the timeout control from landing in
+    # between two independent flush operations and invalidating its setup.
+    print('LIFECYCLE_FIXTURE_START ' + json.dumps(row, sort_keys=True) +
+          '\nLIFECYCLE_PARTIAL_OUTPUT ' + payload['identity'], flush=True)
     mode = payload['mode']
     if mode in ('tree', 'parent') and payload.get('depth', 0):
         child = dict(payload, identity=uuid.uuid4().hex,
@@ -198,17 +201,19 @@ def main():
                 all_rows.append(row)
 
     def launch(folder, mode='normal', *, hold=0.1, code=0, timeout=3.0,
-               depth=0, child_hold=0.1, drain_timeout=2.0, injection=None, label='command'):
+               depth=0, child_hold=0.1, drain_timeout=2.0, injection=None,
+               receipt_delay=None, label='command'):
         nonlocal unsafe_to_continue
         identity = uuid.uuid4().hex
         payload = {'identity': identity, 'family': identity, 'role': label, 'mode': mode,
                    'expires_unix': time.time() + 12.0, 'hold': hold, 'exit': code,
                    'depth': depth, 'child_hold': child_hold}
         cmd = [sys.executable, '-B', str(Path(__file__).resolve()), '--fixture', json.dumps(payload)]
+        options = dict(cleanup_timeout=1.0, drain_timeout=drain_timeout, _test_cleanup=injection)
+        if receipt_delay is not None:
+            options['_test_receipt_delay'] = receipt_delay
         try:
-            receipt, text = run(cmd, folder, timeout, folder/(label+'.log'),
-                                cleanup_timeout=1.0, drain_timeout=drain_timeout,
-                                _test_cleanup=injection)
+            receipt, text = run(cmd, folder, timeout, folder/(label+'.log'), **options)
         except Exception:
             # A helper that escapes before its receipt cannot prove ownership
             # completion. Preserve any durable log and suppress later fixtures.
@@ -269,6 +274,32 @@ def main():
                 require(c['timed_out'] and c['infrastructure_failure'], 'TIMEOUT_NOT_RECORDED')
                 require(c['process_tree_complete'] and c['cleanup_attempts'], 'OWNED_TREE_NOT_CLEANED')
                 timeout_receipt = c
+            elif name == 'delayed-receipt-watchdog':
+                item.update(launch(folder, hold=9, timeout=1.5, receipt_delay=3.0))
+                c = item['receipt']
+                w = c['watchdog']
+                begin = c['test_receipt_delay_started_seconds']
+                end = c['test_receipt_delay_finished_seconds']
+                times = [w[k] for k in ['timeout_observed_seconds', 'terminate_api_started_seconds',
+                         'terminate_api_returned_seconds', 'process_tree_complete_seconds', 'finished_seconds']]
+                require(c['timed_out'] and c['infrastructure_failure'] and c['exit_code']==1
+                        and c['native_exit_observed'] and c['process_tree_complete']
+                        and c['cleanup_complete'], 'DELAYED_WRITER_EXIT_OR_COMPLETION')
+                require(w['thread_complete'] and w['timed_out'] and w['native_exit_code']==1,
+                        'WATCHDOG_COMPLETION_UNPROVEN')
+                require(all(isinstance(v,(int,float)) for v in times) and times==sorted(times),
+                        'WATCHDOG_TIMESTAMPS_INVALID')
+                require(begin < times[0] <= times[3] < end and end-begin>=3.0,
+                        'WATCHDOG_DID_NOT_FINISH_DURING_BLOCKED_WRITER')
+                require(times[0] >= c['timeout_seconds'] and times[3]-times[1] <= 1.5,
+                        'WATCHDOG_CLEANUP_BOUND')
+                observed_end = datetime.datetime.fromisoformat(c['started_utc']).timestamp()+times[3]
+                require(observed_end < item['identities'][0]['expires_unix'],
+                        'FIXTURE_SELF_EXPIRY_CANNOT_PROVE_WATCHDOG')
+                item.update(blocked_writer_seconds=end-begin,
+                            watchdog_cleanup_seconds=times[3]-times[1],
+                            termination_before_self_expiry=True,
+                            scope='finite Python control: command watchdog runs independently of delayed receipt persistence; no simulator')
             elif name == 'parent-exit-finite-drain':
                 item.update(launch(folder, 'parent', depth=1, child_hold=0.4, drain_timeout=2))
                 require(len(item['identities']) == 2, 'DESCENDANT_NOT_EXERCISED')
@@ -282,7 +313,13 @@ def main():
                 require(c['process_tree_complete'], 'DESCENDANT_CLEANUP_UNCONFIRMED')
             elif name in ('cleanup-terminate-error', 'cleanup-deadline'):
                 injection = 'terminate_error' if name.endswith('error') else 'cleanup_timeout'
-                item.update(launch(folder, hold=9, timeout=1.5, injection=injection))
+                item['synthetic_startup_bound'] = {
+                    'seconds': 5.0,
+                    'reason': 'Prior finite control was killed while suspended: pre-resume receipt persistence lasted 3.6058 seconds; allow approximately 1.39 seconds setup margin to exercise the intended cleanup injection.',
+                    'scope': 'Only these two finite Python cleanup-injection fixtures; production and simulator bounds unchanged',
+                    'hold_seconds': 9, 'independent_self_expiry_seconds': 12,
+                }
+                item.update(launch(folder, hold=9, timeout=5.0, injection=injection))
                 c = item['receipt']
                 require(c['timed_out'] and c['infrastructure_failure'] and c['cleanup_attempts'],
                         'CLEANUP_FAILURE_NOT_PRESERVED')
