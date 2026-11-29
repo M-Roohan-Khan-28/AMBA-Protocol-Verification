@@ -1,0 +1,232 @@
+{
+  "name": "timeout-owned-descendants",
+  "status": "PASS",
+  "passed": true,
+  "receipt": {
+    "schema": 1,
+    "run_id": "6623ab57f85a4d85ba7acf293e3cfd0f",
+    "command": [
+      "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "-B",
+      "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\repo\\scripts\\qualify_process_lifecycle.py",
+      "--fixture",
+      "{\"identity\": \"330bb399ff2a494ab9097d0f0662a7f1\", \"family\": \"330bb399ff2a494ab9097d0f0662a7f1\", \"role\": \"command\", \"mode\": \"tree\", \"expires_unix\": 1795938524.1147623, \"hold\": 9, \"exit\": 0, \"depth\": 2, \"child_hold\": 0.1}"
+    ],
+    "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\lifecycle-04\\timeout-owned-descendants",
+    "exit_code": 1,
+    "native_exit_observed": true,
+    "timed_out": true,
+    "log": "command.log",
+    "receipt": "command.log.receipt.json",
+    "started_utc": "2026-11-29T07:48:32.116045+00:00",
+    "finished_utc": "2026-11-29T07:48:35.226273+00:00",
+    "seconds": 3.1103964997455478,
+    "timeout_seconds": 3,
+    "drain_timeout_seconds": 2.0,
+    "cleanup_timeout_seconds": 1.0,
+    "process": {
+      "pid": 33368,
+      "tid": 39968,
+      "creation_time_100ns": 134404121121337926,
+      "executable": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe"
+    },
+    "job_identity": "6623ab57f85a4d85ba7acf293e3cfd0f",
+    "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+    "cleanup_attempts": [
+      {
+        "started_utc": "2026-11-29T07:48:35.132267+00:00",
+        "started_seconds": 3.0163377998396754,
+        "deadline_seconds": 1.0,
+        "strategy": "TerminateJobObject",
+        "success": true,
+        "status": "COMPLETE",
+        "timing_scope": "entire watchdog cleanup; no filesystem persistence",
+        "api_success": true,
+        "finished_utc": "2026-11-29T07:48:35.183163+00:00",
+        "finished_seconds": 3.0672327000647783,
+        "seconds": 0.05092760035768151
+      }
+    ],
+    "cleanup_complete": true,
+    "process_tree_complete": true,
+    "infrastructure_failure": true,
+    "status": "INFRASTRUCTURE_FAILURE",
+    "reason": "COMMAND_TIMEOUT",
+    "events": [
+      {
+        "event": "created-suspended-and-assigned",
+        "utc": "2026-11-29T07:48:32.145280+00:00",
+        "seconds": 0.029333299957215786
+      },
+      {
+        "event": "resumed",
+        "utc": "2026-11-29T07:48:32.161453+00:00",
+        "seconds": 0.045516999904066324
+      },
+      {
+        "event": "running",
+        "utc": "2026-11-29T07:48:33.243266+00:00",
+        "seconds": 1.1273544998839498
+      },
+      {
+        "event": "running",
+        "utc": "2026-11-29T07:48:34.256305+00:00",
+        "seconds": 2.14038660004735
+      },
+      {
+        "event": "watchdog-completed",
+        "utc": "2026-11-29T07:48:35.183519+00:00",
+        "seconds": 3.067586800083518
+      },
+      {
+        "event": "final",
+        "utc": "2026-11-29T07:48:35.226287+00:00",
+        "seconds": 3.110337299760431
+      }
+    ],
+    "receipt_errors": [],
+    "observed_job_members": [
+      {
+        "pid": 33368,
+        "creation_time_100ns": 134404121121337926,
+        "verified_in_owned_job": true,
+        "observed_utc": "2026-11-29T07:48:32.144885+00:00"
+      }
+    ],
+    "sha256": "e72226f36e019d6186da9e4b7623bd05a23ab504418126fc3bf4ffedc96c6961",
+    "log_complete": true,
+    "watchdog": {
+      "thread_complete": true,
+      "timed_out": true,
+      "infrastructure_failure": true,
+      "reason": "COMMAND_TIMEOUT",
+      "native_exit_code": 1,
+      "process_tree_complete": true,
+      "cleanup_complete": true,
+      "cleanup_attempts": [
+        {
+          "started_utc": "2026-11-29T07:48:35.132267+00:00",
+          "started_seconds": 3.0163377998396754,
+          "deadline_seconds": 1.0,
+          "strategy": "TerminateJobObject",
+          "success": true,
+          "status": "COMPLETE",
+          "timing_scope": "entire watchdog cleanup; no filesystem persistence",
+          "api_success": true,
+          "finished_utc": "2026-11-29T07:48:35.183163+00:00",
+          "finished_seconds": 3.0672327000647783,
+          "seconds": 0.05092760035768151
+        }
+      ],
+      "started_utc": "2026-11-29T07:48:32.145201+00:00",
+      "started_seconds": 0.029266399797052145,
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 4,
+        "terminated_processes": 0
+      },
+      "timeout_observed_seconds": 3.0162887000478804,
+      "cleanup_started_seconds": 3.0163377998396754,
+      "terminate_api_started_seconds": 3.016371499747038,
+      "terminate_api_started_utc": "2026-11-29T07:48:35.132328+00:00",
+      "terminate_api_returned_seconds": 3.016542300116271,
+      "terminate_api_returned_utc": "2026-11-29T07:48:35.132498+00:00",
+      "native_exit_observed_seconds": 3.0671657999046147,
+      "process_tree_complete_seconds": 3.067193599883467,
+      "cleanup_finished_seconds": 3.067241400014609,
+      "finished_utc": "2026-11-29T07:48:35.183221+00:00",
+      "finished_seconds": 3.0672730999067426
+    },
+    "job_accounting": {
+      "active_processes": 0,
+      "total_processes": 4,
+      "terminated_processes": 0
+    },
+    "watchdog_join": {
+      "completed": true,
+      "seconds": 0.0001501999795436859,
+      "configured_bound": 2.05
+    },
+    "log_bytes": 935
+  },
+  "identities": [
+    {
+      "creation_time_100ns": 134404121121337926,
+      "expires_unix": 1795938524.1147623,
+      "family": "330bb399ff2a494ab9097d0f0662a7f1",
+      "identity": "330bb399ff2a494ab9097d0f0662a7f1",
+      "pid": 33368,
+      "ppid": 35416,
+      "role": "command"
+    },
+    {
+      "creation_time_100ns": 134404121122771535,
+      "expires_unix": 1795938524.1147623,
+      "family": "330bb399ff2a494ab9097d0f0662a7f1",
+      "identity": "0115a2c3ddce4c998109f1f80c693db8",
+      "pid": 45812,
+      "ppid": 33368,
+      "role": "command.child"
+    },
+    {
+      "creation_time_100ns": 134404121123847787,
+      "expires_unix": 1795938524.1147623,
+      "family": "330bb399ff2a494ab9097d0f0662a7f1",
+      "identity": "5ae31816e0594aa08dba53e167347cca",
+      "pid": 8544,
+      "ppid": 45812,
+      "role": "command.child.child"
+    }
+  ],
+  "final_process_observations": [
+    {
+      "fixture": {
+        "creation_time_100ns": 134404121121337926,
+        "expires_unix": 1795938524.1147623,
+        "family": "330bb399ff2a494ab9097d0f0662a7f1",
+        "identity": "330bb399ff2a494ab9097d0f0662a7f1",
+        "pid": 33368,
+        "ppid": 35416,
+        "role": "command"
+      },
+      "observed": {
+        "pid": 33368,
+        "present": false
+      },
+      "complete": true
+    },
+    {
+      "fixture": {
+        "creation_time_100ns": 134404121122771535,
+        "expires_unix": 1795938524.1147623,
+        "family": "330bb399ff2a494ab9097d0f0662a7f1",
+        "identity": "0115a2c3ddce4c998109f1f80c693db8",
+        "pid": 45812,
+        "ppid": 33368,
+        "role": "command.child"
+      },
+      "observed": {
+        "pid": 45812,
+        "present": false
+      },
+      "complete": true
+    },
+    {
+      "fixture": {
+        "creation_time_100ns": 134404121123847787,
+        "expires_unix": 1795938524.1147623,
+        "family": "330bb399ff2a494ab9097d0f0662a7f1",
+        "identity": "5ae31816e0594aa08dba53e167347cca",
+        "pid": 8544,
+        "ppid": 45812,
+        "role": "command.child.child"
+      },
+      "observed": {
+        "pid": 8544,
+        "present": false
+      },
+      "complete": true
+    }
+  ],
+  "elapsed_seconds": 3.1408410002477467
+}

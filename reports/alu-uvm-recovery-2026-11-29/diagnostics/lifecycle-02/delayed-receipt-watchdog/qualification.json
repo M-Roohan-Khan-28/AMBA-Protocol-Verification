@@ -1,0 +1,179 @@
+{
+  "name": "delayed-receipt-watchdog",
+  "status": "PASS",
+  "passed": true,
+  "receipt": {
+    "schema": 1,
+    "run_id": "97e15163b9a249c5b40dc41a558c07f0",
+    "command": [
+      "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "-B",
+      "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\repo\\scripts\\qualify_process_lifecycle.py",
+      "--fixture",
+      "{\"identity\": \"32cfea64c80b455bbfcc0a4e32a7e452\", \"family\": \"32cfea64c80b455bbfcc0a4e32a7e452\", \"role\": \"command\", \"mode\": \"normal\", \"expires_unix\": 1795938172.733858, \"hold\": 9, \"exit\": 0, \"depth\": 0, \"child_hold\": 0.1}"
+    ],
+    "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\lifecycle-02\\delayed-receipt-watchdog",
+    "exit_code": 1,
+    "native_exit_observed": true,
+    "timed_out": true,
+    "log": "command.log",
+    "receipt": "command.log.receipt.json",
+    "started_utc": "2026-11-29T07:42:40.735153+00:00",
+    "finished_utc": "2026-11-29T07:42:44.534606+00:00",
+    "seconds": 3.7996135000139475,
+    "timeout_seconds": 1.5,
+    "drain_timeout_seconds": 2.0,
+    "cleanup_timeout_seconds": 1.0,
+    "process": {
+      "pid": 33192,
+      "tid": 5368,
+      "creation_time_100ns": 134404117607495535,
+      "executable": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe"
+    },
+    "job_identity": "97e15163b9a249c5b40dc41a558c07f0",
+    "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+    "cleanup_attempts": [
+      {
+        "started_utc": "2026-11-29T07:42:42.245509+00:00",
+        "started_seconds": 1.5104915001429617,
+        "deadline_seconds": 1.0,
+        "strategy": "TerminateJobObject",
+        "success": true,
+        "status": "COMPLETE",
+        "timing_scope": "entire watchdog cleanup; no filesystem persistence",
+        "api_success": true,
+        "finished_utc": "2026-11-29T07:42:42.296330+00:00",
+        "finished_seconds": 1.5613036002032459,
+        "seconds": 0.05085500003769994
+      }
+    ],
+    "cleanup_complete": true,
+    "process_tree_complete": true,
+    "infrastructure_failure": true,
+    "status": "INFRASTRUCTURE_FAILURE",
+    "reason": "COMMAND_TIMEOUT",
+    "events": [
+      {
+        "event": "created-suspended-and-assigned",
+        "utc": "2026-11-29T07:42:40.760586+00:00",
+        "seconds": 0.025541600305587053
+      },
+      {
+        "event": "resumed",
+        "utc": "2026-11-29T07:42:40.778050+00:00",
+        "seconds": 0.04302440024912357
+      },
+      {
+        "event": "watchdog-completed",
+        "utc": "2026-11-29T07:42:44.497083+00:00",
+        "seconds": 3.762050600256771
+      },
+      {
+        "event": "final",
+        "utc": "2026-11-29T07:42:44.534620+00:00",
+        "seconds": 3.799571900162846
+      }
+    ],
+    "receipt_errors": [],
+    "observed_job_members": [
+      {
+        "pid": 33192,
+        "creation_time_100ns": 134404117607495535,
+        "verified_in_owned_job": true,
+        "observed_utc": "2026-11-29T07:42:40.760236+00:00"
+      }
+    ],
+    "sha256": "e5d4c2c6f92a83ded77e45fc03e086c53d216e71a08e2fc6bcf2643e2d9e58fc",
+    "log_complete": true,
+    "test_receipt_delay": 3.0,
+    "watchdog": {
+      "thread_complete": true,
+      "timed_out": true,
+      "infrastructure_failure": true,
+      "reason": "COMMAND_TIMEOUT",
+      "native_exit_code": 1,
+      "process_tree_complete": true,
+      "cleanup_complete": true,
+      "cleanup_attempts": [
+        {
+          "started_utc": "2026-11-29T07:42:42.245509+00:00",
+          "started_seconds": 1.5104915001429617,
+          "deadline_seconds": 1.0,
+          "strategy": "TerminateJobObject",
+          "success": true,
+          "status": "COMPLETE",
+          "timing_scope": "entire watchdog cleanup; no filesystem persistence",
+          "api_success": true,
+          "finished_utc": "2026-11-29T07:42:42.296330+00:00",
+          "finished_seconds": 1.5613036002032459,
+          "seconds": 0.05085500003769994
+        }
+      ],
+      "started_utc": "2026-11-29T07:42:40.760509+00:00",
+      "started_seconds": 0.025467100087553263,
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 2,
+        "terminated_processes": 0
+      },
+      "timeout_observed_seconds": 1.5104257999919355,
+      "cleanup_started_seconds": 1.5104915001429617,
+      "terminate_api_started_seconds": 1.5105421002954245,
+      "terminate_api_started_utc": "2026-11-29T07:42:42.245595+00:00",
+      "terminate_api_returned_seconds": 1.5107180001214147,
+      "terminate_api_returned_utc": "2026-11-29T07:42:42.245771+00:00",
+      "native_exit_observed_seconds": 1.5612306999973953,
+      "process_tree_complete_seconds": 1.5612620003521442,
+      "cleanup_finished_seconds": 1.5613120002672076,
+      "finished_utc": "2026-11-29T07:42:42.296388+00:00",
+      "finished_seconds": 1.561343700159341
+    },
+    "job_accounting": {
+      "active_processes": 0,
+      "total_processes": 2,
+      "terminated_processes": 0
+    },
+    "test_receipt_delay_started_seconds": 0.04303020006045699,
+    "test_receipt_delay_finished_seconds": 3.043512400239706,
+    "watchdog_join": {
+      "completed": true,
+      "seconds": 8.779997006058693e-05,
+      "configured_bound": 2.05
+    },
+    "log_bytes": 305
+  },
+  "identities": [
+    {
+      "creation_time_100ns": 134404117607495535,
+      "expires_unix": 1795938172.733858,
+      "family": "32cfea64c80b455bbfcc0a4e32a7e452",
+      "identity": "32cfea64c80b455bbfcc0a4e32a7e452",
+      "pid": 33192,
+      "ppid": 20640,
+      "role": "command"
+    }
+  ],
+  "final_process_observations": [
+    {
+      "fixture": {
+        "creation_time_100ns": 134404117607495535,
+        "expires_unix": 1795938172.733858,
+        "family": "32cfea64c80b455bbfcc0a4e32a7e452",
+        "identity": "32cfea64c80b455bbfcc0a4e32a7e452",
+        "pid": 33192,
+        "ppid": 20640,
+        "role": "command"
+      },
+      "observed": {
+        "pid": 33192,
+        "present": false
+      },
+      "complete": true
+    }
+  ],
+  "blocked_writer_seconds": 3.000482200179249,
+  "watchdog_cleanup_seconds": 0.05071990005671978,
+  "termination_before_self_expiry": true,
+  "scope": "finite Python control: command watchdog runs independently of delayed receipt persistence; no simulator",
+  "elapsed_seconds": 3.8282546000555158
+}

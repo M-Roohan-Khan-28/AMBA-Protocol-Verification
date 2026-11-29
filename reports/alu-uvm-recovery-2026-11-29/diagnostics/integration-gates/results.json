@@ -1,0 +1,2033 @@
+{
+  "run_id": "557d408fed564c1bb8baf0eafdb5f49a",
+  "started_utc": "2026-11-29T07:58:37.575120+00:00",
+  "command": [
+    "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\integration-source\\scripts\\run_alu_uvm.py",
+    "--output",
+    "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\integration-gates",
+    "--expected-env-sha",
+    "9b1f1967d7072e571446e8972c47272628654e0b",
+    "--select",
+    "runner-qualification",
+    "process-lifecycle-qualification"
+  ],
+  "source_revision": "9b1f1967d7072e571446e8972c47272628654e0b",
+  "source_dirty": false,
+  "expected_environment_revision": "9b1f1967d7072e571446e8972c47272628654e0b",
+  "serial_execution": true,
+  "raw_fault": false,
+  "selection": [
+    "runner-qualification",
+    "process-lifecycle-qualification"
+  ],
+  "expected_inventory": [
+    "runner-qualification",
+    "process-lifecycle-qualification",
+    "sva-result",
+    "sva-legal_result",
+    "sva-add_carry",
+    "sva-legal_add_carry",
+    "sva-nonadd_carry",
+    "sva-legal_nonadd_carry",
+    "sva-zero_flag",
+    "sva-legal_zero_flag",
+    "sva-known_outputs",
+    "sva-legal_known_outputs",
+    "smoke",
+    "directed",
+    "exhaustive",
+    "fault-result",
+    "fault-logic_result",
+    "fault-carry",
+    "fault-zero",
+    "fault-shift_alias",
+    "fault-driver_operand",
+    "fault-driver_opcode",
+    "fault-missing_observation",
+    "fault-duplicate_observation",
+    "fault-premature_completion",
+    "fault-missing_marker",
+    "portable"
+  ],
+  "required_selected": [
+    "runner-qualification",
+    "process-lifecycle-qualification"
+  ],
+  "suites": [
+    {
+      "name": "runner-qualification",
+      "kind": "runner",
+      "status": "PASS",
+      "commands": [
+        {
+          "schema": 1,
+          "run_id": "98b4af5ba21e499aaf39d4ae7a0e5bfc",
+          "command": [
+            "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "-B",
+            "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\integration-source\\scripts\\qualify_alu_runner.py",
+            "--output",
+            "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\integration-gates\\runner-qualification\\fixtures"
+          ],
+          "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\integration-source",
+          "exit_code": 0,
+          "native_exit_observed": true,
+          "timed_out": false,
+          "log": "fixtures.log",
+          "receipt": "fixtures.log.receipt.json",
+          "started_utc": "2026-11-29T07:59:03.651620+00:00",
+          "finished_utc": "2026-11-29T07:59:03.964211+00:00",
+          "seconds": 0.312829100061208,
+          "timeout_seconds": 180,
+          "drain_timeout_seconds": 2.0,
+          "cleanup_timeout_seconds": 5.0,
+          "process": {
+            "pid": 30724,
+            "tid": 18856,
+            "creation_time_100ns": 134404127436709227,
+            "executable": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe"
+          },
+          "job_identity": "98b4af5ba21e499aaf39d4ae7a0e5bfc",
+          "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+          "cleanup_attempts": [],
+          "cleanup_complete": true,
+          "process_tree_complete": true,
+          "infrastructure_failure": false,
+          "status": "COMPLETED",
+          "reason": null,
+          "events": [
+            {
+              "event": "created-suspended-and-assigned",
+              "utc": "2026-11-29T07:59:03.685769+00:00",
+              "seconds": 0.03433700045570731
+            },
+            {
+              "event": "resumed",
+              "utc": "2026-11-29T07:59:03.702568+00:00",
+              "seconds": 0.0511480001732707
+            },
+            {
+              "event": "watchdog-completed",
+              "utc": "2026-11-29T07:59:03.930760+00:00",
+              "seconds": 0.2793308002874255
+            },
+            {
+              "event": "final",
+              "utc": "2026-11-29T07:59:03.964229+00:00",
+              "seconds": 0.31278520030900836
+            }
+          ],
+          "receipt_errors": [],
+          "observed_job_members": [
+            {
+              "pid": 30724,
+              "creation_time_100ns": 134404127436709227,
+              "verified_in_owned_job": true,
+              "observed_utc": "2026-11-29T07:59:03.685174+00:00"
+            }
+          ],
+          "sha256": "4291e03f858589e777627b55748688b88e9e7ad134e8a3af5cf5362234fea207",
+          "log_complete": true,
+          "watchdog": {
+            "thread_complete": true,
+            "timed_out": false,
+            "infrastructure_failure": false,
+            "reason": null,
+            "native_exit_code": 0,
+            "process_tree_complete": true,
+            "cleanup_complete": true,
+            "cleanup_attempts": [],
+            "started_utc": "2026-11-29T07:59:03.685656+00:00",
+            "started_seconds": 0.034235500264912844,
+            "job_accounting": {
+              "active_processes": 0,
+              "total_processes": 2,
+              "terminated_processes": 0
+            },
+            "native_exit_observed_seconds": 0.27900350000709295,
+            "process_tree_complete_seconds": 0.2790313004516065,
+            "finished_utc": "2026-11-29T07:59:03.930494+00:00",
+            "finished_seconds": 0.27907130029052496
+          },
+          "job_accounting": {
+            "active_processes": 0,
+            "total_processes": 2,
+            "terminated_processes": 0
+          },
+          "watchdog_join": {
+            "completed": true,
+            "seconds": 0.0001501999795436859,
+            "configured_bound": 6.05
+          },
+          "log_bytes": 52
+        }
+      ],
+      "reason": "SYNTHETIC_PREDICATE_FIXTURES",
+      "result": {
+        "scope": "synthetic fixtures only; not HDL simulation",
+        "status": "PASS",
+        "exit_code": 0,
+        "checks": 79,
+        "cases": [
+          {
+            "name": "functional-valid",
+            "expected_accept": true,
+            "actual_accept": true,
+            "passed": true,
+            "diagnostic": "accepted"
+          },
+          {
+            "name": "functional-tool-exit_code-1",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "TOOL_EXIT_OR_TIMEOUT"
+          },
+          {
+            "name": "functional-tool-exit_code-127",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "TOOL_EXIT_OR_TIMEOUT"
+          },
+          {
+            "name": "functional-tool-timed_out-True",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "COMMAND_INFRASTRUCTURE_FAILURE"
+          },
+          {
+            "name": "functional-missing-pass",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "MISSING_REQUIRED_COMPLETION_MARKER"
+          },
+          {
+            "name": "functional-duplicate-pass",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "DUPLICATE_OR_WRONG_COMPLETION_MARKER"
+          },
+          {
+            "name": "functional-extra-wrong-run-pass",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "DUPLICATE_OR_WRONG_COMPLETION_MARKER"
+          },
+          {
+            "name": "functional-missing-identity",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "RUN_ID_MARKER"
+          },
+          {
+            "name": "functional-duplicate-identity",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "RUN_ID_MARKER"
+          },
+          {
+            "name": "functional-simulator-error",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "SIMULATOR_DIAGNOSTIC"
+          },
+          {
+            "name": "functional-unrelated-fatal",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "UVM_FATAL"
+          },
+          {
+            "name": "functional-unexecuted-assertion",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "UNEXPECTED_SVA"
+          },
+          {
+            "name": "functional-wrong-runtime",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "UVM_RUNTIME"
+          },
+          {
+            "name": "functional-row-run_id",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "RESULT_IDENTITY"
+          },
+          {
+            "name": "functional-row-case",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "RESULT_IDENTITY"
+          },
+          {
+            "name": "functional-row-generated",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "ACCOUNTING_generated"
+          },
+          {
+            "name": "functional-row-applied",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "ACCOUNTING_applied"
+          },
+          {
+            "name": "functional-row-observed",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "ACCOUNTING_observed"
+          },
+          {
+            "name": "functional-row-checked",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "ACCOUNTING_checked"
+          },
+          {
+            "name": "functional-row-comparisons",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "OUTPUT_COMPARISONS"
+          },
+          {
+            "name": "functional-row-exhaustive_tuples",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "INVENTORY_exhaustive_tuples"
+          },
+          {
+            "name": "functional-row-intentional_repeats",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "INVENTORY_intentional_repeats"
+          },
+          {
+            "name": "functional-row-hand_vectors",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "INVENTORY_hand_vectors"
+          },
+          {
+            "name": "functional-row-sva_count",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "SVA_SAMPLES"
+          },
+          {
+            "name": "functional-row-opcode_counts",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "INVENTORY_opcode_counts"
+          },
+          {
+            "name": "functional-antecedent-domain",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "SVA_SAMPLES"
+          },
+          {
+            "name": "functional-antecedent-result",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "SVA_REQUIRED_EXECUTION"
+          },
+          {
+            "name": "functional-antecedent-add",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "SVA_ANTECEDENTS"
+          },
+          {
+            "name": "functional-antecedent-nonadd",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "SVA_ANTECEDENTS"
+          },
+          {
+            "name": "functional-antecedent-zero",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "SVA_REQUIRED_EXECUTION"
+          },
+          {
+            "name": "functional-antecedent-known",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "SVA_REQUIRED_EXECUTION"
+          },
+          {
+            "name": "functional-antecedent-opcode_bitmap",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "SVA_OPCODE_DOMAIN"
+          },
+          {
+            "name": "production-missing-marker-label",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "MISSING_REQUIRED_COMPLETION_MARKER"
+          },
+          {
+            "name": "valid-sva-result",
+            "expected_accept": true,
+            "actual_accept": true,
+            "passed": true,
+            "diagnostic": "accepted"
+          },
+          {
+            "name": "missing-domain-sva-result",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "SVA_DOMAIN_COUNTS"
+          },
+          {
+            "name": "valid-sva-legal_result",
+            "expected_accept": true,
+            "actual_accept": true,
+            "passed": true,
+            "diagnostic": "accepted"
+          },
+          {
+            "name": "missing-domain-sva-legal_result",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "SVA_DOMAIN_COUNTS"
+          },
+          {
+            "name": "valid-sva-add_carry",
+            "expected_accept": true,
+            "actual_accept": true,
+            "passed": true,
+            "diagnostic": "accepted"
+          },
+          {
+            "name": "missing-domain-sva-add_carry",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "SVA_DOMAIN_COUNTS"
+          },
+          {
+            "name": "valid-sva-legal_add_carry",
+            "expected_accept": true,
+            "actual_accept": true,
+            "passed": true,
+            "diagnostic": "accepted"
+          },
+          {
+            "name": "missing-domain-sva-legal_add_carry",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "SVA_DOMAIN_COUNTS"
+          },
+          {
+            "name": "valid-sva-nonadd_carry",
+            "expected_accept": true,
+            "actual_accept": true,
+            "passed": true,
+            "diagnostic": "accepted"
+          },
+          {
+            "name": "missing-domain-sva-nonadd_carry",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "SVA_DOMAIN_COUNTS"
+          },
+          {
+            "name": "valid-sva-legal_nonadd_carry",
+            "expected_accept": true,
+            "actual_accept": true,
+            "passed": true,
+            "diagnostic": "accepted"
+          },
+          {
+            "name": "missing-domain-sva-legal_nonadd_carry",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "SVA_DOMAIN_COUNTS"
+          },
+          {
+            "name": "valid-sva-zero_flag",
+            "expected_accept": true,
+            "actual_accept": true,
+            "passed": true,
+            "diagnostic": "accepted"
+          },
+          {
+            "name": "missing-domain-sva-zero_flag",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "SVA_DOMAIN_COUNTS"
+          },
+          {
+            "name": "valid-sva-legal_zero_flag",
+            "expected_accept": true,
+            "actual_accept": true,
+            "passed": true,
+            "diagnostic": "accepted"
+          },
+          {
+            "name": "missing-domain-sva-legal_zero_flag",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "SVA_DOMAIN_COUNTS"
+          },
+          {
+            "name": "valid-sva-known_outputs",
+            "expected_accept": true,
+            "actual_accept": true,
+            "passed": true,
+            "diagnostic": "accepted"
+          },
+          {
+            "name": "missing-domain-sva-known_outputs",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "SVA_DOMAIN_COUNTS"
+          },
+          {
+            "name": "valid-sva-legal_known_outputs",
+            "expected_accept": true,
+            "actual_accept": true,
+            "passed": true,
+            "diagnostic": "accepted"
+          },
+          {
+            "name": "missing-domain-sva-legal_known_outputs",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "SVA_DOMAIN_COUNTS"
+          },
+          {
+            "name": "fault-valid",
+            "expected_accept": true,
+            "actual_accept": true,
+            "passed": true,
+            "diagnostic": "accepted"
+          },
+          {
+            "name": "fault-parent-exit_code-0",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "CHILD_WRAPPER_NOT_FAILURE"
+          },
+          {
+            "name": "fault-parent-exit_code-127",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "CHILD_WRAPPER_NOT_FAILURE"
+          },
+          {
+            "name": "fault-parent-timed_out-True",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "CHILD_INFRASTRUCTURE_FAILURE"
+          },
+          {
+            "name": "fault-parent-child_run_id-stale",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "CHILD_IDENTITY"
+          },
+          {
+            "name": "fault-parent-expected_library_sha256-{'wrong': 'bytes'}",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "CHILD_LIBRARY_BYTES"
+          },
+          {
+            "name": "fault-child-aggregate_exit_code",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "CHILD_RESULT_STATUS"
+          },
+          {
+            "name": "fault-child-raw_fault",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "CHILD_RESULT_STATUS"
+          },
+          {
+            "name": "fault-child-milestone_pass",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "CHILD_RESULT_STATUS"
+          },
+          {
+            "name": "fault-child-source_revision",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "CHILD_INPUTS"
+          },
+          {
+            "name": "fault-child-input_sha256",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "CHILD_INPUTS"
+          },
+          {
+            "name": "fault-child-run_id",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "CHILD_IDENTITY"
+          },
+          {
+            "name": "fault-child-required_selected",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "CHILD_IDENTITY"
+          },
+          {
+            "name": "fault-child-environment_inputs_unchanged",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "CHILD_PRESERVATION"
+          },
+          {
+            "name": "fault-tool-exit",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "TOOL_EXIT_OR_TIMEOUT"
+          },
+          {
+            "name": "fault-tool-timeout",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "COMMAND_INFRASTRUCTURE_FAILURE"
+          },
+          {
+            "name": "fault-wrong-mutation",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "MUTATION_IDENTITY"
+          },
+          {
+            "name": "fault-wrong-build",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "CHILD_BUILD_IDENTITY"
+          },
+          {
+            "name": "fault-wrong-command",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "CHILD_DO"
+          },
+          {
+            "name": "fault-dirty-dut",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "CHILD_PRESERVATION"
+          },
+          {
+            "name": "fault-log-wrong-diagnostic",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "FAULT_DIAGNOSTIC"
+          },
+          {
+            "name": "fault-log-duplicate-fatal",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "CHILD_RUN_ID"
+          },
+          {
+            "name": "fault-log-simulator-error",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "SIMULATOR_DIAGNOSTIC"
+          },
+          {
+            "name": "fault-log-timeout-diagnostic",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "UNRELATED_DETECTION"
+          },
+          {
+            "name": "fault-log-early-pass",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "FAULT_PREMATURE_PASS"
+          },
+          {
+            "name": "fault-log-extra-sva",
+            "expected_accept": false,
+            "actual_accept": false,
+            "passed": true,
+            "diagnostic": "UNRELATED_DETECTION"
+          }
+        ],
+        "production_sha256": "0acd7977db2fa802d004d379ee8a85872bfe8b9c7d204a5ce55404f27be7fbc8",
+        "qualification_sha256": "e4e4c3b6e3fd0367b7e76d9b67a4d09376811c3000746f6ea23d35aaed82b621"
+      }
+    },
+    {
+      "name": "process-lifecycle-qualification",
+      "kind": "lifecycle",
+      "status": "FAIL",
+      "commands": [
+        {
+          "schema": 1,
+          "run_id": "c504b8dd9f70473091471836b1583570",
+          "command": [
+            "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "-B",
+            "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\integration-source\\scripts\\qualify_process_lifecycle.py",
+            "--output",
+            "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\integration-gates\\process-lifecycle-qualification\\fixtures"
+          ],
+          "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\integration-source",
+          "exit_code": 1,
+          "native_exit_observed": true,
+          "timed_out": false,
+          "log": "fixtures.log",
+          "receipt": "fixtures.log.receipt.json",
+          "started_utc": "2026-11-29T07:59:07.174359+00:00",
+          "finished_utc": "2026-11-29T08:01:14.835309+00:00",
+          "seconds": 127.6611020998098,
+          "timeout_seconds": 180,
+          "drain_timeout_seconds": 2.0,
+          "cleanup_timeout_seconds": 5.0,
+          "process": {
+            "pid": 11920,
+            "tid": 11092,
+            "creation_time_100ns": 134404127471893076,
+            "executable": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe"
+          },
+          "job_identity": "c504b8dd9f70473091471836b1583570",
+          "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+          "cleanup_attempts": [],
+          "cleanup_complete": true,
+          "process_tree_complete": true,
+          "infrastructure_failure": false,
+          "status": "COMPLETED",
+          "reason": null,
+          "events": [
+            {
+              "event": "created-suspended-and-assigned",
+              "utc": "2026-11-29T07:59:07.203505+00:00",
+              "seconds": 0.02923370013013482
+            },
+            {
+              "event": "resumed",
+              "utc": "2026-11-29T07:59:11.174788+00:00",
+              "seconds": 4.000693200156093
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:59:14.938464+00:00",
+              "seconds": 7.764206999912858
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:59:15.016765+00:00",
+              "seconds": 7.842506699729711
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:59:18.594423+00:00",
+              "seconds": 11.420168399810791
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:59:18.689617+00:00",
+              "seconds": 11.515351300127804
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:59:19.741439+00:00",
+              "seconds": 12.567205399740487
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:59:20.752873+00:00",
+              "seconds": 13.578639599960297
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:59:21.780543+00:00",
+              "seconds": 14.606308199930936
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:59:32.105935+00:00",
+              "seconds": 24.93166959984228
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:59:35.609726+00:00",
+              "seconds": 28.435492899734527
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:59:35.711313+00:00",
+              "seconds": 28.537077500019222
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:59:36.732568+00:00",
+              "seconds": 29.55830519972369
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:59:37.738804+00:00",
+              "seconds": 30.564557400066406
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:59:44.576459+00:00",
+              "seconds": 37.40224329987541
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:59:48.425933+00:00",
+              "seconds": 41.251699099782854
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:59:48.512883+00:00",
+              "seconds": 41.338620900176466
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:59:51.696125+00:00",
+              "seconds": 44.52185919973999
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:59:52.732649+00:00",
+              "seconds": 45.55839859973639
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:59:53.754993+00:00",
+              "seconds": 46.58074779994786
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T08:00:04.253725+00:00",
+              "seconds": 57.07947969995439
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T08:00:15.229157+00:00",
+              "seconds": 68.05491659976542
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T08:00:15.329333+00:00",
+              "seconds": 68.15509139979258
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T08:00:18.959532+00:00",
+              "seconds": 71.78529789997265
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T08:00:19.981314+00:00",
+              "seconds": 72.80706949997693
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T08:00:23.195690+00:00",
+              "seconds": 76.02144919987768
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T08:00:30.413291+00:00",
+              "seconds": 83.23904180014506
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T08:00:37.867133+00:00",
+              "seconds": 90.69288619980216
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T08:00:41.092101+00:00",
+              "seconds": 93.91783969989046
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T08:00:42.119638+00:00",
+              "seconds": 94.94539520004764
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T08:00:55.788839+00:00",
+              "seconds": 108.61459410004318
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T08:00:55.926054+00:00",
+              "seconds": 108.75181869976223
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T08:00:56.951693+00:00",
+              "seconds": 109.77745410008356
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T08:01:11.819495+00:00",
+              "seconds": 124.64526080014184
+            },
+            {
+              "event": "watchdog-completed",
+              "utc": "2026-11-29T08:01:14.781615+00:00",
+              "seconds": 127.60737069975585
+            },
+            {
+              "event": "final",
+              "utc": "2026-11-29T08:01:14.835323+00:00",
+              "seconds": 127.66104759974405
+            }
+          ],
+          "receipt_errors": [],
+          "observed_job_members": [
+            {
+              "pid": 11920,
+              "creation_time_100ns": 134404127471893076,
+              "verified_in_owned_job": true,
+              "observed_utc": "2026-11-29T07:59:07.203076+00:00"
+            }
+          ],
+          "sha256": "55b28c21d8b212165fd46785464e161ba3fb33e43ed87fefdf94b2e5cf1a4d1c",
+          "log_complete": true,
+          "watchdog": {
+            "thread_complete": true,
+            "timed_out": false,
+            "infrastructure_failure": false,
+            "reason": null,
+            "native_exit_code": 1,
+            "process_tree_complete": true,
+            "cleanup_complete": true,
+            "cleanup_attempts": [],
+            "started_utc": "2026-11-29T07:59:07.203429+00:00",
+            "started_seconds": 0.029166399966925383,
+            "job_accounting": {
+              "active_processes": 0,
+              "total_processes": 27,
+              "terminated_processes": 0
+            },
+            "native_exit_observed_seconds": 124.67648589983582,
+            "root_exit_descendants_pending_seconds": 124.67649800004438,
+            "process_tree_complete_seconds": 124.73998040007427,
+            "finished_utc": "2026-11-29T08:01:11.914283+00:00",
+            "finished_seconds": 124.7400381998159
+          },
+          "job_accounting": {
+            "active_processes": 0,
+            "total_processes": 27,
+            "terminated_processes": 0
+          },
+          "watchdog_join": {
+            "completed": true,
+            "seconds": 0.00011270027607679367,
+            "configured_bound": 6.05
+          },
+          "log_bytes": 59
+        }
+      ],
+      "reason": "TOOL_EXIT_OR_TIMEOUT"
+    }
+  ],
+  "builds": {},
+  "command_attempts": [
+    {
+      "schema": 1,
+      "run_id": "abc9db87c92b4d18ac599a8d04497f72",
+      "command": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\integration-source",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\integration-source",
+      "exit_code": 0,
+      "native_exit_observed": true,
+      "timed_out": false,
+      "log": "git-001.log",
+      "receipt": "git-001.log.receipt.json",
+      "started_utc": "2026-11-29T07:58:37.621282+00:00",
+      "finished_utc": "2026-11-29T07:58:37.796816+00:00",
+      "seconds": 0.17566199973225594,
+      "timeout_seconds": 30,
+      "drain_timeout_seconds": 2.0,
+      "cleanup_timeout_seconds": 5.0,
+      "process": {
+        "pid": 33916,
+        "tid": 41184,
+        "creation_time_100ns": 134404127176415171,
+        "executable": "C:\\Program Files\\Git\\cmd\\git.exe"
+      },
+      "job_identity": "abc9db87c92b4d18ac599a8d04497f72",
+      "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+      "cleanup_attempts": [],
+      "cleanup_complete": true,
+      "process_tree_complete": true,
+      "infrastructure_failure": false,
+      "status": "COMPLETED",
+      "reason": null,
+      "events": [
+        {
+          "event": "created-suspended-and-assigned",
+          "utc": "2026-11-29T07:58:37.646345+00:00",
+          "seconds": 0.025147399865090847
+        },
+        {
+          "event": "resumed",
+          "utc": "2026-11-29T07:58:37.662215+00:00",
+          "seconds": 0.04104040004312992
+        },
+        {
+          "event": "watchdog-completed",
+          "utc": "2026-11-29T07:58:37.763476+00:00",
+          "seconds": 0.14231040002778172
+        },
+        {
+          "event": "final",
+          "utc": "2026-11-29T07:58:37.796830+00:00",
+          "seconds": 0.17562759993597865
+        }
+      ],
+      "receipt_errors": [],
+      "observed_job_members": [
+        {
+          "pid": 33916,
+          "creation_time_100ns": 134404127176415171,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:58:37.645620+00:00"
+        }
+      ],
+      "sha256": "70257b23f7ea64c9dafa2d5f9f712dd1181af5c6efb8a8bce12f9e0aa4dabb9e",
+      "log_complete": true,
+      "watchdog": {
+        "thread_complete": true,
+        "timed_out": false,
+        "infrastructure_failure": false,
+        "reason": null,
+        "native_exit_code": 0,
+        "process_tree_complete": true,
+        "cleanup_complete": true,
+        "cleanup_attempts": [],
+        "started_utc": "2026-11-29T07:58:37.646289+00:00",
+        "started_seconds": 0.025095199700444937,
+        "job_accounting": {
+          "active_processes": 0,
+          "total_processes": 3,
+          "terminated_processes": 0
+        },
+        "native_exit_observed_seconds": 0.14188589993864298,
+        "process_tree_complete_seconds": 0.1419497998431325,
+        "finished_utc": "2026-11-29T07:58:37.763178+00:00",
+        "finished_seconds": 0.14200259977951646
+      },
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 3,
+        "terminated_processes": 0
+      },
+      "watchdog_join": {
+        "completed": true,
+        "seconds": 4.959991201758385e-05,
+        "configured_bound": 6.05
+      },
+      "log_bytes": 41
+    },
+    {
+      "schema": 1,
+      "run_id": "0f3aa2aedb844bfd8baa416293ec8a08",
+      "command": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\integration-source",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\integration-source",
+      "exit_code": 0,
+      "native_exit_observed": true,
+      "timed_out": false,
+      "log": "git-002.log",
+      "receipt": "git-002.log.receipt.json",
+      "started_utc": "2026-11-29T07:58:37.822597+00:00",
+      "finished_utc": "2026-11-29T07:58:37.989082+00:00",
+      "seconds": 0.16665410017594695,
+      "timeout_seconds": 30,
+      "drain_timeout_seconds": 2.0,
+      "cleanup_timeout_seconds": 5.0,
+      "process": {
+        "pid": 21428,
+        "tid": 33688,
+        "creation_time_100ns": 134404127178368383,
+        "executable": "C:\\Program Files\\Git\\cmd\\git.exe"
+      },
+      "job_identity": "0f3aa2aedb844bfd8baa416293ec8a08",
+      "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+      "cleanup_attempts": [],
+      "cleanup_complete": true,
+      "process_tree_complete": true,
+      "infrastructure_failure": false,
+      "status": "COMPLETED",
+      "reason": null,
+      "events": [
+        {
+          "event": "created-suspended-and-assigned",
+          "utc": "2026-11-29T07:58:37.840782+00:00",
+          "seconds": 0.018269500229507685
+        },
+        {
+          "event": "resumed",
+          "utc": "2026-11-29T07:58:37.858240+00:00",
+          "seconds": 0.03573390003293753
+        },
+        {
+          "event": "watchdog-completed",
+          "utc": "2026-11-29T07:58:37.969537+00:00",
+          "seconds": 0.14702600007876754
+        },
+        {
+          "event": "final",
+          "utc": "2026-11-29T07:58:37.989108+00:00",
+          "seconds": 0.16659320006147027
+        }
+      ],
+      "receipt_errors": [],
+      "observed_job_members": [
+        {
+          "pid": 21428,
+          "creation_time_100ns": 134404127178368383,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:58:37.840489+00:00"
+        }
+      ],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_complete": true,
+      "watchdog": {
+        "thread_complete": true,
+        "timed_out": false,
+        "infrastructure_failure": false,
+        "reason": null,
+        "native_exit_code": 0,
+        "process_tree_complete": true,
+        "cleanup_complete": true,
+        "cleanup_attempts": [],
+        "started_utc": "2026-11-29T07:58:37.840722+00:00",
+        "started_seconds": 0.01820890000090003,
+        "job_accounting": {
+          "active_processes": 0,
+          "total_processes": 3,
+          "terminated_processes": 0
+        },
+        "native_exit_observed_seconds": 0.1467297999188304,
+        "process_tree_complete_seconds": 0.146766799967736,
+        "finished_utc": "2026-11-29T07:58:37.969308+00:00",
+        "finished_seconds": 0.1468175002373755
+      },
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 3,
+        "terminated_processes": 0
+      },
+      "watchdog_join": {
+        "completed": true,
+        "seconds": 0.00010540010407567024,
+        "configured_bound": 6.05
+      },
+      "log_bytes": 0
+    },
+    {
+      "schema": 1,
+      "run_id": "35d52d00392e4ed3b52cf1cbe67f6a91",
+      "command": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\integration-source",
+        "log",
+        "-1",
+        "--format=%H",
+        "--",
+        "scripts/run_alu_uvm.py"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\integration-source",
+      "exit_code": 0,
+      "native_exit_observed": true,
+      "timed_out": false,
+      "log": "git-003.log",
+      "receipt": "git-003.log.receipt.json",
+      "started_utc": "2026-11-29T07:58:41.058093+00:00",
+      "finished_utc": "2026-11-29T07:58:48.299889+00:00",
+      "seconds": 7.2420557998120785,
+      "timeout_seconds": 30,
+      "drain_timeout_seconds": 2.0,
+      "cleanup_timeout_seconds": 5.0,
+      "process": {
+        "pid": 10648,
+        "tid": 10088,
+        "creation_time_100ns": 134404127210834826,
+        "executable": "C:\\Program Files\\Git\\cmd\\git.exe"
+      },
+      "job_identity": "35d52d00392e4ed3b52cf1cbe67f6a91",
+      "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+      "cleanup_attempts": [],
+      "cleanup_complete": true,
+      "process_tree_complete": true,
+      "infrastructure_failure": false,
+      "status": "COMPLETED",
+      "reason": null,
+      "events": [
+        {
+          "event": "created-suspended-and-assigned",
+          "utc": "2026-11-29T07:58:41.088675+00:00",
+          "seconds": 0.030799999833106995
+        },
+        {
+          "event": "resumed",
+          "utc": "2026-11-29T07:58:48.167016+00:00",
+          "seconds": 7.109165099915117
+        },
+        {
+          "event": "watchdog-completed",
+          "utc": "2026-11-29T07:58:48.254504+00:00",
+          "seconds": 7.196626899763942
+        },
+        {
+          "event": "final",
+          "utc": "2026-11-29T07:58:48.299911+00:00",
+          "seconds": 7.242028699722141
+        }
+      ],
+      "receipt_errors": [],
+      "observed_job_members": [
+        {
+          "pid": 10648,
+          "creation_time_100ns": 134404127210834826,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:58:41.088424+00:00"
+        }
+      ],
+      "sha256": "6a2b0baa94a354b0f18f9fb0c6c27d610abcf04c83d088df79b7073a28373e05",
+      "log_complete": true,
+      "watchdog": {
+        "thread_complete": true,
+        "timed_out": false,
+        "infrastructure_failure": false,
+        "reason": null,
+        "native_exit_code": 0,
+        "process_tree_complete": true,
+        "cleanup_complete": true,
+        "cleanup_attempts": [],
+        "started_utc": "2026-11-29T07:58:41.088629+00:00",
+        "started_seconds": 0.030753300059586763,
+        "job_accounting": {
+          "active_processes": 0,
+          "total_processes": 3,
+          "terminated_processes": 0
+        },
+        "native_exit_observed_seconds": 7.196496199816465,
+        "process_tree_complete_seconds": 7.196510599926114,
+        "finished_utc": "2026-11-29T07:58:48.254402+00:00",
+        "finished_seconds": 7.196530600078404
+      },
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 3,
+        "terminated_processes": 0
+      },
+      "watchdog_join": {
+        "completed": true,
+        "seconds": 6.010010838508606e-05,
+        "configured_bound": 6.05
+      },
+      "log_bytes": 41
+    },
+    {
+      "schema": 1,
+      "run_id": "f651770414094082b66b10ce3a10f1c3",
+      "command": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\integration-source",
+        "log",
+        "-1",
+        "--format=%H",
+        "--",
+        "verification/alu_uvm/inventory.json"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\integration-source",
+      "exit_code": 0,
+      "native_exit_observed": true,
+      "timed_out": false,
+      "log": "git-004.log",
+      "receipt": "git-004.log.receipt.json",
+      "started_utc": "2026-11-29T07:58:51.561479+00:00",
+      "finished_utc": "2026-11-29T07:58:58.915404+00:00",
+      "seconds": 7.354210800025612,
+      "timeout_seconds": 30,
+      "drain_timeout_seconds": 2.0,
+      "cleanup_timeout_seconds": 5.0,
+      "process": {
+        "pid": 34364,
+        "tid": 29752,
+        "creation_time_100ns": 134404127352169664,
+        "executable": "C:\\Program Files\\Git\\cmd\\git.exe"
+      },
+      "job_identity": "f651770414094082b66b10ce3a10f1c3",
+      "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+      "cleanup_attempts": [],
+      "cleanup_complete": true,
+      "process_tree_complete": true,
+      "infrastructure_failure": false,
+      "status": "COMPLETED",
+      "reason": null,
+      "events": [
+        {
+          "event": "created-suspended-and-assigned",
+          "utc": "2026-11-29T07:58:55.225682+00:00",
+          "seconds": 3.6644333000294864
+        },
+        {
+          "event": "resumed",
+          "utc": "2026-11-29T07:58:58.789452+00:00",
+          "seconds": 7.228217599913478
+        },
+        {
+          "event": "watchdog-completed",
+          "utc": "2026-11-29T07:58:58.882578+00:00",
+          "seconds": 7.321324999909848
+        },
+        {
+          "event": "final",
+          "utc": "2026-11-29T07:58:58.915422+00:00",
+          "seconds": 7.354159699752927
+        }
+      ],
+      "receipt_errors": [],
+      "observed_job_members": [
+        {
+          "pid": 34364,
+          "creation_time_100ns": 134404127352169664,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:58:55.225334+00:00"
+        }
+      ],
+      "sha256": "6a2b0baa94a354b0f18f9fb0c6c27d610abcf04c83d088df79b7073a28373e05",
+      "log_complete": true,
+      "watchdog": {
+        "thread_complete": true,
+        "timed_out": false,
+        "infrastructure_failure": false,
+        "reason": null,
+        "native_exit_code": 0,
+        "process_tree_complete": true,
+        "cleanup_complete": true,
+        "cleanup_attempts": [],
+        "started_utc": "2026-11-29T07:58:55.225527+00:00",
+        "started_seconds": 3.664268400054425,
+        "job_accounting": {
+          "active_processes": 0,
+          "total_processes": 3,
+          "terminated_processes": 0
+        },
+        "native_exit_observed_seconds": 7.32107779989019,
+        "process_tree_complete_seconds": 7.32110339961946,
+        "finished_utc": "2026-11-29T07:58:58.882383+00:00",
+        "finished_seconds": 7.3211401998996735
+      },
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 3,
+        "terminated_processes": 0
+      },
+      "watchdog_join": {
+        "completed": true,
+        "seconds": 9.439978748559952e-05,
+        "configured_bound": 6.05
+      },
+      "log_bytes": 41
+    },
+    {
+      "schema": 1,
+      "run_id": "c6a73c37ac1643408d7f0babc2bb9b05",
+      "command": [
+        "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe",
+        "-version"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\integration-gates",
+      "exit_code": 0,
+      "native_exit_observed": true,
+      "timed_out": false,
+      "log": "version.log",
+      "receipt": "version.log.receipt.json",
+      "started_utc": "2026-11-29T07:58:58.949614+00:00",
+      "finished_utc": "2026-11-29T07:58:59.325364+00:00",
+      "seconds": 0.37604260025545955,
+      "timeout_seconds": 180,
+      "drain_timeout_seconds": 2.0,
+      "cleanup_timeout_seconds": 5.0,
+      "process": {
+        "pid": 44904,
+        "tid": 3768,
+        "creation_time_100ns": 134404127389656657,
+        "executable": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe"
+      },
+      "job_identity": "c6a73c37ac1643408d7f0babc2bb9b05",
+      "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+      "cleanup_attempts": [],
+      "cleanup_complete": true,
+      "process_tree_complete": true,
+      "infrastructure_failure": false,
+      "status": "COMPLETED",
+      "reason": null,
+      "events": [
+        {
+          "event": "created-suspended-and-assigned",
+          "utc": "2026-11-29T07:58:58.975125+00:00",
+          "seconds": 0.02566470019519329
+        },
+        {
+          "event": "resumed",
+          "utc": "2026-11-29T07:58:58.994605+00:00",
+          "seconds": 0.045163000002503395
+        },
+        {
+          "event": "watchdog-completed",
+          "utc": "2026-11-29T07:58:59.293631+00:00",
+          "seconds": 0.3441837001591921
+        },
+        {
+          "event": "final",
+          "utc": "2026-11-29T07:58:59.325397+00:00",
+          "seconds": 0.375942500308156
+        }
+      ],
+      "receipt_errors": [],
+      "observed_job_members": [
+        {
+          "pid": 44904,
+          "creation_time_100ns": 134404127389656657,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:58:58.974859+00:00"
+        }
+      ],
+      "sha256": "a71963f93ee03a54d74604e817138348f3e2b38e53b985413fe97aa62e2e077f",
+      "log_complete": true,
+      "watchdog": {
+        "thread_complete": true,
+        "timed_out": false,
+        "infrastructure_failure": false,
+        "reason": null,
+        "native_exit_code": 0,
+        "process_tree_complete": true,
+        "cleanup_complete": true,
+        "cleanup_attempts": [],
+        "started_utc": "2026-11-29T07:58:58.975077+00:00",
+        "started_seconds": 0.025622399989515543,
+        "job_accounting": {
+          "active_processes": 0,
+          "total_processes": 4,
+          "terminated_processes": 0
+        },
+        "native_exit_observed_seconds": 0.3438166002742946,
+        "process_tree_complete_seconds": 0.3438564003445208,
+        "finished_utc": "2026-11-29T07:58:59.293344+00:00",
+        "finished_seconds": 0.3439076002687216
+      },
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 4,
+        "terminated_processes": 0
+      },
+      "watchdog_join": {
+        "completed": true,
+        "seconds": 0.00010199984535574913,
+        "configured_bound": 6.05
+      },
+      "log_bytes": 83
+    },
+    {
+      "schema": 1,
+      "run_id": "98b4af5ba21e499aaf39d4ae7a0e5bfc",
+      "command": [
+        "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-B",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\integration-source\\scripts\\qualify_alu_runner.py",
+        "--output",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\integration-gates\\runner-qualification\\fixtures"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\integration-source",
+      "exit_code": 0,
+      "native_exit_observed": true,
+      "timed_out": false,
+      "log": "fixtures.log",
+      "receipt": "fixtures.log.receipt.json",
+      "started_utc": "2026-11-29T07:59:03.651620+00:00",
+      "finished_utc": "2026-11-29T07:59:03.964211+00:00",
+      "seconds": 0.312829100061208,
+      "timeout_seconds": 180,
+      "drain_timeout_seconds": 2.0,
+      "cleanup_timeout_seconds": 5.0,
+      "process": {
+        "pid": 30724,
+        "tid": 18856,
+        "creation_time_100ns": 134404127436709227,
+        "executable": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe"
+      },
+      "job_identity": "98b4af5ba21e499aaf39d4ae7a0e5bfc",
+      "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+      "cleanup_attempts": [],
+      "cleanup_complete": true,
+      "process_tree_complete": true,
+      "infrastructure_failure": false,
+      "status": "COMPLETED",
+      "reason": null,
+      "events": [
+        {
+          "event": "created-suspended-and-assigned",
+          "utc": "2026-11-29T07:59:03.685769+00:00",
+          "seconds": 0.03433700045570731
+        },
+        {
+          "event": "resumed",
+          "utc": "2026-11-29T07:59:03.702568+00:00",
+          "seconds": 0.0511480001732707
+        },
+        {
+          "event": "watchdog-completed",
+          "utc": "2026-11-29T07:59:03.930760+00:00",
+          "seconds": 0.2793308002874255
+        },
+        {
+          "event": "final",
+          "utc": "2026-11-29T07:59:03.964229+00:00",
+          "seconds": 0.31278520030900836
+        }
+      ],
+      "receipt_errors": [],
+      "observed_job_members": [
+        {
+          "pid": 30724,
+          "creation_time_100ns": 134404127436709227,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:59:03.685174+00:00"
+        }
+      ],
+      "sha256": "4291e03f858589e777627b55748688b88e9e7ad134e8a3af5cf5362234fea207",
+      "log_complete": true,
+      "watchdog": {
+        "thread_complete": true,
+        "timed_out": false,
+        "infrastructure_failure": false,
+        "reason": null,
+        "native_exit_code": 0,
+        "process_tree_complete": true,
+        "cleanup_complete": true,
+        "cleanup_attempts": [],
+        "started_utc": "2026-11-29T07:59:03.685656+00:00",
+        "started_seconds": 0.034235500264912844,
+        "job_accounting": {
+          "active_processes": 0,
+          "total_processes": 2,
+          "terminated_processes": 0
+        },
+        "native_exit_observed_seconds": 0.27900350000709295,
+        "process_tree_complete_seconds": 0.2790313004516065,
+        "finished_utc": "2026-11-29T07:59:03.930494+00:00",
+        "finished_seconds": 0.27907130029052496
+      },
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 2,
+        "terminated_processes": 0
+      },
+      "watchdog_join": {
+        "completed": true,
+        "seconds": 0.0001501999795436859,
+        "configured_bound": 6.05
+      },
+      "log_bytes": 52
+    },
+    {
+      "schema": 1,
+      "run_id": "c504b8dd9f70473091471836b1583570",
+      "command": [
+        "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-B",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\integration-source\\scripts\\qualify_process_lifecycle.py",
+        "--output",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\integration-gates\\process-lifecycle-qualification\\fixtures"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\integration-source",
+      "exit_code": 1,
+      "native_exit_observed": true,
+      "timed_out": false,
+      "log": "fixtures.log",
+      "receipt": "fixtures.log.receipt.json",
+      "started_utc": "2026-11-29T07:59:07.174359+00:00",
+      "finished_utc": "2026-11-29T08:01:14.835309+00:00",
+      "seconds": 127.6611020998098,
+      "timeout_seconds": 180,
+      "drain_timeout_seconds": 2.0,
+      "cleanup_timeout_seconds": 5.0,
+      "process": {
+        "pid": 11920,
+        "tid": 11092,
+        "creation_time_100ns": 134404127471893076,
+        "executable": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe"
+      },
+      "job_identity": "c504b8dd9f70473091471836b1583570",
+      "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+      "cleanup_attempts": [],
+      "cleanup_complete": true,
+      "process_tree_complete": true,
+      "infrastructure_failure": false,
+      "status": "COMPLETED",
+      "reason": null,
+      "events": [
+        {
+          "event": "created-suspended-and-assigned",
+          "utc": "2026-11-29T07:59:07.203505+00:00",
+          "seconds": 0.02923370013013482
+        },
+        {
+          "event": "resumed",
+          "utc": "2026-11-29T07:59:11.174788+00:00",
+          "seconds": 4.000693200156093
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:59:14.938464+00:00",
+          "seconds": 7.764206999912858
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:59:15.016765+00:00",
+          "seconds": 7.842506699729711
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:59:18.594423+00:00",
+          "seconds": 11.420168399810791
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:59:18.689617+00:00",
+          "seconds": 11.515351300127804
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:59:19.741439+00:00",
+          "seconds": 12.567205399740487
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:59:20.752873+00:00",
+          "seconds": 13.578639599960297
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:59:21.780543+00:00",
+          "seconds": 14.606308199930936
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:59:32.105935+00:00",
+          "seconds": 24.93166959984228
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:59:35.609726+00:00",
+          "seconds": 28.435492899734527
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:59:35.711313+00:00",
+          "seconds": 28.537077500019222
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:59:36.732568+00:00",
+          "seconds": 29.55830519972369
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:59:37.738804+00:00",
+          "seconds": 30.564557400066406
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:59:44.576459+00:00",
+          "seconds": 37.40224329987541
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:59:48.425933+00:00",
+          "seconds": 41.251699099782854
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:59:48.512883+00:00",
+          "seconds": 41.338620900176466
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:59:51.696125+00:00",
+          "seconds": 44.52185919973999
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:59:52.732649+00:00",
+          "seconds": 45.55839859973639
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:59:53.754993+00:00",
+          "seconds": 46.58074779994786
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T08:00:04.253725+00:00",
+          "seconds": 57.07947969995439
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T08:00:15.229157+00:00",
+          "seconds": 68.05491659976542
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T08:00:15.329333+00:00",
+          "seconds": 68.15509139979258
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T08:00:18.959532+00:00",
+          "seconds": 71.78529789997265
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T08:00:19.981314+00:00",
+          "seconds": 72.80706949997693
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T08:00:23.195690+00:00",
+          "seconds": 76.02144919987768
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T08:00:30.413291+00:00",
+          "seconds": 83.23904180014506
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T08:00:37.867133+00:00",
+          "seconds": 90.69288619980216
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T08:00:41.092101+00:00",
+          "seconds": 93.91783969989046
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T08:00:42.119638+00:00",
+          "seconds": 94.94539520004764
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T08:00:55.788839+00:00",
+          "seconds": 108.61459410004318
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T08:00:55.926054+00:00",
+          "seconds": 108.75181869976223
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T08:00:56.951693+00:00",
+          "seconds": 109.77745410008356
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T08:01:11.819495+00:00",
+          "seconds": 124.64526080014184
+        },
+        {
+          "event": "watchdog-completed",
+          "utc": "2026-11-29T08:01:14.781615+00:00",
+          "seconds": 127.60737069975585
+        },
+        {
+          "event": "final",
+          "utc": "2026-11-29T08:01:14.835323+00:00",
+          "seconds": 127.66104759974405
+        }
+      ],
+      "receipt_errors": [],
+      "observed_job_members": [
+        {
+          "pid": 11920,
+          "creation_time_100ns": 134404127471893076,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:59:07.203076+00:00"
+        }
+      ],
+      "sha256": "55b28c21d8b212165fd46785464e161ba3fb33e43ed87fefdf94b2e5cf1a4d1c",
+      "log_complete": true,
+      "watchdog": {
+        "thread_complete": true,
+        "timed_out": false,
+        "infrastructure_failure": false,
+        "reason": null,
+        "native_exit_code": 1,
+        "process_tree_complete": true,
+        "cleanup_complete": true,
+        "cleanup_attempts": [],
+        "started_utc": "2026-11-29T07:59:07.203429+00:00",
+        "started_seconds": 0.029166399966925383,
+        "job_accounting": {
+          "active_processes": 0,
+          "total_processes": 27,
+          "terminated_processes": 0
+        },
+        "native_exit_observed_seconds": 124.67648589983582,
+        "root_exit_descendants_pending_seconds": 124.67649800004438,
+        "process_tree_complete_seconds": 124.73998040007427,
+        "finished_utc": "2026-11-29T08:01:11.914283+00:00",
+        "finished_seconds": 124.7400381998159
+      },
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 27,
+        "terminated_processes": 0
+      },
+      "watchdog_join": {
+        "completed": true,
+        "seconds": 0.00011270027607679367,
+        "configured_bound": 6.05
+      },
+      "log_bytes": 59
+    }
+  ],
+  "aggregate_exit_code": 1,
+  "milestone_pass": false,
+  "seed": 682016495,
+  "seed_hex": "0x28A6BEEF",
+  "functional_coverage": "NOT RUN",
+  "constrained_randomization": "NOT RUN",
+  "original_advanced_alu_apb": "NOT RUN",
+  "input_sha256": {
+    "verification/alu_uvm/alu_assertions.sv": "0c3d1cd748b23d0e42bb729514c83643609599d51ef8721befea24b5ad2f7b3b",
+    "verification/alu_uvm/alu_bus.sv": "4d3462ba44d2c1bd064b2f35e300a2b8befa752a982597c130d117045645aca1",
+    "verification/alu_uvm/alu_sva_control.sv": "553b06429f5a57a0c298302deb280013c6395384a63d6ef5dc05b15f4d16c5a0",
+    "verification/alu_uvm/alu_uvm_pkg.sv": "87d7d83d03ae2eb3f496e7fc50a2c5cd8f70d7741b4caad646900d785f76f36b",
+    "verification/alu_uvm/alu_uvm_top.sv": "c1df0707164991f14904bd25740890aa3bd0cd3cf700f1b1fdd8914b5e0d03d1",
+    "verification/alu_uvm/inventory.json": "b0732e72a16dd91fc58564801ed4325e07689b65fdfac7e021f30d5b2dde7406",
+    "verification/alu_uvm/sources.json": "3ff037f08447662dc17a8182c709ae4aa962be4c7c11f3fc81f47b0261bb52df",
+    "scripts/run_alu_uvm.py": "0acd7977db2fa802d004d379ee8a85872bfe8b9c7d204a5ce55404f27be7fbc8",
+    "scripts/qualify_alu_runner.py": "e4e4c3b6e3fd0367b7e76d9b67a4d09376811c3000746f6ea23d35aaed82b621",
+    "scripts/advanced_sim.py": "94170c9d30d48fb96ab698832062d078a7659f66b6b23c82c711d50b7d163d93",
+    "scripts/process_lifecycle.py": "848858e9083a1219deee67d53b5ea9c4a1d0bcd9f7ddb0983a503042e5ee3887",
+    "scripts/qualify_process_lifecycle.py": "c6d3e2be9b66a6f266ac743d7aae88c21f0dd8ff9874081a91aa3dae86e8faac",
+    "scripts/render_alu_uvm_waves.py": "888070f2291cb5877f78e4debe56a76b803333a7bb0cf5fcf8a56ff6dc08c34f",
+    "tools/vcd_to_svg.py": "1bd16fc3708dfc41a2c0c157f59f955c11a3c4dc4918109716b8f790903c917e"
+  },
+  "configuration": {
+    "sim_bin": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64",
+    "uvm_lib": "C:\\MXR\\Quartus\\25.1\\questa_fse\\uvm-1.2",
+    "uvm_include": "C:\\MXR\\Quartus\\25.1\\questa_fse\\verilog_src\\uvm-1.2\\src",
+    "timeout_per_command": 180,
+    "exhaustive_timeout": 900,
+    "global_timeout": 3600,
+    "python_version": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+    "vendor_input_sha256": {
+      "C:\\MXR\\Quartus\\25.1\\questa_fse\\verilog_src\\uvm-1.2\\src\\uvm_pkg.sv": "53db9b260a652c160e5733c2e9d53f9e5ef5fe60080d8d7115efc929775a1aa2",
+      "C:\\MXR\\Quartus\\25.1\\questa_fse\\verilog_src\\uvm-1.2\\src\\uvm_macros.svh": "0fb102cbeaf168bc659c659a4442a722f0e137496f3dad3c837ee6794476cd51",
+      "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vlog.exe": "f3419a63d42323f11a61627a690dfc4f4877f7fa892a13cedffb4ddff83bc5d5",
+      "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe": "f32b69f6a944f605ddba774c496a92ca13a3b1c86d7f984f9b6a0167a14e2bc8",
+      "C:\\MXR\\Quartus\\25.1\\questa_fse\\modelsim.ini": "6ea1cb99b3396685b126b3353b35cdcafcc026ee97e5cb415a0585a9c5972b6f"
+    }
+  },
+  "elapsed_seconds": 175.00386399962008,
+  "runner_revision": "57c86c379966760fc05d56f8123c05625ef04943",
+  "inventory_revision": "57c86c379966760fc05d56f8123c05625ef04943",
+  "version_command": {
+    "schema": 1,
+    "run_id": "c6a73c37ac1643408d7f0babc2bb9b05",
+    "command": [
+      "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe",
+      "-version"
+    ],
+    "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\integration-gates",
+    "exit_code": 0,
+    "native_exit_observed": true,
+    "timed_out": false,
+    "log": "version.log",
+    "receipt": "version.log.receipt.json",
+    "started_utc": "2026-11-29T07:58:58.949614+00:00",
+    "finished_utc": "2026-11-29T07:58:59.325364+00:00",
+    "seconds": 0.37604260025545955,
+    "timeout_seconds": 180,
+    "drain_timeout_seconds": 2.0,
+    "cleanup_timeout_seconds": 5.0,
+    "process": {
+      "pid": 44904,
+      "tid": 3768,
+      "creation_time_100ns": 134404127389656657,
+      "executable": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe"
+    },
+    "job_identity": "c6a73c37ac1643408d7f0babc2bb9b05",
+    "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+    "cleanup_attempts": [],
+    "cleanup_complete": true,
+    "process_tree_complete": true,
+    "infrastructure_failure": false,
+    "status": "COMPLETED",
+    "reason": null,
+    "events": [
+      {
+        "event": "created-suspended-and-assigned",
+        "utc": "2026-11-29T07:58:58.975125+00:00",
+        "seconds": 0.02566470019519329
+      },
+      {
+        "event": "resumed",
+        "utc": "2026-11-29T07:58:58.994605+00:00",
+        "seconds": 0.045163000002503395
+      },
+      {
+        "event": "watchdog-completed",
+        "utc": "2026-11-29T07:58:59.293631+00:00",
+        "seconds": 0.3441837001591921
+      },
+      {
+        "event": "final",
+        "utc": "2026-11-29T07:58:59.325397+00:00",
+        "seconds": 0.375942500308156
+      }
+    ],
+    "receipt_errors": [],
+    "observed_job_members": [
+      {
+        "pid": 44904,
+        "creation_time_100ns": 134404127389656657,
+        "verified_in_owned_job": true,
+        "observed_utc": "2026-11-29T07:58:58.974859+00:00"
+      }
+    ],
+    "sha256": "a71963f93ee03a54d74604e817138348f3e2b38e53b985413fe97aa62e2e077f",
+    "log_complete": true,
+    "watchdog": {
+      "thread_complete": true,
+      "timed_out": false,
+      "infrastructure_failure": false,
+      "reason": null,
+      "native_exit_code": 0,
+      "process_tree_complete": true,
+      "cleanup_complete": true,
+      "cleanup_attempts": [],
+      "started_utc": "2026-11-29T07:58:58.975077+00:00",
+      "started_seconds": 0.025622399989515543,
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 4,
+        "terminated_processes": 0
+      },
+      "native_exit_observed_seconds": 0.3438166002742946,
+      "process_tree_complete_seconds": 0.3438564003445208,
+      "finished_utc": "2026-11-29T07:58:59.293344+00:00",
+      "finished_seconds": 0.3439076002687216
+    },
+    "job_accounting": {
+      "active_processes": 0,
+      "total_processes": 4,
+      "terminated_processes": 0
+    },
+    "watchdog_join": {
+      "completed": true,
+      "seconds": 0.00010199984535574913,
+      "configured_bound": 6.05
+    },
+    "log_bytes": 83
+  },
+  "simulator_version": "Questa Altera Starter FPGA Edition-64 vsim 2025.2 Simulator 2025.05 May 31 2025",
+  "infrastructure_blocker": "LIFECYCLE_QUALIFICATION_FAILED: TOOL_EXIT_OR_TIMEOUT",
+  "final_validation_failure": "LIFECYCLE_QUALIFICATION_FAILED: TOOL_EXIT_OR_TIMEOUT",
+  "finished_utc": "2026-11-29T08:01:32.578927+00:00"
+}

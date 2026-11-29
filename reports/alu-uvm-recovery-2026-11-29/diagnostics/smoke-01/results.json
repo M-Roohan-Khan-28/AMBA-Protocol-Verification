@@ -1,0 +1,2475 @@
+{
+  "run_id": "b79c0b5f7995477ca70cd365f26ec0ea",
+  "started_utc": "2026-11-29T07:27:07.402563+00:00",
+  "command": [
+    "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\targeted-source\\scripts\\run_alu_uvm.py",
+    "--output",
+    "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01",
+    "--expected-env-sha",
+    "57c86c379966760fc05d56f8123c05625ef04943",
+    "--select",
+    "smoke"
+  ],
+  "source_revision": "57c86c379966760fc05d56f8123c05625ef04943",
+  "source_dirty": false,
+  "expected_environment_revision": "57c86c379966760fc05d56f8123c05625ef04943",
+  "serial_execution": true,
+  "raw_fault": false,
+  "selection": [
+    "smoke"
+  ],
+  "expected_inventory": [
+    "runner-qualification",
+    "process-lifecycle-qualification",
+    "sva-result",
+    "sva-legal_result",
+    "sva-add_carry",
+    "sva-legal_add_carry",
+    "sva-nonadd_carry",
+    "sva-legal_nonadd_carry",
+    "sva-zero_flag",
+    "sva-legal_zero_flag",
+    "sva-known_outputs",
+    "sva-legal_known_outputs",
+    "smoke",
+    "directed",
+    "exhaustive",
+    "fault-result",
+    "fault-logic_result",
+    "fault-carry",
+    "fault-zero",
+    "fault-shift_alias",
+    "fault-driver_operand",
+    "fault-driver_opcode",
+    "fault-missing_observation",
+    "fault-duplicate_observation",
+    "fault-premature_completion",
+    "fault-missing_marker",
+    "portable"
+  ],
+  "required_selected": [
+    "smoke"
+  ],
+  "suites": [
+    {
+      "name": "smoke",
+      "kind": "functional",
+      "status": "FAIL",
+      "commands": [
+        {
+          "schema": 1,
+          "run_id": "9a9445cd80fd4f21a3030b68236ed8dc",
+          "command": [
+            "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe",
+            "-c",
+            "-onfinish",
+            "exit",
+            "-voptargs=+acc",
+            "-sv_seed",
+            "682016495",
+            "-L",
+            "C:\\MXR\\Quartus\\25.1\\questa_fse\\uvm-1.2",
+            "-ini",
+            "D:/rk-alu-261129-3b13c9/recovery-261129-c42e71/smoke-01/build-uvm/modelsim.ini",
+            "work.alu_uvm_top",
+            "+RUN_ID=b79c0b5f7995477ca70cd365f26ec0ea",
+            "+CASE=smoke",
+            "-do",
+            "onerror {quit -force -code 1}; run -all; quit -force -code 0"
+          ],
+          "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01\\smoke",
+          "exit_code": 1,
+          "native_exit_observed": true,
+          "timed_out": true,
+          "log": "simulation.log",
+          "receipt": "simulation.log.receipt.json",
+          "started_utc": "2026-11-29T07:30:31.256095+00:00",
+          "finished_utc": "2026-11-29T07:33:47.134723+00:00",
+          "seconds": 195.87868890026584,
+          "timeout_seconds": 180,
+          "drain_timeout_seconds": 2.0,
+          "cleanup_timeout_seconds": 5.0,
+          "process": {
+            "pid": 29588,
+            "tid": 42304,
+            "creation_time_100ns": 134404110312715349,
+            "executable": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe"
+          },
+          "job_identity": "9a9445cd80fd4f21a3030b68236ed8dc",
+          "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+          "cleanup_attempts": [
+            {
+              "started_utc": "2026-11-29T07:33:43.555495+00:00",
+              "deadline_seconds": 5.0,
+              "strategy": "TerminateJobObject",
+              "success": true,
+              "api_success": true,
+              "finished_utc": "2026-11-29T07:33:47.094501+00:00",
+              "seconds": 0.050958999898284674
+            }
+          ],
+          "cleanup_complete": true,
+          "process_tree_complete": true,
+          "infrastructure_failure": true,
+          "status": "INFRASTRUCTURE_FAILURE",
+          "reason": "COMMAND_TIMEOUT",
+          "events": [
+            {
+              "event": "created-suspended-and-assigned",
+              "utc": "2026-11-29T07:30:31.276916+00:00",
+              "seconds": 0.02086610021069646
+            },
+            {
+              "event": "resumed",
+              "utc": "2026-11-29T07:30:31.294309+00:00",
+              "seconds": 0.038277100306004286
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:30:35.492477+00:00",
+              "seconds": 4.236462500412017
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:30:35.576436+00:00",
+              "seconds": 4.3203911003656685
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:30:38.885448+00:00",
+              "seconds": 7.629416100215167
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:30:43.567722+00:00",
+              "seconds": 12.311710300389677
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:30:54.090865+00:00",
+              "seconds": 22.83485780004412
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:30:54.240042+00:00",
+              "seconds": 22.98403360042721
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:30:58.602212+00:00",
+              "seconds": 27.346202600281686
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:31:09.505519+00:00",
+              "seconds": 38.249496600124985
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:31:13.036933+00:00",
+              "seconds": 41.78088320000097
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:31:34.195391+00:00",
+              "seconds": 62.93937040027231
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:31:55.518698+00:00",
+              "seconds": 84.26266830042005
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:32:02.399098+00:00",
+              "seconds": 91.14308010041714
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:32:23.979776+00:00",
+              "seconds": 112.72375890007243
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:32:48.924091+00:00",
+              "seconds": 137.66805760003626
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:32:52.969360+00:00",
+              "seconds": 141.71334120025858
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:32:56.505998+00:00",
+              "seconds": 145.24996330030262
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:33:06.961944+00:00",
+              "seconds": 155.70592230046168
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:33:17.500585+00:00",
+              "seconds": 166.24455710034817
+            },
+            {
+              "event": "original-timeout",
+              "utc": "2026-11-29T07:33:42.561321+00:00",
+              "seconds": 191.30530310003087
+            },
+            {
+              "event": "cleanup-started",
+              "utc": "2026-11-29T07:33:43.555515+00:00",
+              "seconds": 192.29946590028703
+            },
+            {
+              "event": "cleanup-finished",
+              "utc": "2026-11-29T07:33:47.094555+00:00",
+              "seconds": 195.83850910002366
+            },
+            {
+              "event": "final",
+              "utc": "2026-11-29T07:33:47.134737+00:00",
+              "seconds": 195.87868740037084
+            }
+          ],
+          "receipt_errors": [],
+          "observed_job_members": [
+            {
+              "pid": 29588,
+              "creation_time_100ns": 134404110312715349,
+              "verified_in_owned_job": true,
+              "observed_utc": "2026-11-29T07:30:31.276900+00:00"
+            },
+            {
+              "pid": 28332,
+              "creation_time_100ns": 134404110312970992,
+              "verified_in_owned_job": true,
+              "observed_utc": "2026-11-29T07:30:32.320140+00:00"
+            },
+            {
+              "pid": 25152,
+              "creation_time_100ns": 134404110355397479,
+              "verified_in_owned_job": true,
+              "observed_utc": "2026-11-29T07:30:35.575739+00:00"
+            },
+            {
+              "pid": 14404,
+              "creation_time_100ns": 134404110388903587,
+              "verified_in_owned_job": true,
+              "observed_utc": "2026-11-29T07:30:39.915519+00:00"
+            },
+            {
+              "pid": 37288,
+              "creation_time_100ns": 134404110398266458,
+              "verified_in_owned_job": true,
+              "observed_utc": "2026-11-29T07:30:39.915528+00:00"
+            },
+            {
+              "pid": 31572,
+              "creation_time_100ns": 134404110547461721,
+              "verified_in_owned_job": true,
+              "observed_utc": "2026-11-29T07:30:55.177970+00:00"
+            },
+            {
+              "pid": 39064,
+              "creation_time_100ns": 134404110548906581,
+              "verified_in_owned_job": true,
+              "observed_utc": "2026-11-29T07:30:55.177980+00:00"
+            },
+            {
+              "pid": 43648,
+              "creation_time_100ns": 134404110551737321,
+              "verified_in_owned_job": true,
+              "observed_utc": "2026-11-29T07:30:55.177982+00:00"
+            },
+            {
+              "pid": 35428,
+              "creation_time_100ns": 134404110730341969,
+              "verified_in_owned_job": true,
+              "observed_utc": "2026-11-29T07:31:13.036871+00:00"
+            },
+            {
+              "pid": 42292,
+              "creation_time_100ns": 134404111688868273,
+              "verified_in_owned_job": true,
+              "observed_utc": "2026-11-29T07:32:48.921952+00:00"
+            },
+            {
+              "pid": 8448,
+              "creation_time_100ns": 134404111764630991,
+              "verified_in_owned_job": true,
+              "observed_utc": "2026-11-29T07:32:56.501229+00:00"
+            }
+          ],
+          "sha256": "4e96fc64c5b09da9c6da62b59e7c413e1807a010d266f8d517789f5d416d246e",
+          "log_complete": true,
+          "job_accounting": {
+            "active_processes": 0,
+            "total_processes": 25,
+            "terminated_processes": 0
+          },
+          "log_bytes": 945
+        }
+      ],
+      "expected_command": [
+        "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "-voptargs=+acc",
+        "-sv_seed",
+        "682016495",
+        "-L",
+        "C:\\MXR\\Quartus\\25.1\\questa_fse\\uvm-1.2",
+        "-ini",
+        "D:/rk-alu-261129-3b13c9/recovery-261129-c42e71/smoke-01/build-uvm/modelsim.ini",
+        "work.alu_uvm_top",
+        "+RUN_ID=b79c0b5f7995477ca70cd365f26ec0ea",
+        "+CASE=smoke",
+        "-do",
+        "onerror {quit -force -code 1}; run -all; quit -force -code 0"
+      ],
+      "modelsim_ini_sha256": "f80139294a870f44398f76e73858c8d726c019685209e4b513a10f2c207d457a",
+      "library_before_sha256": {
+        "_info": "949e533f9511229794858876da07f9174c1dcfdc3fdcfe3be07f29191b803399",
+        "_lib.qdb": "18f4e401901e04df78a3b7a9f9e3fc14a00bb2bae2fa7b38e4f3d44ea456e8c1",
+        "_lib1_0.qdb": "00e49e3735b91b8f2c8b6794c13282113b29f15e02d84d004b15eb94a2a4746c",
+        "_lib1_0.qpg": "cb332cae0627b3fccc7e15616cc9386e6ae1b9feca412f0afea17afd9fb938c7",
+        "_lib1_0.qtl": "e4d76046630b5f6d5cbc20e1c922d6dfbe2a38d9cc16937ec73c03a6d144d095",
+        "_vmake": "d287f8a335408d3f94fea840ad628f2cbed3775952c49131049ef8f60fd337c9"
+      },
+      "reason": "COMMAND_INFRASTRUCTURE_FAILURE: simulation.log"
+    }
+  ],
+  "builds": {
+    "uvm": {
+      "kind": "uvm",
+      "environment_revision": "57c86c379966760fc05d56f8123c05625ef04943",
+      "input_sha256": {
+        "verification/alu_uvm/alu_assertions.sv": "0c3d1cd748b23d0e42bb729514c83643609599d51ef8721befea24b5ad2f7b3b",
+        "verification/alu_uvm/alu_bus.sv": "4d3462ba44d2c1bd064b2f35e300a2b8befa752a982597c130d117045645aca1",
+        "verification/alu_uvm/alu_sva_control.sv": "553b06429f5a57a0c298302deb280013c6395384a63d6ef5dc05b15f4d16c5a0",
+        "verification/alu_uvm/alu_uvm_pkg.sv": "87d7d83d03ae2eb3f496e7fc50a2c5cd8f70d7741b4caad646900d785f76f36b",
+        "verification/alu_uvm/alu_uvm_top.sv": "c1df0707164991f14904bd25740890aa3bd0cd3cf700f1b1fdd8914b5e0d03d1",
+        "verification/alu_uvm/inventory.json": "b0732e72a16dd91fc58564801ed4325e07689b65fdfac7e021f30d5b2dde7406",
+        "verification/alu_uvm/sources.json": "3ff037f08447662dc17a8182c709ae4aa962be4c7c11f3fc81f47b0261bb52df",
+        "scripts/run_alu_uvm.py": "0acd7977db2fa802d004d379ee8a85872bfe8b9c7d204a5ce55404f27be7fbc8",
+        "scripts/qualify_alu_runner.py": "e4e4c3b6e3fd0367b7e76d9b67a4d09376811c3000746f6ea23d35aaed82b621",
+        "scripts/advanced_sim.py": "94170c9d30d48fb96ab698832062d078a7659f66b6b23c82c711d50b7d163d93",
+        "scripts/process_lifecycle.py": "19284f23fda4b1c361c680eba715010303e44ff7dbf6ac3d8c2fe2e913f54f6a",
+        "scripts/qualify_process_lifecycle.py": "5d942b894f93ba6ed67269e066c4f7fd505f3f5d00e94612c4fc6ccfa981f0c2",
+        "scripts/render_alu_uvm_waves.py": "888070f2291cb5877f78e4debe56a76b803333a7bb0cf5fcf8a56ff6dc08c34f",
+        "tools/vcd_to_svg.py": "1bd16fc3708dfc41a2c0c157f59f955c11a3c4dc4918109716b8f790903c917e"
+      },
+      "compiled_input_sha256": {
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\targeted-source\\verification\\alu_uvm\\alu_bus.sv": "4d3462ba44d2c1bd064b2f35e300a2b8befa752a982597c130d117045645aca1",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01\\source\\rtl\\design.sv": "326336abda3260fbe79991f3e851ef2eb492f0d449704906b3fba56496c49c4f",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\targeted-source\\verification\\alu_uvm\\alu_assertions.sv": "0c3d1cd748b23d0e42bb729514c83643609599d51ef8721befea24b5ad2f7b3b",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\targeted-source\\verification\\alu_uvm\\alu_uvm_pkg.sv": "87d7d83d03ae2eb3f496e7fc50a2c5cd8f70d7741b4caad646900d785f76f36b",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\targeted-source\\verification\\alu_uvm\\alu_uvm_top.sv": "c1df0707164991f14904bd25740890aa3bd0cd3cf700f1b1fdd8914b5e0d03d1"
+      },
+      "commands": [
+        {
+          "schema": 1,
+          "run_id": "475a4fbe0fce499b99d4299f2a8aff26",
+          "command": [
+            "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vlib.exe",
+            "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01\\build-uvm\\work"
+          ],
+          "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01\\build-uvm",
+          "exit_code": 0,
+          "native_exit_observed": true,
+          "timed_out": false,
+          "log": "vlib.log",
+          "receipt": "vlib.log.receipt.json",
+          "started_utc": "2026-11-29T07:28:44.055069+00:00",
+          "finished_utc": "2026-11-29T07:28:44.334720+00:00",
+          "seconds": 0.2797650001011789,
+          "timeout_seconds": 180,
+          "drain_timeout_seconds": 2.0,
+          "cleanup_timeout_seconds": 5.0,
+          "process": {
+            "pid": 27356,
+            "tid": 6288,
+            "creation_time_100ns": 134404109241106443,
+            "executable": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vlib.exe"
+          },
+          "job_identity": "475a4fbe0fce499b99d4299f2a8aff26",
+          "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+          "cleanup_attempts": [],
+          "cleanup_complete": true,
+          "process_tree_complete": true,
+          "infrastructure_failure": false,
+          "status": "COMPLETED",
+          "reason": null,
+          "events": [
+            {
+              "event": "created-suspended-and-assigned",
+              "utc": "2026-11-29T07:28:44.115078+00:00",
+              "seconds": 0.060108600184321404
+            },
+            {
+              "event": "resumed",
+              "utc": "2026-11-29T07:28:44.135716+00:00",
+              "seconds": 0.08076600031927228
+            },
+            {
+              "event": "process-tree-complete",
+              "utc": "2026-11-29T07:28:44.303472+00:00",
+              "seconds": 0.24851310020312667
+            },
+            {
+              "event": "final",
+              "utc": "2026-11-29T07:28:44.334733+00:00",
+              "seconds": 0.2797632999718189
+            }
+          ],
+          "receipt_errors": [],
+          "observed_job_members": [
+            {
+              "pid": 27356,
+              "creation_time_100ns": 134404109241106443,
+              "verified_in_owned_job": true,
+              "observed_utc": "2026-11-29T07:28:44.115068+00:00"
+            }
+          ],
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log_complete": true,
+          "job_accounting": {
+            "active_processes": 0,
+            "total_processes": 2,
+            "terminated_processes": 0
+          },
+          "log_bytes": 0
+        },
+        {
+          "schema": 1,
+          "run_id": "6e888132cd5a4ffdb0d4a846924cea78",
+          "command": [
+            "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vlog.exe",
+            "-sv",
+            "-ini",
+            "D:/rk-alu-261129-3b13c9/recovery-261129-c42e71/smoke-01/build-uvm/modelsim.ini",
+            "-work",
+            "work",
+            "-L",
+            "C:\\MXR\\Quartus\\25.1\\questa_fse\\uvm-1.2",
+            "+incdir+C:\\MXR\\Quartus\\25.1\\questa_fse\\verilog_src\\uvm-1.2\\src",
+            "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\targeted-source\\verification\\alu_uvm\\alu_bus.sv",
+            "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01\\source\\rtl\\design.sv",
+            "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\targeted-source\\verification\\alu_uvm\\alu_assertions.sv",
+            "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\targeted-source\\verification\\alu_uvm\\alu_uvm_pkg.sv",
+            "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\targeted-source\\verification\\alu_uvm\\alu_uvm_top.sv"
+          ],
+          "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01\\build-uvm",
+          "exit_code": 0,
+          "native_exit_observed": true,
+          "timed_out": false,
+          "log": "vlog.log",
+          "receipt": "vlog.log.receipt.json",
+          "started_utc": "2026-11-29T07:28:54.985031+00:00",
+          "finished_utc": "2026-11-29T07:30:06.748494+00:00",
+          "seconds": 71.76363039994612,
+          "timeout_seconds": 180,
+          "drain_timeout_seconds": 2.0,
+          "cleanup_timeout_seconds": 5.0,
+          "process": {
+            "pid": 33408,
+            "tid": 29752,
+            "creation_time_100ns": 134404109354193655,
+            "executable": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vlog.exe"
+          },
+          "job_identity": "6e888132cd5a4ffdb0d4a846924cea78",
+          "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+          "cleanup_attempts": [],
+          "cleanup_complete": true,
+          "process_tree_complete": true,
+          "infrastructure_failure": false,
+          "status": "COMPLETED",
+          "reason": null,
+          "events": [
+            {
+              "event": "created-suspended-and-assigned",
+              "utc": "2026-11-29T07:28:55.426164+00:00",
+              "seconds": 0.4412847999483347
+            },
+            {
+              "event": "resumed",
+              "utc": "2026-11-29T07:28:58.442925+00:00",
+              "seconds": 3.4580620997585356
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:29:05.046548+00:00",
+              "seconds": 10.061699399724603
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:29:12.975753+00:00",
+              "seconds": 17.990915099624544
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:29:26.998431+00:00",
+              "seconds": 32.0135757997632
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:29:38.656185+00:00",
+              "seconds": 43.67135039996356
+            },
+            {
+              "event": "running",
+              "utc": "2026-11-29T07:29:52.207054+00:00",
+              "seconds": 57.222195599693805
+            },
+            {
+              "event": "process-tree-complete",
+              "utc": "2026-11-29T07:30:02.734414+00:00",
+              "seconds": 67.74955839989707
+            },
+            {
+              "event": "final",
+              "utc": "2026-11-29T07:30:06.748508+00:00",
+              "seconds": 71.76362879993394
+            }
+          ],
+          "receipt_errors": [],
+          "observed_job_members": [
+            {
+              "pid": 33408,
+              "creation_time_100ns": 134404109354193655,
+              "verified_in_owned_job": true,
+              "observed_utc": "2026-11-29T07:28:55.426137+00:00"
+            },
+            {
+              "pid": 25064,
+              "creation_time_100ns": 134404109384641836,
+              "verified_in_owned_job": true,
+              "observed_utc": "2026-11-29T07:28:59.475856+00:00"
+            }
+          ],
+          "sha256": "0ffab13801b6d7d3b5e1efe4fbf555529a1f92532ad5bacc2b6c5c601cf53c04",
+          "log_complete": true,
+          "job_accounting": {
+            "active_processes": 0,
+            "total_processes": 3,
+            "terminated_processes": 0
+          },
+          "log_bytes": 1329
+        }
+      ],
+      "work_library": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01\\build-uvm\\work",
+      "modelsim_ini": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01\\build-uvm\\modelsim.ini",
+      "modelsim_ini_sha256": "f80139294a870f44398f76e73858c8d726c019685209e4b513a10f2c207d457a",
+      "compiled_library_sha256": {
+        "_info": "949e533f9511229794858876da07f9174c1dcfdc3fdcfe3be07f29191b803399",
+        "_lib.qdb": "18f4e401901e04df78a3b7a9f9e3fc14a00bb2bae2fa7b38e4f3d44ea456e8c1",
+        "_lib1_0.qdb": "00e49e3735b91b8f2c8b6794c13282113b29f15e02d84d004b15eb94a2a4746c",
+        "_lib1_0.qpg": "cb332cae0627b3fccc7e15616cc9386e6ae1b9feca412f0afea17afd9fb938c7",
+        "_lib1_0.qtl": "e4d76046630b5f6d5cbc20e1c922d6dfbe2a38d9cc16937ec73c03a6d144d095",
+        "_vmake": "d287f8a335408d3f94fea840ad628f2cbed3775952c49131049ef8f60fd337c9"
+      },
+      "receipt_path": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01\\build-uvm\\build.json",
+      "receipt_sha256": "24d1f9e51ed9985209a5346f6dd5c5122df56a9f9842dd99edd8c603660e6ac8"
+    }
+  },
+  "command_attempts": [
+    {
+      "schema": 1,
+      "run_id": "c2b64369c1b04a0eb45a7f82e789fab2",
+      "command": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\targeted-source",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\targeted-source",
+      "exit_code": 0,
+      "native_exit_observed": true,
+      "timed_out": false,
+      "log": "git-001.log",
+      "receipt": "git-001.log.receipt.json",
+      "started_utc": "2026-11-29T07:27:10.494226+00:00",
+      "finished_utc": "2026-11-29T07:27:10.698802+00:00",
+      "seconds": 0.2047387999482453,
+      "timeout_seconds": 30,
+      "drain_timeout_seconds": 2.0,
+      "cleanup_timeout_seconds": 5.0,
+      "process": {
+        "pid": 6744,
+        "tid": 5768,
+        "creation_time_100ns": 134404108305485386,
+        "executable": "C:\\Program Files\\Git\\cmd\\git.exe"
+      },
+      "job_identity": "c2b64369c1b04a0eb45a7f82e789fab2",
+      "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+      "cleanup_attempts": [],
+      "cleanup_complete": true,
+      "process_tree_complete": true,
+      "infrastructure_failure": false,
+      "status": "COMPLETED",
+      "reason": null,
+      "events": [
+        {
+          "event": "created-suspended-and-assigned",
+          "utc": "2026-11-29T07:27:10.554603+00:00",
+          "seconds": 0.060522899962961674
+        },
+        {
+          "event": "resumed",
+          "utc": "2026-11-29T07:27:10.574237+00:00",
+          "seconds": 0.0801689000800252
+        },
+        {
+          "event": "process-tree-complete",
+          "utc": "2026-11-29T07:27:10.649607+00:00",
+          "seconds": 0.1555554000660777
+        },
+        {
+          "event": "final",
+          "utc": "2026-11-29T07:27:10.698817+00:00",
+          "seconds": 0.2047371999360621
+        }
+      ],
+      "receipt_errors": [],
+      "observed_job_members": [
+        {
+          "pid": 6744,
+          "creation_time_100ns": 134404108305485386,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:27:10.554594+00:00"
+        }
+      ],
+      "sha256": "6a2b0baa94a354b0f18f9fb0c6c27d610abcf04c83d088df79b7073a28373e05",
+      "log_complete": true,
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 3,
+        "terminated_processes": 0
+      },
+      "log_bytes": 41
+    },
+    {
+      "schema": 1,
+      "run_id": "e1b632804d374bbd9ce2e6c76230b1c9",
+      "command": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\targeted-source",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\targeted-source",
+      "exit_code": 0,
+      "native_exit_observed": true,
+      "timed_out": false,
+      "log": "git-002.log",
+      "receipt": "git-002.log.receipt.json",
+      "started_utc": "2026-11-29T07:27:11.394314+00:00",
+      "finished_utc": "2026-11-29T07:27:11.531453+00:00",
+      "seconds": 0.1372426999732852,
+      "timeout_seconds": 30,
+      "drain_timeout_seconds": 2.0,
+      "cleanup_timeout_seconds": 5.0,
+      "process": {
+        "pid": 6820,
+        "tid": 41188,
+        "creation_time_100ns": 134404108314128129,
+        "executable": "C:\\Program Files\\Git\\cmd\\git.exe"
+      },
+      "job_identity": "e1b632804d374bbd9ce2e6c76230b1c9",
+      "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+      "cleanup_attempts": [],
+      "cleanup_complete": true,
+      "process_tree_complete": true,
+      "infrastructure_failure": false,
+      "status": "COMPLETED",
+      "reason": null,
+      "events": [
+        {
+          "event": "created-suspended-and-assigned",
+          "utc": "2026-11-29T07:27:11.416765+00:00",
+          "seconds": 0.022540699690580368
+        },
+        {
+          "event": "resumed",
+          "utc": "2026-11-29T07:27:11.441432+00:00",
+          "seconds": 0.04722529975697398
+        },
+        {
+          "event": "process-tree-complete",
+          "utc": "2026-11-29T07:27:11.507713+00:00",
+          "seconds": 0.11350720003247261
+        },
+        {
+          "event": "final",
+          "utc": "2026-11-29T07:27:11.531465+00:00",
+          "seconds": 0.137241099961102
+        }
+      ],
+      "receipt_errors": [],
+      "observed_job_members": [
+        {
+          "pid": 6820,
+          "creation_time_100ns": 134404108314128129,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:27:11.416754+00:00"
+        }
+      ],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_complete": true,
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 3,
+        "terminated_processes": 0
+      },
+      "log_bytes": 0
+    },
+    {
+      "schema": 1,
+      "run_id": "27c3f8c9e0d745f4ae8485ccef8bfd98",
+      "command": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\targeted-source",
+        "log",
+        "-1",
+        "--format=%H",
+        "--",
+        "scripts/run_alu_uvm.py"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\targeted-source",
+      "exit_code": 0,
+      "native_exit_observed": true,
+      "timed_out": false,
+      "log": "git-003.log",
+      "receipt": "git-003.log.receipt.json",
+      "started_utc": "2026-11-29T07:27:12.160715+00:00",
+      "finished_utc": "2026-11-29T07:27:12.316036+00:00",
+      "seconds": 0.15552259981632233,
+      "timeout_seconds": 30,
+      "drain_timeout_seconds": 2.0,
+      "cleanup_timeout_seconds": 5.0,
+      "process": {
+        "pid": 25756,
+        "tid": 30568,
+        "creation_time_100ns": 134404108321866319,
+        "executable": "C:\\Program Files\\Git\\cmd\\git.exe"
+      },
+      "job_identity": "27c3f8c9e0d745f4ae8485ccef8bfd98",
+      "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+      "cleanup_attempts": [],
+      "cleanup_complete": true,
+      "process_tree_complete": true,
+      "infrastructure_failure": false,
+      "status": "COMPLETED",
+      "reason": null,
+      "events": [
+        {
+          "event": "created-suspended-and-assigned",
+          "utc": "2026-11-29T07:27:12.190130+00:00",
+          "seconds": 0.02959199994802475
+        },
+        {
+          "event": "resumed",
+          "utc": "2026-11-29T07:27:12.212927+00:00",
+          "seconds": 0.052414399571716785
+        },
+        {
+          "event": "process-tree-complete",
+          "utc": "2026-11-29T07:27:12.280931+00:00",
+          "seconds": 0.12041509989649057
+        },
+        {
+          "event": "final",
+          "utc": "2026-11-29T07:27:12.316055+00:00",
+          "seconds": 0.15552019979804754
+        }
+      ],
+      "receipt_errors": [],
+      "observed_job_members": [
+        {
+          "pid": 25756,
+          "creation_time_100ns": 134404108321866319,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:27:12.190119+00:00"
+        }
+      ],
+      "sha256": "6a2b0baa94a354b0f18f9fb0c6c27d610abcf04c83d088df79b7073a28373e05",
+      "log_complete": true,
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 3,
+        "terminated_processes": 0
+      },
+      "log_bytes": 41
+    },
+    {
+      "schema": 1,
+      "run_id": "8f42402c2a2c4c55916dbd37cef8cd2c",
+      "command": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\targeted-source",
+        "log",
+        "-1",
+        "--format=%H",
+        "--",
+        "verification/alu_uvm/inventory.json"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\targeted-source",
+      "exit_code": 0,
+      "native_exit_observed": true,
+      "timed_out": false,
+      "log": "git-004.log",
+      "receipt": "git-004.log.receipt.json",
+      "started_utc": "2026-11-29T07:27:15.683660+00:00",
+      "finished_utc": "2026-11-29T07:27:18.292357+00:00",
+      "seconds": 2.608777299989015,
+      "timeout_seconds": 30,
+      "drain_timeout_seconds": 2.0,
+      "cleanup_timeout_seconds": 5.0,
+      "process": {
+        "pid": 44396,
+        "tid": 31076,
+        "creation_time_100ns": 134404108357087374,
+        "executable": "C:\\Program Files\\Git\\cmd\\git.exe"
+      },
+      "job_identity": "8f42402c2a2c4c55916dbd37cef8cd2c",
+      "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+      "cleanup_attempts": [],
+      "cleanup_complete": true,
+      "process_tree_complete": true,
+      "infrastructure_failure": false,
+      "status": "COMPLETED",
+      "reason": null,
+      "events": [
+        {
+          "event": "created-suspended-and-assigned",
+          "utc": "2026-11-29T07:27:15.712841+00:00",
+          "seconds": 0.029240999836474657
+        },
+        {
+          "event": "resumed",
+          "utc": "2026-11-29T07:27:18.186167+00:00",
+          "seconds": 2.5025849998928607
+        },
+        {
+          "event": "process-tree-complete",
+          "utc": "2026-11-29T07:27:18.258074+00:00",
+          "seconds": 2.5744862998835742
+        },
+        {
+          "event": "final",
+          "utc": "2026-11-29T07:27:18.292374+00:00",
+          "seconds": 2.608775299973786
+        }
+      ],
+      "receipt_errors": [],
+      "observed_job_members": [
+        {
+          "pid": 44396,
+          "creation_time_100ns": 134404108357087374,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:27:15.712829+00:00"
+        }
+      ],
+      "sha256": "6a2b0baa94a354b0f18f9fb0c6c27d610abcf04c83d088df79b7073a28373e05",
+      "log_complete": true,
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 3,
+        "terminated_processes": 0
+      },
+      "log_bytes": 41
+    },
+    {
+      "schema": 1,
+      "run_id": "dbe62b4a66c14bd28645043a1b7901bd",
+      "command": [
+        "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe",
+        "-version"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01",
+      "exit_code": 0,
+      "native_exit_observed": true,
+      "timed_out": false,
+      "log": "version.log",
+      "receipt": "version.log.receipt.json",
+      "started_utc": "2026-11-29T07:27:18.324592+00:00",
+      "finished_utc": "2026-11-29T07:27:18.729321+00:00",
+      "seconds": 0.40482479985803366,
+      "timeout_seconds": 180,
+      "drain_timeout_seconds": 2.0,
+      "cleanup_timeout_seconds": 5.0,
+      "process": {
+        "pid": 32200,
+        "tid": 45468,
+        "creation_time_100ns": 134404108383389583,
+        "executable": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe"
+      },
+      "job_identity": "dbe62b4a66c14bd28645043a1b7901bd",
+      "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+      "cleanup_attempts": [],
+      "cleanup_complete": true,
+      "process_tree_complete": true,
+      "infrastructure_failure": false,
+      "status": "COMPLETED",
+      "reason": null,
+      "events": [
+        {
+          "event": "created-suspended-and-assigned",
+          "utc": "2026-11-29T07:27:18.346698+00:00",
+          "seconds": 0.022167200222611427
+        },
+        {
+          "event": "resumed",
+          "utc": "2026-11-29T07:27:18.373759+00:00",
+          "seconds": 0.049246300011873245
+        },
+        {
+          "event": "process-tree-complete",
+          "utc": "2026-11-29T07:27:18.691695+00:00",
+          "seconds": 0.36718189995735884
+        },
+        {
+          "event": "final",
+          "utc": "2026-11-29T07:27:18.729348+00:00",
+          "seconds": 0.40482169995084405
+        }
+      ],
+      "receipt_errors": [],
+      "observed_job_members": [
+        {
+          "pid": 32200,
+          "creation_time_100ns": 134404108383389583,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:27:18.346686+00:00"
+        }
+      ],
+      "sha256": "a71963f93ee03a54d74604e817138348f3e2b38e53b985413fe97aa62e2e077f",
+      "log_complete": true,
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 4,
+        "terminated_processes": 0
+      },
+      "log_bytes": 83
+    },
+    {
+      "schema": 1,
+      "run_id": "5ee8c245441d40d88639b840f84d34e0",
+      "command": [
+        "git",
+        "clone",
+        "--quiet",
+        "--no-checkout",
+        "--no-hardlinks",
+        "--config",
+        "core.autocrlf=false",
+        "--config",
+        "core.longpaths=true",
+        "https://github.com/M-Roohan-Khan-28/ALU-RTL-Verification.git",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01\\source"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01",
+      "exit_code": 0,
+      "native_exit_observed": true,
+      "timed_out": false,
+      "log": "source-0.log",
+      "receipt": "source-0.log.receipt.json",
+      "started_utc": "2026-11-29T07:27:23.106404+00:00",
+      "finished_utc": "2026-11-29T07:28:03.776622+00:00",
+      "seconds": 40.670385300181806,
+      "timeout_seconds": 180,
+      "drain_timeout_seconds": 2.0,
+      "cleanup_timeout_seconds": 5.0,
+      "process": {
+        "pid": 35412,
+        "tid": 7700,
+        "creation_time_100ns": 134404108431360048,
+        "executable": "C:\\Program Files\\Git\\cmd\\git.exe"
+      },
+      "job_identity": "5ee8c245441d40d88639b840f84d34e0",
+      "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+      "cleanup_attempts": [],
+      "cleanup_complete": true,
+      "process_tree_complete": true,
+      "infrastructure_failure": false,
+      "status": "COMPLETED",
+      "reason": null,
+      "events": [
+        {
+          "event": "created-suspended-and-assigned",
+          "utc": "2026-11-29T07:27:23.140741+00:00",
+          "seconds": 0.03448510030284524
+        },
+        {
+          "event": "resumed",
+          "utc": "2026-11-29T07:27:23.161636+00:00",
+          "seconds": 0.05539300013333559
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:27:27.199717+00:00",
+          "seconds": 4.093499900307506
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:27:34.385934+00:00",
+          "seconds": 11.279711000155658
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:27:34.835826+00:00",
+          "seconds": 11.729570500086993
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:27:37.176348+00:00",
+          "seconds": 14.07010790007189
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:27:44.333011+00:00",
+          "seconds": 21.226788599975407
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:27:55.753213+00:00",
+          "seconds": 32.646988900378346
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:27:56.250646+00:00",
+          "seconds": 33.14448310015723
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:27:56.930050+00:00",
+          "seconds": 33.8238127999939
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:27:59.266985+00:00",
+          "seconds": 36.1607563002035
+        },
+        {
+          "event": "process-tree-complete",
+          "utc": "2026-11-29T07:27:59.354905+00:00",
+          "seconds": 36.248674400150776
+        },
+        {
+          "event": "final",
+          "utc": "2026-11-29T07:28:03.776638+00:00",
+          "seconds": 40.670383600052446
+        }
+      ],
+      "receipt_errors": [],
+      "observed_job_members": [
+        {
+          "pid": 35412,
+          "creation_time_100ns": 134404108431360048,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:27:23.140730+00:00"
+        },
+        {
+          "pid": 10956,
+          "creation_time_100ns": 134404108431643729,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:27:24.193197+00:00"
+        },
+        {
+          "pid": 2052,
+          "creation_time_100ns": 134404108431870047,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:27:24.193230+00:00"
+        },
+        {
+          "pid": 45128,
+          "creation_time_100ns": 134404108547624087,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:27:34.835755+00:00"
+        },
+        {
+          "pid": 35180,
+          "creation_time_100ns": 134404108547767556,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:27:34.835766+00:00"
+        },
+        {
+          "pid": 7120,
+          "creation_time_100ns": 134404108578566046,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:27:41.620595+00:00"
+        }
+      ],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_complete": true,
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 7,
+        "terminated_processes": 0
+      },
+      "log_bytes": 0
+    },
+    {
+      "schema": 1,
+      "run_id": "a6426a765f6344589f2c95bff5ec57b1",
+      "command": [
+        "git",
+        "-C",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01\\source",
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "/rtl/design.sv",
+        "/scripts/run_exhaustive.py",
+        "/tb/tb_portable.sv",
+        "/tb/tb_exhaustive.sv",
+        "/.gitignore"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01",
+      "exit_code": 0,
+      "native_exit_observed": true,
+      "timed_out": false,
+      "log": "source-1.log",
+      "receipt": "source-1.log.receipt.json",
+      "started_utc": "2026-11-29T07:28:03.812838+00:00",
+      "finished_utc": "2026-11-29T07:28:14.845279+00:00",
+      "seconds": 11.032576099969447,
+      "timeout_seconds": 180,
+      "drain_timeout_seconds": 2.0,
+      "cleanup_timeout_seconds": 5.0,
+      "process": {
+        "pid": 21420,
+        "tid": 12568,
+        "creation_time_100ns": 134404108838313315,
+        "executable": "C:\\Program Files\\Git\\cmd\\git.exe"
+      },
+      "job_identity": "a6426a765f6344589f2c95bff5ec57b1",
+      "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+      "cleanup_attempts": [],
+      "cleanup_complete": true,
+      "process_tree_complete": true,
+      "infrastructure_failure": false,
+      "status": "COMPLETED",
+      "reason": null,
+      "events": [
+        {
+          "event": "created-suspended-and-assigned",
+          "utc": "2026-11-29T07:28:03.836057+00:00",
+          "seconds": 0.023317699786275625
+        },
+        {
+          "event": "resumed",
+          "utc": "2026-11-29T07:28:07.633828+00:00",
+          "seconds": 3.8211011001840234
+        },
+        {
+          "event": "process-tree-complete",
+          "utc": "2026-11-29T07:28:10.755494+00:00",
+          "seconds": 6.942778599914163
+        },
+        {
+          "event": "final",
+          "utc": "2026-11-29T07:28:14.845303+00:00",
+          "seconds": 11.032567699905485
+        }
+      ],
+      "receipt_errors": [],
+      "observed_job_members": [
+        {
+          "pid": 21420,
+          "creation_time_100ns": 134404108838313315,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:28:03.836049+00:00"
+        }
+      ],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_complete": true,
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 3,
+        "terminated_processes": 0
+      },
+      "log_bytes": 0
+    },
+    {
+      "schema": 1,
+      "run_id": "a54f626e377c4b29887cdec61cf0ea37",
+      "command": [
+        "git",
+        "-C",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01\\source",
+        "checkout",
+        "--quiet",
+        "--detach",
+        "d87cb160e86f50f74b2836d247d3384e0c03fdba"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01",
+      "exit_code": 0,
+      "native_exit_observed": true,
+      "timed_out": false,
+      "log": "source-2.log",
+      "receipt": "source-2.log.receipt.json",
+      "started_utc": "2026-11-29T07:28:14.964614+00:00",
+      "finished_utc": "2026-11-29T07:28:36.090377+00:00",
+      "seconds": 21.125946700107306,
+      "timeout_seconds": 180,
+      "drain_timeout_seconds": 2.0,
+      "cleanup_timeout_seconds": 5.0,
+      "process": {
+        "pid": 32724,
+        "tid": 6964,
+        "creation_time_100ns": 134404108949968232,
+        "executable": "C:\\Program Files\\Git\\cmd\\git.exe"
+      },
+      "job_identity": "a54f626e377c4b29887cdec61cf0ea37",
+      "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+      "cleanup_attempts": [],
+      "cleanup_complete": true,
+      "process_tree_complete": true,
+      "infrastructure_failure": false,
+      "status": "COMPLETED",
+      "reason": null,
+      "events": [
+        {
+          "event": "created-suspended-and-assigned",
+          "utc": "2026-11-29T07:28:15.003176+00:00",
+          "seconds": 0.03870829986408353
+        },
+        {
+          "event": "resumed",
+          "utc": "2026-11-29T07:28:15.021704+00:00",
+          "seconds": 0.05725640011951327
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:28:18.057590+00:00",
+          "seconds": 3.0931597999297082
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:28:32.618507+00:00",
+          "seconds": 17.654111499898136
+        },
+        {
+          "event": "process-tree-complete",
+          "utc": "2026-11-29T07:28:32.744710+00:00",
+          "seconds": 17.780263400170952
+        },
+        {
+          "event": "final",
+          "utc": "2026-11-29T07:28:36.090406+00:00",
+          "seconds": 21.12594270007685
+        }
+      ],
+      "receipt_errors": [],
+      "observed_job_members": [
+        {
+          "pid": 32724,
+          "creation_time_100ns": 134404108949968232,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:28:15.003164+00:00"
+        },
+        {
+          "pid": 40016,
+          "creation_time_100ns": 134404108950246326,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:28:16.053544+00:00"
+        },
+        {
+          "pid": 28212,
+          "creation_time_100ns": 134404108950451471,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:28:16.053565+00:00"
+        }
+      ],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_complete": true,
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 3,
+        "terminated_processes": 0
+      },
+      "log_bytes": 0
+    },
+    {
+      "schema": 1,
+      "run_id": "b9e3e2cb316c4dc28fc83aa990e7bd1e",
+      "command": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01\\source",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01\\source",
+      "exit_code": 0,
+      "native_exit_observed": true,
+      "timed_out": false,
+      "log": "git-005.log",
+      "receipt": "git-005.log.receipt.json",
+      "started_utc": "2026-11-29T07:28:36.120888+00:00",
+      "finished_utc": "2026-11-29T07:28:36.289273+00:00",
+      "seconds": 0.16853900020942092,
+      "timeout_seconds": 30,
+      "drain_timeout_seconds": 2.0,
+      "cleanup_timeout_seconds": 5.0,
+      "process": {
+        "pid": 30584,
+        "tid": 31636,
+        "creation_time_100ns": 134404109161416430,
+        "executable": "C:\\Program Files\\Git\\cmd\\git.exe"
+      },
+      "job_identity": "b9e3e2cb316c4dc28fc83aa990e7bd1e",
+      "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+      "cleanup_attempts": [],
+      "cleanup_complete": true,
+      "process_tree_complete": true,
+      "infrastructure_failure": false,
+      "status": "COMPLETED",
+      "reason": null,
+      "events": [
+        {
+          "event": "created-suspended-and-assigned",
+          "utc": "2026-11-29T07:28:36.146419+00:00",
+          "seconds": 0.025636999867856503
+        },
+        {
+          "event": "resumed",
+          "utc": "2026-11-29T07:28:36.171259+00:00",
+          "seconds": 0.05048900004476309
+        },
+        {
+          "event": "process-tree-complete",
+          "utc": "2026-11-29T07:28:36.242172+00:00",
+          "seconds": 0.12140069995075464
+        },
+        {
+          "event": "final",
+          "utc": "2026-11-29T07:28:36.289308+00:00",
+          "seconds": 0.16853660019114614
+        }
+      ],
+      "receipt_errors": [],
+      "observed_job_members": [
+        {
+          "pid": 30584,
+          "creation_time_100ns": 134404109161416430,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:28:36.146408+00:00"
+        }
+      ],
+      "sha256": "beb6b10b7a9d48b6b7df75580569e61bf3e9af599a5b9e3661f9584daf6f6034",
+      "log_complete": true,
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 3,
+        "terminated_processes": 0
+      },
+      "log_bytes": 41
+    },
+    {
+      "schema": 1,
+      "run_id": "bd61e8dae0c04149b1be18bbc5959375",
+      "command": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01\\source",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01\\source",
+      "exit_code": 0,
+      "native_exit_observed": true,
+      "timed_out": false,
+      "log": "git-006.log",
+      "receipt": "git-006.log.receipt.json",
+      "started_utc": "2026-11-29T07:28:39.590999+00:00",
+      "finished_utc": "2026-11-29T07:28:43.792018+00:00",
+      "seconds": 4.2011277000419796,
+      "timeout_seconds": 30,
+      "drain_timeout_seconds": 2.0,
+      "cleanup_timeout_seconds": 5.0,
+      "process": {
+        "pid": 42324,
+        "tid": 32812,
+        "creation_time_100ns": 134404109236699556,
+        "executable": "C:\\Program Files\\Git\\cmd\\git.exe"
+      },
+      "job_identity": "bd61e8dae0c04149b1be18bbc5959375",
+      "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+      "cleanup_attempts": [],
+      "cleanup_complete": true,
+      "process_tree_complete": true,
+      "infrastructure_failure": false,
+      "status": "COMPLETED",
+      "reason": null,
+      "events": [
+        {
+          "event": "created-suspended-and-assigned",
+          "utc": "2026-11-29T07:28:43.676470+00:00",
+          "seconds": 4.085564699955285
+        },
+        {
+          "event": "resumed",
+          "utc": "2026-11-29T07:28:43.697993+00:00",
+          "seconds": 4.107101900037378
+        },
+        {
+          "event": "process-tree-complete",
+          "utc": "2026-11-29T07:28:43.766218+00:00",
+          "seconds": 4.17532810010016
+        },
+        {
+          "event": "final",
+          "utc": "2026-11-29T07:28:43.792031+00:00",
+          "seconds": 4.201125899795443
+        }
+      ],
+      "receipt_errors": [],
+      "observed_job_members": [
+        {
+          "pid": 42324,
+          "creation_time_100ns": 134404109236699556,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:28:43.676458+00:00"
+        }
+      ],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_complete": true,
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 3,
+        "terminated_processes": 0
+      },
+      "log_bytes": 0
+    },
+    {
+      "schema": 1,
+      "run_id": "c4ebe0478ad940848cf71c9dd8f4a31b",
+      "command": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01\\source",
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01\\source",
+      "exit_code": 0,
+      "native_exit_observed": true,
+      "timed_out": false,
+      "log": "git-007.log",
+      "receipt": "git-007.log.receipt.json",
+      "started_utc": "2026-11-29T07:28:43.835027+00:00",
+      "finished_utc": "2026-11-29T07:28:43.986921+00:00",
+      "seconds": 0.15198660036548972,
+      "timeout_seconds": 30,
+      "drain_timeout_seconds": 2.0,
+      "cleanup_timeout_seconds": 5.0,
+      "process": {
+        "pid": 29636,
+        "tid": 37452,
+        "creation_time_100ns": 134404109238499042,
+        "executable": "C:\\Program Files\\Git\\cmd\\git.exe"
+      },
+      "job_identity": "c4ebe0478ad940848cf71c9dd8f4a31b",
+      "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+      "cleanup_attempts": [],
+      "cleanup_complete": true,
+      "process_tree_complete": true,
+      "infrastructure_failure": false,
+      "status": "COMPLETED",
+      "reason": null,
+      "events": [
+        {
+          "event": "created-suspended-and-assigned",
+          "utc": "2026-11-29T07:28:43.853102+00:00",
+          "seconds": 0.018150600139051676
+        },
+        {
+          "event": "resumed",
+          "utc": "2026-11-29T07:28:43.871646+00:00",
+          "seconds": 0.03670880012214184
+        },
+        {
+          "event": "process-tree-complete",
+          "utc": "2026-11-29T07:28:43.936757+00:00",
+          "seconds": 0.1018312000669539
+        },
+        {
+          "event": "final",
+          "utc": "2026-11-29T07:28:43.986936+00:00",
+          "seconds": 0.15198510000482202
+        }
+      ],
+      "receipt_errors": [],
+      "observed_job_members": [
+        {
+          "pid": 29636,
+          "creation_time_100ns": 134404109238499042,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:28:43.853092+00:00"
+        }
+      ],
+      "sha256": "42a82c4bf98552eab82c981e267712d60dfadfcd2f8bece33c3a622eda17e38c",
+      "log_complete": true,
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 3,
+        "terminated_processes": 0
+      },
+      "log_bytes": 61
+    },
+    {
+      "schema": 1,
+      "run_id": "475a4fbe0fce499b99d4299f2a8aff26",
+      "command": [
+        "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vlib.exe",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01\\build-uvm\\work"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01\\build-uvm",
+      "exit_code": 0,
+      "native_exit_observed": true,
+      "timed_out": false,
+      "log": "vlib.log",
+      "receipt": "vlib.log.receipt.json",
+      "started_utc": "2026-11-29T07:28:44.055069+00:00",
+      "finished_utc": "2026-11-29T07:28:44.334720+00:00",
+      "seconds": 0.2797650001011789,
+      "timeout_seconds": 180,
+      "drain_timeout_seconds": 2.0,
+      "cleanup_timeout_seconds": 5.0,
+      "process": {
+        "pid": 27356,
+        "tid": 6288,
+        "creation_time_100ns": 134404109241106443,
+        "executable": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vlib.exe"
+      },
+      "job_identity": "475a4fbe0fce499b99d4299f2a8aff26",
+      "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+      "cleanup_attempts": [],
+      "cleanup_complete": true,
+      "process_tree_complete": true,
+      "infrastructure_failure": false,
+      "status": "COMPLETED",
+      "reason": null,
+      "events": [
+        {
+          "event": "created-suspended-and-assigned",
+          "utc": "2026-11-29T07:28:44.115078+00:00",
+          "seconds": 0.060108600184321404
+        },
+        {
+          "event": "resumed",
+          "utc": "2026-11-29T07:28:44.135716+00:00",
+          "seconds": 0.08076600031927228
+        },
+        {
+          "event": "process-tree-complete",
+          "utc": "2026-11-29T07:28:44.303472+00:00",
+          "seconds": 0.24851310020312667
+        },
+        {
+          "event": "final",
+          "utc": "2026-11-29T07:28:44.334733+00:00",
+          "seconds": 0.2797632999718189
+        }
+      ],
+      "receipt_errors": [],
+      "observed_job_members": [
+        {
+          "pid": 27356,
+          "creation_time_100ns": 134404109241106443,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:28:44.115068+00:00"
+        }
+      ],
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "log_complete": true,
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 2,
+        "terminated_processes": 0
+      },
+      "log_bytes": 0
+    },
+    {
+      "schema": 1,
+      "run_id": "6e888132cd5a4ffdb0d4a846924cea78",
+      "command": [
+        "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vlog.exe",
+        "-sv",
+        "-ini",
+        "D:/rk-alu-261129-3b13c9/recovery-261129-c42e71/smoke-01/build-uvm/modelsim.ini",
+        "-work",
+        "work",
+        "-L",
+        "C:\\MXR\\Quartus\\25.1\\questa_fse\\uvm-1.2",
+        "+incdir+C:\\MXR\\Quartus\\25.1\\questa_fse\\verilog_src\\uvm-1.2\\src",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\targeted-source\\verification\\alu_uvm\\alu_bus.sv",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01\\source\\rtl\\design.sv",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\targeted-source\\verification\\alu_uvm\\alu_assertions.sv",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\targeted-source\\verification\\alu_uvm\\alu_uvm_pkg.sv",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\targeted-source\\verification\\alu_uvm\\alu_uvm_top.sv"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01\\build-uvm",
+      "exit_code": 0,
+      "native_exit_observed": true,
+      "timed_out": false,
+      "log": "vlog.log",
+      "receipt": "vlog.log.receipt.json",
+      "started_utc": "2026-11-29T07:28:54.985031+00:00",
+      "finished_utc": "2026-11-29T07:30:06.748494+00:00",
+      "seconds": 71.76363039994612,
+      "timeout_seconds": 180,
+      "drain_timeout_seconds": 2.0,
+      "cleanup_timeout_seconds": 5.0,
+      "process": {
+        "pid": 33408,
+        "tid": 29752,
+        "creation_time_100ns": 134404109354193655,
+        "executable": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vlog.exe"
+      },
+      "job_identity": "6e888132cd5a4ffdb0d4a846924cea78",
+      "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+      "cleanup_attempts": [],
+      "cleanup_complete": true,
+      "process_tree_complete": true,
+      "infrastructure_failure": false,
+      "status": "COMPLETED",
+      "reason": null,
+      "events": [
+        {
+          "event": "created-suspended-and-assigned",
+          "utc": "2026-11-29T07:28:55.426164+00:00",
+          "seconds": 0.4412847999483347
+        },
+        {
+          "event": "resumed",
+          "utc": "2026-11-29T07:28:58.442925+00:00",
+          "seconds": 3.4580620997585356
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:29:05.046548+00:00",
+          "seconds": 10.061699399724603
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:29:12.975753+00:00",
+          "seconds": 17.990915099624544
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:29:26.998431+00:00",
+          "seconds": 32.0135757997632
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:29:38.656185+00:00",
+          "seconds": 43.67135039996356
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:29:52.207054+00:00",
+          "seconds": 57.222195599693805
+        },
+        {
+          "event": "process-tree-complete",
+          "utc": "2026-11-29T07:30:02.734414+00:00",
+          "seconds": 67.74955839989707
+        },
+        {
+          "event": "final",
+          "utc": "2026-11-29T07:30:06.748508+00:00",
+          "seconds": 71.76362879993394
+        }
+      ],
+      "receipt_errors": [],
+      "observed_job_members": [
+        {
+          "pid": 33408,
+          "creation_time_100ns": 134404109354193655,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:28:55.426137+00:00"
+        },
+        {
+          "pid": 25064,
+          "creation_time_100ns": 134404109384641836,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:28:59.475856+00:00"
+        }
+      ],
+      "sha256": "0ffab13801b6d7d3b5e1efe4fbf555529a1f92532ad5bacc2b6c5c601cf53c04",
+      "log_complete": true,
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 3,
+        "terminated_processes": 0
+      },
+      "log_bytes": 1329
+    },
+    {
+      "schema": 1,
+      "run_id": "9a9445cd80fd4f21a3030b68236ed8dc",
+      "command": [
+        "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "-voptargs=+acc",
+        "-sv_seed",
+        "682016495",
+        "-L",
+        "C:\\MXR\\Quartus\\25.1\\questa_fse\\uvm-1.2",
+        "-ini",
+        "D:/rk-alu-261129-3b13c9/recovery-261129-c42e71/smoke-01/build-uvm/modelsim.ini",
+        "work.alu_uvm_top",
+        "+RUN_ID=b79c0b5f7995477ca70cd365f26ec0ea",
+        "+CASE=smoke",
+        "-do",
+        "onerror {quit -force -code 1}; run -all; quit -force -code 0"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01\\smoke",
+      "exit_code": 1,
+      "native_exit_observed": true,
+      "timed_out": true,
+      "log": "simulation.log",
+      "receipt": "simulation.log.receipt.json",
+      "started_utc": "2026-11-29T07:30:31.256095+00:00",
+      "finished_utc": "2026-11-29T07:33:47.134723+00:00",
+      "seconds": 195.87868890026584,
+      "timeout_seconds": 180,
+      "drain_timeout_seconds": 2.0,
+      "cleanup_timeout_seconds": 5.0,
+      "process": {
+        "pid": 29588,
+        "tid": 42304,
+        "creation_time_100ns": 134404110312715349,
+        "executable": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe"
+      },
+      "job_identity": "9a9445cd80fd4f21a3030b68236ed8dc",
+      "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+      "cleanup_attempts": [
+        {
+          "started_utc": "2026-11-29T07:33:43.555495+00:00",
+          "deadline_seconds": 5.0,
+          "strategy": "TerminateJobObject",
+          "success": true,
+          "api_success": true,
+          "finished_utc": "2026-11-29T07:33:47.094501+00:00",
+          "seconds": 0.050958999898284674
+        }
+      ],
+      "cleanup_complete": true,
+      "process_tree_complete": true,
+      "infrastructure_failure": true,
+      "status": "INFRASTRUCTURE_FAILURE",
+      "reason": "COMMAND_TIMEOUT",
+      "events": [
+        {
+          "event": "created-suspended-and-assigned",
+          "utc": "2026-11-29T07:30:31.276916+00:00",
+          "seconds": 0.02086610021069646
+        },
+        {
+          "event": "resumed",
+          "utc": "2026-11-29T07:30:31.294309+00:00",
+          "seconds": 0.038277100306004286
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:30:35.492477+00:00",
+          "seconds": 4.236462500412017
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:30:35.576436+00:00",
+          "seconds": 4.3203911003656685
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:30:38.885448+00:00",
+          "seconds": 7.629416100215167
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:30:43.567722+00:00",
+          "seconds": 12.311710300389677
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:30:54.090865+00:00",
+          "seconds": 22.83485780004412
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:30:54.240042+00:00",
+          "seconds": 22.98403360042721
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:30:58.602212+00:00",
+          "seconds": 27.346202600281686
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:31:09.505519+00:00",
+          "seconds": 38.249496600124985
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:31:13.036933+00:00",
+          "seconds": 41.78088320000097
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:31:34.195391+00:00",
+          "seconds": 62.93937040027231
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:31:55.518698+00:00",
+          "seconds": 84.26266830042005
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:32:02.399098+00:00",
+          "seconds": 91.14308010041714
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:32:23.979776+00:00",
+          "seconds": 112.72375890007243
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:32:48.924091+00:00",
+          "seconds": 137.66805760003626
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:32:52.969360+00:00",
+          "seconds": 141.71334120025858
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:32:56.505998+00:00",
+          "seconds": 145.24996330030262
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:33:06.961944+00:00",
+          "seconds": 155.70592230046168
+        },
+        {
+          "event": "running",
+          "utc": "2026-11-29T07:33:17.500585+00:00",
+          "seconds": 166.24455710034817
+        },
+        {
+          "event": "original-timeout",
+          "utc": "2026-11-29T07:33:42.561321+00:00",
+          "seconds": 191.30530310003087
+        },
+        {
+          "event": "cleanup-started",
+          "utc": "2026-11-29T07:33:43.555515+00:00",
+          "seconds": 192.29946590028703
+        },
+        {
+          "event": "cleanup-finished",
+          "utc": "2026-11-29T07:33:47.094555+00:00",
+          "seconds": 195.83850910002366
+        },
+        {
+          "event": "final",
+          "utc": "2026-11-29T07:33:47.134737+00:00",
+          "seconds": 195.87868740037084
+        }
+      ],
+      "receipt_errors": [],
+      "observed_job_members": [
+        {
+          "pid": 29588,
+          "creation_time_100ns": 134404110312715349,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:30:31.276900+00:00"
+        },
+        {
+          "pid": 28332,
+          "creation_time_100ns": 134404110312970992,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:30:32.320140+00:00"
+        },
+        {
+          "pid": 25152,
+          "creation_time_100ns": 134404110355397479,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:30:35.575739+00:00"
+        },
+        {
+          "pid": 14404,
+          "creation_time_100ns": 134404110388903587,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:30:39.915519+00:00"
+        },
+        {
+          "pid": 37288,
+          "creation_time_100ns": 134404110398266458,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:30:39.915528+00:00"
+        },
+        {
+          "pid": 31572,
+          "creation_time_100ns": 134404110547461721,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:30:55.177970+00:00"
+        },
+        {
+          "pid": 39064,
+          "creation_time_100ns": 134404110548906581,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:30:55.177980+00:00"
+        },
+        {
+          "pid": 43648,
+          "creation_time_100ns": 134404110551737321,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:30:55.177982+00:00"
+        },
+        {
+          "pid": 35428,
+          "creation_time_100ns": 134404110730341969,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:31:13.036871+00:00"
+        },
+        {
+          "pid": 42292,
+          "creation_time_100ns": 134404111688868273,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:32:48.921952+00:00"
+        },
+        {
+          "pid": 8448,
+          "creation_time_100ns": 134404111764630991,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:32:56.501229+00:00"
+        }
+      ],
+      "sha256": "4e96fc64c5b09da9c6da62b59e7c413e1807a010d266f8d517789f5d416d246e",
+      "log_complete": true,
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 25,
+        "terminated_processes": 0
+      },
+      "log_bytes": 945
+    }
+  ],
+  "aggregate_exit_code": 1,
+  "milestone_pass": false,
+  "seed": 682016495,
+  "seed_hex": "0x28A6BEEF",
+  "functional_coverage": "NOT RUN",
+  "constrained_randomization": "NOT RUN",
+  "original_advanced_alu_apb": "NOT RUN",
+  "input_sha256": {
+    "verification/alu_uvm/alu_assertions.sv": "0c3d1cd748b23d0e42bb729514c83643609599d51ef8721befea24b5ad2f7b3b",
+    "verification/alu_uvm/alu_bus.sv": "4d3462ba44d2c1bd064b2f35e300a2b8befa752a982597c130d117045645aca1",
+    "verification/alu_uvm/alu_sva_control.sv": "553b06429f5a57a0c298302deb280013c6395384a63d6ef5dc05b15f4d16c5a0",
+    "verification/alu_uvm/alu_uvm_pkg.sv": "87d7d83d03ae2eb3f496e7fc50a2c5cd8f70d7741b4caad646900d785f76f36b",
+    "verification/alu_uvm/alu_uvm_top.sv": "c1df0707164991f14904bd25740890aa3bd0cd3cf700f1b1fdd8914b5e0d03d1",
+    "verification/alu_uvm/inventory.json": "b0732e72a16dd91fc58564801ed4325e07689b65fdfac7e021f30d5b2dde7406",
+    "verification/alu_uvm/sources.json": "3ff037f08447662dc17a8182c709ae4aa962be4c7c11f3fc81f47b0261bb52df",
+    "scripts/run_alu_uvm.py": "0acd7977db2fa802d004d379ee8a85872bfe8b9c7d204a5ce55404f27be7fbc8",
+    "scripts/qualify_alu_runner.py": "e4e4c3b6e3fd0367b7e76d9b67a4d09376811c3000746f6ea23d35aaed82b621",
+    "scripts/advanced_sim.py": "94170c9d30d48fb96ab698832062d078a7659f66b6b23c82c711d50b7d163d93",
+    "scripts/process_lifecycle.py": "19284f23fda4b1c361c680eba715010303e44ff7dbf6ac3d8c2fe2e913f54f6a",
+    "scripts/qualify_process_lifecycle.py": "5d942b894f93ba6ed67269e066c4f7fd505f3f5d00e94612c4fc6ccfa981f0c2",
+    "scripts/render_alu_uvm_waves.py": "888070f2291cb5877f78e4debe56a76b803333a7bb0cf5fcf8a56ff6dc08c34f",
+    "tools/vcd_to_svg.py": "1bd16fc3708dfc41a2c0c157f59f955c11a3c4dc4918109716b8f790903c917e"
+  },
+  "configuration": {
+    "sim_bin": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64",
+    "uvm_lib": "C:\\MXR\\Quartus\\25.1\\questa_fse\\uvm-1.2",
+    "uvm_include": "C:\\MXR\\Quartus\\25.1\\questa_fse\\verilog_src\\uvm-1.2\\src",
+    "timeout_per_command": 180,
+    "exhaustive_timeout": 900,
+    "global_timeout": 3600,
+    "python_version": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+    "vendor_input_sha256": {
+      "C:\\MXR\\Quartus\\25.1\\questa_fse\\verilog_src\\uvm-1.2\\src\\uvm_pkg.sv": "53db9b260a652c160e5733c2e9d53f9e5ef5fe60080d8d7115efc929775a1aa2",
+      "C:\\MXR\\Quartus\\25.1\\questa_fse\\verilog_src\\uvm-1.2\\src\\uvm_macros.svh": "0fb102cbeaf168bc659c659a4442a722f0e137496f3dad3c837ee6794476cd51",
+      "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vlog.exe": "f3419a63d42323f11a61627a690dfc4f4877f7fa892a13cedffb4ddff83bc5d5",
+      "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe": "f32b69f6a944f605ddba774c496a92ca13a3b1c86d7f984f9b6a0167a14e2bc8",
+      "C:\\MXR\\Quartus\\25.1\\questa_fse\\modelsim.ini": "6ea1cb99b3396685b126b3353b35cdcafcc026ee97e5cb415a0585a9c5972b6f"
+    }
+  },
+  "elapsed_seconds": 402.688147299923,
+  "runner_revision": "57c86c379966760fc05d56f8123c05625ef04943",
+  "inventory_revision": "57c86c379966760fc05d56f8123c05625ef04943",
+  "version_command": {
+    "schema": 1,
+    "run_id": "dbe62b4a66c14bd28645043a1b7901bd",
+    "command": [
+      "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe",
+      "-version"
+    ],
+    "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01",
+    "exit_code": 0,
+    "native_exit_observed": true,
+    "timed_out": false,
+    "log": "version.log",
+    "receipt": "version.log.receipt.json",
+    "started_utc": "2026-11-29T07:27:18.324592+00:00",
+    "finished_utc": "2026-11-29T07:27:18.729321+00:00",
+    "seconds": 0.40482479985803366,
+    "timeout_seconds": 180,
+    "drain_timeout_seconds": 2.0,
+    "cleanup_timeout_seconds": 5.0,
+    "process": {
+      "pid": 32200,
+      "tid": 45468,
+      "creation_time_100ns": 134404108383389583,
+      "executable": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe"
+    },
+    "job_identity": "dbe62b4a66c14bd28645043a1b7901bd",
+    "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+    "cleanup_attempts": [],
+    "cleanup_complete": true,
+    "process_tree_complete": true,
+    "infrastructure_failure": false,
+    "status": "COMPLETED",
+    "reason": null,
+    "events": [
+      {
+        "event": "created-suspended-and-assigned",
+        "utc": "2026-11-29T07:27:18.346698+00:00",
+        "seconds": 0.022167200222611427
+      },
+      {
+        "event": "resumed",
+        "utc": "2026-11-29T07:27:18.373759+00:00",
+        "seconds": 0.049246300011873245
+      },
+      {
+        "event": "process-tree-complete",
+        "utc": "2026-11-29T07:27:18.691695+00:00",
+        "seconds": 0.36718189995735884
+      },
+      {
+        "event": "final",
+        "utc": "2026-11-29T07:27:18.729348+00:00",
+        "seconds": 0.40482169995084405
+      }
+    ],
+    "receipt_errors": [],
+    "observed_job_members": [
+      {
+        "pid": 32200,
+        "creation_time_100ns": 134404108383389583,
+        "verified_in_owned_job": true,
+        "observed_utc": "2026-11-29T07:27:18.346686+00:00"
+      }
+    ],
+    "sha256": "a71963f93ee03a54d74604e817138348f3e2b38e53b985413fe97aa62e2e077f",
+    "log_complete": true,
+    "job_accounting": {
+      "active_processes": 0,
+      "total_processes": 4,
+      "terminated_processes": 0
+    },
+    "log_bytes": 83
+  },
+  "simulator_version": "Questa Altera Starter FPGA Edition-64 vsim 2025.2 Simulator 2025.05 May 31 2025",
+  "source_lock": {
+    "owner": "M-Roohan-Khan-28",
+    "account_id": 270144410,
+    "repository": "ALU-RTL-Verification",
+    "revision": "d87cb160e86f50f74b2836d247d3384e0c03fdba",
+    "execution_files": [
+      "rtl/design.sv",
+      "scripts/run_exhaustive.py",
+      "tb/tb_portable.sv",
+      "tb/tb_exhaustive.sv"
+    ],
+    "execution_sha256": {
+      "rtl/design.sv": "326336abda3260fbe79991f3e851ef2eb492f0d449704906b3fba56496c49c4f",
+      "scripts/run_exhaustive.py": "64dc4782c87c3bec2ec3c23f92a91d703ca2209efaf9a252ff89adb6c16bc717",
+      "tb/tb_portable.sv": "821b1af8fbd8ae637d23e2be82dcfb191d71b4280f2cd5fd9405e0f61b7bf26a",
+      "tb/tb_exhaustive.sv": "0adf4650fcab6f20b98cbfefcbd4b6d2c05bd232f20237c7a8c124506891050a"
+    },
+    "contract": "WIDTH=8; all8opcodes; known two-state inputs; no clock/reset/handshake",
+    "supplier": "https://github.com/M-Roohan-Khan-28/ALU-RTL-Verification.git",
+    "commands": [
+      {
+        "schema": 1,
+        "run_id": "5ee8c245441d40d88639b840f84d34e0",
+        "command": [
+          "git",
+          "clone",
+          "--quiet",
+          "--no-checkout",
+          "--no-hardlinks",
+          "--config",
+          "core.autocrlf=false",
+          "--config",
+          "core.longpaths=true",
+          "https://github.com/M-Roohan-Khan-28/ALU-RTL-Verification.git",
+          "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01\\source"
+        ],
+        "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01",
+        "exit_code": 0,
+        "native_exit_observed": true,
+        "timed_out": false,
+        "log": "source-0.log",
+        "receipt": "source-0.log.receipt.json",
+        "started_utc": "2026-11-29T07:27:23.106404+00:00",
+        "finished_utc": "2026-11-29T07:28:03.776622+00:00",
+        "seconds": 40.670385300181806,
+        "timeout_seconds": 180,
+        "drain_timeout_seconds": 2.0,
+        "cleanup_timeout_seconds": 5.0,
+        "process": {
+          "pid": 35412,
+          "tid": 7700,
+          "creation_time_100ns": 134404108431360048,
+          "executable": "C:\\Program Files\\Git\\cmd\\git.exe"
+        },
+        "job_identity": "5ee8c245441d40d88639b840f84d34e0",
+        "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+        "cleanup_attempts": [],
+        "cleanup_complete": true,
+        "process_tree_complete": true,
+        "infrastructure_failure": false,
+        "status": "COMPLETED",
+        "reason": null,
+        "events": [
+          {
+            "event": "created-suspended-and-assigned",
+            "utc": "2026-11-29T07:27:23.140741+00:00",
+            "seconds": 0.03448510030284524
+          },
+          {
+            "event": "resumed",
+            "utc": "2026-11-29T07:27:23.161636+00:00",
+            "seconds": 0.05539300013333559
+          },
+          {
+            "event": "running",
+            "utc": "2026-11-29T07:27:27.199717+00:00",
+            "seconds": 4.093499900307506
+          },
+          {
+            "event": "running",
+            "utc": "2026-11-29T07:27:34.385934+00:00",
+            "seconds": 11.279711000155658
+          },
+          {
+            "event": "running",
+            "utc": "2026-11-29T07:27:34.835826+00:00",
+            "seconds": 11.729570500086993
+          },
+          {
+            "event": "running",
+            "utc": "2026-11-29T07:27:37.176348+00:00",
+            "seconds": 14.07010790007189
+          },
+          {
+            "event": "running",
+            "utc": "2026-11-29T07:27:44.333011+00:00",
+            "seconds": 21.226788599975407
+          },
+          {
+            "event": "running",
+            "utc": "2026-11-29T07:27:55.753213+00:00",
+            "seconds": 32.646988900378346
+          },
+          {
+            "event": "running",
+            "utc": "2026-11-29T07:27:56.250646+00:00",
+            "seconds": 33.14448310015723
+          },
+          {
+            "event": "running",
+            "utc": "2026-11-29T07:27:56.930050+00:00",
+            "seconds": 33.8238127999939
+          },
+          {
+            "event": "running",
+            "utc": "2026-11-29T07:27:59.266985+00:00",
+            "seconds": 36.1607563002035
+          },
+          {
+            "event": "process-tree-complete",
+            "utc": "2026-11-29T07:27:59.354905+00:00",
+            "seconds": 36.248674400150776
+          },
+          {
+            "event": "final",
+            "utc": "2026-11-29T07:28:03.776638+00:00",
+            "seconds": 40.670383600052446
+          }
+        ],
+        "receipt_errors": [],
+        "observed_job_members": [
+          {
+            "pid": 35412,
+            "creation_time_100ns": 134404108431360048,
+            "verified_in_owned_job": true,
+            "observed_utc": "2026-11-29T07:27:23.140730+00:00"
+          },
+          {
+            "pid": 10956,
+            "creation_time_100ns": 134404108431643729,
+            "verified_in_owned_job": true,
+            "observed_utc": "2026-11-29T07:27:24.193197+00:00"
+          },
+          {
+            "pid": 2052,
+            "creation_time_100ns": 134404108431870047,
+            "verified_in_owned_job": true,
+            "observed_utc": "2026-11-29T07:27:24.193230+00:00"
+          },
+          {
+            "pid": 45128,
+            "creation_time_100ns": 134404108547624087,
+            "verified_in_owned_job": true,
+            "observed_utc": "2026-11-29T07:27:34.835755+00:00"
+          },
+          {
+            "pid": 35180,
+            "creation_time_100ns": 134404108547767556,
+            "verified_in_owned_job": true,
+            "observed_utc": "2026-11-29T07:27:34.835766+00:00"
+          },
+          {
+            "pid": 7120,
+            "creation_time_100ns": 134404108578566046,
+            "verified_in_owned_job": true,
+            "observed_utc": "2026-11-29T07:27:41.620595+00:00"
+          }
+        ],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log_complete": true,
+        "job_accounting": {
+          "active_processes": 0,
+          "total_processes": 7,
+          "terminated_processes": 0
+        },
+        "log_bytes": 0
+      },
+      {
+        "schema": 1,
+        "run_id": "a6426a765f6344589f2c95bff5ec57b1",
+        "command": [
+          "git",
+          "-C",
+          "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01\\source",
+          "sparse-checkout",
+          "set",
+          "--no-cone",
+          "/rtl/design.sv",
+          "/scripts/run_exhaustive.py",
+          "/tb/tb_portable.sv",
+          "/tb/tb_exhaustive.sv",
+          "/.gitignore"
+        ],
+        "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01",
+        "exit_code": 0,
+        "native_exit_observed": true,
+        "timed_out": false,
+        "log": "source-1.log",
+        "receipt": "source-1.log.receipt.json",
+        "started_utc": "2026-11-29T07:28:03.812838+00:00",
+        "finished_utc": "2026-11-29T07:28:14.845279+00:00",
+        "seconds": 11.032576099969447,
+        "timeout_seconds": 180,
+        "drain_timeout_seconds": 2.0,
+        "cleanup_timeout_seconds": 5.0,
+        "process": {
+          "pid": 21420,
+          "tid": 12568,
+          "creation_time_100ns": 134404108838313315,
+          "executable": "C:\\Program Files\\Git\\cmd\\git.exe"
+        },
+        "job_identity": "a6426a765f6344589f2c95bff5ec57b1",
+        "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+        "cleanup_attempts": [],
+        "cleanup_complete": true,
+        "process_tree_complete": true,
+        "infrastructure_failure": false,
+        "status": "COMPLETED",
+        "reason": null,
+        "events": [
+          {
+            "event": "created-suspended-and-assigned",
+            "utc": "2026-11-29T07:28:03.836057+00:00",
+            "seconds": 0.023317699786275625
+          },
+          {
+            "event": "resumed",
+            "utc": "2026-11-29T07:28:07.633828+00:00",
+            "seconds": 3.8211011001840234
+          },
+          {
+            "event": "process-tree-complete",
+            "utc": "2026-11-29T07:28:10.755494+00:00",
+            "seconds": 6.942778599914163
+          },
+          {
+            "event": "final",
+            "utc": "2026-11-29T07:28:14.845303+00:00",
+            "seconds": 11.032567699905485
+          }
+        ],
+        "receipt_errors": [],
+        "observed_job_members": [
+          {
+            "pid": 21420,
+            "creation_time_100ns": 134404108838313315,
+            "verified_in_owned_job": true,
+            "observed_utc": "2026-11-29T07:28:03.836049+00:00"
+          }
+        ],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log_complete": true,
+        "job_accounting": {
+          "active_processes": 0,
+          "total_processes": 3,
+          "terminated_processes": 0
+        },
+        "log_bytes": 0
+      },
+      {
+        "schema": 1,
+        "run_id": "a54f626e377c4b29887cdec61cf0ea37",
+        "command": [
+          "git",
+          "-C",
+          "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01\\source",
+          "checkout",
+          "--quiet",
+          "--detach",
+          "d87cb160e86f50f74b2836d247d3384e0c03fdba"
+        ],
+        "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\smoke-01",
+        "exit_code": 0,
+        "native_exit_observed": true,
+        "timed_out": false,
+        "log": "source-2.log",
+        "receipt": "source-2.log.receipt.json",
+        "started_utc": "2026-11-29T07:28:14.964614+00:00",
+        "finished_utc": "2026-11-29T07:28:36.090377+00:00",
+        "seconds": 21.125946700107306,
+        "timeout_seconds": 180,
+        "drain_timeout_seconds": 2.0,
+        "cleanup_timeout_seconds": 5.0,
+        "process": {
+          "pid": 32724,
+          "tid": 6964,
+          "creation_time_100ns": 134404108949968232,
+          "executable": "C:\\Program Files\\Git\\cmd\\git.exe"
+        },
+        "job_identity": "a54f626e377c4b29887cdec61cf0ea37",
+        "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+        "cleanup_attempts": [],
+        "cleanup_complete": true,
+        "process_tree_complete": true,
+        "infrastructure_failure": false,
+        "status": "COMPLETED",
+        "reason": null,
+        "events": [
+          {
+            "event": "created-suspended-and-assigned",
+            "utc": "2026-11-29T07:28:15.003176+00:00",
+            "seconds": 0.03870829986408353
+          },
+          {
+            "event": "resumed",
+            "utc": "2026-11-29T07:28:15.021704+00:00",
+            "seconds": 0.05725640011951327
+          },
+          {
+            "event": "running",
+            "utc": "2026-11-29T07:28:18.057590+00:00",
+            "seconds": 3.0931597999297082
+          },
+          {
+            "event": "running",
+            "utc": "2026-11-29T07:28:32.618507+00:00",
+            "seconds": 17.654111499898136
+          },
+          {
+            "event": "process-tree-complete",
+            "utc": "2026-11-29T07:28:32.744710+00:00",
+            "seconds": 17.780263400170952
+          },
+          {
+            "event": "final",
+            "utc": "2026-11-29T07:28:36.090406+00:00",
+            "seconds": 21.12594270007685
+          }
+        ],
+        "receipt_errors": [],
+        "observed_job_members": [
+          {
+            "pid": 32724,
+            "creation_time_100ns": 134404108949968232,
+            "verified_in_owned_job": true,
+            "observed_utc": "2026-11-29T07:28:15.003164+00:00"
+          },
+          {
+            "pid": 40016,
+            "creation_time_100ns": 134404108950246326,
+            "verified_in_owned_job": true,
+            "observed_utc": "2026-11-29T07:28:16.053544+00:00"
+          },
+          {
+            "pid": 28212,
+            "creation_time_100ns": 134404108950451471,
+            "verified_in_owned_job": true,
+            "observed_utc": "2026-11-29T07:28:16.053565+00:00"
+          }
+        ],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log_complete": true,
+        "job_accounting": {
+          "active_processes": 0,
+          "total_processes": 3,
+          "terminated_processes": 0
+        },
+        "log_bytes": 0
+      }
+    ],
+    "observed_revision": "d87cb160e86f50f74b2836d247d3384e0c03fdba",
+    "clean": true,
+    "execution_files_sha256": {
+      "rtl/design.sv": "326336abda3260fbe79991f3e851ef2eb492f0d449704906b3fba56496c49c4f",
+      "scripts/run_exhaustive.py": "64dc4782c87c3bec2ec3c23f92a91d703ca2209efaf9a252ff89adb6c16bc717",
+      "tb/tb_portable.sv": "821b1af8fbd8ae637d23e2be82dcfb191d71b4280f2cd5fd9405e0f61b7bf26a",
+      "tb/tb_exhaustive.sv": "0adf4650fcab6f20b98cbfefcbd4b6d2c05bd232f20237c7a8c124506891050a"
+    }
+  },
+  "infrastructure_blocker": "COMMAND_INFRASTRUCTURE_FAILURE: simulation.log",
+  "final_validation_failure": "COMMAND_INFRASTRUCTURE_FAILURE: simulation.log",
+  "finished_utc": "2026-11-29T07:33:50.090648+00:00"
+}

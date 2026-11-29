@@ -1,0 +1,99 @@
+{
+  "name": "legacy-cleanup-timeout-escape",
+  "status": "PASS",
+  "passed": true,
+  "escaped_exception": {
+    "type": "TimeoutExpired",
+    "timeout": 0.2
+  },
+  "injected_cleanup": [
+    {
+      "command": [
+        "taskkill",
+        "/PID",
+        "16340",
+        "/T",
+        "/F"
+      ],
+      "native_execution": false,
+      "injected_exit": 1,
+      "reason": "finite qualification only"
+    }
+  ],
+  "communicate_calls": [
+    {
+      "requested_timeout": 0.5,
+      "effective_timeout": 0.5,
+      "outcome": "TimeoutExpired"
+    },
+    {
+      "requested_timeout": 15,
+      "effective_timeout": 0.2,
+      "outcome": "TimeoutExpired"
+    }
+  ],
+  "old_helper_log_created": false,
+  "collected_native_exit": 0,
+  "identities": [
+    {
+      "creation_time_100ns": 134404119563835337,
+      "expires_unix": 1795938364.3812847,
+      "family": "a9a1aeed059a4738841a812f882b29ec",
+      "identity": "a9a1aeed059a4738841a812f882b29ec",
+      "pid": 16340,
+      "ppid": 27096,
+      "role": "legacy-parent"
+    },
+    {
+      "creation_time_100ns": 134404119564995533,
+      "expires_unix": 1795938364.3812847,
+      "family": "a9a1aeed059a4738841a812f882b29ec",
+      "identity": "58778bc162db458aaee1347a6905d35c",
+      "pid": 38940,
+      "ppid": 16340,
+      "role": "legacy-parent.child"
+    }
+  ],
+  "final_process_observations": [
+    {
+      "fixture": {
+        "creation_time_100ns": 134404119563835337,
+        "expires_unix": 1795938364.3812847,
+        "family": "a9a1aeed059a4738841a812f882b29ec",
+        "identity": "a9a1aeed059a4738841a812f882b29ec",
+        "pid": 16340,
+        "ppid": 27096,
+        "role": "legacy-parent"
+      },
+      "observed": {
+        "pid": 16340,
+        "present": true,
+        "creation_time_100ns": 134404119563835337,
+        "active": false,
+        "observed_exit_code": 0
+      },
+      "complete": true
+    },
+    {
+      "fixture": {
+        "creation_time_100ns": 134404119564995533,
+        "expires_unix": 1795938364.3812847,
+        "family": "a9a1aeed059a4738841a812f882b29ec",
+        "identity": "58778bc162db458aaee1347a6905d35c",
+        "pid": 38940,
+        "ppid": 16340,
+        "role": "legacy-parent.child"
+      },
+      "observed": {
+        "pid": 38940,
+        "present": false
+      },
+      "complete": true
+    }
+  ],
+  "old_function_sha256": "ed45ad27f4c1d2130ea70fa53823cd0828a483675f327447a7fcb6a31f60ef3e",
+  "old_module_sha256": "94170c9d30d48fb96ab698832062d078a7659f66b6b23c82c711d50b7d163d93",
+  "injection_scope": "isolated function globals only; original 15-second cleanup wait scaled to 0.2 seconds; taskkill result injected as1",
+  "scope": "reproduces runner cleanup/receipt weakness, not the initial Questa optimizer stall",
+  "elapsed_seconds": 9.937000799924135
+}

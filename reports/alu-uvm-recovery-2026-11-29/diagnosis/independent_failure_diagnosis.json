@@ -1,0 +1,692 @@
+{
+  "created_utc": "2026-11-29T07:18:00.622679+00:00",
+  "scope": "Independent read-only diagnosis of preserved ALU closeout; only this new diagnosis JSON and Markdown were written. No simulation, cleanup, remote operation or prior artifact modification. The preserved source uses sparse checkout; the complete caller list was read from tracked Git objects at the same original merged revision, without checkout or fetch.",
+  "implementation_revision": "b91fbc60d3a37d89a071aa0fe9d0199f1a08a51c",
+  "implementation_worktree_clean": true,
+  "blocked_evidence_revision": "d9b4fc7a8b1fb8e24d9da8048b70e780b0a6c21d",
+  "blocked_evidence_worktree_clean": true,
+  "blocked_report_git_tree": "552c8355ee2b8c5a7f920a2d154b0701cc121a1f",
+  "facts": [
+    {
+      "id": "A",
+      "finding": "The initial 180-second smoke stall has no established root cause.",
+      "evidence": [
+        "run/results.json: smoke reason reports the subsequent communicate timeout at 15 seconds; smoke commands is empty",
+        "run/smoke/simulation.log does not exist",
+        "Later directed/exhaustive optimizer lock warnings describe later launches, not the initial cause."
+      ],
+      "not_inferred": [
+        "RTL fault",
+        "licence failure",
+        "disk full",
+        "USB performance"
+      ]
+    },
+    {
+      "id": "B",
+      "finding": "After the main timeout, communicate(timeout=15) could raise TimeoutExpired outside the OSError-only handler, before Path(log).write_bytes(data) and command record creation.",
+      "evidence": [
+        "scripts/advanced_sim.py: run implementation",
+        "run/results.json: smoke.commands=[] and reason contains timed out after 15 seconds",
+        "run/smoke/simulation.log absent"
+      ],
+      "native_smoke_exit": "UNKNOWN; not recorded"
+    },
+    {
+      "id": "C",
+      "finding": "The taskkill CompletedProcess return value was discarded. Its return code/stdout/stderr were not saved. A taskkill TimeoutExpired was also uncaught.",
+      "evidence": [
+        "scripts/advanced_sim.py: subprocess.run(taskkill...,capture_output=True,timeout=15) return ignored"
+      ],
+      "cleanup_result": "Cannot reconstruct the discarded taskkill result from the existing receipt."
+    },
+    {
+      "id": "D",
+      "finding": "The per-suite Exception handler saved a FAIL and continued the suite loop against the same build library, rather than suppressing later launches.",
+      "evidence": [
+        "scripts/run_alu_uvm.py: per-entry except Exception",
+        "run/results.json: smoke, directed, exhaustive and fault-result FAIL entries",
+        "run/directed/simulation.log and run/exhaustive/simulation.log: vopt-6 waits on lock owner text PID 29048"
+      ]
+    },
+    {
+      "id": "E",
+      "finding": "Later fault snapshots contained residual _lock and _opt__lock bytes; the raw fault child accepted snapshot equality as build eligibility.",
+      "evidence": [
+        "run/fault-result/build-snapshot.json",
+        "run/fault-logic_result/build-snapshot.json",
+        "run/fault-result/child/results.json: builds.uvm.reused=true with no prerequisite failure"
+      ],
+      "interpretation": "Snapshot equality proves bytes, not library health. Fault-result was correctly left FAIL, not qualified."
+    }
+  ],
+  "current_process_observation": {
+    "observed_utc": "2026-11-29T07:18:00.0181248Z",
+    "process_count": 1,
+    "processes": [
+      {
+        "Name": "powershell.exe",
+        "ProcessId": 29048,
+        "ParentProcessId": 2516,
+        "CreationUtc": "2026-11-29T07:17:59.7681910Z",
+        "ExecutablePath": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+        "CommandLine": "powershell.exe -NoProfile -NonInteractive -Command \"$stamp=[DateTime]::UtcNow.ToString('o'); $items=@(Get-CimInstance Win32_Process | Where-Object { ($_.Name -match '^(vsim|vopt|vlog|_vsimk)\\.exe$') -or (($_.Name -match '^python.*\\.exe$') -and $_.CommandLine -like '*closeout-261129-a61f3c*') -or $_.ProcessId -eq 29048 } | Select-Object Name,ProcessId,ParentProcessId,@{Name='CreationUtc';Expression={$_.CreationDate.ToUniversalTime().ToString('o')}},ExecutablePath,CommandLine); [pscustomobject]@{observed_utc=$stamp;process_count=$items.Count;processes=$items} | ConvertTo-Json -Depth 5\""
+      }
+    ],
+    "query": "All vsim/vopt/vlog/_vsimk processes; Python processes with the preserved closeout path; current PID 29048. Read-only CIM observation.",
+    "scope_limitation": "This point-in-time query does not prove the cause of the initial stall or identify unknown nonmatching processes. No process was terminated.",
+    "simulator_or_old_closeout_python_count": 0,
+    "historical_pid_match_classification": "PID 29048 was newly assigned to this read-only PowerShell inspection command, created at 2026-11-29T07:17:59.7681910Z. It is not the preserved optimizer identity. No termination was attempted.",
+    "inspection_process_pid_reuse": true
+  },
+  "original_input_hashes": {
+    "verification/alu_uvm/alu_assertions.sv": {
+      "recorded_sha256": "0c3d1cd748b23d0e42bb729514c83643609599d51ef8721befea24b5ad2f7b3b",
+      "observed_sha256": "0c3d1cd748b23d0e42bb729514c83643609599d51ef8721befea24b5ad2f7b3b",
+      "matches": true
+    },
+    "verification/alu_uvm/alu_bus.sv": {
+      "recorded_sha256": "4d3462ba44d2c1bd064b2f35e300a2b8befa752a982597c130d117045645aca1",
+      "observed_sha256": "4d3462ba44d2c1bd064b2f35e300a2b8befa752a982597c130d117045645aca1",
+      "matches": true
+    },
+    "verification/alu_uvm/alu_sva_control.sv": {
+      "recorded_sha256": "553b06429f5a57a0c298302deb280013c6395384a63d6ef5dc05b15f4d16c5a0",
+      "observed_sha256": "553b06429f5a57a0c298302deb280013c6395384a63d6ef5dc05b15f4d16c5a0",
+      "matches": true
+    },
+    "verification/alu_uvm/alu_uvm_pkg.sv": {
+      "recorded_sha256": "87d7d83d03ae2eb3f496e7fc50a2c5cd8f70d7741b4caad646900d785f76f36b",
+      "observed_sha256": "87d7d83d03ae2eb3f496e7fc50a2c5cd8f70d7741b4caad646900d785f76f36b",
+      "matches": true
+    },
+    "verification/alu_uvm/alu_uvm_top.sv": {
+      "recorded_sha256": "c1df0707164991f14904bd25740890aa3bd0cd3cf700f1b1fdd8914b5e0d03d1",
+      "observed_sha256": "c1df0707164991f14904bd25740890aa3bd0cd3cf700f1b1fdd8914b5e0d03d1",
+      "matches": true
+    },
+    "verification/alu_uvm/inventory.json": {
+      "recorded_sha256": "787937163c9ed7a67587e62500cddf407fd32be677874a1656cfa0858478e329",
+      "observed_sha256": "787937163c9ed7a67587e62500cddf407fd32be677874a1656cfa0858478e329",
+      "matches": true
+    },
+    "verification/alu_uvm/sources.json": {
+      "recorded_sha256": "3ff037f08447662dc17a8182c709ae4aa962be4c7c11f3fc81f47b0261bb52df",
+      "observed_sha256": "3ff037f08447662dc17a8182c709ae4aa962be4c7c11f3fc81f47b0261bb52df",
+      "matches": true
+    },
+    "scripts/run_alu_uvm.py": {
+      "recorded_sha256": "91fd9df6898c9fa5805d83f0d71ea14f6a15dd660c8a4b50abd83ba4a66524cb",
+      "observed_sha256": "91fd9df6898c9fa5805d83f0d71ea14f6a15dd660c8a4b50abd83ba4a66524cb",
+      "matches": true
+    },
+    "scripts/qualify_alu_runner.py": {
+      "recorded_sha256": "e4e4c3b6e3fd0367b7e76d9b67a4d09376811c3000746f6ea23d35aaed82b621",
+      "observed_sha256": "e4e4c3b6e3fd0367b7e76d9b67a4d09376811c3000746f6ea23d35aaed82b621",
+      "matches": true
+    },
+    "scripts/advanced_sim.py": {
+      "recorded_sha256": "94170c9d30d48fb96ab698832062d078a7659f66b6b23c82c711d50b7d163d93",
+      "observed_sha256": "94170c9d30d48fb96ab698832062d078a7659f66b6b23c82c711d50b7d163d93",
+      "matches": true
+    },
+    "scripts/render_alu_uvm_waves.py": {
+      "recorded_sha256": "888070f2291cb5877f78e4debe56a76b803333a7bb0cf5fcf8a56ff6dc08c34f",
+      "observed_sha256": "888070f2291cb5877f78e4debe56a76b803333a7bb0cf5fcf8a56ff6dc08c34f",
+      "matches": true
+    },
+    "tools/vcd_to_svg.py": {
+      "recorded_sha256": "1bd16fc3708dfc41a2c0c157f59f955c11a3c4dc4918109716b8f790903c917e",
+      "observed_sha256": "1bd16fc3708dfc41a2c0c157f59f955c11a3c4dc4918109716b8f790903c917e",
+      "matches": true
+    }
+  },
+  "old_helper_sha256": "94170c9d30d48fb96ab698832062d078a7659f66b6b23c82c711d50b7d163d93",
+  "preserved_receipts": [
+    {
+      "path": "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\run\\results.json",
+      "bytes": 129523,
+      "sha256": "7421051edc6f2e89eaeb1b3fc6812af3bc850054e167d0fa46d28f58982a1e18"
+    },
+    {
+      "path": "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\run-wrapper.json",
+      "bytes": 733,
+      "sha256": "762bef8cadce30e05ae0ac1ab18d7680d128b2e0983150928699b79ae55c2f62"
+    },
+    {
+      "path": "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\run-wrapper.log",
+      "bytes": 961,
+      "sha256": "94008e62d974be0fbd5a66a08c9c54c1b9a7934f450550685849ce2bb93c521c"
+    },
+    {
+      "path": "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\records\\controlled-stop.json",
+      "bytes": 1367,
+      "sha256": "82454e43abc4794775e53dfc26abd4c9675f9bdb7df9381a3fc4d46174cafe55"
+    },
+    {
+      "path": "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\records\\controlled-stop-followup.json",
+      "bytes": 384,
+      "sha256": "80b199032ebe39e339468ec8b37b1c2cda0b8cd5640391ca54610f4dcc01b77b"
+    },
+    {
+      "path": "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\records\\source-preflight.json",
+      "bytes": 105557,
+      "sha256": "9d2c34ae395249bbe003a5d6008a90202b99e1833ba70aabe07b2baff45b981b"
+    },
+    {
+      "path": "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\run\\build-uvm\\build.json",
+      "bytes": 4762,
+      "sha256": "fc7d30e040e3b45c772ebdebf4724f11fe4f96e2f4e199785ba88088c6b60257"
+    },
+    {
+      "path": "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\run\\fault-result\\build-snapshot.json",
+      "bytes": 2606,
+      "sha256": "26896951f114c7dd509bb49fe78495c76669a9d1025d98d7484b08bbc50bb638"
+    },
+    {
+      "path": "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\run\\fault-logic_result\\build-snapshot.json",
+      "bytes": 2606,
+      "sha256": "26896951f114c7dd509bb49fe78495c76669a9d1025d98d7484b08bbc50bb638"
+    },
+    {
+      "path": "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\run\\fault-result\\child\\results.json",
+      "bytes": 22156,
+      "sha256": "f924ac8a72dc630c8c6bcc68ec16e1d58e37ed8ba09a0a495c0f8657da6ef076"
+    },
+    {
+      "path": "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\run\\directed\\simulation.log",
+      "bytes": 6333,
+      "sha256": "38fc10041e197e96dbbb409cd1a31adb9a3247c1172eb2d7e8ff35cf269d4518"
+    },
+    {
+      "path": "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\run\\exhaustive\\simulation.log",
+      "bytes": 30858,
+      "sha256": "db07d2925b4aa703d04a09539b556a7c26e0477dd2110884f7272e10cf60b700"
+    },
+    {
+      "path": "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\portable-independent\\results.json",
+      "bytes": 9843,
+      "sha256": "2e5b99d58f8cbf780008c076b5c89daa04ec781d7defe3d6df4605800b363e86"
+    },
+    {
+      "path": "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\portable-independent-wrapper.json",
+      "bytes": 885,
+      "sha256": "fdd4c216aa1f9e02c0f2a10a3d592b8a0fc5599c5d036c23f931b59487b43d57"
+    }
+  ],
+  "optimizer_locks": [
+    {
+      "path": "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\run\\build-uvm\\work\\_lock",
+      "bytes": 33,
+      "sha256": "fac502c144bb68853cecbf15266fbe2aca4c35ee84dd80c03d89f85de7c1f443",
+      "literal_bytes_repr": "b'CG@DESKTOP-9KOU2NO, pid = 29048\\r\\n'"
+    },
+    {
+      "path": "D:\\rk-alu-261129-3b13c9\\closeout-261129-a61f3c\\run\\build-uvm\\work\\_opt__lock",
+      "bytes": 33,
+      "sha256": "fac502c144bb68853cecbf15266fbe2aca4c35ee84dd80c03d89f85de7c1f443",
+      "literal_bytes_repr": "b'CG@DESKTOP-9KOU2NO, pid = 29048\\r\\n'"
+    }
+  ],
+  "original_build_receipt": {
+    "command_exits": [
+      {
+        "exit_code": 0,
+        "timed_out": false
+      },
+      {
+        "exit_code": 0,
+        "timed_out": false
+      }
+    ],
+    "initial_snapshot_lock_keys": []
+  },
+  "fault_snapshot_lock_keys": {
+    "_lock": "fac502c144bb68853cecbf15266fbe2aca4c35ee84dd80c03d89f85de7c1f443",
+    "_opt__lock": "fac502c144bb68853cecbf15266fbe2aca4c35ee84dd80c03d89f85de7c1f443"
+  },
+  "fault_child_accepted_build_reuse": true,
+  "original_attempt_status": {
+    "preserved_published_classification": {
+      "PASS": 11,
+      "FAIL": 4,
+      "ABORTED": 1,
+      "NOT RUN": 10
+    },
+    "saved_partial_classification": {
+      "PASS": 11,
+      "FAIL": 4
+    },
+    "aggregate_exit_code": 1,
+    "milestone_pass": false,
+    "has_finished_utc": false,
+    "actual_outer_exit": 4294967295,
+    "outer_timed_out": false,
+    "interpretation": "Outer exit 4294967295 belongs to controlled termination, not a successful completed aggregate or a simulator native exit."
+  },
+  "shared_helper_callers": [
+    {
+      "path": "scripts/cache_mutations.py",
+      "imports": [
+        {
+          "line": 3,
+          "text": "from advanced_sim import digest"
+        }
+      ],
+      "uses_subprocess_run": false,
+      "inspected_revision": "b91fbc60d3a37d89a071aa0fe9d0199f1a08a51c"
+    },
+    {
+      "path": "scripts/dma_mutations.py",
+      "imports": [
+        {
+          "line": 4,
+          "text": "from advanced_sim import digest"
+        }
+      ],
+      "uses_subprocess_run": false,
+      "inspected_revision": "b91fbc60d3a37d89a071aa0fe9d0199f1a08a51c"
+    },
+    {
+      "path": "scripts/qualify_cache_runner.py",
+      "imports": [
+        {
+          "line": 6,
+          "text": "from advanced_sim import digest,git"
+        }
+      ],
+      "uses_subprocess_run": false,
+      "inspected_revision": "b91fbc60d3a37d89a071aa0fe9d0199f1a08a51c"
+    },
+    {
+      "path": "scripts/qualify_vga_runner.py",
+      "imports": [
+        {
+          "line": 6,
+          "text": "from advanced_sim import digest,git"
+        }
+      ],
+      "uses_subprocess_run": false,
+      "inspected_revision": "b91fbc60d3a37d89a071aa0fe9d0199f1a08a51c"
+    },
+    {
+      "path": "scripts/run_ahb_uvm.py",
+      "imports": [
+        {
+          "line": 5,
+          "text": "from advanced_sim import digest,failure,git,run,tool"
+        }
+      ],
+      "uses_subprocess_run": true,
+      "inspected_revision": "b91fbc60d3a37d89a071aa0fe9d0199f1a08a51c"
+    },
+    {
+      "path": "scripts/run_alu_uvm.py",
+      "imports": [
+        {
+          "line": 15,
+          "text": "from advanced_sim import digest, run, tool"
+        }
+      ],
+      "uses_subprocess_run": true,
+      "inspected_revision": "b91fbc60d3a37d89a071aa0fe9d0199f1a08a51c"
+    },
+    {
+      "path": "scripts/run_apb_uvm.py",
+      "imports": [
+        {
+          "line": 15,
+          "text": "from advanced_sim import digest, failure, git, run, tool"
+        }
+      ],
+      "uses_subprocess_run": true,
+      "inspected_revision": "b91fbc60d3a37d89a071aa0fe9d0199f1a08a51c"
+    },
+    {
+      "path": "scripts/run_axil_request_control.py",
+      "imports": [
+        {
+          "line": 15,
+          "text": "from advanced_sim import digest, failure, git, run, tool"
+        }
+      ],
+      "uses_subprocess_run": true,
+      "inspected_revision": "b91fbc60d3a37d89a071aa0fe9d0199f1a08a51c"
+    },
+    {
+      "path": "scripts/run_axil_uvm.py",
+      "imports": [
+        {
+          "line": 14,
+          "text": "from advanced_sim import digest, failure, git, run, tool"
+        }
+      ],
+      "uses_subprocess_run": true,
+      "inspected_revision": "b91fbc60d3a37d89a071aa0fe9d0199f1a08a51c"
+    },
+    {
+      "path": "scripts/run_cache_uvm.py",
+      "imports": [
+        {
+          "line": 5,
+          "text": "from advanced_sim import digest,failure,git,run,tool"
+        }
+      ],
+      "uses_subprocess_run": true,
+      "inspected_revision": "b91fbc60d3a37d89a071aa0fe9d0199f1a08a51c"
+    },
+    {
+      "path": "scripts/run_dma_uvm.py",
+      "imports": [
+        {
+          "line": 5,
+          "text": "from advanced_sim import digest,failure,git,run,tool"
+        }
+      ],
+      "uses_subprocess_run": true,
+      "inspected_revision": "b91fbc60d3a37d89a071aa0fe9d0199f1a08a51c"
+    },
+    {
+      "path": "scripts/run_vga_uvm.py",
+      "imports": [
+        {
+          "line": 5,
+          "text": "from advanced_sim import run,failure,digest,git,tool"
+        }
+      ],
+      "uses_subprocess_run": true,
+      "inspected_revision": "b91fbc60d3a37d89a071aa0fe9d0199f1a08a51c"
+    }
+  ],
+  "shared_helper_compatibility": {
+    "subprocess_callers": 8,
+    "utility_only_callers": 4,
+    "existing_return_shape": "(record,text)",
+    "required_keys": [
+      "command",
+      "cwd",
+      "exit_code",
+      "timed_out",
+      "log",
+      "sha256"
+    ],
+    "risk": "Existing failure() treats exit_code None as false if timed_out is false; older fault checks may ignore additive cleanup fields. Unknown native return or unresolved descendants must not become success through truthiness.",
+    "recommendation": "Keep advanced_sim.py and unrelated callers byte-for-byte unchanged. Add an ALU-specific strict process_lifecycle.run and explicitly gate its lifecycle fields in ALU success and intentional-fault validators."
+  },
+  "containment_recommendations": [
+    "Stream output to a durable file from process start, retaining a command receipt even on errors.",
+    "Capture unique task identity, process creation time, parent/descendant identity, timeout and cleanup outcome; terminate only verified owned processes with bounded attempts.",
+    "Record native return only if actually observed; distinguish unknown exit and unresolved cleanup from expected child exit 1.",
+    "Stop further simulator/fault-wrapper launches after infrastructure failure; preserve work library and finalize remaining NOT RUN.",
+    "Reject retained lock artifacts before accepting a shared compiled-library snapshot; fresh attempts use new build state.",
+    "Qualify timeout/descendant/cleanup/report containment with finite task-identified process fixtures. This reproduces runner weaknesses, not necessarily the initial optimizer stall."
+  ],
+  "historical_report_manifest": {
+    ".gitattributes": {
+      "bytes": 9,
+      "sha256": "48747480eddba024928d03be9bf83dc579e5515768647507a767e8187a85c9ab"
+    },
+    "AUDIT_SUMMARY.md": {
+      "bytes": 1171,
+      "sha256": "511b4f577c31df6734515824f545d472070c0c76d27fdac03b0b21a6f35141a6"
+    },
+    "BYTE_AUDIT.json": {
+      "bytes": 28060,
+      "sha256": "11a3c79c1bc6683d2ad29d854536b103e2fd0cddaa65c18f0390f2f6a360fdae"
+    },
+    "CLOSEOUT_STATUS.json": {
+      "bytes": 28048,
+      "sha256": "26fa7441b5823b21a282527f681935104efc7debf477c29dd7a45c69aadc11b2"
+    },
+    "CONTROLLED_STOP.json": {
+      "bytes": 1367,
+      "sha256": "82454e43abc4794775e53dfc26abd4c9675f9bdb7df9381a3fc4d46174cafe55"
+    },
+    "CONTROLLED_STOP_FOLLOWUP.json": {
+      "bytes": 384,
+      "sha256": "80b199032ebe39e339468ec8b37b1c2cda0b8cd5640391ca54610f4dcc01b77b"
+    },
+    "diagnostics/CAPTURE_BYTES.json": {
+      "bytes": 413,
+      "sha256": "3107c0abb89b9d2799fac4d14bbbdfbe0d94f24525c45db6b80c25b891b1afcf"
+    },
+    "diagnostics/stale-optimizer-lock.txt": {
+      "bytes": 33,
+      "sha256": "fac502c144bb68853cecbf15266fbe2aca4c35ee84dd80c03d89f85de7c1f443"
+    },
+    "MEASURED_WAVEFORMS.md": {
+      "bytes": 256,
+      "sha256": "a7e028b5366a1019e38a5a932e221a1f16874c7186a54db9503ca23890564096"
+    },
+    "MERGES.json": {
+      "bytes": 918,
+      "sha256": "20618b3b0eb33daf4eea10c75838e3f122eceb419216c7549c114ed6d48f1071"
+    },
+    "PREPARATION_TIMEOUT.json": {
+      "bytes": 824,
+      "sha256": "d1785aea419017a41014181ad2e804fffdeaf4dade73dde9495fb2092627a921"
+    },
+    "REPRODUCE.md": {
+      "bytes": 1714,
+      "sha256": "baad92dc63b823cf2d5024cead65bbb123095061e56c6a25ca93b688a41f31f9"
+    },
+    "run/build-sva/build.json": {
+      "bytes": 4093,
+      "sha256": "86b51a2f55dbc154cf9b552ed16eac6be2bb9e951ed2a5f884d3b448e5ddcfc1"
+    },
+    "run/build-sva/modelsim.ini": {
+      "bytes": 136,
+      "sha256": "3274a2bffbe79e4b74b47b5eebee66769f458faa16ff2acd8cd14ab2c52921b3"
+    },
+    "run/build-sva/vlib.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/build-sva/vlog.log": {
+      "bytes": 840,
+      "sha256": "ce7858ee8b2be4b934c33e993b48547ca2c3eed0afedc6ba8e5a8e2bc4b4d825"
+    },
+    "run/build-uvm/build.json": {
+      "bytes": 4762,
+      "sha256": "fc7d30e040e3b45c772ebdebf4724f11fe4f96e2f4e199785ba88088c6b60257"
+    },
+    "run/build-uvm/modelsim.ini": {
+      "bytes": 136,
+      "sha256": "7eaa897b9c69c806090f3cd4915eb3a5486910dadda4e1a076210c0d05b62d6c"
+    },
+    "run/build-uvm/vlib.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/build-uvm/vlog.log": {
+      "bytes": 1278,
+      "sha256": "731bfd44f75e493105801b473d307979fbae200338e1211776e3da39814eaae7"
+    },
+    "run/CAPTURE_BYTES.json": {
+      "bytes": 11143,
+      "sha256": "5d0849ea92ea279154e179f88e389a7c3f04cf75173e391637761afa32ca6173"
+    },
+    "run/directed/simulation.log": {
+      "bytes": 6333,
+      "sha256": "38fc10041e197e96dbbb409cd1a31adb9a3247c1172eb2d7e8ff35cf269d4518"
+    },
+    "run/exhaustive/simulation.log": {
+      "bytes": 30858,
+      "sha256": "db07d2925b4aa703d04a09539b556a7c26e0477dd2110884f7272e10cf60b700"
+    },
+    "run/fault-logic_result/build-snapshot.json": {
+      "bytes": 2606,
+      "sha256": "26896951f114c7dd509bb49fe78495c76669a9d1025d98d7484b08bbc50bb638"
+    },
+    "run/fault-logic_result/child/fault-logic_result/simulation.log": {
+      "bytes": 6508,
+      "sha256": "558dbb016c0173000af05074ed1d96a7873fe83f3aabb8163a0fbdf8559833b6"
+    },
+    "run/fault-logic_result/child/results.json": {
+      "bytes": 12438,
+      "sha256": "2d6f6b9cbb9f15400a5787e141b7133d169267bffec9e68210b706e3425c88a0"
+    },
+    "run/fault-logic_result/child/version.log": {
+      "bytes": 83,
+      "sha256": "a71963f93ee03a54d74604e817138348f3e2b38e53b985413fe97aa62e2e077f"
+    },
+    "run/fault-result/build-snapshot.json": {
+      "bytes": 2606,
+      "sha256": "26896951f114c7dd509bb49fe78495c76669a9d1025d98d7484b08bbc50bb638"
+    },
+    "run/fault-result/child/fault-result/simulation.log": {
+      "bytes": 6323,
+      "sha256": "02abfe6533ede415a0e87ad7ff64e75be2d040c3630ee81b5f13e40f462c72e5"
+    },
+    "run/fault-result/child/results.json": {
+      "bytes": 22156,
+      "sha256": "f924ac8a72dc630c8c6bcc68ec16e1d58e37ed8ba09a0a495c0f8657da6ef076"
+    },
+    "run/fault-result/child/version.log": {
+      "bytes": 83,
+      "sha256": "a71963f93ee03a54d74604e817138348f3e2b38e53b985413fe97aa62e2e077f"
+    },
+    "run/fault-result/child-wrapper.log": {
+      "bytes": 147,
+      "sha256": "c7e7bb0a2734617a472db5f1561fc00c41f1c49d0cee5d08220ef1c69a8ddc91"
+    },
+    "run/outer-wrapper.json": {
+      "bytes": 733,
+      "sha256": "762bef8cadce30e05ae0ac1ab18d7680d128b2e0983150928699b79ae55c2f62"
+    },
+    "run/outer-wrapper.log": {
+      "bytes": 961,
+      "sha256": "94008e62d974be0fbd5a66a08c9c54c1b9a7934f450550685849ce2bb93c521c"
+    },
+    "run/results.json": {
+      "bytes": 129523,
+      "sha256": "7421051edc6f2e89eaeb1b3fc6812af3bc850054e167d0fa46d28f58982a1e18"
+    },
+    "run/runner-qualification/fixtures/results.json": {
+      "bytes": 15164,
+      "sha256": "b712779f7a89759f7c5bd34a60c885a8dc85ca5c3f2f40af011eb744c4451715"
+    },
+    "run/runner-qualification/fixtures.log": {
+      "bytes": 52,
+      "sha256": "4291e03f858589e777627b55748688b88e9e7ad134e8a3af5cf5362234fea207"
+    },
+    "run/source-0.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/source-1.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/source-2.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run/sva-add_carry/simulation.log": {
+      "bytes": 2081,
+      "sha256": "d3f40d40832c72966d92cc232bb72ec1ddfaddfa9066c1cad4e067e5ba6016b3"
+    },
+    "run/sva-known_outputs/simulation.log": {
+      "bytes": 2097,
+      "sha256": "c291e1ed19ba10e7e8fda094ccefb91bc3d17b306fb374776f73ff5802c7d515"
+    },
+    "run/sva-legal_add_carry/simulation.log": {
+      "bytes": 2028,
+      "sha256": "2f46e8a623f2e5aadd4b438616d561109199a2e68550ec3ca68f9593c5fe241e"
+    },
+    "run/sva-legal_known_outputs/simulation.log": {
+      "bytes": 2036,
+      "sha256": "ffff5656ebdd76bd4120bf5bf3175f85cba464c9e6bc05d72dbc73cbc5488a77"
+    },
+    "run/sva-legal_nonadd_carry/simulation.log": {
+      "bytes": 2034,
+      "sha256": "f317218277d58b702236c62273afdce401c5ea53b9d7b0ee0fb3178ce44bb41b"
+    },
+    "run/sva-legal_result/simulation.log": {
+      "bytes": 2022,
+      "sha256": "4fa8f4e74bcec38973bd251d6526f55e39a9defb640a882e0a3e17101def73e8"
+    },
+    "run/sva-legal_zero_flag/simulation.log": {
+      "bytes": 2028,
+      "sha256": "b8818b5a3ee538c064009b86ef4956e2e412aabf5a6341ed45c7b72698899477"
+    },
+    "run/sva-nonadd_carry/simulation.log": {
+      "bytes": 2093,
+      "sha256": "81f93dce335cb3f5aa10767ba1df2e3aaed053f13a6c9c947343b069daec47aa"
+    },
+    "run/sva-result/simulation.log": {
+      "bytes": 2383,
+      "sha256": "6920016ee637459a77e0f85b324c67bc4d1b18d09835cb0db2152abe30ec9345"
+    },
+    "run/sva-zero_flag/simulation.log": {
+      "bytes": 2081,
+      "sha256": "361e25d8fdc036c3ac285831b2803073ce1ff7a5ec156b28f690e09e601aee71"
+    },
+    "run/version.log": {
+      "bytes": 83,
+      "sha256": "a71963f93ee03a54d74604e817138348f3e2b38e53b985413fe97aa62e2e077f"
+    },
+    "SOURCE_LOCKS.json": {
+      "bytes": 3706,
+      "sha256": "9b52c0dab2dfea61946203383ed536716739efcf0d39d88023f65a7c0fb8f496"
+    },
+    "SOURCE_PREFLIGHT.json": {
+      "bytes": 2177,
+      "sha256": "2aa9f846bda6cece182803cc766be62b478ff774d4f4a385b1ba734fd7f6f4dc"
+    },
+    "standalone-independent/CAPTURE_BYTES.json": {
+      "bytes": 3236,
+      "sha256": "fd46f0f977803d36a95e202f2e49060b4543374ff4279ed405edbf57025786b0"
+    },
+    "standalone-independent/compile.log": {
+      "bytes": 606,
+      "sha256": "1a89df93d28181a8f9ab5a386f0c1940b89c7cec6dc3ac46f560ae9ec5216cc6"
+    },
+    "standalone-independent/exhaustive.log": {
+      "bytes": 579,
+      "sha256": "65dc4bdea65fcecc8d6ffd9339701c619879786489db35d0e9f7a99831444030"
+    },
+    "standalone-independent/library.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "standalone-independent/outer-wrapper.json": {
+      "bytes": 885,
+      "sha256": "fdd4c216aa1f9e02c0f2a10a3d592b8a0fc5599c5d036c23f931b59487b43d57"
+    },
+    "standalone-independent/outer-wrapper.log": {
+      "bytes": 156,
+      "sha256": "01d276f2386fe74f6549a7e2a7104e749d13c9f6ba9bb1b761171a15a7fa9c0b"
+    },
+    "standalone-independent/portable.log": {
+      "bytes": 521,
+      "sha256": "71866354756123bc5faaf7c9de3682075d9c0aec0e68c3d4c15576a48a9713e8"
+    },
+    "standalone-independent/results.json": {
+      "bytes": 1931,
+      "sha256": "04db7573a74296132d79de95e35a7ef5b1c551cae1ed959c87c1274951b9367d"
+    },
+    "standalone-independent/selected-gate-wrapper.log": {
+      "bytes": 150,
+      "sha256": "f178e3643d56c6a58678135bd5feb16c1703ec9168f0b0b37007a77ef2a1ed59"
+    },
+    "standalone-independent/selected-runner-results.json": {
+      "bytes": 9843,
+      "sha256": "2e5b99d58f8cbf780008c076b5c89daa04ec781d7defe3d6df4605800b363e86"
+    },
+    "standalone-independent/transcript": {
+      "bytes": 547,
+      "sha256": "bf309bc47be3741e6085809bed7242111f79e102452bad23998935d77cc1fd02"
+    },
+    "standalone-independent/version.log": {
+      "bytes": 100,
+      "sha256": "4bff1859a2d3314df968dd16dfa3573085263d79574e9d1d777774136b6675d0"
+    },
+    "SUMMARY.md": {
+      "bytes": 8048,
+      "sha256": "2c13bced0ea613c9abc92344d7dbd3db01b937e76c9dbb9755da304181ac8d57"
+    }
+  },
+  "historical_report_manifest_sha256": "3f4a44fd1dff0d17095d3b43b3cfe40a9d39afd86293b14c2f4732000e2783dc",
+  "historical_report_files": 66
+}

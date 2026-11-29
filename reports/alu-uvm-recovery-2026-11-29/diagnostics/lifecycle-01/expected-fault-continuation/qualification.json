@@ -1,0 +1,227 @@
+{
+  "name": "expected-fault-continuation",
+  "status": "PASS",
+  "passed": true,
+  "child": {
+    "receipt": {
+      "schema": 1,
+      "run_id": "efad222b0446410ab75d99621cee8bde",
+      "command": [
+        "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-B",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\repo\\scripts\\qualify_process_lifecycle.py",
+        "--fixture",
+        "{\"identity\": \"f22a455e34be4eb1b57202ff5d8952c6\", \"family\": \"f22a455e34be4eb1b57202ff5d8952c6\", \"role\": \"expected-child\", \"mode\": \"normal\", \"expires_unix\": 1795936986.8171687, \"hold\": 0.1, \"exit\": 1, \"depth\": 0, \"child_hold\": 0.1}"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\lifecycle-01\\expected-fault-continuation",
+      "exit_code": 1,
+      "native_exit_observed": true,
+      "timed_out": false,
+      "log": "expected-child.log",
+      "receipt": "expected-child.log.receipt.json",
+      "started_utc": "2026-11-29T07:22:54.818717+00:00",
+      "finished_utc": "2026-11-29T07:22:55.206782+00:00",
+      "seconds": 0.3882086998783052,
+      "timeout_seconds": 3.0,
+      "drain_timeout_seconds": 2.0,
+      "cleanup_timeout_seconds": 1.0,
+      "process": {
+        "pid": 17184,
+        "tid": 26600,
+        "creation_time_100ns": 134404105748595727,
+        "executable": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe"
+      },
+      "job_identity": "efad222b0446410ab75d99621cee8bde",
+      "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+      "cleanup_attempts": [],
+      "cleanup_complete": true,
+      "process_tree_complete": true,
+      "infrastructure_failure": false,
+      "status": "COMPLETED",
+      "reason": null,
+      "events": [
+        {
+          "event": "created-suspended-and-assigned",
+          "utc": "2026-11-29T07:22:54.869291+00:00",
+          "seconds": 0.050682700239121914
+        },
+        {
+          "event": "resumed",
+          "utc": "2026-11-29T07:22:54.887917+00:00",
+          "seconds": 0.0693227001465857
+        },
+        {
+          "event": "process-tree-complete",
+          "utc": "2026-11-29T07:22:55.160127+00:00",
+          "seconds": 0.3415427999570966
+        },
+        {
+          "event": "final",
+          "utc": "2026-11-29T07:22:55.206810+00:00",
+          "seconds": 0.3882055999711156
+        }
+      ],
+      "receipt_errors": [],
+      "observed_job_members": [
+        {
+          "pid": 17184,
+          "creation_time_100ns": 134404105748595727,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:22:54.869280+00:00"
+        }
+      ],
+      "sha256": "dd42fad10332b827425bbfeff221ce666ce4df32d72722fca0180aa73ae4ad81",
+      "log_complete": true,
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 2,
+        "terminated_processes": 0
+      },
+      "log_bytes": 369
+    },
+    "identities": [
+      {
+        "creation_time_100ns": 134404105748595727,
+        "expires_unix": 1795936986.8171687,
+        "family": "f22a455e34be4eb1b57202ff5d8952c6",
+        "identity": "f22a455e34be4eb1b57202ff5d8952c6",
+        "pid": 17184,
+        "ppid": 35820,
+        "role": "expected-child"
+      }
+    ],
+    "final_process_observations": [
+      {
+        "fixture": {
+          "creation_time_100ns": 134404105748595727,
+          "expires_unix": 1795936986.8171687,
+          "family": "f22a455e34be4eb1b57202ff5d8952c6",
+          "identity": "f22a455e34be4eb1b57202ff5d8952c6",
+          "pid": 17184,
+          "ppid": 35820,
+          "role": "expected-child"
+        },
+        "observed": {
+          "pid": 17184,
+          "present": false
+        },
+        "complete": true
+      }
+    ],
+    "text": "LIFECYCLE_FIXTURE_START {\"creation_time_100ns\": 134404105748595727, \"expires_unix\": 1795936986.8171687, \"family\": \"f22a455e34be4eb1b57202ff5d8952c6\", \"identity\": \"f22a455e34be4eb1b57202ff5d8952c6\", \"pid\": 17184, \"ppid\": 35820, \"role\": \"expected-child\"}\r\nLIFECYCLE_PARTIAL_OUTPUT f22a455e34be4eb1b57202ff5d8952c6\r\nLIFECYCLE_FIXTURE_END f22a455e34be4eb1b57202ff5d8952c6\r\n"
+  },
+  "predicate": {
+    "status": "PASS",
+    "reason": "EXACT_EXPECTED_CHILD_FAILURE",
+    "scope": "synthetic HDL records; real finite exit-1 process receipt; no HDL executed"
+  },
+  "following": {
+    "receipt": {
+      "schema": 1,
+      "run_id": "aa7747adcd07458c9e196c4a69033c97",
+      "command": [
+        "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-B",
+        "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\repo\\scripts\\qualify_process_lifecycle.py",
+        "--fixture",
+        "{\"identity\": \"0b21e2535f8b4a889750b23248c004ed\", \"family\": \"0b21e2535f8b4a889750b23248c004ed\", \"role\": \"permitted-following\", \"mode\": \"normal\", \"expires_unix\": 1795936987.2559626, \"hold\": 0.1, \"exit\": 0, \"depth\": 0, \"child_hold\": 0.1}"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\lifecycle-01\\expected-fault-continuation",
+      "exit_code": 0,
+      "native_exit_observed": true,
+      "timed_out": false,
+      "log": "permitted-following.log",
+      "receipt": "permitted-following.log.receipt.json",
+      "started_utc": "2026-11-29T07:22:55.256419+00:00",
+      "finished_utc": "2026-11-29T07:22:55.648187+00:00",
+      "seconds": 0.3918339000083506,
+      "timeout_seconds": 3.0,
+      "drain_timeout_seconds": 2.0,
+      "cleanup_timeout_seconds": 1.0,
+      "process": {
+        "pid": 32056,
+        "tid": 18272,
+        "creation_time_100ns": 134404105752733346,
+        "executable": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe"
+      },
+      "job_identity": "aa7747adcd07458c9e196c4a69033c97",
+      "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+      "cleanup_attempts": [],
+      "cleanup_complete": true,
+      "process_tree_complete": true,
+      "infrastructure_failure": false,
+      "status": "COMPLETED",
+      "reason": null,
+      "events": [
+        {
+          "event": "created-suspended-and-assigned",
+          "utc": "2026-11-29T07:22:55.284929+00:00",
+          "seconds": 0.028553000185638666
+        },
+        {
+          "event": "resumed",
+          "utc": "2026-11-29T07:22:55.306999+00:00",
+          "seconds": 0.05063819978386164
+        },
+        {
+          "event": "process-tree-complete",
+          "utc": "2026-11-29T07:22:55.577963+00:00",
+          "seconds": 0.32161720003932714
+        },
+        {
+          "event": "final",
+          "utc": "2026-11-29T07:22:55.648206+00:00",
+          "seconds": 0.39183179987594485
+        }
+      ],
+      "receipt_errors": [],
+      "observed_job_members": [
+        {
+          "pid": 32056,
+          "creation_time_100ns": 134404105752733346,
+          "verified_in_owned_job": true,
+          "observed_utc": "2026-11-29T07:22:55.284916+00:00"
+        }
+      ],
+      "sha256": "88a905b7cdb33625b0755c631c7d7ef905d1ef5fccc67d87c8990d5d77dfe9e3",
+      "log_complete": true,
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 2,
+        "terminated_processes": 0
+      },
+      "log_bytes": 374
+    },
+    "identities": [
+      {
+        "creation_time_100ns": 134404105752733346,
+        "expires_unix": 1795936987.2559626,
+        "family": "0b21e2535f8b4a889750b23248c004ed",
+        "identity": "0b21e2535f8b4a889750b23248c004ed",
+        "pid": 32056,
+        "ppid": 35820,
+        "role": "permitted-following"
+      }
+    ],
+    "final_process_observations": [
+      {
+        "fixture": {
+          "creation_time_100ns": 134404105752733346,
+          "expires_unix": 1795936987.2559626,
+          "family": "0b21e2535f8b4a889750b23248c004ed",
+          "identity": "0b21e2535f8b4a889750b23248c004ed",
+          "pid": 32056,
+          "ppid": 35820,
+          "role": "permitted-following"
+        },
+        "observed": {
+          "pid": 32056,
+          "present": false
+        },
+        "complete": true
+      }
+    ],
+    "text": "LIFECYCLE_FIXTURE_START {\"creation_time_100ns\": 134404105752733346, \"expires_unix\": 1795936987.2559626, \"family\": \"0b21e2535f8b4a889750b23248c004ed\", \"identity\": \"0b21e2535f8b4a889750b23248c004ed\", \"pid\": 32056, \"ppid\": 35820, \"role\": \"permitted-following\"}\r\nLIFECYCLE_PARTIAL_OUTPUT 0b21e2535f8b4a889750b23248c004ed\r\nLIFECYCLE_FIXTURE_END 0b21e2535f8b4a889750b23248c004ed\r\n"
+  },
+  "elapsed_seconds": 0.8640629998408258
+}
