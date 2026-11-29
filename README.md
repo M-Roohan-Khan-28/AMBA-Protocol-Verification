@@ -1,5 +1,51 @@
 # AMBA Protocol Verification
 
+## ALU readiness handshake: standalone qualified; integrated persistence blocked
+
+The [new separate report](reports/alu-readiness-handshake-2026-11-29/SUMMARY.md)
+tests implementation `47919c63e6e2d2de3c08b774e48f74ba413a830e`.
+Latest targeted controls passed **6/6**; committed lifecycle qualification
+passed **20/20** (all previous 19 retained); existing predicates passed
+**79/79**. Each actual outer wrapper exited 0. Earlier failed development
+attempts and their exact source snapshots remain separate evidence.
+
+The first selected integrated run from a fresh clean detached checkout
+**failed, aggregate/outer exits 1/1**, before either suite executed. Initial
+`git rev-parse HEAD` returned the correct candidate and native exit 0; its
+owned job was empty at 0.073062 s. The writer did not acknowledge persistence
+within its unchanged 15 s limit (observed wait 15.013359 s), so
+`PERSISTENCE_UNCONFIRMED` correctly blocked later commands. Both selected
+suites were NOT RUN; the second integrated run is **NOT RUN**. A later
+receipt file does not retroactively confirm timely persistence. Integrated
+repeatability remains unproven and optimizer diagnosis is **not eligible**.
+
+A per-launch loopback IPC handshake replaces repeatedly reopening the USB
+log. The child establishes identity, arms its finite timer, flushes exact
+START/PARTIAL lines, then notifies. Bounded observations record startup,
+flush, notification, parent probe/verdict, kernel identity, private-job
+membership, acceptance, ACK consumption, injection arming and terminal events.
+Final raw log/marker/hash checks remain mandatory. In the committed former
+failing case, marker flush returned at 0.157371 s and READY was accepted at
+0.201223 s; the actual cleanup deadline and fallback qualified. A separate
+missing-READY control proves ordinary cleanup and nonzero child failure
+without arming the injection. Its startup-progress packets are not READY.
+
+No invocation, setup, cleanup, persistence or global budget was increased or
+reset. Asynchronous persistence, serialized terminal/resume transitions,
+real cleanup-loop controls and honest acknowledgement classification remain.
+The historical failure's silent log-poll result cannot identify its underlying
+I/O or scheduling cause; none is inferred. New diagnostic telemetry uses IPC
+rather than additional fixture stdout writes. Earlier failed attempts remain FAIL.
+
+No simulator, version probe, optimizer diagnostic, ALU smoke or full 27-substep
+regression ran. Functional coverage, constrained randomization and original
+advanced ALU/APB remain **NOT RUN**. DUT lock
+`d87cb160e86f50f74b2836d247d3384e0c03fdba`, prior releases, source locks,
+licences, attribution and historical reports are unchanged. No synthesis,
+timing, FPGA, hardware or full-compliance claim is made.
+[Actual commands and blocked reproduction boundary](reports/alu-readiness-handshake-2026-11-29/REPRODUCE.md).
+
+
 ## Lifecycle readiness correction: repeatability remains BLOCKED
 
 The [separate lifecycle report](reports/alu-lifecycle-readiness-2026-11-29/SUMMARY.md)

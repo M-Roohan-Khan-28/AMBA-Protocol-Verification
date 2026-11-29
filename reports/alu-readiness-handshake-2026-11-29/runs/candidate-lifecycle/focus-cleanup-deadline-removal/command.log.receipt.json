@@ -1,0 +1,637 @@
+{
+  "schema": 2,
+  "run_id": "d78f58613f52474f898f9daab21422a2",
+  "command": [
+    "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-B",
+    "D:\\rk-alu-261129-3b13c9\\handshake-261129-cfb03a\\repo\\scripts\\qualify_process_lifecycle.py",
+    "--fixture",
+    "{\"identity\": \"87fc12cc32ae433b9e57d1dae0d58bb0\", \"family\": \"87fc12cc32ae433b9e57d1dae0d58bb0\", \"role\": \"command\", \"mode\": \"normal\", \"expires_unix\": 1795949946.2163393, \"hold\": 9, \"exit\": 0, \"depth\": 0, \"child_hold\": 0.1, \"readiness_endpoint\": [\"127.0.0.1\", 56781], \"notification_mode\": \"normal\"}"
+  ],
+  "cwd": "D:\\rk-alu-261129-3b13c9\\handshake-261129-cfb03a\\candidate-lifecycle\\focus-cleanup-deadline-removal",
+  "exit_code": 1,
+  "native_exit_observed": true,
+  "timed_out": false,
+  "log": "command.log",
+  "receipt": "command.log.receipt.json",
+  "started_utc": "2026-11-29T10:58:54.217844+00:00",
+  "finished_utc": "2026-11-29T10:58:58.058226+00:00",
+  "seconds": 0.0,
+  "invocation_monotonic_origin_seconds": 3286604.7580557,
+  "monotonic_clock_implementation": "QueryPerformanceCounter()",
+  "timeout_seconds": 3.0,
+  "drain_timeout_seconds": 2.0,
+  "cleanup_timeout_seconds": 1.0,
+  "persistence_timeout_seconds": 15.0,
+  "process": {
+    "pid": 38224,
+    "tid": 7080,
+    "creation_time_100ns": 134404235342193185,
+    "executable": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe"
+  },
+  "job_identity": "d78f58613f52474f898f9daab21422a2",
+  "ownership": "suspended root assigned to private job before serialized resume",
+  "cleanup_attempts": [
+    {
+      "started_utc": "2026-11-29T10:58:54.664655+00:00",
+      "started_seconds": 0.44775159982964396,
+      "deadline_seconds": 1.0,
+      "strategy": "TEST_WITHHOLD_NATIVE_TERMINATION",
+      "success": false,
+      "status": "FAILED",
+      "native_termination_invoked": false,
+      "injection_armed": true,
+      "timing_scope": "common cleanup loop; no evidence I/O",
+      "api_success": false,
+      "controlled_deadline_check_removed": true,
+      "loop_observations": 68,
+      "error": "RuntimeError: INDEPENDENT_FAILSAFE_FIRED_WITHOUT_CLEANUP_DEADLINE",
+      "external_failsafe": {
+        "started_seconds": 2.4533771998248994,
+        "native_termination_invoked": true,
+        "native_api_success": true,
+        "finished_seconds": 2.45354440016672,
+        "configured_seconds": 2.0,
+        "thread_complete": true
+      },
+      "fallback": {
+        "strategy": "CloseHandle(job:KILL_ON_JOB_CLOSE)",
+        "started_seconds": 3.8395993998274207,
+        "started_utc": "2026-11-29T10:58:58.056520+00:00",
+        "success": true,
+        "completion_confirmed": false,
+        "known_member_exit_observations": [
+          {
+            "pid": 38224,
+            "creation_time_100ns": 134404235342193185,
+            "verified_in_owned_job": true,
+            "exit_observed": true,
+            "exit_code": 1
+          },
+          {
+            "pid": 33340,
+            "creation_time_100ns": 134404235342300295,
+            "verified_in_owned_job": true,
+            "exit_observed": true,
+            "exit_code": 1
+          }
+        ],
+        "finished_seconds": 3.839725600089878,
+        "finished_utc": "2026-11-29T10:58:58.056640+00:00"
+      },
+      "finished_seconds": 3.8397492999210954,
+      "finished_utc": "2026-11-29T10:58:58.056663+00:00",
+      "seconds": 3.392016100231558
+    }
+  ],
+  "cleanup_complete": false,
+  "process_tree_complete": false,
+  "persistence_complete": null,
+  "infrastructure_failure": true,
+  "status": "INFRASTRUCTURE_FAILURE",
+  "reason": "TEST_READY_TRIGGER",
+  "events": [
+    {
+      "event": "preparation-started",
+      "utc": "2026-11-29T10:58:54.217868+00:00",
+      "seconds": 0.0009576999582350254
+    },
+    {
+      "event": "created-suspended-and-assigned",
+      "utc": "2026-11-29T10:58:54.226627+00:00",
+      "seconds": 0.009726900141686201
+    },
+    {
+      "event": "resumed",
+      "utc": "2026-11-29T10:58:54.227609+00:00",
+      "seconds": 0.010707899928092957,
+      "monitor_event": true
+    },
+    {
+      "event": "fixture-ready-and-injection-armed",
+      "utc": "2026-11-29T10:58:54.415790+00:00",
+      "seconds": 0.1988897998817265,
+      "monitor_event": true
+    },
+    {
+      "event": "terminal-test_ready_trigger",
+      "utc": "2026-11-29T10:58:54.664610+00:00",
+      "seconds": 0.4477332001551986,
+      "monitor_event": true
+    },
+    {
+      "event": "native-lifecycle-finished",
+      "utc": "2026-11-29T10:58:58.058247+00:00",
+      "seconds": 3.841341400053352
+    }
+  ],
+  "receipt_errors": [],
+  "observed_job_members": [
+    {
+      "pid": 38224,
+      "creation_time_100ns": 134404235342193185,
+      "verified_in_owned_job": true
+    }
+  ],
+  "sha256": "a7fd3a2e95b01e729058f1ae36933e640ce39ade33f25613d57b4334b6e61bd2",
+  "log_complete": false,
+  "readiness_probes": {
+    "attempted": 3,
+    "retained_limit": 64,
+    "dropped": 0,
+    "observations": [
+      {
+        "ordinal": 1,
+        "started_seconds": 0.07036580005660653,
+        "verdict": "WAITING_FOR_NOTIFICATION",
+        "callback_finished_seconds": 0.07048249989748001,
+        "details_returned": false,
+        "finished_seconds": 0.07049209997057915,
+        "elapsed_seconds": 0.0001262999139726162,
+        "completed_after_invocation_deadline": false,
+        "monitor_done_at_completion": false
+      },
+      {
+        "ordinal": 2,
+        "started_seconds": 0.1338603999465704,
+        "verdict": "WAITING_FOR_NOTIFICATION",
+        "callback_finished_seconds": 0.1340042999945581,
+        "details_returned": false,
+        "finished_seconds": 0.1340148001909256,
+        "elapsed_seconds": 0.00015440024435520172,
+        "completed_after_invocation_deadline": false,
+        "monitor_done_at_completion": false
+      },
+      {
+        "ordinal": 3,
+        "started_seconds": 0.19802589993923903,
+        "verdict": "ACCEPTED",
+        "callback_finished_seconds": 0.19873989978805184,
+        "details_returned": true,
+        "validation": {
+          "started_seconds": 0.198743199929595,
+          "accepted": true,
+          "invocation_deadline_seconds": 3.0,
+          "setup_deadline_seconds": 3.0,
+          "expected_identity_count": 1,
+          "actual_job_member_count": 2,
+          "expected_identities": [
+            [
+              38224,
+              134404235342193185
+            ]
+          ],
+          "actual_job_members": [
+            [
+              33340,
+              134404235342300295
+            ],
+            [
+              38224,
+              134404235342193185
+            ]
+          ],
+          "missing_expected_identities": [],
+          "identity_snapshot_limit": 64,
+          "reason": "ACCEPTED",
+          "validation_stage": "after-kernel-validation",
+          "phase": "READY",
+          "finished_seconds": 0.19889630004763603
+        },
+        "finished_seconds": 0.19892890006303787,
+        "elapsed_seconds": 0.0009030001237988472,
+        "completed_after_invocation_deadline": false,
+        "monitor_done_at_completion": false
+      }
+    ]
+  },
+  "watchdog": {
+    "thread_complete": true,
+    "timed_out": false,
+    "infrastructure_failure": true,
+    "reason": "TEST_READY_TRIGGER",
+    "native_exit_code": 1,
+    "process_tree_complete": false,
+    "cleanup_complete": false,
+    "cleanup_attempts": [
+      {
+        "started_utc": "2026-11-29T10:58:54.664655+00:00",
+        "started_seconds": 0.44775159982964396,
+        "deadline_seconds": 1.0,
+        "strategy": "TEST_WITHHOLD_NATIVE_TERMINATION",
+        "success": false,
+        "status": "FAILED",
+        "native_termination_invoked": false,
+        "injection_armed": true,
+        "timing_scope": "common cleanup loop; no evidence I/O",
+        "api_success": false,
+        "controlled_deadline_check_removed": true,
+        "loop_observations": 68,
+        "error": "RuntimeError: INDEPENDENT_FAILSAFE_FIRED_WITHOUT_CLEANUP_DEADLINE",
+        "external_failsafe": {
+          "started_seconds": 2.4533771998248994,
+          "native_termination_invoked": true,
+          "native_api_success": true,
+          "finished_seconds": 2.45354440016672,
+          "configured_seconds": 2.0,
+          "thread_complete": true
+        },
+        "fallback": {
+          "strategy": "CloseHandle(job:KILL_ON_JOB_CLOSE)",
+          "started_seconds": 3.8395993998274207,
+          "started_utc": "2026-11-29T10:58:58.056520+00:00",
+          "success": true,
+          "completion_confirmed": false,
+          "known_member_exit_observations": [
+            {
+              "pid": 38224,
+              "creation_time_100ns": 134404235342193185,
+              "verified_in_owned_job": true,
+              "exit_observed": true,
+              "exit_code": 1
+            },
+            {
+              "pid": 33340,
+              "creation_time_100ns": 134404235342300295,
+              "verified_in_owned_job": true,
+              "exit_observed": true,
+              "exit_code": 1
+            }
+          ],
+          "finished_seconds": 3.839725600089878,
+          "finished_utc": "2026-11-29T10:58:58.056640+00:00"
+        },
+        "finished_seconds": 3.8397492999210954,
+        "finished_utc": "2026-11-29T10:58:58.056663+00:00",
+        "seconds": 3.392016100231558
+      }
+    ],
+    "terminal": true,
+    "phase": "CLEANUP",
+    "events": [
+      {
+        "event": "resumed",
+        "utc": "2026-11-29T10:58:54.227609+00:00",
+        "seconds": 0.010707899928092957
+      },
+      {
+        "event": "fixture-ready-and-injection-armed",
+        "utc": "2026-11-29T10:58:54.415790+00:00",
+        "seconds": 0.1988897998817265
+      },
+      {
+        "event": "terminal-test_ready_trigger",
+        "utc": "2026-11-29T10:58:54.664610+00:00",
+        "seconds": 0.4477332001551986
+      }
+    ],
+    "readiness": {
+      "details": {
+        "family": "87fc12cc32ae433b9e57d1dae0d58bb0",
+        "identities": [
+          {
+            "creation_time_100ns": 134404235342193185,
+            "expires_unix": 1795949946.2163393,
+            "family": "87fc12cc32ae433b9e57d1dae0d58bb0",
+            "identity": "87fc12cc32ae433b9e57d1dae0d58bb0",
+            "pid": 38224,
+            "ppid": 43264,
+            "role": "command"
+          }
+        ],
+        "markers_verified": true,
+        "marker_verification_scope": "Exact IPC logical lines sent after flush; final raw log reconciliation mandatory",
+        "kernel_identities_verified": true,
+        "kernel_observations": [
+          {
+            "pid": 38224,
+            "present": true,
+            "creation_time_100ns": 134404235342193185,
+            "active": true,
+            "observed_exit_code": 259
+          }
+        ],
+        "expected_processes": 1,
+        "transport": "per-launch loopback UDP with finite retry/ACK",
+        "notifications": [
+          {
+            "payload": {
+              "family": "87fc12cc32ae433b9e57d1dae0d58bb0",
+              "partial_line": "LIFECYCLE_PARTIAL_OUTPUT 87fc12cc32ae433b9e57d1dae0d58bb0",
+              "row": {
+                "creation_time_100ns": 134404235342193185,
+                "expires_unix": 1795949946.2163393,
+                "family": "87fc12cc32ae433b9e57d1dae0d58bb0",
+                "identity": "87fc12cc32ae433b9e57d1dae0d58bb0",
+                "pid": 38224,
+                "ppid": 43264,
+                "role": "command"
+              },
+              "start_line": "LIFECYCLE_FIXTURE_START {\"creation_time_100ns\": 134404235342193185, \"expires_unix\": 1795949946.2163393, \"family\": \"87fc12cc32ae433b9e57d1dae0d58bb0\", \"identity\": \"87fc12cc32ae433b9e57d1dae0d58bb0\", \"pid\": 38224, \"ppid\": 43264, \"role\": \"command\"}",
+              "timeline": {
+                "marker_flush_return_ns": 3286604902623600,
+                "marker_write_about_to_start_ns": 3286604902343300,
+                "marker_write_ns": 3286604902529100,
+                "notification_ns": 3286604902689100,
+                "startup_ns": 3286604898657900,
+                "timer_armed_ns": 3286604899320200
+              }
+            },
+            "first_received_ns": 3286604956337200,
+            "retries": 1,
+            "packet_sha256": "816bbba3aeb9f91542ef11358fdfb682fd9ef81044695f6022604f6d7e6f0c27"
+          }
+        ]
+      },
+      "job_members_verified": true,
+      "actual_job_members": [
+        [
+          33340,
+          134404235342300295
+        ],
+        [
+          38224,
+          134404235342193185
+        ]
+      ],
+      "additional_owned_members": [
+        [
+          33340,
+          134404235342300295
+        ]
+      ],
+      "ready_seconds": 0.19886980019509792,
+      "action_armed_seconds": 0.19886980019509792
+    },
+    "started_utc": "2026-11-29T10:58:54.226866+00:00",
+    "started_seconds": 0.009963300079107285,
+    "job_accounting": {
+      "active_processes": 0,
+      "total_processes": 2,
+      "terminated_processes": 0
+    },
+    "timeout_observed_seconds": 0.4476617998443544,
+    "cleanup_started_seconds": 0.44775159982964396,
+    "native_exit_observed_seconds": 3.8395063998177648,
+    "cleanup_finished_seconds": 3.839759100228548,
+    "finished_utc": "2026-11-29T10:58:58.056699+00:00",
+    "finished_seconds": 3.8397915000095963
+  },
+  "job_accounting": {
+    "active_processes": 0,
+    "total_processes": 2,
+    "terminated_processes": 0
+  },
+  "readiness_action": {
+    "started_seconds": 0.1989303999580443,
+    "finished_seconds": 0.19900419982150197
+  },
+  "readiness": {
+    "details": {
+      "family": "87fc12cc32ae433b9e57d1dae0d58bb0",
+      "identities": [
+        {
+          "creation_time_100ns": 134404235342193185,
+          "expires_unix": 1795949946.2163393,
+          "family": "87fc12cc32ae433b9e57d1dae0d58bb0",
+          "identity": "87fc12cc32ae433b9e57d1dae0d58bb0",
+          "pid": 38224,
+          "ppid": 43264,
+          "role": "command"
+        }
+      ],
+      "markers_verified": true,
+      "marker_verification_scope": "Exact IPC logical lines sent after flush; final raw log reconciliation mandatory",
+      "kernel_identities_verified": true,
+      "kernel_observations": [
+        {
+          "pid": 38224,
+          "present": true,
+          "creation_time_100ns": 134404235342193185,
+          "active": true,
+          "observed_exit_code": 259
+        }
+      ],
+      "expected_processes": 1,
+      "transport": "per-launch loopback UDP with finite retry/ACK",
+      "notifications": [
+        {
+          "payload": {
+            "family": "87fc12cc32ae433b9e57d1dae0d58bb0",
+            "partial_line": "LIFECYCLE_PARTIAL_OUTPUT 87fc12cc32ae433b9e57d1dae0d58bb0",
+            "row": {
+              "creation_time_100ns": 134404235342193185,
+              "expires_unix": 1795949946.2163393,
+              "family": "87fc12cc32ae433b9e57d1dae0d58bb0",
+              "identity": "87fc12cc32ae433b9e57d1dae0d58bb0",
+              "pid": 38224,
+              "ppid": 43264,
+              "role": "command"
+            },
+            "start_line": "LIFECYCLE_FIXTURE_START {\"creation_time_100ns\": 134404235342193185, \"expires_unix\": 1795949946.2163393, \"family\": \"87fc12cc32ae433b9e57d1dae0d58bb0\", \"identity\": \"87fc12cc32ae433b9e57d1dae0d58bb0\", \"pid\": 38224, \"ppid\": 43264, \"role\": \"command\"}",
+            "timeline": {
+              "marker_flush_return_ns": 3286604902623600,
+              "marker_write_about_to_start_ns": 3286604902343300,
+              "marker_write_ns": 3286604902529100,
+              "notification_ns": 3286604902689100,
+              "startup_ns": 3286604898657900,
+              "timer_armed_ns": 3286604899320200
+            }
+          },
+          "first_received_ns": 3286604956337200,
+          "retries": 1,
+          "packet_sha256": "816bbba3aeb9f91542ef11358fdfb682fd9ef81044695f6022604f6d7e6f0c27"
+        }
+      ]
+    },
+    "job_members_verified": true,
+    "actual_job_members": [
+      [
+        33340,
+        134404235342300295
+      ],
+      [
+        38224,
+        134404235342193185
+      ]
+    ],
+    "additional_owned_members": [
+      [
+        33340,
+        134404235342300295
+      ]
+    ],
+    "ready_seconds": 0.19886980019509792,
+    "action_armed_seconds": 0.19886980019509792
+  },
+  "watchdog_join": {
+    "completed": true,
+    "seconds": 0.00023909984156489372,
+    "configured_bound": 4.0
+  },
+  "readiness_observation": {
+    "transport": "loopback UDP",
+    "endpoint": [
+      "127.0.0.1",
+      56781
+    ],
+    "family": "87fc12cc32ae433b9e57d1dae0d58bb0",
+    "expected_processes": 1,
+    "probe_count": 3,
+    "datagram_count": 7,
+    "ready_notification_count": 1,
+    "startup_progress": {
+      "87fc12cc32ae433b9e57d1dae0d58bb0": {
+        "marker-write-about-to-start": {
+          "payload": {
+            "family": "87fc12cc32ae433b9e57d1dae0d58bb0",
+            "kind": "progress",
+            "notification_mode": "normal",
+            "row": {
+              "creation_time_100ns": 134404235342193185,
+              "expires_unix": 1795949946.2163393,
+              "family": "87fc12cc32ae433b9e57d1dae0d58bb0",
+              "identity": "87fc12cc32ae433b9e57d1dae0d58bb0",
+              "pid": 38224,
+              "ppid": 43264,
+              "role": "command"
+            },
+            "stage": "marker-write-about-to-start",
+            "timeline": {
+              "marker_write_about_to_start_ns": 3286604902343300,
+              "startup_ns": 3286604898657900,
+              "timer_armed_ns": 3286604899320200
+            }
+          },
+          "parent_received_ns": 3286604956201800,
+          "endpoint": [
+            "127.0.0.1",
+            56782
+          ]
+        },
+        "marker-flush-returned": {
+          "payload": {
+            "family": "87fc12cc32ae433b9e57d1dae0d58bb0",
+            "kind": "progress",
+            "notification_mode": "normal",
+            "row": {
+              "creation_time_100ns": 134404235342193185,
+              "expires_unix": 1795949946.2163393,
+              "family": "87fc12cc32ae433b9e57d1dae0d58bb0",
+              "identity": "87fc12cc32ae433b9e57d1dae0d58bb0",
+              "pid": 38224,
+              "ppid": 43264,
+              "role": "command"
+            },
+            "stage": "marker-flush-returned",
+            "timeline": {
+              "marker_flush_return_ns": 3286604902623600,
+              "marker_write_about_to_start_ns": 3286604902343300,
+              "marker_write_ns": 3286604902529100,
+              "startup_ns": 3286604898657900,
+              "timer_armed_ns": 3286604899320200
+            }
+          },
+          "parent_received_ns": 3286604956299400,
+          "endpoint": [
+            "127.0.0.1",
+            56782
+          ]
+        }
+      }
+    },
+    "verdict": "ACK_SENT_AFTER_OWNED_JOB_ACCEPTANCE",
+    "events": [
+      {
+        "event": "listener-bound",
+        "monotonic_ns": 3286604758022100,
+        "endpoint": [
+          "127.0.0.1",
+          56781
+        ]
+      },
+      {
+        "event": "child-marker-write-about-to-start",
+        "monotonic_ns": 3286604956278100,
+        "identity": "87fc12cc32ae433b9e57d1dae0d58bb0",
+        "received_ns": 3286604956201800
+      },
+      {
+        "event": "child-marker-flush-returned",
+        "monotonic_ns": 3286604956325900,
+        "identity": "87fc12cc32ae433b9e57d1dae0d58bb0",
+        "received_ns": 3286604956299400
+      },
+      {
+        "event": "notification-received",
+        "monotonic_ns": 3286604956431500,
+        "identity": "87fc12cc32ae433b9e57d1dae0d58bb0",
+        "pid": 38224,
+        "received_ns": 3286604956337200
+      },
+      {
+        "event": "kernel-identities-verified",
+        "monotonic_ns": 3286604956785000,
+        "count": 1
+      },
+      {
+        "event": "ack-sent",
+        "monotonic_ns": 3286604957056700,
+        "identity": "87fc12cc32ae433b9e57d1dae0d58bb0",
+        "send_started_ns": 3286604957002600,
+        "send_returned_ns": 3286604957055600
+      },
+      {
+        "event": "ack-consumption-received",
+        "monotonic_ns": 3286605020210300,
+        "identity": "87fc12cc32ae433b9e57d1dae0d58bb0"
+      }
+    ],
+    "dropped_events": 0,
+    "notifications": [
+      {
+        "payload": {
+          "family": "87fc12cc32ae433b9e57d1dae0d58bb0",
+          "partial_line": "LIFECYCLE_PARTIAL_OUTPUT 87fc12cc32ae433b9e57d1dae0d58bb0",
+          "row": {
+            "creation_time_100ns": 134404235342193185,
+            "expires_unix": 1795949946.2163393,
+            "family": "87fc12cc32ae433b9e57d1dae0d58bb0",
+            "identity": "87fc12cc32ae433b9e57d1dae0d58bb0",
+            "pid": 38224,
+            "ppid": 43264,
+            "role": "command"
+          },
+          "start_line": "LIFECYCLE_FIXTURE_START {\"creation_time_100ns\": 134404235342193185, \"expires_unix\": 1795949946.2163393, \"family\": \"87fc12cc32ae433b9e57d1dae0d58bb0\", \"identity\": \"87fc12cc32ae433b9e57d1dae0d58bb0\", \"pid\": 38224, \"ppid\": 43264, \"role\": \"command\"}",
+          "timeline": {
+            "marker_flush_return_ns": 3286604902623600,
+            "marker_write_about_to_start_ns": 3286604902343300,
+            "marker_write_ns": 3286604902529100,
+            "notification_ns": 3286604902689100,
+            "startup_ns": 3286604898657900,
+            "timer_armed_ns": 3286604899320200
+          }
+        },
+        "first_received_ns": 3286604956337200,
+        "retries": 1,
+        "packet_sha256": "816bbba3aeb9f91542ef11358fdfb682fd9ef81044695f6022604f6d7e6f0c27"
+      }
+    ],
+    "ack_consumed": [
+      {
+        "kind": "ack-consumed",
+        "family": "87fc12cc32ae433b9e57d1dae0d58bb0",
+        "identity": "87fc12cc32ae433b9e57d1dae0d58bb0",
+        "received_ns": 3286604957267400,
+        "parent_received_ns": 3286605020204700
+      }
+    ],
+    "closed": false,
+    "repeated_usb_log_reads": 0
+  },
+  "readiness_observation_captured_seconds": 3.8413090999238193,
+  "readiness_observation_snapshot_seconds": 0.0001580999232828617,
+  "log_bytes": 306,
+  "persistence_state": "ACK_PENDING",
+  "persistence_acknowledgement": "Actual completion is recorded by caller; this receipt does not attest its own write"
+}

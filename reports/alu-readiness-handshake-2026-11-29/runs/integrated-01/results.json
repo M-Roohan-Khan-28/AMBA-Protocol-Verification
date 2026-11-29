@@ -1,0 +1,240 @@
+{
+  "run_id": "e61975474b8142fdb192870ad168e8ca",
+  "started_utc": "2026-11-29T11:01:06.366030+00:00",
+  "command": [
+    "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "scripts/run_alu_uvm.py",
+    "--expected-env-sha",
+    "47919c63e6e2d2de3c08b774e48f74ba413a830e",
+    "--output",
+    "D:\\rk-alu-261129-3b13c9\\handshake-261129-cfb03a\\integrated-01",
+    "--select",
+    "runner-qualification",
+    "process-lifecycle-qualification"
+  ],
+  "source_revision": null,
+  "source_dirty": null,
+  "expected_environment_revision": "47919c63e6e2d2de3c08b774e48f74ba413a830e",
+  "serial_execution": true,
+  "raw_fault": false,
+  "selection": [
+    "runner-qualification",
+    "process-lifecycle-qualification"
+  ],
+  "qualification_only": true,
+  "expected_inventory": [
+    "runner-qualification",
+    "process-lifecycle-qualification",
+    "sva-result",
+    "sva-legal_result",
+    "sva-add_carry",
+    "sva-legal_add_carry",
+    "sva-nonadd_carry",
+    "sva-legal_nonadd_carry",
+    "sva-zero_flag",
+    "sva-legal_zero_flag",
+    "sva-known_outputs",
+    "sva-legal_known_outputs",
+    "smoke",
+    "directed",
+    "exhaustive",
+    "fault-result",
+    "fault-logic_result",
+    "fault-carry",
+    "fault-zero",
+    "fault-shift_alias",
+    "fault-driver_operand",
+    "fault-driver_opcode",
+    "fault-missing_observation",
+    "fault-duplicate_observation",
+    "fault-premature_completion",
+    "fault-missing_marker",
+    "portable"
+  ],
+  "required_selected": [
+    "runner-qualification",
+    "process-lifecycle-qualification"
+  ],
+  "suites": [
+    {
+      "name": "runner-qualification",
+      "kind": "runner",
+      "status": "NOT RUN",
+      "commands": [],
+      "reason": "COMMAND_INFRASTRUCTURE_FAILURE: git-001.log"
+    },
+    {
+      "name": "process-lifecycle-qualification",
+      "kind": "lifecycle",
+      "status": "NOT RUN",
+      "commands": [],
+      "reason": "COMMAND_INFRASTRUCTURE_FAILURE: git-001.log"
+    }
+  ],
+  "builds": {},
+  "command_attempts": [
+    {
+      "schema": 2,
+      "run_id": "05e967901b084d079e478c810b780413",
+      "command": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-alu-261129-3b13c9\\handshake-261129-cfb03a\\detached",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\rk-alu-261129-3b13c9\\handshake-261129-cfb03a\\detached",
+      "exit_code": 0,
+      "native_exit_observed": true,
+      "timed_out": false,
+      "log": "git-001.log",
+      "receipt": "git-001.log.receipt.json",
+      "started_utc": "2026-11-29T11:01:06.381338+00:00",
+      "finished_utc": "2026-11-29T11:01:21.468276+00:00",
+      "seconds": 15.087450799997896,
+      "invocation_monotonic_origin_seconds": 3286736.9219982,
+      "monotonic_clock_implementation": "QueryPerformanceCounter()",
+      "timeout_seconds": 30,
+      "drain_timeout_seconds": 2.0,
+      "cleanup_timeout_seconds": 5.0,
+      "persistence_timeout_seconds": 15.0,
+      "process": {
+        "pid": 44776,
+        "tid": 10276,
+        "creation_time_100ns": 134404236663852757,
+        "executable": "C:\\Program Files\\Git\\cmd\\git.exe"
+      },
+      "job_identity": "05e967901b084d079e478c810b780413",
+      "ownership": "suspended root assigned to private job before serialized resume",
+      "cleanup_attempts": [],
+      "cleanup_complete": true,
+      "process_tree_complete": true,
+      "persistence_complete": false,
+      "infrastructure_failure": true,
+      "status": "INFRASTRUCTURE_FAILURE",
+      "reason": "PERSISTENCE_UNCONFIRMED",
+      "events": [
+        {
+          "event": "preparation-started",
+          "utc": "2026-11-29T11:01:06.381363+00:00",
+          "seconds": 0.0005100001581013203
+        },
+        {
+          "event": "created-suspended-and-assigned",
+          "utc": "2026-11-29T11:01:06.388809+00:00",
+          "seconds": 0.007962500210851431
+        },
+        {
+          "event": "resumed",
+          "utc": "2026-11-29T11:01:06.389721+00:00",
+          "seconds": 0.008871499914675951,
+          "monitor_event": true
+        },
+        {
+          "event": "native-lifecycle-finished",
+          "utc": "2026-11-29T11:01:06.454702+00:00",
+          "seconds": 0.07385230017825961
+        }
+      ],
+      "receipt_errors": [
+        {}
+      ],
+      "observed_job_members": [
+        {
+          "pid": 44776,
+          "creation_time_100ns": 134404236663852757,
+          "verified_in_owned_job": true
+        }
+      ],
+      "sha256": null,
+      "log_complete": false,
+      "watchdog": {
+        "thread_complete": true,
+        "timed_out": false,
+        "infrastructure_failure": false,
+        "reason": null,
+        "native_exit_code": 0,
+        "process_tree_complete": true,
+        "cleanup_complete": true,
+        "cleanup_attempts": [],
+        "terminal": true,
+        "phase": "NATIVE_COMPLETE",
+        "events": [
+          {
+            "event": "resumed",
+            "utc": "2026-11-29T11:01:06.389721+00:00",
+            "seconds": 0.008871499914675951
+          }
+        ],
+        "readiness": null,
+        "started_utc": "2026-11-29T11:01:06.389398+00:00",
+        "started_seconds": 0.008552900049835443,
+        "job_accounting": {
+          "active_processes": 0,
+          "total_processes": 3,
+          "terminated_processes": 0
+        },
+        "native_exit_observed_seconds": 0.0730528999119997,
+        "process_tree_complete_seconds": 0.07306159986183047,
+        "finished_utc": "2026-11-29T11:01:06.453934+00:00",
+        "finished_seconds": 0.07310470007359982
+      },
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 3,
+        "terminated_processes": 0
+      },
+      "watchdog_join": {
+        "completed": true,
+        "seconds": 0.00018669990822672844,
+        "configured_bound": 8.0
+      },
+      "persistence_state": "UNCONFIRMED",
+      "persistence": {
+        "writer_thread_complete": false,
+        "wait_seconds": 15.01335859997198,
+        "configured_wait_seconds": 15.0
+      }
+    }
+  ],
+  "aggregate_exit_code": 1,
+  "milestone_pass": false,
+  "seed": 682016495,
+  "seed_hex": "0x28A6BEEF",
+  "functional_coverage": "NOT RUN",
+  "constrained_randomization": "NOT RUN",
+  "original_advanced_alu_apb": "NOT RUN",
+  "input_sha256": {
+    "verification/alu_uvm/alu_assertions.sv": "0c3d1cd748b23d0e42bb729514c83643609599d51ef8721befea24b5ad2f7b3b",
+    "verification/alu_uvm/alu_bus.sv": "4d3462ba44d2c1bd064b2f35e300a2b8befa752a982597c130d117045645aca1",
+    "verification/alu_uvm/alu_sva_control.sv": "553b06429f5a57a0c298302deb280013c6395384a63d6ef5dc05b15f4d16c5a0",
+    "verification/alu_uvm/alu_uvm_pkg.sv": "87d7d83d03ae2eb3f496e7fc50a2c5cd8f70d7741b4caad646900d785f76f36b",
+    "verification/alu_uvm/alu_uvm_top.sv": "c1df0707164991f14904bd25740890aa3bd0cd3cf700f1b1fdd8914b5e0d03d1",
+    "verification/alu_uvm/inventory.json": "b0732e72a16dd91fc58564801ed4325e07689b65fdfac7e021f30d5b2dde7406",
+    "verification/alu_uvm/sources.json": "3ff037f08447662dc17a8182c709ae4aa962be4c7c11f3fc81f47b0261bb52df",
+    "scripts/run_alu_uvm.py": "4e35e96705a2570d8bcba1d02ab029b15a9fd20a28594388e5017ec3efd44aaa",
+    "scripts/qualify_alu_runner.py": "e4e4c3b6e3fd0367b7e76d9b67a4d09376811c3000746f6ea23d35aaed82b621",
+    "scripts/advanced_sim.py": "94170c9d30d48fb96ab698832062d078a7659f66b6b23c82c711d50b7d163d93",
+    "scripts/process_lifecycle.py": "8e6f1b4b9c09a6cb246004f8d337322e2bf33c28f948e45646d2f110dc6e04a5",
+    "scripts/qualify_process_lifecycle.py": "f57013ef149a351beb1bbcdf093ed712565049f10debd68bca64d1d8fda51ab9",
+    "scripts/render_alu_uvm_waves.py": "888070f2291cb5877f78e4debe56a76b803333a7bb0cf5fcf8a56ff6dc08c34f",
+    "tools/vcd_to_svg.py": "1bd16fc3708dfc41a2c0c157f59f955c11a3c4dc4918109716b8f790903c917e"
+  },
+  "configuration": {
+    "sim_bin": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64",
+    "uvm_lib": "C:\\MXR\\Quartus\\25.1\\questa_fse\\uvm-1.2",
+    "uvm_include": "C:\\MXR\\Quartus\\25.1\\questa_fse\\verilog_src\\uvm-1.2\\src",
+    "timeout_per_command": 180,
+    "exhaustive_timeout": 900,
+    "global_timeout": 3600,
+    "python_version": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+    "vendor_validation_scope": "NOT RUN: process/predicate qualification only",
+    "vendor_input_sha256": {}
+  },
+  "elapsed_seconds": 21.423354799859226,
+  "infrastructure_blocker": "COMMAND_INFRASTRUCTURE_FAILURE: git-001.log",
+  "prerequisite_failure": "COMMAND_INFRASTRUCTURE_FAILURE: git-001.log",
+  "final_validation_failure": "COMMAND_INFRASTRUCTURE_FAILURE: git-001.log",
+  "finished_utc": "2026-11-29T11:01:27.789306+00:00"
+}
