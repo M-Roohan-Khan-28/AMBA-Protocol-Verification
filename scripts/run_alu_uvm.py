@@ -222,6 +222,7 @@ def main():
     require(names and len(names) == len(set(names)), 'INVENTORY_NAMES')
     require(not args.select or len(set(args.select)) == len(args.select) and set(args.select) <= set(names), 'INVALID_SELECTION')
     selected = [x for x in entries if not args.select or x['name'] in args.select]
+    qualification_only = bool(args.select) and all(x['kind'] in ('runner', 'lifecycle') for x in selected)
     require(not args.raw_fault or len(selected) == 1 and selected[0]['kind'] == 'fault' and args.compiled_build and args.build_snapshot and args.source_cache, 'RAW_FAULT_ARGUMENTS')
     require(not args.compiled_build or args.raw_fault, 'BUILD_REUSE_ONLY_CHILD')
     require(not args.source_cache or args.select, 'FULL_RUN_REQUIRES_REMOTE_DUT_CLONE')
@@ -235,16 +236,18 @@ def main():
               'command': [sys.executable, *sys.argv], 'source_revision': None,
               'source_dirty': None, 'expected_environment_revision': args.expected_env_sha,
               'serial_execution': True, 'raw_fault': args.raw_fault, 'selection': args.select,
+              'qualification_only': qualification_only,
               'expected_inventory': names,
               'required_selected': [x['name'] for x in selected], 'suites': [], 'builds': {}, 'command_attempts': [],
               'aggregate_exit_code': 1, 'milestone_pass': False, 'seed': SEED, 'seed_hex': '0x28A6BEEF',
               'functional_coverage': 'NOT RUN', 'constrained_randomization': 'NOT RUN', 'original_advanced_alu_apb': 'NOT RUN'}
     files = [*src.glob('*'), Path(__file__), repo/'scripts/qualify_alu_runner.py', repo/'scripts/advanced_sim.py', repo/'scripts/process_lifecycle.py', repo/'scripts/qualify_process_lifecycle.py', repo/'scripts/render_alu_uvm_waves.py', repo/'tools/vcd_to_svg.py']
     report['input_sha256'] = {p.relative_to(repo).as_posix(): digest(p) for p in files if p.is_file()}
-    vendor_files = [args.uvm_include/'uvm_pkg.sv', args.uvm_include/'uvm_macros.svh', tool(args.sim_bin,'vlog'), tool(args.sim_bin,'vsim'), args.sim_bin.parent/'modelsim.ini']
+    vendor_files = [] if qualification_only else [args.uvm_include/'uvm_pkg.sv', args.uvm_include/'uvm_macros.svh', tool(args.sim_bin,'vlog'), tool(args.sim_bin,'vsim'), args.sim_bin.parent/'modelsim.ini']
     report['configuration'] = {'sim_bin': str(args.sim_bin), 'uvm_lib': str(args.uvm_lib), 'uvm_include': str(args.uvm_include),
                                'timeout_per_command': args.timeout, 'exhaustive_timeout': args.exhaustive_timeout,
                                'global_timeout': args.global_timeout, 'python_version': sys.version,
+                               'vendor_validation_scope': 'NOT RUN: process/predicate qualification only' if qualification_only else 'qualified installed simulator/UVM inputs',
                                'vendor_input_sha256': {str(p): digest(p) for p in vendor_files if p.is_file()}}
     gate = InfrastructureGate()
     def save():
@@ -273,6 +276,8 @@ def main():
             gate.check()
         report['command_attempts'].append(record)
         gate.observe(record)
+        if time.monotonic() - started >= args.global_timeout:
+            gate.block('GLOBAL_TIMEOUT_AFTER_COMMAND_OR_PERSISTENCE')
         save()
         return record, text
     (out/'git-inspection').mkdir()
@@ -317,10 +322,14 @@ def main():
         require(re.fullmatch('[0-9a-f]{40}', args.expected_env_sha) and report['source_revision'] == args.expected_env_sha, 'ENVIRONMENT_SHA_MISMATCH')
         require(not report['source_dirty'], 'DIRTY_ENVIRONMENT')
         require(args.select or not git(repo, 'branch', '--show-current'), 'FULL_RUN_REQUIRES_DETACHED_HEAD')
-        c, t = invoke([tool(args.sim_bin,'vsim'), '-version'], out, out/'version.log')
-        clean_command(c,t)
-        report['version_command'], report['simulator_version'] = c, t.strip()
-        require(len(report['configuration']['vendor_input_sha256']) == 5, 'MISSING_QUALIFIED_VENDOR_INPUT')
+        if qualification_only:
+            report['simulator_version'] = 'NOT RUN: qualification-only selection launches no simulator'
+            report['version_command'] = None
+        else:
+            c, t = invoke([tool(args.sim_bin,'vsim'), '-version'], out, out/'version.log')
+            clean_command(c,t)
+            report['version_command'], report['simulator_version'] = c, t.strip()
+            require(len(report['configuration']['vendor_input_sha256']) == 5, 'MISSING_QUALIFIED_VENDOR_INPUT')
         if any(x['kind'] in ('functional', 'fault', 'portable') for x in selected):
             url = 'https://github.com/' + lock['owner'] + '/' + lock['repository'] + '.git'
             receipt = {**lock, 'supplier': str(args.source_cache) if args.source_cache else url, 'commands': []}
@@ -472,6 +481,9 @@ def main():
             passed={s['name'] for s in report['suites'] if s['status']=='PASS'}
             for s in report['suites']:
                 if s['kind']=='fault' and s['status']=='PASS' and s.get('passing_control') not in passed:s.update(status='FAIL',reason='PASSING_CONTROL_NOT_EXECUTED')
+        report['within_global_budget'] = time.monotonic() - started < args.global_timeout
+        if not report['within_global_budget']:
+            gate.block('GLOBAL_TIMEOUT_BEFORE_AGGREGATE_COMPLETION')
         ok=(not gate.blocker and len(report['suites'])==len(selected) and all(s['status']=='PASS' for s in report['suites']) and report['environment_inputs_unchanged'] and report['vendor_inputs_unchanged'] and report.get('source_lock',{}).get('clean_after_execution',True) and report['environment_clean_after_execution'])
         report['aggregate_exit_code']=int(not ok)
         report['milestone_pass']=bool(ok and not args.select and not args.raw_fault)

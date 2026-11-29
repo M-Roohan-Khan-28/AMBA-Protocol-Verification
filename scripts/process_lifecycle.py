@@ -34,6 +34,7 @@ def command_infrastructure_failed(record):
                 or record.get('timed_out', False)
                 or record.get('process_tree_complete', True) is not True
                 or record.get('cleanup_complete', True) is not True
+                or record.get('persistence_complete', True) is not True
                 or record.get('exit_code') is None)
 
 
@@ -118,6 +119,7 @@ class _WindowsJob:
         self.job = self.k.CreateJobObjectW(None, None)
         self.process = self.thread = None
         self.identity = None
+        self.retained_members = []
         self.assigned = False
         self.closed = False
         self.check(self.job, 'CreateJobObjectW')
@@ -261,400 +263,430 @@ class _WindowsJob:
             self.job = None
 
     def close_process_handles(self):
+        for row in self.retained_members:
+            self.k.CloseHandle(row['handle'])
+        self.retained_members.clear()
         for attr in ('thread', 'process'):
             handle = getattr(self, attr)
             if handle:
                 self.k.CloseHandle(handle)
                 setattr(self, attr, None)
 
+    def retain_member_handles(self):
+        known = {(row['pid'], row['creation_time_100ns']) for row in self.retained_members}
+        for identity in self.members():
+            if (identity['pid'], identity['creation_time_100ns']) in known:
+                continue
+            handle = self.k.OpenProcess(0x1000 | 0x100000, False, identity['pid'])
+            if not handle:
+                continue
+            member = wt.BOOL()
+            times = [wt.FILETIME() for _ in range(4)]
+            valid = (self.k.IsProcessInJob(handle, self.job, ctypes.byref(member)) and member.value
+                     and self.k.GetProcessTimes(handle, *[ctypes.byref(value) for value in times])
+                     and ((times[0].dwHighDateTime << 32) | times[0].dwLowDateTime) == identity['creation_time_100ns'])
+            if valid:
+                self.retained_members.append({**identity, 'handle': handle})
+            else:
+                self.k.CloseHandle(handle)
+
+    def member_exit_observations(self):
+        result = []
+        for row in self.retained_members:
+            code = wt.DWORD()
+            complete = self.k.WaitForSingleObject(row['handle'], 0) == 0
+            observed = complete and self.k.GetExitCodeProcess(row['handle'], ctypes.byref(code))
+            result.append({key: value for key, value in row.items() if key != 'handle'} |
+                          {'exit_observed': bool(observed), 'exit_code': code.value if observed else None})
+        return result
+
 
 class _DeadlineMonitor:
-    """No filesystem work: monitor and terminate only the supplied owned job.
-
-    This separates deadline enforcement from potentially slow receipt/log
-    persistence. It is not a hard real-time guarantee about Windows scheduling
-    or native API latency. The actual observed timestamps remain authoritative.
-    """
+    """Only native ownership/transition operations; no evidence file I/O."""
     def __init__(self, owned, started, timeout, drain_timeout, cleanup_timeout,
-                 poll_interval, injection):
-        self.owned, self.started = owned, started
-        self.timeout, self.drain_timeout = timeout, drain_timeout
-        self.cleanup_timeout, self.poll_interval = cleanup_timeout, poll_interval
-        self.injection = injection
-        self.stop = threading.Event()
-        self.done = threading.Event()
-        self.lock = threading.Lock()
-        self.state = {'thread_complete': False, 'timed_out': False,
-                      'infrastructure_failure': False, 'reason': None,
-                      'native_exit_code': None, 'process_tree_complete': False,
-                      'cleanup_complete': False, 'cleanup_attempts': []}
-        self.thread = threading.Thread(target=self._run, name='owned-job-deadline', daemon=True)
+                 poll_interval, injection, readiness_required=False, setup_timeout=None,
+                 trigger_after_ready=None, remove_deadline=False, failsafe_seconds=2.0):
+        self.owned,self.started=owned,started
+        self.timeout,self.drain_timeout=timeout,drain_timeout
+        self.cleanup_timeout,self.poll_interval=cleanup_timeout,poll_interval
+        self.injection=injection
+        self.readiness_required=readiness_required
+        self.setup_timeout=min(setup_timeout or timeout,timeout)
+        self.trigger_after_ready=trigger_after_ready
+        self.remove_deadline,self.failsafe_seconds=remove_deadline,failsafe_seconds
+        self.lock=threading.RLock()
+        self.stop,self.done,self.ready_event=threading.Event(),threading.Event(),threading.Event()
+        self.state=dict(thread_complete=False,timed_out=False,infrastructure_failure=False,
+                        reason=None,native_exit_code=None,process_tree_complete=False,
+                        cleanup_complete=False,cleanup_attempts=[],terminal=False,
+                        phase='SUSPENDED_AND_OWNED',events=[],readiness=None)
+        self.thread=threading.Thread(target=self._run,name='owned-job-deadline',daemon=True)
 
-    def publish(self, **values):
-        with self.lock:
-            self.state.update(copy.deepcopy(values))
-
+    def seconds(self):return time.monotonic()-self.started
+    def event(self,name):
+        self.state['events'].append(dict(event=name,utc=_utc(),seconds=self.seconds()))
     def snapshot(self):
-        with self.lock:
-            return copy.deepcopy(self.state)
+        if not self.lock.acquire(timeout=0.2):return None
+        try:return copy.deepcopy(self.state)
+        finally:self.lock.release()
+    def resume(self):
+        # Native resume and terminal-decision share one lock. No check/use gap.
+        if not self.lock.acquire(timeout=0.2):return False
+        try:
+            if self.state['terminal'] or self.seconds()>=self.timeout:
+                self.event('resume-refused-terminal-or-expired')
+                return False
+            self.owned.resume()
+            self.state['phase']='RUNNING'
+            self.event('resumed')
+            return True
+        finally:self.lock.release()
 
-    def seconds(self):
-        return time.monotonic()-self.started
+    def ready(self,details):
+        if not self.lock.acquire(timeout=0.2):return False
+        try:
+            if self.state['terminal'] or self.seconds()>=self.setup_timeout:return False
+            if self.state['phase']!='RUNNING':return False
+            actual={(r['pid'],r['creation_time_100ns']) for r in self.owned.members()}
+            expected={(r['pid'],r['creation_time_100ns']) for r in details['identities']}
+            # The job may also own native support processes. Require every
+            # declared fixture identity; retain/account ALL job members.
+            if not expected or not expected.issubset(actual):
+                self.state['readiness_rejection']={'expected':sorted(expected),'actual_job_members':sorted(actual)}
+                return False
+            self.owned.retain_member_handles()
+            now=self.seconds()
+            self.state['readiness']=dict(details=details,job_members_verified=True,
+                                         actual_job_members=sorted(actual),additional_owned_members=sorted(actual-expected),
+                                         ready_seconds=now,action_armed_seconds=now)
+            self.state['phase']='READY'
+            self.event('fixture-ready-and-injection-armed')
+            self.ready_event.set()
+            return True
+        finally:self.lock.release()
 
     def observe(self):
-        code = self.owned.exit_code()
-        accounting = self.owned.accounting()
-        values = {'job_accounting': accounting}
+        code=self.owned.exit_code();accounting=self.owned.accounting()
+        self.state['job_accounting']=accounting
         if code is not None:
-            values['native_exit_code'] = code
-            if self.snapshot()['native_exit_code'] is None:
-                values['native_exit_observed_seconds'] = self.seconds()
-        self.publish(**values)
-        return code, accounting
+            if self.state['native_exit_code'] is None:
+                self.state['native_exit_observed_seconds']=self.seconds()
+            self.state['native_exit_code']=code
+        return code,accounting
 
     def cleanup(self):
-        begun = time.monotonic()
-        attempt = {'started_utc': _utc(), 'started_seconds': self.seconds(),
-                   'deadline_seconds': self.cleanup_timeout, 'strategy': 'TerminateJobObject',
-                   'success': False, 'status': 'RUNNING',
-                   'timing_scope': 'entire watchdog cleanup; no filesystem persistence'}
-        self.publish(cleanup_started_seconds=attempt['started_seconds'], cleanup_attempts=[attempt])
+        begun=time.monotonic()
+        injection=self.injection if self.state['readiness'] is not None else None
+        attempt=dict(started_utc=_utc(),started_seconds=self.seconds(),deadline_seconds=self.cleanup_timeout,
+                     strategy='TerminateJobObject',success=False,status='RUNNING',native_termination_invoked=False,
+                     injection_armed=injection is not None,timing_scope='common cleanup loop; no evidence I/O')
+        self.state.update(phase='CLEANUP',cleanup_started_seconds=attempt['started_seconds'])
+        cancel=threading.Event();failsafe_done=threading.Event();failsafe={}
+        thread=None
         try:
-            if self.injection == 'terminate_error':
-                raise OSError('injected terminate_error; native terminate API withheld for this qualification')
-            if self.injection == 'cleanup_timeout':
-                time.sleep(self.cleanup_timeout)
-                raise TimeoutError('injected cleanup_timeout; owned-job close fallback follows')
-            api_started = self.seconds()
-            self.publish(terminate_api_started_seconds=api_started, terminate_api_started_utc=_utc())
-            try:
-                attempt['strategy'] = self.owned.terminate()
-            finally:
-                self.publish(terminate_api_returned_seconds=self.seconds(), terminate_api_returned_utc=_utc())
-            attempt['api_success'] = True
+            self.owned.retain_member_handles()
+            if injection=='terminate_error':
+                raise OSError('injected terminate_error; native termination withheld, not a native success')
+            if injection=='cleanup_timeout':
+                # Exercise the COMMON observation/deadline loop with the real
+                # owned process alive. No sleep/raise shortcut or fake API pass.
+                attempt.update(strategy='TEST_WITHHOLD_NATIVE_TERMINATION',api_success=False,
+                               controlled_deadline_check_removed=self.remove_deadline)
+                if self.remove_deadline:
+                    job=self.owned.job
+                    def external_failsafe():
+                        try:
+                            if not cancel.wait(self.failsafe_seconds):
+                                failsafe.update(started_seconds=self.seconds(),native_termination_invoked=True)
+                                success=bool(self.owned.k.TerminateJobObject(job,1))
+                                failsafe.update(native_api_success=success,finished_seconds=self.seconds())
+                        except BaseException as exc:failsafe.update(native_api_success=False,error=repr(exc))
+                        finally:failsafe_done.set()
+                    thread=threading.Thread(target=external_failsafe,name='independent-cleanup-failsafe',daemon=True)
+                    thread.start()
+            else:
+                self.state['terminate_api_started_seconds']=self.seconds()
+                attempt['native_termination_invoked']=True
+                try:attempt['strategy']=self.owned.terminate()
+                finally:self.state['terminate_api_returned_seconds']=self.seconds()
+                attempt['api_success']=True
             while True:
-                code, accounting = self.observe()
-                if code is not None and accounting['active_processes'] == 0:
-                    attempt['success'] = True
-                    self.publish(cleanup_complete=True, process_tree_complete=True,
-                                 process_tree_complete_seconds=self.seconds())
+                code,accounting=self.observe()
+                attempt['loop_observations']=attempt.get('loop_observations',0)+1
+                if code is not None and accounting['active_processes']==0:
+                    if injection=='cleanup_timeout':
+                        raise RuntimeError('INDEPENDENT_FAILSAFE_FIRED_WITHOUT_CLEANUP_DEADLINE' if failsafe else 'TEST_PROCESS_EXITED_BEFORE_CLEANUP_DEADLINE')
+                    attempt['success']=True
+                    self.state.update(cleanup_complete=True,process_tree_complete=True,
+                                      process_tree_complete_seconds=self.seconds())
                     break
-                if time.monotonic()-begun >= self.cleanup_timeout:
-                    raise TimeoutError('Owned tree did not complete within cleanup deadline')
+                if failsafe_done.is_set() and not failsafe.get('native_api_success',False):
+                    raise RuntimeError('INDEPENDENT_FAILSAFE_NATIVE_FAILURE')
+                if not self.remove_deadline and time.monotonic()-begun>=self.cleanup_timeout:
+                    attempt['deadline_observed_seconds']=self.seconds()
+                    raise TimeoutError('CLEANUP_DEADLINE_EXCEEDED: owned tree remains active')
                 time.sleep(self.poll_interval)
         except Exception as exc:
-            attempt['error'] = type(exc).__name__+': '+str(exc)
-            self.publish(infrastructure_failure=True, cleanup_complete=False, process_tree_complete=False)
-            # Fallback also runs here, independently of the main receipt writer.
-            fallback = {'strategy': 'CloseHandle(job:KILL_ON_JOB_CLOSE)', 'started_utc': _utc(),
-                        'started_seconds': self.seconds(), 'success': False, 'completion_confirmed': False,
-                        'scope': 'only this call-owned job'}
+            attempt['error']=type(exc).__name__+': '+str(exc)
+            self.state.update(infrastructure_failure=True,cleanup_complete=False,process_tree_complete=False)
+            if thread:
+                cancel.set();thread.join(0.5)
+                attempt['external_failsafe']=dict(failsafe,configured_seconds=self.failsafe_seconds,thread_complete=not thread.is_alive())
+                if thread.is_alive():
+                    attempt['fallback_deferred']='Independent native failsafe has not returned; retain owned handles'
+                    return
+            fallback=dict(strategy='CloseHandle(job:KILL_ON_JOB_CLOSE)',started_seconds=self.seconds(),
+                          started_utc=_utc(),success=False,completion_confirmed=False)
             try:
-                self.owned.close_job()
-                fallback['success'] = True
-                code = self.owned.exit_code()
-                if code is not None:
-                    self.publish(native_exit_code=code, native_exit_observed_seconds=self.seconds())
-            except Exception as close_error:
-                fallback['error'] = type(close_error).__name__+': '+str(close_error)
-            fallback.update(finished_utc=_utc(), finished_seconds=self.seconds())
-            attempt['fallback'] = fallback
+                self.owned.close_job();fallback['success']=True
+                until=time.monotonic()+min(self.cleanup_timeout,1.0)
+                while self.owned.exit_code() is None and time.monotonic()<until:time.sleep(self.poll_interval)
+                code=self.owned.exit_code()
+                if code is not None:self.state['native_exit_code']=code
+                fallback['known_member_exit_observations']=self.owned.member_exit_observations()
+                # A closed job cannot supply whole-tree accounting. Never turn
+                # this failed cleanup into PASS based on root/known members.
+            except Exception as other:fallback['error']=repr(other)
+            fallback.update(finished_seconds=self.seconds(),finished_utc=_utc())
+            attempt['fallback']=fallback
         finally:
-            attempt.update(finished_utc=_utc(), finished_seconds=self.seconds(),
-                           seconds=time.monotonic()-begun,
+            if thread:
+                cancel.set();thread.join(0.5)
+                attempt['external_failsafe']=dict(failsafe,configured_seconds=self.failsafe_seconds,thread_complete=not thread.is_alive())
+            attempt.update(finished_seconds=self.seconds(),finished_utc=_utc(),seconds=time.monotonic()-begun,
                            status='COMPLETE' if attempt['success'] else 'FAILED')
-            self.publish(cleanup_attempts=[attempt], cleanup_finished_seconds=self.seconds())
+            self.state.update(cleanup_attempts=[attempt],cleanup_finished_seconds=self.seconds())
 
     def _run(self):
-        self.publish(started_utc=_utc(), started_seconds=self.seconds())
-        root_finished = None
+        self.state.update(started_utc=_utc(),started_seconds=self.seconds())
+        root_finished=None
         try:
             while True:
-                code, accounting = self.observe()
-                now = time.monotonic()
-                if code is not None and accounting['active_processes'] == 0:
-                    self.publish(process_tree_complete=True, cleanup_complete=True,
-                                 process_tree_complete_seconds=self.seconds())
-                    break
-                if code is not None and root_finished is None:
-                    root_finished = now
-                    self.publish(root_exit_descendants_pending_seconds=self.seconds())
-                reason = ('COMMAND_TIMEOUT' if now-self.started >= self.timeout else
-                          'DESCENDANT_DRAIN_TIMEOUT' if root_finished is not None and
-                           now-root_finished >= self.drain_timeout else
-                          'MAIN_REQUESTED_STOP' if self.stop.is_set() else None)
-                if reason:
-                    timeout = reason != 'MAIN_REQUESTED_STOP'
-                    self.publish(reason=reason, timed_out=timeout, infrastructure_failure=True,
-                                 timeout_observed_seconds=self.seconds() if timeout else None)
-                    self.cleanup()
-                    break
+                with self.lock:
+                    code,accounting=self.observe();now=self.seconds()
+                    if code is not None and accounting['active_processes']==0 and now<self.timeout:
+                        self.state.update(terminal=True,cleanup_complete=True,process_tree_complete=True,
+                                          process_tree_complete_seconds=now,phase='NATIVE_COMPLETE')
+                        break
+                    if code is not None and root_finished is None:
+                        root_finished=now;self.state['root_exit_descendants_pending_seconds']=now
+                    ready=self.state['readiness']
+                    reason=('COMMAND_TIMEOUT' if now>=self.timeout else
+                            'SETUP_READINESS_TIMEOUT' if self.readiness_required and not ready and now>=self.setup_timeout else
+                            'DESCENDANT_DRAIN_TIMEOUT' if root_finished is not None and now-root_finished>=self.drain_timeout else
+                            'TEST_READY_TRIGGER' if ready and self.trigger_after_ready is not None and now>=ready['ready_seconds']+self.trigger_after_ready else
+                            'MAIN_REQUESTED_STOP' if self.stop.is_set() else None)
+                    if reason:
+                        self.state.update(terminal=True,reason=reason,infrastructure_failure=True,
+                                          timed_out=reason in ('COMMAND_TIMEOUT','SETUP_READINESS_TIMEOUT','DESCENDANT_DRAIN_TIMEOUT'),
+                                          timeout_observed_seconds=now,phase='TERMINAL')
+                        self.event('terminal-'+reason.lower());self.cleanup();break
                 self.stop.wait(self.poll_interval)
         except BaseException as exc:
-            self.publish(infrastructure_failure=True, reason='WATCHDOG_OBSERVATION_FAILED',
-                         exception=type(exc).__name__+': '+str(exc))
-            self.cleanup()
+            with self.lock:
+                self.state.update(terminal=True,infrastructure_failure=True,reason='WATCHDOG_OBSERVATION_FAILED',exception=repr(exc))
+                self.cleanup()
         finally:
-            self.publish(thread_complete=True, finished_utc=_utc(), finished_seconds=self.seconds())
+            self.state.update(thread_complete=True,finished_utc=_utc(),finished_seconds=self.seconds())
             self.done.set()
 
 
-def run(command, cwd, timeout, log, *, cleanup_timeout=5.0, drain_timeout=2.0,
-        poll_interval=0.05, _test_cleanup=None, _test_receipt_delay=None):
-    """Execute one Windows command, returning durable receipt and log snapshot.
+class _EvidenceWriter:
+    """Coalesced durable snapshots, outside native lifecycle transition locks.
 
-    A dedicated thread monitors the configured process-tree and descendant
-    drain deadlines without doing filesystem I/O. Windows scheduling/native API
-    latency is not a hard real-time bound; observed timings are retained. The
-    main thread may finish persisting receipts later than process termination.
-    Unknown exits remain None, never a fabricated status.
+    The saved receipt states ACK_PENDING. The caller's returned command record
+    supplies the actual fsync/replace acknowledgement and hashes that receipt.
+    A file cannot truthfully attest the completion of its own final write.
     """
-    command = [str(x) for x in command]
-    cwd, log = Path(cwd).resolve(), Path(log).resolve()
-    started = time.monotonic()
-    run_id = uuid.uuid4().hex
-    receipt = log.with_name(log.name + '.receipt.json')
-    if receipt.exists():
-        receipt = log.with_name(log.name + '.' + run_id + '.receipt.json')
-    record = dict(schema=1, run_id=run_id, command=command, cwd=str(cwd),
-                  exit_code=None, native_exit_observed=False, timed_out=False,
-                  log=log.name, receipt=receipt.name, started_utc=_utc(), finished_utc=None,
-                  seconds=0.0, timeout_seconds=timeout, drain_timeout_seconds=drain_timeout,
-                  cleanup_timeout_seconds=cleanup_timeout, process=None,
-                  job_identity=run_id, ownership='new suspended process assigned to fresh Windows Job Object before resume',
-                  cleanup_attempts=[], cleanup_complete=False, process_tree_complete=False,
-                  infrastructure_failure=False, status='PREPARING', reason=None,
-                  events=[], receipt_errors=[], observed_job_members=[], sha256=None, log_complete=False)
-    if _test_cleanup is not None:
-        record['test_cleanup_injection'] = _test_cleanup
-    if _test_receipt_delay is not None:
-        record['test_receipt_delay'] = _test_receipt_delay
-    monitor = None
-    joined = True
-
-    def sync_monitor():
-        if monitor is None:
-            return
-        snapshot = monitor.snapshot()
-        record['watchdog'] = snapshot
-        for key in ('timed_out', 'process_tree_complete', 'cleanup_complete'):
-            record[key] = snapshot[key]
-        record['infrastructure_failure'] |= snapshot['infrastructure_failure']
-        if snapshot['reason'] is not None:
-            record['reason'] = snapshot['reason']
-        if snapshot['native_exit_code'] is not None:
-            record['exit_code'], record['native_exit_observed'] = snapshot['native_exit_code'], True
-        if 'job_accounting' in snapshot:
-            record['job_accounting'] = snapshot['job_accounting']
-        record['cleanup_attempts'] = copy.deepcopy(snapshot['cleanup_attempts'])
-        if record.get('watchdog_join', {}).get('completed') is False:
-            record.update(infrastructure_failure=True, process_tree_complete=False,
-                          cleanup_complete=False, reason='WATCHDOG_JOIN_INCOMPLETE')
-    # Exclusive initial receipt reservation: existing evidence is never replaced.
-    with receipt.open('x', encoding='utf-8') as stream:
-        json.dump(record, stream, indent=2)
-        stream.write('\n')
-        stream.flush()
-        os.fsync(stream.fileno())
-
-    def save(event=None):
-        if event:
-            record['events'].append({'event': event, 'utc': _utc(), 'seconds': time.monotonic()-started})
-        if event == 'resumed' and _test_receipt_delay is not None:
-            record['test_receipt_delay_started_seconds'] = time.monotonic()-started
-            time.sleep(_test_receipt_delay)
-            record['test_receipt_delay_finished_seconds'] = time.monotonic()-started
-        sync_monitor()
-        record['seconds'] = time.monotonic()-started
-        pending = receipt.with_name(receipt.name + '.pending-' + run_id)
+    def __init__(self,receipt,log,output,started,ready_event,pre_delay,ready_delay):
+        self.receipt,self.log,self.output,self.started=receipt,log,output,started
+        self.ready_event=ready_event;self.pre_delay=pre_delay;self.ready_delay=ready_delay
+        self.condition=threading.Condition();self.latest=None;self.final=False
+        self.done=threading.Event();self.delay_started=threading.Event();self.state={};self.data=b''
+        self.thread=threading.Thread(target=self._run,name='command-evidence-writer',daemon=True)
+    def submit(self,record,final=False):
+        with self.condition:
+            self.latest=copy.deepcopy(record);self.final|=final;self.condition.notify()
+    def _run(self):
+        reserved=False
         try:
-            with pending.open('w', encoding='utf-8') as stream:
-                json.dump(record, stream, indent=2)
-                stream.write('\n')
-                stream.flush()
-                os.fsync(stream.fileno())
-            os.replace(pending, receipt)
-            return True
-        except Exception as exc:
-            # Evidence storage trouble must never skip owned-process cleanup.
-            record['receipt_errors'].append({'utc': _utc(), 'event': event,
-                                             'error': type(exc).__name__ + ': ' + str(exc)})
-            record['infrastructure_failure'] = True
-            return False
-
-    owned = None
-    output = stdin = None
-    output_created = False
-
-    def observe_exit():
-        code = owned.exit_code()
-        if code is not None:
-            record['exit_code'], record['native_exit_observed'] = code, True
-        return code
-
-    def observe_members():
-        known = {(x['pid'], x['creation_time_100ns']) for x in record['observed_job_members']}
-        for identity in owned.members():
-            if (identity['pid'], identity['creation_time_100ns']) not in known:
-                identity['observed_utc'] = _utc()
-                record['observed_job_members'].append(identity)
-
-    def cleanup_unmonitored():
-        """Setup failed before the watchdog started; any root is still suspended."""
-        begun = time.monotonic()
-        record['status'] = 'CLEANING_UP'
-        attempt = {'started_utc': _utc(), 'deadline_seconds': cleanup_timeout,
-                   'strategy': 'TerminateJobObject' if owned.assigned else 'TerminateProcess(suspended-owned-root)',
-                   'success': False, 'timing_scope': 'entire setup-failure cleanup before persistence'}
-        record['cleanup_attempts'].append(attempt)
-        try:
-            attempt['strategy'] = owned.terminate()
-            attempt['api_success'] = True
+            if self.ready_delay is not None:
+                # Test-only barrier. Timeout monitoring continues while this
+                # writer waits; the independent setup guard can cancel startup.
+                if not self.ready_event.wait(10):raise TimeoutError('TEST_WRITER_READINESS_NOT_REACHED')
+            delay=self.pre_delay if self.pre_delay is not None else self.ready_delay
+            if delay is not None:
+                self.state['delay_started_seconds']=time.monotonic()-self.started;self.delay_started.set()
+                time.sleep(delay)
+                self.state['delay_finished_seconds']=time.monotonic()-self.started
             while True:
-                code = observe_exit()
-                accounting = owned.accounting()
-                record['job_accounting'] = accounting
-                if code is not None and accounting['active_processes'] == 0:
-                    record['cleanup_complete'] = record['process_tree_complete'] = True
-                    attempt['success'] = True
-                    break
-                if time.monotonic()-begun >= cleanup_timeout:
-                    raise TimeoutError('Owned process tree did not complete within cleanup deadline')
-                time.sleep(poll_interval)
-        except Exception as exc:
-            attempt['error'] = type(exc).__name__ + ': ' + str(exc)
-            record['infrastructure_failure'] = True
-            record['cleanup_complete'] = record['process_tree_complete'] = False
-        finally:
-            attempt['finished_utc'] = _utc()
-            attempt['seconds'] = time.monotonic()-begun
-            save('cleanup-finished')
+                with self.condition:
+                    while self.latest is None:self.condition.wait()
+                    row=self.latest;self.latest=None;final=self.final
+                if final:
+                    self.output.flush();os.fsync(self.output.fileno())
+                    self.data=self.log.read_bytes()
+                    row.update(sha256=hashlib.sha256(self.data).hexdigest(),log_bytes=len(self.data),
+                               log_complete=bool(row['process_tree_complete']))
+                row.update(persistence_complete=None,persistence_state='ACK_PENDING',
+                           persistence_acknowledgement='Actual completion is recorded by caller; this receipt does not attest its own write')
+                path=self.receipt if not reserved else self.receipt.with_name(self.receipt.name+'.pending-'+row['run_id'])
+                with path.open('x' if not reserved else 'w',encoding='utf-8',newline='\n') as stream:
+                    json.dump(row,stream,indent=2);stream.write('\n');stream.flush();os.fsync(stream.fileno())
+                if reserved:os.replace(path,self.receipt)
+                reserved=True
+                if final:
+                    self.state.update(complete=True,completed_seconds=time.monotonic()-self.started,
+                                      receipt_sha256=hashlib.sha256(self.receipt.read_bytes()).hexdigest(),
+                                      log_sha256=row['sha256'],log_bytes=len(self.data));break
+        except BaseException as exc:self.state.update(complete=False,error=repr(exc),failed_seconds=time.monotonic()-self.started)
+        finally:self.done.set()
 
+
+def run(command,cwd,timeout,log,*,cleanup_timeout=5.0,drain_timeout=2.0,poll_interval=0.05,
+        persistence_timeout=15.0,_test_cleanup=None,_test_receipt_delay=None,
+        _test_pre_resume_receipt_delay=None,_test_readiness=None,_test_setup_timeout=None,
+        _test_trigger_after_ready=None,_test_remove_cleanup_deadline=False,_test_cleanup_failsafe=2.0,
+        _test_ready_action=None):
+    """Invocation deadline never resets. Receipt I/O cannot block resume/cleanup.
+
+    Native completion and evidence acknowledgement have separate finite budgets;
+    Windows/native scheduling is not a hard real-time guarantee. An unconfirmed
+    writer/cleanup result is nonpassing and must block subsequent commands.
+    """
+    started=time.monotonic();command=list(map(str,command));cwd,log=Path(cwd).resolve(),Path(log).resolve()
+    run_id=uuid.uuid4().hex;receipt=log.with_name(log.name+'.receipt.json')
+    if receipt.exists():receipt=log.with_name(log.name+'.'+run_id+'.receipt.json')
+    record=dict(schema=2,run_id=run_id,command=command,cwd=str(cwd),exit_code=None,native_exit_observed=False,
+                timed_out=False,log=log.name,receipt=receipt.name,started_utc=_utc(),finished_utc=None,seconds=0.0,
+                timeout_seconds=timeout,drain_timeout_seconds=drain_timeout,cleanup_timeout_seconds=cleanup_timeout,
+                persistence_timeout_seconds=persistence_timeout,process=None,job_identity=run_id,
+                ownership='suspended root assigned to private job before serialized resume',
+                cleanup_attempts=[],cleanup_complete=False,process_tree_complete=False,persistence_complete=False,
+                infrastructure_failure=False,status='PREPARING',reason=None,events=[],receipt_errors=[],
+                observed_job_members=[],sha256=None,log_complete=False)
+    def event(name):record['events'].append(dict(event=name,utc=_utc(),seconds=time.monotonic()-started))
+    owned=monitor=writer=output=stdin=None
+    joined=True;data=b''
+    def sync():
+        if monitor is None:return
+        w=monitor.snapshot()
+        if w is None:
+            record.update(infrastructure_failure=True,reason='WATCHDOG_SNAPSHOT_UNCONFIRMED',
+                          process_tree_complete=False,cleanup_complete=False)
+            return
+        record['watchdog']=w
+        for key in ('timed_out','process_tree_complete','cleanup_complete','cleanup_attempts'):
+            record[key]=copy.deepcopy(w[key])
+        record['infrastructure_failure']|=w['infrastructure_failure']
+        if w['reason']:record['reason']=w['reason']
+        if w['native_exit_code'] is not None:record.update(exit_code=w['native_exit_code'],native_exit_observed=True)
+        if 'job_accounting' in w:record['job_accounting']=w['job_accounting']
+        if w['readiness']:record['readiness']=w['readiness']
+        # Monitor owns serialized transition events; retain preparation events.
+        record['events']=[e for e in record['events'] if not e.get('monitor_event')]+[
+            dict(e,monitor_event=True) for e in w['events']]
+    event('preparation-started')
     try:
-        for value in (timeout, cleanup_timeout, drain_timeout, poll_interval):
-            if not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
-                raise ValueError('All timeout and polling values must be finite positive numbers')
-        if _test_cleanup not in (None, 'terminate_error', 'cleanup_timeout'):
-            raise ValueError('Unknown explicit cleanup test injection')
-        if _test_receipt_delay is not None and (not isinstance(_test_receipt_delay, (int, float))
-                or not math.isfinite(_test_receipt_delay) or not 0 < _test_receipt_delay <= 10):
-            raise ValueError('Private receipt delay must be finite, positive and <=10 seconds')
-        if not command:
-            raise ValueError('Empty command')
-        output = log.open('xb', buffering=0)
-        output_created = True
-        if os.name != 'nt':
-            raise OSError('This qualified process lifecycle helper supports Windows only')
-        stdin = open(os.devnull, 'rb', buffering=0)
-        owned = _WindowsJob()
-        record['process'] = owned.launch(command, cwd, output, stdin)
-        record['status'] = 'SUSPENDED_AND_OWNED'
-        observe_members()
-        candidate_monitor = _DeadlineMonitor(owned, started, timeout, drain_timeout, cleanup_timeout,
-                                            poll_interval, _test_cleanup)
-        candidate_monitor.thread.start()
-        monitor = candidate_monitor
-        joined = False
-        if not save('created-suspended-and-assigned'):
-            raise OSError('Could not preserve suspended process receipt; command was not resumed')
-        if monitor.done.is_set():
-            raise RuntimeError('Process deadline completed while suspended receipt was being persisted')
-        owned.resume()
-        record['status'] = 'RUNNING'
-        save('resumed')
-        last_saved = time.monotonic()
+        for value in (timeout,cleanup_timeout,drain_timeout,poll_interval,persistence_timeout):
+            if not isinstance(value,(int,float)) or not math.isfinite(value) or value<=0:raise ValueError('Finite positive budgets required')
+        if _test_cleanup not in (None,'terminate_error','cleanup_timeout'):raise ValueError('Unknown test injection')
+        if _test_cleanup and _test_readiness is None:raise ValueError('Running cleanup injection requires verified readiness')
+        if _test_remove_cleanup_deadline and _test_cleanup!='cleanup_timeout':raise ValueError('Deadline removal only in qualified finite cleanup control')
+        if _test_readiness is not None and not callable(_test_readiness):raise ValueError('Readiness callback required')
+        for delay in (_test_receipt_delay,_test_pre_resume_receipt_delay):
+            if delay is not None and not 0<delay<=10:raise ValueError('Finite test writer delay <=10 required')
+        if os.name!='nt' or not command:raise ValueError('Windows command required')
+        output=log.open('xb',buffering=0);stdin=open(os.devnull,'rb',buffering=0)
+        if time.monotonic()-started>=timeout:raise TimeoutError('Invocation budget exhausted during preparation')
+        owned=_WindowsJob();record['process']=owned.launch(command,cwd,output,stdin)
+        record['observed_job_members']=owned.members();event('created-suspended-and-assigned')
+        monitor=_DeadlineMonitor(owned,started,timeout,drain_timeout,cleanup_timeout,poll_interval,
+                                 _test_cleanup,_test_readiness is not None,_test_setup_timeout,
+                                 _test_trigger_after_ready,_test_remove_cleanup_deadline,_test_cleanup_failsafe)
+        monitor.thread.start();joined=False
+        writer=_EvidenceWriter(receipt,log,output,started,monitor.ready_event,
+                               _test_pre_resume_receipt_delay,_test_receipt_delay)
+        writer.submit(record);writer.thread.start()
+        if _test_pre_resume_receipt_delay is not None:
+            # Bounded scheduler handshake only, never waits for persistence.
+            if not writer.delay_started.wait(min(0.25,max(0,timeout-(time.monotonic()-started)))):
+                raise TimeoutError('Test writer did not start before setup guard')
+        if not monitor.resume():raise TimeoutError('Resume refused after terminal deadline')
+        sync();record['status']='RUNNING';writer.submit(record)
         while not monitor.done.wait(poll_interval):
-            if record['receipt_errors']:
-                raise OSError('Durable receipt update failed; stopping owned command')
-            now = time.monotonic()
-            if now-last_saved >= 1.0:
-                output.flush()
-                os.fsync(output.fileno())
-                save('running')
-                last_saved = now
-        sync_monitor()
-        record['status'] = 'COMPLETED' if not record['infrastructure_failure'] else 'INFRASTRUCTURE_FAILURE'
-        save('watchdog-completed')
+            if writer.done.is_set() and writer.state.get('error'):raise OSError('Evidence writer failed: '+writer.state['error'])
+            if _test_readiness is not None and not monitor.ready_event.is_set():
+                details=_test_readiness()  # File I/O is outside monitor/transition locks.
+                if details and monitor.ready(details):
+                    sync();writer.submit(record)
+                    if _test_ready_action is not None:_test_ready_action()
+        if _test_pre_resume_receipt_delay is not None:
+            record['test_late_resume_accepted']=monitor.resume()
+        sync();record['status']='NATIVE_COMPLETE' if not record['infrastructure_failure'] else 'INFRASTRUCTURE_FAILURE'
     except Exception as exc:
-        if owned and owned.identity:
-            record['process'] = owned.identity
-        record.update(infrastructure_failure=True, status='INFRASTRUCTURE_FAILURE',
-                      reason=record['reason'] or 'COMMAND_SETUP_OR_OBSERVATION_FAILED',
-                      exception=type(exc).__name__ + ': ' + str(exc))
-        if monitor is not None:
-            monitor.stop.set()
-        elif owned and owned.process and not record['process_tree_complete']:
-            cleanup_unmonitored()
-        elif not owned or not owned.process:
-            # No native child exists; exit remains explicitly unknown/unobserved.
-            record['process_tree_complete'] = record['cleanup_complete'] = True
-        save('exception')
-    finally:
-        if monitor is not None:
-            monitor.stop.set()
-            join_started = time.monotonic()
-            monitor.thread.join(timeout=cleanup_timeout+poll_interval+1.0)
-            joined = not monitor.thread.is_alive()
-            sync_monitor()
-            record['watchdog_join'] = {'completed': joined, 'seconds': time.monotonic()-join_started,
-                                      'configured_bound': cleanup_timeout+poll_interval+1.0}
-            if not joined:
-                # Do not close handles while a native watchdog call may still use
-                # them. Unknown state blocks all later launches; process teardown
-                # still owns the job's kill-on-close containment.
-                record.update(infrastructure_failure=True, process_tree_complete=False,
-                              cleanup_complete=False, reason='WATCHDOG_JOIN_INCOMPLETE',
-                              handles_retained_for_unjoined_watchdog=True)
-        if owned and joined:
-            if owned.job:
-                fallback = None
-                if owned.process and not record['process_tree_complete']:
-                    fallback = {'strategy': 'CloseHandle(job:KILL_ON_JOB_CLOSE)', 'started_utc': _utc(),
-                                'success': False, 'completion_confirmed': False,
-                                'scope': 'only processes associated with this call-owned job'}
-                    record['cleanup_attempts'].append(fallback)
-                    save('job-close-fallback-started')
-                try:
-                    owned.close_job()
-                    if fallback:
-                        fallback['success'] = True
-                except Exception as exc:
-                    record['infrastructure_failure'] = True
-                    if fallback:
-                        fallback['error'] = type(exc).__name__ + ': ' + str(exc)
-                if fallback:
-                    fallback['finished_utc'] = _utc()
-                    # Requesting job-close termination is not proof of completion.
-                    record['cleanup_complete'] = record['process_tree_complete'] = False
-                    record['infrastructure_failure'] = True
+        record.update(infrastructure_failure=True,status='INFRASTRUCTURE_FAILURE',
+                      reason=record['reason'] or 'COMMAND_SETUP_OR_OBSERVATION_FAILED',exception=repr(exc))
+        event('exception')
+        if monitor:monitor.stop.set()
+        elif owned and owned.process:
+            # Assignment/setup failure cannot resume. Retained handles own it.
             try:
-                observe_exit()
-            except Exception as exc:
-                record['exit_observation_error'] = type(exc).__name__ + ': ' + str(exc)
-                record['infrastructure_failure'] = True
+                api=owned.terminate();until=time.monotonic()+cleanup_timeout
+                while owned.exit_code() is None and time.monotonic()<until:time.sleep(poll_interval)
+                code=owned.exit_code();record.update(exit_code=code,native_exit_observed=code is not None)
+                complete=code is not None and (not owned.assigned or owned.accounting()['active_processes']==0)
+                record.update(process_tree_complete=complete,cleanup_complete=complete,
+                              cleanup_attempts=[dict(strategy=api,success=complete)])
+            except Exception as other:record['setup_cleanup_error']=repr(other)
+        else:record.update(process_tree_complete=True,cleanup_complete=True)
+    finally:
+        if monitor:
+            monitor.stop.set();join_start=time.monotonic();monitor.thread.join(cleanup_timeout+_test_cleanup_failsafe+1)
+            joined=not monitor.thread.is_alive();sync()
+            record['watchdog_join']=dict(completed=joined,seconds=time.monotonic()-join_start,
+                                         configured_bound=cleanup_timeout+_test_cleanup_failsafe+1)
+            if not joined:record.update(infrastructure_failure=True,reason='WATCHDOG_JOIN_INCOMPLETE',process_tree_complete=False,cleanup_complete=False)
+        failsafe_complete=all(a.get('external_failsafe',{}).get('thread_complete',True)
+                              for a in record['cleanup_attempts'])
+        if not failsafe_complete:
+            record.update(infrastructure_failure=True,reason='FAILSAFE_JOIN_INCOMPLETE',
+                          process_tree_complete=False,cleanup_complete=False,owned_handles_retained=True)
+        if owned and joined and failsafe_complete:
+            # Normal completion closes an empty job; fallback uncertainty stays
+            # nonpassing even when later retained process handles show exit.
+            try:
+                if owned.job:owned.close_job()
+                code=owned.exit_code()
+                if code is not None:record.update(exit_code=code,native_exit_observed=True)
+            except Exception as exc:record.update(infrastructure_failure=True,exit_observation_error=repr(exc))
             owned.close_process_handles()
-        if stdin:
-            stdin.close()
-        data = b''
-        try:
-            if output:
-                try:
-                    output.flush()
-                    os.fsync(output.fileno())
-                finally:
-                    output.close()
-            data = log.read_bytes() if output_created else b''
-            record['sha256'] = hashlib.sha256(data).hexdigest()
-        except Exception as exc:
-            record['infrastructure_failure'] = True
-            record['log_io_error'] = type(exc).__name__ + ': ' + str(exc)
-        record['log_bytes'] = len(data)
-        record['log_complete'] = record['process_tree_complete'] and 'log_io_error' not in record
-        if not output_created:
-            record['log_not_created'] = True
-        if command_infrastructure_failed(record):
-            record['infrastructure_failure'] = True
-            record['status'] = 'INFRASTRUCTURE_FAILURE'
-        record['finished_utc'] = _utc()
-        save('final')
-    return record, data.decode('utf-8', errors='replace')
+        if stdin:stdin.close()
+        record['finished_utc']=_utc();event('native-lifecycle-finished')
+        if output:
+            if writer is None:
+                writer=_EvidenceWriter(receipt,log,output,started,threading.Event(),None,None)
+                writer.submit(record,final=True);writer.thread.start()
+            else:writer.submit(record,final=True)
+            wait_started=time.monotonic();writer.done.wait(persistence_timeout)
+            acknowledged=writer.done.is_set() and writer.state.get('complete') is True
+            record.update(persistence_complete=acknowledged,persistence_state='ACKNOWLEDGED' if acknowledged else 'UNCONFIRMED',
+                          persistence=dict(writer.state,writer_thread_complete=writer.done.is_set(),wait_seconds=time.monotonic()-wait_started,configured_wait_seconds=persistence_timeout))
+            if acknowledged:
+                data=writer.data;record.update(sha256=hashlib.sha256(data).hexdigest(),log_bytes=len(data),
+                                             log_complete=record['process_tree_complete'])
+                record['receipt_sha256']=writer.state['receipt_sha256']
+            else:
+                record.update(infrastructure_failure=True,reason=record['reason'] or 'PERSISTENCE_UNCONFIRMED')
+                record['receipt_errors'].append(copy.deepcopy(writer.state))
+            if 'delay_started_seconds' in writer.state:
+                record['test_receipt_delay_started_seconds']=writer.state['delay_started_seconds']
+                record['test_receipt_delay_finished_seconds']=writer.state.get('delay_finished_seconds')
+            if writer.done.is_set():output.close()
+        else:record.update(persistence_complete=False,log_not_created=True,infrastructure_failure=True)
+        if _test_cleanup:record['test_cleanup_injection']=_test_cleanup
+        if command_infrastructure_failed(record) or not record['persistence_complete']:
+            record.update(infrastructure_failure=True,status='INFRASTRUCTURE_FAILURE')
+        else:record['status']='COMPLETED'
+        record.update(finished_utc=_utc(),seconds=time.monotonic()-started)
+    return record,data.decode('utf-8',errors='replace')
