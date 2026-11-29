@@ -320,6 +320,7 @@ class _DeadlineMonitor:
                         reason=None,native_exit_code=None,process_tree_complete=False,
                         cleanup_complete=False,cleanup_attempts=[],terminal=False,
                         phase='SUSPENDED_AND_OWNED',events=[],readiness=None)
+        self.last_readiness_attempt=None
         self.thread=threading.Thread(target=self._run,name='owned-job-deadline',daemon=True)
 
     def seconds(self):return time.monotonic()-self.started
@@ -343,26 +344,55 @@ class _DeadlineMonitor:
         finally:self.lock.release()
 
     def ready(self,details):
-        if not self.lock.acquire(timeout=0.2):return False
+        # Only this caller writes the attempt; it remains available even when
+        # the bounded transition-lock acquisition is rejected during cleanup.
+        attempt=dict(started_seconds=self.seconds(),accepted=False,
+                     invocation_deadline_seconds=self.timeout,
+                     setup_deadline_seconds=self.setup_timeout)
+        self.last_readiness_attempt=attempt
+        if not self.lock.acquire(timeout=0.2):
+            attempt.update(reason='TRANSITION_LOCK_TIMEOUT',finished_seconds=self.seconds())
+            return False
         try:
-            if self.state['terminal'] or self.seconds()>=self.setup_timeout:return False
-            if self.state['phase']!='RUNNING':return False
+            def reject(reason,stage):
+                attempt.update(reason=reason,validation_stage=stage,phase=self.state['phase'],
+                               terminal_reason=self.state['reason'],finished_seconds=self.seconds())
+                self.state['readiness_rejection']=copy.deepcopy(attempt)
+                return False
+            if self.state['terminal']:return reject('TERMINAL','before-kernel-validation')
+            if self.seconds()>=self.timeout:return reject('ABSOLUTE_INVOCATION_DEADLINE','before-kernel-validation')
+            if self.seconds()>=self.setup_timeout:return reject('ABSOLUTE_SETUP_DEADLINE','before-kernel-validation')
+            if self.state['phase']!='RUNNING':return reject('PHASE_NOT_RUNNING','before-kernel-validation')
             actual={(r['pid'],r['creation_time_100ns']) for r in self.owned.members()}
             expected={(r['pid'],r['creation_time_100ns']) for r in details['identities']}
+            attempt.update(expected_identity_count=len(expected),actual_job_member_count=len(actual),
+                           expected_identities=sorted(expected)[:64],actual_job_members=sorted(actual)[:64],
+                           missing_expected_identities=sorted(expected-actual)[:64],
+                           identity_snapshot_limit=64)
             # The job may also own native support processes. Require every
             # declared fixture identity; retain/account ALL job members.
             if not expected or not expected.issubset(actual):
-                self.state['readiness_rejection']={'expected':sorted(expected),'actual_job_members':sorted(actual)}
-                return False
+                return reject('DECLARED_IDENTITIES_NOT_IN_OWNED_JOB','kernel-validation')
             self.owned.retain_member_handles()
             now=self.seconds()
+            # Kernel identity validation also consumes the original deadline.
+            # Never arm a ready injection after a slow validation exhausted it.
+            if now>=self.timeout:return reject('ABSOLUTE_INVOCATION_DEADLINE','after-kernel-validation')
+            if now>=self.setup_timeout:return reject('ABSOLUTE_SETUP_DEADLINE','after-kernel-validation')
             self.state['readiness']=dict(details=details,job_members_verified=True,
                                          actual_job_members=sorted(actual),additional_owned_members=sorted(actual-expected),
                                          ready_seconds=now,action_armed_seconds=now)
             self.state['phase']='READY'
             self.event('fixture-ready-and-injection-armed')
             self.ready_event.set()
+            attempt.update(accepted=True,reason='ACCEPTED',validation_stage='after-kernel-validation',
+                           phase='READY',finished_seconds=self.seconds())
             return True
+        except Exception as exc:
+            attempt.update(reason='READINESS_VALIDATION_EXCEPTION',error=repr(exc)[:1000],
+                           finished_seconds=self.seconds())
+            self.state['readiness_rejection']=copy.deepcopy(attempt)
+            raise
         finally:self.lock.release()
 
     def observe(self):
@@ -559,12 +589,16 @@ def run(command,cwd,timeout,log,*,cleanup_timeout=5.0,drain_timeout=2.0,poll_int
     if receipt.exists():receipt=log.with_name(log.name+'.'+run_id+'.receipt.json')
     record=dict(schema=2,run_id=run_id,command=command,cwd=str(cwd),exit_code=None,native_exit_observed=False,
                 timed_out=False,log=log.name,receipt=receipt.name,started_utc=_utc(),finished_utc=None,seconds=0.0,
+                invocation_monotonic_origin_seconds=started,
+                monotonic_clock_implementation=time.get_clock_info('monotonic').implementation,
                 timeout_seconds=timeout,drain_timeout_seconds=drain_timeout,cleanup_timeout_seconds=cleanup_timeout,
                 persistence_timeout_seconds=persistence_timeout,process=None,job_identity=run_id,
                 ownership='suspended root assigned to private job before serialized resume',
                 cleanup_attempts=[],cleanup_complete=False,process_tree_complete=False,persistence_complete=False,
                 infrastructure_failure=False,status='PREPARING',reason=None,events=[],receipt_errors=[],
                 observed_job_members=[],sha256=None,log_complete=False)
+    if _test_readiness is not None:
+        record['readiness_probes']=dict(attempted=0,retained_limit=64,dropped=0,observations=[])
     def event(name):record['events'].append(dict(event=name,utc=_utc(),seconds=time.monotonic()-started))
     owned=monitor=writer=output=stdin=None
     joined=True;data=b''
@@ -617,10 +651,37 @@ def run(command,cwd,timeout,log,*,cleanup_timeout=5.0,drain_timeout=2.0,poll_int
         while not monitor.done.wait(poll_interval):
             if writer.done.is_set() and writer.state.get('error'):raise OSError('Evidence writer failed: '+writer.state['error'])
             if _test_readiness is not None and not monitor.ready_event.is_set():
-                details=_test_readiness()  # File I/O is outside monitor/transition locks.
-                if details and monitor.ready(details):
+                probes=record['readiness_probes'];probes['attempted']+=1
+                probe=dict(ordinal=probes['attempted'],started_seconds=time.monotonic()-started,
+                           verdict='PROBE_STARTED')
+                probes['observations'].append(probe)
+                if len(probes['observations'])>probes['retained_limit']:
+                    probes['observations'].pop(0);probes['dropped']+=1
+                try:
+                    # Callback owns a bounded nonblocking observation channel;
+                    # it never runs under the native transition lock.
+                    details=_test_readiness()
+                    probe.update(callback_finished_seconds=time.monotonic()-started,
+                                 details_returned=bool(details))
+                    accepted=bool(details) and monitor.ready(details)
+                    probe['verdict']=str(getattr(_test_readiness,'verdict','NO_READY_DETAILS'))[:200] if not details else monitor.last_readiness_attempt['reason']
+                    if details:probe['validation']=copy.deepcopy(monitor.last_readiness_attempt)
+                except Exception as exc:
+                    probe.update(verdict='PROBE_EXCEPTION',error=repr(exc)[:1000])
+                    raise
+                finally:
+                    probe['finished_seconds']=time.monotonic()-started
+                    probe['elapsed_seconds']=probe['finished_seconds']-probe['started_seconds']
+                    probe['completed_after_invocation_deadline']=probe['finished_seconds']>=timeout
+                    probe['monitor_done_at_completion']=monitor.done.is_set()
+                if accepted:
+                    if _test_ready_action is not None:
+                        record['readiness_action']=dict(started_seconds=time.monotonic()-started)
+                        try:_test_ready_action()
+                        finally:record['readiness_action']['finished_seconds']=time.monotonic()-started
                     sync();writer.submit(record)
-                    if _test_ready_action is not None:_test_ready_action()
+            elif _test_readiness is not None and callable(getattr(_test_readiness,'drain_accepted',None)):
+                _test_readiness.drain_accepted()  # Bounded memory/IPC only; no deadline reset.
         if _test_pre_resume_receipt_delay is not None:
             record['test_late_resume_accepted']=monitor.resume()
         sync();record['status']='NATIVE_COMPLETE' if not record['infrastructure_failure'] else 'INFRASTRUCTURE_FAILURE'
@@ -662,6 +723,17 @@ def run(command,cwd,timeout,log,*,cleanup_timeout=5.0,drain_timeout=2.0,poll_int
             except Exception as exc:record.update(infrastructure_failure=True,exit_observation_error=repr(exc))
             owned.close_process_handles()
         if stdin:stdin.close()
+        # Optional callback diagnostics are a bounded in-memory snapshot, not
+        # a new readiness probe or a read of a possibly blocked output file.
+        if _test_readiness is not None and callable(getattr(_test_readiness,'snapshot',None)):
+            snapshot_started=time.monotonic()-started
+            try:
+                record['readiness_observation']=copy.deepcopy(_test_readiness.snapshot())
+                record['readiness_observation_captured_seconds']=time.monotonic()-started
+            except Exception as exc:
+                record.update(infrastructure_failure=True,reason='READINESS_SNAPSHOT_FAILED',
+                              readiness_observation_error=repr(exc)[:1000])
+            record['readiness_observation_snapshot_seconds']=time.monotonic()-started-snapshot_started
         record['finished_utc']=_utc();event('native-lifecycle-finished')
         if output:
             if writer is None:
