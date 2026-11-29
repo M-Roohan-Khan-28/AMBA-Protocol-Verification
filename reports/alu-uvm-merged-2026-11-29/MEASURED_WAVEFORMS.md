@@ -1,0 +1,1 @@
+No new measured figures were generated: the directed run did not complete and returned no valid completed capture. Historical measured figures remain in the unchanged review-stage report. Any partial raw capture in this bundle is diagnostic evidence only.
