@@ -90,7 +90,14 @@ class _ACCOUNTING(ctypes.Structure):
 
 
 class _WindowsJob:
-    def __init__(self):
+    def __init__(self,started=None):
+        self.observation_started=time.monotonic() if started is None else started
+        self.observation_lock=threading.Lock()
+        self.observation=dict(event_limit=96,first_event_limit=16,events=[],dropped_events=0,
+                              transition_limit=32,transitions=[],dropped_transitions=0,
+                              identity_probe_handle_limit=16,identity_stage_limit=4,identity_stages={})
+        self.last_observed_values={}
+        self.last_root_wait=None;self.last_accounting=None
         self.k = ctypes.WinDLL('kernel32', use_last_error=True)
         signatures = {
             'CreateJobObjectW': ([ctypes.c_void_p, wt.LPCWSTR], wt.HANDLE),
@@ -101,6 +108,7 @@ class _WindowsJob:
             'TerminateProcess': ([wt.HANDLE, wt.UINT], wt.BOOL),
             'CloseHandle': ([wt.HANDLE], wt.BOOL),
             'OpenProcess': ([wt.DWORD, wt.BOOL, wt.DWORD], wt.HANDLE),
+            'GetProcessId': ([wt.HANDLE], wt.DWORD),
             'IsProcessInJob': ([wt.HANDLE, wt.HANDLE, ctypes.POINTER(wt.BOOL)], wt.BOOL),
             'GetProcessTimes': ([wt.HANDLE] + [ctypes.POINTER(wt.FILETIME)] * 4, wt.BOOL),
             'GetExitCodeProcess': ([wt.HANDLE, ctypes.POINTER(wt.DWORD)], wt.BOOL),
@@ -139,6 +147,80 @@ class _WindowsJob:
         if not value:
             raise ctypes.WinError(ctypes.get_last_error(), api)
         return value
+
+    def trace(self,event,*,transition_key=None,transition_value=None,**fields):
+        """Bounded memory-only observations; never hold this lock during an API."""
+        row=dict(event=event,seconds=time.monotonic()-self.observation_started,
+                 thread_ident=threading.get_ident(),**fields)
+        with self.observation_lock:
+            events=self.observation['events'];events.append(row)
+            if len(events)>self.observation['event_limit']:
+                events.pop(self.observation['first_event_limit'])
+                self.observation['dropped_events']+=1
+            if transition_key is not None:
+                previous=self.last_observed_values.get(transition_key)
+                if transition_key not in self.last_observed_values or previous!=transition_value:
+                    self.last_observed_values[transition_key]=copy.deepcopy(transition_value)
+                    transitions=self.observation['transitions']
+                    transitions.append(dict(row,transition_key=transition_key,
+                                            previous=previous,current=copy.deepcopy(transition_value)))
+                    if len(transitions)>self.observation['transition_limit']:
+                        transitions.pop(1);self.observation['dropped_transitions']+=1
+        return row
+
+    def native_observations(self):
+        with self.observation_lock:result=copy.deepcopy(self.observation)
+        result['captured_seconds']=time.monotonic()-self.observation_started
+        return result
+
+    def probe_handles(self,stage):
+        """Diagnostic calls only: none of these values authorize completion.
+
+        Reuse already-owned handles, rather than opening or acting on a PID.
+        Capture errors immediately, before any other native API is called.
+        """
+        handles=[]
+        if self.process:handles.append(('root',self.process,self.identity))
+        handles.extend(('retained-member',row['handle'],row) for row in self.retained_members[:15])
+        stage_result=dict(started_seconds=time.monotonic()-self.observation_started,
+                          omitted_handles=max(0,len(self.retained_members)-15),probes=[])
+        self.trace('identity-probes-begin',stage=stage,handle_count=len(handles),
+                   omitted_handles=max(0,len(self.retained_members)-15))
+        for role,handle,expected in handles:
+            begun=time.monotonic()-self.observation_started
+            pid=self.k.GetProcessId(handle);pid_error=ctypes.get_last_error() if not pid else None
+            times=[wt.FILETIME() for _ in range(4)]
+            times_ok=bool(self.k.GetProcessTimes(handle,*[ctypes.byref(value) for value in times]))
+            times_error=ctypes.get_last_error() if not times_ok else None
+            code=wt.DWORD()
+            code_ok=bool(self.k.GetExitCodeProcess(handle,ctypes.byref(code)))
+            code_error=ctypes.get_last_error() if not code_ok else None
+            wait=self.k.WaitForSingleObject(handle,0)
+            wait_error=ctypes.get_last_error() if wait==0xffffffff else None
+            membership=None;membership_ok=None;membership_error=None
+            if self.job:
+                member=wt.BOOL()
+                membership_ok=bool(self.k.IsProcessInJob(handle,self.job,ctypes.byref(member)))
+                membership_error=ctypes.get_last_error() if not membership_ok else None
+                membership=bool(member.value) if membership_ok else None
+            probe=dict(stage=stage,role=role,handle_token=int(handle),
+                       started_seconds=begun,finished_seconds=time.monotonic()-self.observation_started,
+                       expected_pid=(expected or {}).get('pid'),
+                       expected_creation_time_100ns=(expected or {}).get('creation_time_100ns'),
+                       observed_pid=pid if pid else None,get_process_id_error=pid_error,
+                       get_process_times_success=times_ok,get_process_times_error=times_error,
+                       observed_creation_time_100ns=((times[0].dwHighDateTime<<32)|times[0].dwLowDateTime) if times_ok else None,
+                       observed_exit_time_100ns=((times[1].dwHighDateTime<<32)|times[1].dwLowDateTime) if times_ok else None,
+                       get_exit_code_success=code_ok,get_exit_code_error=code_error,
+                       raw_exit_code=code.value if code_ok else None,raw_wait_result=wait,wait_error=wait_error,
+                       membership_success=membership_ok,in_owned_job=membership,membership_error=membership_error)
+            stage_result['probes'].append(probe)
+        stage_result['finished_seconds']=time.monotonic()-self.observation_started
+        with self.observation_lock:
+            stages=self.observation['identity_stages']
+            if stage in stages or len(stages)<self.observation['identity_stage_limit']:
+                stages[stage]=stage_result
+        self.trace('identity-probes-finished',stage=stage)
 
     def launch(self, command, cwd, output, stdin):
         import msvcrt
@@ -190,26 +272,42 @@ class _WindowsJob:
     def resume(self):
         if self.k.ResumeThread(self.thread) == 0xffffffff:
             raise ctypes.WinError(ctypes.get_last_error(), 'ResumeThread')
-        self.k.CloseHandle(self.thread)
+        self.close_observed(self.thread,'primary-thread-after-resume')
         self.thread = None
 
     def accounting(self):
         counters = _ACCOUNTING()
-        self.check(self.k.QueryInformationJobObject(self.job, 1, ctypes.byref(counters),
-                   ctypes.sizeof(counters), None), 'QueryInformationJobObject')
-        return {'active_processes': counters.ActiveProcesses, 'total_processes': counters.TotalProcesses,
-                'terminated_processes': counters.TotalTerminatedProcesses}
+        begun=time.monotonic()-self.observation_started
+        success=self.k.QueryInformationJobObject(self.job, 1, ctypes.byref(counters),ctypes.sizeof(counters), None)
+        error=ctypes.get_last_error() if not success else None
+        result={'active_processes': counters.ActiveProcesses, 'total_processes': counters.TotalProcesses,
+                'terminated_processes': counters.TotalTerminatedProcesses} if success else None
+        self.last_accounting=self.trace('job-accounting',transition_key='job-accounting',transition_value=result,
+            started_seconds=begun,finished_seconds=time.monotonic()-self.observation_started,
+            job_handle_token=int(self.job) if self.job else None,success=bool(success),error=error,accounting=result)
+        if not success:raise ctypes.WinError(error,'QueryInformationJobObject')
+        return result
 
     def exit_code(self):
         if not self.process:
             return None
+        begun=time.monotonic()-self.observation_started
         state = self.k.WaitForSingleObject(self.process, 0)
+        error=ctypes.get_last_error() if state not in (0,258) else None
+        self.last_root_wait=self.trace('root-wait',transition_key='root-wait',transition_value=state,
+            started_seconds=begun,finished_seconds=time.monotonic()-self.observation_started,
+            handle_token=int(self.process),raw_wait_result=state,error=error)
         if state == 258:  # WAIT_TIMEOUT: actual exit is not yet observable.
             return None
         if state != 0:
-            raise ctypes.WinError(ctypes.get_last_error(), 'WaitForSingleObject')
+            raise ctypes.WinError(error, 'WaitForSingleObject')
         code = wt.DWORD()
-        self.check(self.k.GetExitCodeProcess(self.process, ctypes.byref(code)), 'GetExitCodeProcess')
+        begun=time.monotonic()-self.observation_started
+        success=self.k.GetExitCodeProcess(self.process, ctypes.byref(code))
+        error=ctypes.get_last_error() if not success else None
+        self.trace('root-exit-code',started_seconds=begun,finished_seconds=time.monotonic()-self.observation_started,
+                   handle_token=int(self.process),success=bool(success),raw_exit_code=code.value if success else None,error=error)
+        if not success:raise ctypes.WinError(error,'GetExitCodeProcess')
         return code.value
 
     def members(self):
@@ -250,27 +348,46 @@ class _WindowsJob:
 
     def terminate(self):
         if self.assigned:
-            self.check(self.k.TerminateJobObject(self.job, 1), 'TerminateJobObject')
+            begun=time.monotonic()-self.observation_started
+            self.trace('termination-begin',api='TerminateJobObject',handle_token=int(self.job))
+            success=self.k.TerminateJobObject(self.job,1);error=ctypes.get_last_error() if not success else None
+            self.trace('termination-return',api='TerminateJobObject',started_seconds=begun,
+                       finished_seconds=time.monotonic()-self.observation_started,success=bool(success),error=error)
+            if not success:raise ctypes.WinError(error,'TerminateJobObject')
             return 'TerminateJobObject'
         if self.process:
             # Assignment failed before ResumeThread: only our suspended process exists.
-            self.check(self.k.TerminateProcess(self.process, 1), 'TerminateProcess(suspended-owned-root)')
+            begun=time.monotonic()-self.observation_started
+            self.trace('termination-begin',api='TerminateProcess(suspended-owned-root)',handle_token=int(self.process))
+            success=self.k.TerminateProcess(self.process,1);error=ctypes.get_last_error() if not success else None
+            self.trace('termination-return',api='TerminateProcess(suspended-owned-root)',started_seconds=begun,
+                       finished_seconds=time.monotonic()-self.observation_started,success=bool(success),error=error)
+            if not success:raise ctypes.WinError(error,'TerminateProcess(suspended-owned-root)')
             return 'TerminateProcess(suspended-owned-root)'
         return 'no-process-created'
 
+    def close_observed(self,handle,role):
+        begun=time.monotonic()-self.observation_started
+        self.trace('handle-close-begin',role=role,handle_token=int(handle))
+        success=self.k.CloseHandle(handle);error=ctypes.get_last_error() if not success else None
+        self.trace('handle-close-return',role=role,handle_token=int(handle),started_seconds=begun,
+                   finished_seconds=time.monotonic()-self.observation_started,success=bool(success),error=error)
+        return success,error
+
     def close_job(self):
         if self.job:
-            self.check(self.k.CloseHandle(self.job), 'CloseHandle(job:KILL_ON_JOB_CLOSE)')
+            success,error=self.close_observed(self.job,'job:KILL_ON_JOB_CLOSE')
+            if not success:raise ctypes.WinError(error,'CloseHandle(job:KILL_ON_JOB_CLOSE)')
             self.job = None
 
     def close_process_handles(self):
         for row in self.retained_members:
-            self.k.CloseHandle(row['handle'])
+            self.close_observed(row['handle'],'retained-member')
         self.retained_members.clear()
         for attr in ('thread', 'process'):
             handle = getattr(self, attr)
             if handle:
-                self.k.CloseHandle(handle)
+                self.close_observed(handle,attr)
                 setattr(self, attr, None)
 
     def retain_member_handles(self):
@@ -295,8 +412,17 @@ class _WindowsJob:
         result = []
         for row in self.retained_members:
             code = wt.DWORD()
-            complete = self.k.WaitForSingleObject(row['handle'], 0) == 0
+            begun=time.monotonic()-self.observation_started
+            wait=self.k.WaitForSingleObject(row['handle'],0)
+            wait_error=ctypes.get_last_error() if wait==0xffffffff else None
+            complete = wait == 0
             observed = complete and self.k.GetExitCodeProcess(row['handle'], ctypes.byref(code))
+            code_error=ctypes.get_last_error() if complete and not observed else None
+            self.trace('retained-member-wait',started_seconds=begun,finished_seconds=time.monotonic()-self.observation_started,
+                       handle_token=int(row['handle']),pid=row['pid'],creation_time_100ns=row['creation_time_100ns'],
+                       raw_wait_result=wait,wait_error=wait_error,exit_code_api_called=complete,
+                       get_exit_code_success=bool(observed) if complete else None,get_exit_code_error=code_error,
+                       raw_exit_code=code.value if observed else None)
             result.append({key: value for key, value in row.items() if key != 'handle'} |
                           {'exit_observed': bool(observed), 'exit_code': code.value if observed else None})
         return result
@@ -398,6 +524,13 @@ class _DeadlineMonitor:
 
     def observe(self):
         code=self.owned.exit_code();accounting=self.owned.accounting()
+        root_wait=self.owned.last_root_wait;job_query=self.owned.last_accounting
+        self.owned.trace('paired-root-and-job-observation',root_exit_code=code,
+                         raw_root_wait=root_wait['raw_wait_result'],
+                         root_wait_started_seconds=root_wait['started_seconds'],
+                         root_wait_finished_seconds=root_wait['finished_seconds'],
+                         accounting_started_seconds=job_query['started_seconds'],
+                         accounting_finished_seconds=job_query['finished_seconds'],accounting=accounting)
         self.state['job_accounting']=accounting
         if code is not None:
             if self.state['native_exit_code'] is None:
@@ -416,6 +549,7 @@ class _DeadlineMonitor:
         thread=None
         try:
             self.owned.retain_member_handles()
+            self.owned.probe_handles('cleanup-entry')
             if injection=='terminate_error':
                 raise OSError('injected terminate_error; native termination withheld, not a native success')
             if injection=='cleanup_timeout':
@@ -468,7 +602,9 @@ class _DeadlineMonitor:
                     return
             fallback=dict(strategy='CloseHandle(job:KILL_ON_JOB_CLOSE)',started_seconds=self.seconds(),
                           started_utc=_utc(),success=False,completion_confirmed=False)
+            self.owned.trace('fallback-begin',reason=attempt['error'])
             try:
+                self.owned.probe_handles('cleanup-before-fallback')
                 self.owned.close_job();fallback['success']=True
                 until=time.monotonic()+min(self.cleanup_timeout,1.0)
                 while self.owned.exit_code() is None and time.monotonic()<until:time.sleep(self.poll_interval)
@@ -479,6 +615,8 @@ class _DeadlineMonitor:
                 # this failed cleanup into PASS based on root/known members.
             except Exception as other:fallback['error']=repr(other)
             fallback.update(finished_seconds=self.seconds(),finished_utc=_utc())
+            self.owned.trace('fallback-finished',close_succeeded=fallback['success'],
+                             completion_confirmed=fallback['completion_confirmed'])
             attempt['fallback']=fallback
         finally:
             if thread:
@@ -737,7 +875,7 @@ def run(command,cwd,timeout,log,*,cleanup_timeout=5.0,drain_timeout=2.0,poll_int
         if os.name!='nt' or not command:raise ValueError('Windows command required')
         output=log.open('xb',buffering=0);stdin=open(os.devnull,'rb',buffering=0)
         if time.monotonic()-started>=timeout:raise TimeoutError('Invocation budget exhausted during preparation')
-        owned=_WindowsJob();record['process']=owned.launch(command,cwd,output,stdin)
+        owned=_WindowsJob(started);record['process']=owned.launch(command,cwd,output,stdin)
         record['observed_job_members']=owned.members();event('created-suspended-and-assigned')
         monitor=_DeadlineMonitor(owned,started,timeout,drain_timeout,cleanup_timeout,poll_interval,
                                  _test_cleanup,_test_readiness is not None,_test_setup_timeout,
@@ -820,12 +958,19 @@ def run(command,cwd,timeout,log,*,cleanup_timeout=5.0,drain_timeout=2.0,poll_int
         if owned and joined and failsafe_complete:
             # Normal completion closes an empty job; fallback uncertainty stays
             # nonpassing even when later retained process handles show exit.
+            owned.probe_handles('final-before-handle-close')
+            before_close=owned.native_observations()
+            record['native_before_handle_close']=dict(
+                captured_seconds=before_close['captured_seconds'],
+                dropped_events=before_close['dropped_events'],
+                root_and_member_probes=before_close['identity_stages'].get('final-before-handle-close'))
             try:
                 if owned.job:owned.close_job()
                 code=owned.exit_code()
                 if code is not None:record.update(exit_code=code,native_exit_observed=True)
             except Exception as exc:record.update(infrastructure_failure=True,exit_observation_error=repr(exc))
             owned.close_process_handles()
+        if owned:record['native_observations']=owned.native_observations()
         if stdin:stdin.close()
         # Optional callback diagnostics are a bounded in-memory snapshot, not
         # a new readiness probe or a read of a possibly blocked output file.
