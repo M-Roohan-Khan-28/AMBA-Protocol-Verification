@@ -1,0 +1,156 @@
+{
+  "status": "BLOCKED",
+  "eligible_for_separate_optimizer_task": false,
+  "gates": {
+    "candidate-lifecycle": false,
+    "candidate-predicates": true,
+    "integrated-1": false,
+    "integrated-2": false,
+    "no-simulator-command": true
+  },
+  "outcomes": {
+    "native-instrumented": {
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "NOT RUN": 0
+      },
+      "executed": true,
+      "status": "PASS",
+      "aggregate_or_qualification_exit": 0,
+      "actual_outer_exit": 0,
+      "outer_timed_out": false,
+      "outer_tree_complete": true,
+      "finalized": true
+    },
+    "reporting-focused": {
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "NOT RUN": 4
+      },
+      "executed": true,
+      "status": "FAIL",
+      "aggregate_or_qualification_exit": 1,
+      "actual_outer_exit": 1,
+      "outer_timed_out": false,
+      "outer_tree_complete": true,
+      "finalized": true
+    },
+    "reporting-controls": {
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "NOT RUN": 0
+      },
+      "executed": true,
+      "status": "PASS",
+      "aggregate_or_qualification_exit": 0,
+      "actual_outer_exit": 0,
+      "outer_timed_out": false,
+      "outer_tree_complete": true,
+      "finalized": true
+    },
+    "candidate-lifecycle": {
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "NOT RUN": 0
+      },
+      "executed": false,
+      "status": "NOT RUN",
+      "aggregate_or_qualification_exit": null,
+      "actual_outer_exit": null,
+      "outer_timed_out": null,
+      "outer_tree_complete": null,
+      "finalized": false
+    },
+    "candidate-predicates": {
+      "counts": {
+        "PASS": 79,
+        "FAIL": 0,
+        "NOT RUN": 0
+      },
+      "executed": true,
+      "status": "PASS",
+      "aggregate_or_qualification_exit": 0,
+      "actual_outer_exit": 0,
+      "outer_timed_out": false,
+      "outer_tree_complete": true,
+      "finalized": true
+    },
+    "integrated-1": {
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "NOT RUN": 0
+      },
+      "executed": false,
+      "status": "NOT RUN",
+      "aggregate_or_qualification_exit": null,
+      "actual_outer_exit": null,
+      "outer_timed_out": null,
+      "outer_tree_complete": null,
+      "finalized": false
+    },
+    "integrated-2": {
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "NOT RUN": 0
+      },
+      "executed": false,
+      "status": "NOT RUN",
+      "aggregate_or_qualification_exit": null,
+      "actual_outer_exit": null,
+      "outer_timed_out": null,
+      "outer_tree_complete": null,
+      "finalized": false
+    }
+  },
+  "blockers": [
+    "candidate-lifecycle: required evidence failed, incomplete or absent",
+    "integrated-1: required evidence failed, incomplete or absent",
+    "integrated-2: required evidence failed, incomplete or absent"
+  ],
+  "unexpected_simulator_commands": [],
+  "lifecycle_inventory": [
+    "success",
+    "intentional-nonzero",
+    "timeout-owned-descendants",
+    "delayed-receipt-watchdog",
+    "parent-exit-finite-drain",
+    "parent-exit-drain-timeout",
+    "cleanup-terminate-error",
+    "cleanup-deadline",
+    "missing-executable-unknown-exit",
+    "suppress-later-launch",
+    "expected-fault-continuation",
+    "reject-library-lock",
+    "reject-library-optimizer-lock",
+    "legacy-cleanup-timeout-escape",
+    "focus-pre-resume-persistence",
+    "focus-ready-terminate-error",
+    "focus-ready-cleanup-deadline",
+    "focus-cleanup-deadline-removal",
+    "focus-ready-delayed-persistence",
+    "focus-missing-readiness",
+    "persistence-fast-final",
+    "persistence-busy-final",
+    "persistence-expiry-late",
+    "persistence-late-after-return",
+    "native-cleanup-reporting-guard",
+    "failure-finalization"
+  ],
+  "diagnosis": "See DIAGNOSIS.md; instrumentation does not establish a native cleanup semantic fix.",
+  "not_run": [
+    "Questa/ModelSim/version probes",
+    "optimizer diagnosis",
+    "ALU smoke",
+    "full HDL regression",
+    "functional coverage",
+    "constrained randomization",
+    "original advanced ALU/APB environments"
+  ],
+  "packaged_utc": "2026-11-29T12:56:20.303957+00:00"
+}

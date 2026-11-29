@@ -1,3 +1,43 @@
+## ALU native cleanup observation: failure reporting qualified, gate blocked
+
+Candidate `a0e7b6dcb5b0af9786edf66b10979587f134320f` preserves the READY/IPC handshake, serialized lifecycle,
+actual cleanup-deadline controls and corrected persistence acknowledgement.
+It adds bounded native API observations and checks native completion before
+reading its timestamp. Planned cases are recorded up front; failure suppresses
+all remaining cases before final packaging. Full results are written once,
+with execution, process-observation and report-writing timings kept separate.
+No invocation, cleanup, fallback or persistence deadline increased.
+
+The initial instrumented delayed-persistence fixture passed. A later focused
+cleanup-deadline control failed: both verified root handles remained unsignalled
+within the existing fallback bound despite populated exit fields; the child
+was signalled, and no API/identity error was observed. The underlying native
+delay remains unresolved. No speculative semantic cleanup fix is claimed.
+The complete selected result was **0 PASS, 1 FAIL, 4 NOT RUN**, outer exit 1;
+all five cases were accounted for without an outer timeout.
+
+Two independent reporting controls passed, including an intentional child
+failure with actual exit 1, one FAIL and one suppressed NOT RUN, exact markers
+and no second launch. All **79/79 predicate checks passed** at the candidate.
+The original 24 lifecycle cases remain; two required reporting controls make
+the defined inventory 26. The full 26-case run and both integrated selections
+are **NOT RUN**, because the native prerequisite failed. Lifecycle repeatability
+is not established and optimizer investigation is **not eligible**.
+
+[Separate evidence and actual outcomes](../reports/alu-native-cleanup-2026-11-29/SUMMARY.md),
+[measured diagnosis and uncertainty](../reports/alu-native-cleanup-2026-11-29/DIAGNOSIS.md),
+[source/input hashes](../reports/alu-native-cleanup-2026-11-29/SOURCE_REVISIONS.json) and
+[exact commands](../reports/alu-native-cleanup-2026-11-29/REPRODUCE.md) preserve the earlier failed and partial
+reports. Focused correction inputs match the candidate commit byte for byte;
+the focused tests preceded the commit, and the predicates ran at the commit.
+
+No simulator, optimizer, ALU smoke or HDL regression ran. Functional coverage,
+constrained randomization and original advanced ALU/APB remain **NOT RUN**.
+Full compliance, coverage closure, synthesis, timing, FPGA and hardware remain
+separate milestones. The earlier sections below are historical records.
+
+---
+
 ## ALU persistence acknowledgement: focused controls pass; lifecycle blocked
 
 Candidate `0d062232ffecdffd2b45c528e4aa88a1d8ade6a3` adds bounded writer-stage

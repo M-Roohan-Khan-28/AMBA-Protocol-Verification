@@ -1,0 +1,45 @@
+{
+  "historical_failure": {
+    "path": "D:\\rk-alu-261129-3b13c9\\persistence-261129-7a9c21\\candidate-lifecycle\\results.json",
+    "sha256": "fdf1fbab7ac2bc9078f2273101d465c58ba4dd92514775adc3c8ca662e3641f2",
+    "recorded_cases": 23,
+    "inventory": 24,
+    "case_elapsed_total": 69.29513969924301,
+    "missing_case": [
+      "persistence-late-after-return"
+    ],
+    "cause": "Native root exit unconfirmed; missing completion field masked by KeyError. Historical report remains partial."
+  },
+  "new_cost_measurement": {
+    "source": "D:\\rk-alu-261129-3b13c9\\cleanup-261129-f612a7\\report-cost\\measurement.json",
+    "subset": {
+      "completed_operations": 7,
+      "serialization_seconds": 0.3566049998626113,
+      "write_text_seconds": 27.90057049971074,
+      "readback_hash_seconds": 0.2545905997976661,
+      "captured_bytes": 14548779
+    },
+    "single": {
+      "label": "one-full-retained-object",
+      "path": "one-full-results.json",
+      "case_count": 23,
+      "started_seconds": 28.781304200179875,
+      "serialization_seconds": 0.06105840019881725,
+      "logical_utf8_bytes": 2485335,
+      "write_text_seconds": 3.95218149991706,
+      "characters_returned": 2485335,
+      "readback_hash_seconds": 0.03915630001574755,
+      "captured_bytes": 2547361,
+      "sha256": "fdf1fbab7ac2bc9078f2273101d465c58ba4dd92514775adc3c8ca662e3641f2",
+      "readback_matches_native_newline_translation": true,
+      "finished_seconds": 32.85366080002859
+    }
+  },
+  "native_cause": "Unresolved pending instrumented bounded reproduction",
+  "constraints": "No deadline increases; no simulator or optimizer; historical failures not invalidated",
+  "references": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/jobapi2/nf-jobapi2-terminatejobobject",
+    "https://learn.microsoft.com/en-us/windows/win32/api/synchapi/nf-synchapi-waitforsingleobject",
+    "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-terminateprocess"
+  ]
+}
