@@ -37,9 +37,10 @@ The complete 8 x 256 x 256 input space is enumerated once in the UVM
 exhaustive case. Directed vectors and the preserved standalone portable/
 exhaustive gate are counted separately. No exhaustive waveform is dumped.
 
-The inventory has 26 required substeps: one synthetic runner qualification,
-ten SVA controls, three UVM cases, eleven fault qualifications and one
-preserved standalone gate. Smoke has 18 hand-calculated vectors; directed
+The inventory has 27 required substeps: the original 26 (one synthetic runner
+qualification, ten SVA controls, three UVM cases, eleven fault qualifications
+and one preserved standalone gate), plus one Windows process-lifecycle
+qualification with 14 finite fixtures. Smoke has 18 hand-calculated vectors; directed
 has 482 (including those 18 anchors), all shift counts and upper-bit aliases,
 logic identities, arithmetic boundaries, opcode transitions and labelled
 repeats. Exhaustive has 524,288 tuples, 65,536 per opcode. These are observation
@@ -98,6 +99,80 @@ exact markers and counts must agree. Selected subsets always have
 `milestone_pass=false`. Output-local INI mappings leave installed configuration
 untouched. Optimization-cache changes are recorded separately from immutable
 source inputs. No vendor library is copied or published.
+
+## ALU runner recovery: candidate correction; repeatability and HDL blocked
+
+The [new recovery evidence](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/4d8fc62b5075079e5576f7dfe1bad31499db3999/reports/alu-uvm-recovery-2026-11-29/SUMMARY.md) records a candidate Windows
+process-lifecycle correction at `9b1f1967d7072e571446e8972c47272628654e0b`. One standalone run
+passed 14/14 lifecycle fixtures and all 79 existing predicate fixtures passed.
+The subsequent fresh detached GitHub selection passed the predicate substep,
+but its lifecycle qualification passed only 13/14: `cleanup-terminate-error`
+failed `MISSING_FIXTURE_START`. The selected aggregate and actual outer exits
+were 1/1; all 16 finite process identities were confirmed complete. This is
+an unresolved fixture-repeatability blocker, not a qualification PASS. A separate
+watchdog enforces owned-job deadlines without waiting for receipt-file I/O;
+every attempted command retains live output, process identity and observed or explicitly unknown exits.
+Infrastructure failures stop later simulator/fault launches; residual `_lock`
+and `_opt__lock` artifacts cannot qualify a reused library.
+
+**The ALU HDL milestone remains BLOCKED.** A fresh selected smoke probe at
+`57c86c379966760fc05d56f8123c05625ef04943` timed out during optimization before
+UVM startup. Its selected aggregate and actual outer exits were 1/1; owned-tree
+cleanup completed. The optimizer's cause is unresolved. The final watchdog
+correction has partial process-fixture validation, not a successful HDL execution.
+The second smoke and the complete 27-substep regression are **NOT RUN** because
+the prerequisite smoke gate failed. No new completed waveform is claimed.
+
+The [attempt and qualification commands](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/4d8fc62b5075079e5576f7dfe1bad31499db3999/reports/alu-uvm-recovery-2026-11-29/REPRODUCE.md) distinguish actual
+executions from the future full-run command. Historical review-stage 26/26 PASS,
+the failed merged-source attempt in [PR #21](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/pull/21),
+and its separately passing portable gate remain unchanged. Executable DUT lock:
+`d87cb160e86f50f74b2836d247d3384e0c03fdba`. The shared helper and other milestone
+runners are unchanged; this correction is specific to the ALU runner.
+
+Functional coverage, constrained randomization and original advanced ALU/APB
+remain **NOT RUN**. Scope remains WIDTH=8 known-input simulation, with no other
+widths, X/Z verification, coverage closure or physical-implementation claims.
+
+## Process ownership and failure containment
+
+`scripts/process_lifecycle.py` starts each Windows command suspended, assigns
+it to a fresh private Job Object, and only then resumes it. Cleanup uses owned
+handles, not executable names or historical PIDs. The deadline monitor performs
+no filesystem persistence. Native process completion and later receipt writing
+have separate observed times; this is not a hard real-time Windows guarantee.
+Unknown exit, failed cleanup or unresolved process state is explicitly recorded
+and blocks subsequent launches. A genuinely qualified fault child exiting 1
+remains an expected result when its simulator and process receipts are healthy.
+
+The 14 lifecycle cases cover normal/intentional nonzero exits, owned descendants,
+parent exit with inherited output handles, cleanup-error/deadline injection,
+delayed evidence writing, missing executable, later-launch suppression,
+expected-fault acceptance, both residual-lock names and the old helper's lost
+receipt path. The old-helper demonstration uses labelled finite injections and
+does not reproduce or explain the original Questa optimizer stall.
+
+Two synthetic cleanup fixtures use a five-second command deadline to permit startup after a
+measured 3.6-second pre-resume receipt delay. Their independent expiry remains
+12 seconds. The delayed-writer control retains its 1.5-second deadline. Production
+180/900/3600-second configured bounds are unchanged. Earlier failed fixture
+attempts remain in the recovery report, with their actual hashes and outcomes.
+
+Future full execution at `9b1f1967d7072e571446e8972c47272628654e0b` is **NOT RUN**:
+
+```powershell
+python -B scripts/run_alu_uvm.py --expected-env-sha 9b1f1967d7072e571446e8972c47272628654e0b --output D:\fresh-alu-recovery-output
+```
+
+Do not execute this until lifecycle qualification reproduces successfully, then
+fresh smoke and a second serial diagnostic succeed.
+Use an unused USB output/TEMP path and a clean detached checkout. Never reuse or
+remove the preserved failed work-library locks. The current source and evidence
+are published for review, with no new PR merge claimed.
+
+## Historical review-stage reproduction
+
+The following remains the earlier passing source, not the recovery result:
 
 With clean detached source `7dd69692af6f408e07908e44717c916fc1236717` and the
 qualified installations, the aggregate is one command:

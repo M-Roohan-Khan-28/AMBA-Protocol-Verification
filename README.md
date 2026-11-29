@@ -1,15 +1,39 @@
 # AMBA Protocol Verification
 
-## Separate deterministic WIDTH=8 ALU UVM/SVA milestone
+## ALU runner recovery: candidate correction; repeatability and HDL blocked
 
-The [bounded ALU guide](docs/DETERMINISTIC_ALU_UVM.md) describes the new
-intent-aware deterministic UVM environment, sampled assertions and strict
-runner. It preserves the ALU RTL and all prior release locks and reports.
+The [new recovery evidence](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/4d8fc62b5075079e5576f7dfe1bad31499db3999/reports/alu-uvm-recovery-2026-11-29/SUMMARY.md) records a candidate Windows
+process-lifecycle correction at `9b1f1967d7072e571446e8972c47272628654e0b`. One standalone run
+passed 14/14 lifecycle fixtures and all 79 existing predicate fixtures passed.
+The subsequent fresh detached GitHub selection passed the predicate substep,
+but its lifecycle qualification passed only 13/14: `cleanup-terminate-error`
+failed `MISSING_FIXTURE_START`. The selected aggregate and actual outer exits
+were 1/1; all 16 finite process identities were confirmed complete. This is
+an unresolved fixture-repeatability blocker, not a qualification PASS. A separate
+watchdog enforces owned-job deadlines without waiting for receipt-file I/O;
+every attempted command retains live output, process identity and observed or explicitly unknown exits.
+Infrastructure failures stop later simulator/fault launches; residual `_lock`
+and `_opt__lock` artifacts cannot qualify a reused library.
+
+**The ALU HDL milestone remains BLOCKED.** A fresh selected smoke probe at
+`57c86c379966760fc05d56f8123c05625ef04943` timed out during optimization before
+UVM startup. Its selected aggregate and actual outer exits were 1/1; owned-tree
+cleanup completed. The optimizer's cause is unresolved. The final watchdog
+correction has partial process-fixture validation, not a successful HDL execution.
+The second smoke and the complete 27-substep regression are **NOT RUN** because
+the prerequisite smoke gate failed. No new completed waveform is claimed.
+
+The [attempt and qualification commands](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/4d8fc62b5075079e5576f7dfe1bad31499db3999/reports/alu-uvm-recovery-2026-11-29/REPRODUCE.md) distinguish actual
+executions from the future full-run command. Historical review-stage 26/26 PASS,
+the failed merged-source attempt in [PR #21](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/pull/21),
+and its separately passing portable gate remain unchanged. Executable DUT lock:
+`d87cb160e86f50f74b2836d247d3384e0c03fdba`. The shared helper and other milestone
+runners are unchanged; this correction is specific to the ALU runner. The
+[bounded ALU guide](docs/DETERMINISTIC_ALU_UVM.md) retains the implemented contract and historical reproduction.
+
 Functional coverage, constrained randomization and original advanced ALU/APB
-environments remain **NOT RUN**. [Fresh-source evidence](reports/alu-uvm-2026-11-29/SUMMARY.md)
-records 26/26 required PASS: 524,288 UVM exhaustive tuples, 482 directed
-vectors, 18 smoke vectors, ten SVA controls and eleven qualified fault children.
-The preserved portable/exhaustive gate also passed; counts remain separate.
+remain **NOT RUN**. Scope remains WIDTH=8 known-input simulation, with no other
+widths, X/Z verification, coverage closure or physical-implementation claims.
 
 ## Separate deterministic AXI4 DMA UVM/SVA milestone
 
