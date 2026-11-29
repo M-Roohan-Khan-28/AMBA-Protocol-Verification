@@ -1,0 +1,818 @@
+{
+  "scope": "instrumented production-helper short-command diagnostic, not integrated retry",
+  "command": {
+    "schema": 2,
+    "run_id": "babacc1be87648259f1b2ffb1343bfa5",
+    "command": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "D:\\rk-alu-261129-3b13c9\\persistence-261129-7a9c21\\repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "cwd": "D:\\rk-alu-261129-3b13c9\\persistence-261129-7a9c21\\repo",
+    "exit_code": 0,
+    "native_exit_observed": true,
+    "timed_out": false,
+    "log": "git-001.log",
+    "receipt": "git-001.log.receipt.json",
+    "started_utc": "2026-11-29T11:46:38.427294+00:00",
+    "finished_utc": "2026-11-29T11:46:38.729318+00:00",
+    "seconds": 0.3037752998061478,
+    "invocation_monotonic_origin_seconds": 3289468.9669136,
+    "monotonic_clock_implementation": "QueryPerformanceCounter()",
+    "timeout_seconds": 30,
+    "drain_timeout_seconds": 2.0,
+    "cleanup_timeout_seconds": 5.0,
+    "persistence_timeout_seconds": 15.0,
+    "process": {
+      "pid": 12876,
+      "tid": 33896,
+      "creation_time_100ns": 134404263984395043,
+      "executable": "C:\\Program Files\\Git\\cmd\\git.exe"
+    },
+    "job_identity": "babacc1be87648259f1b2ffb1343bfa5",
+    "ownership": "suspended root assigned to private job before serialized resume",
+    "cleanup_attempts": [],
+    "cleanup_complete": true,
+    "process_tree_complete": true,
+    "persistence_complete": true,
+    "infrastructure_failure": false,
+    "status": "COMPLETED",
+    "reason": null,
+    "events": [
+      {
+        "event": "preparation-started",
+        "utc": "2026-11-29T11:46:38.427406+00:00",
+        "seconds": 0.0016454001888632774
+      },
+      {
+        "event": "created-suspended-and-assigned",
+        "utc": "2026-11-29T11:46:38.454652+00:00",
+        "seconds": 0.0289023001678288
+      },
+      {
+        "event": "resumed",
+        "utc": "2026-11-29T11:46:38.458521+00:00",
+        "seconds": 0.0327763999812305,
+        "monitor_event": true
+      },
+      {
+        "event": "native-lifecycle-finished",
+        "utc": "2026-11-29T11:46:38.639270+00:00",
+        "seconds": 0.21350960014387965
+      }
+    ],
+    "receipt_errors": [],
+    "observed_job_members": [
+      {
+        "pid": 12876,
+        "creation_time_100ns": 134404263984395043,
+        "verified_in_owned_job": true
+      }
+    ],
+    "sha256": "b2296e53e4958e05489b8c40fe03082f7f4217d0ad87603d5b6df85aba6e614f",
+    "log_complete": true,
+    "watchdog": {
+      "thread_complete": true,
+      "timed_out": false,
+      "infrastructure_failure": false,
+      "reason": null,
+      "native_exit_code": 0,
+      "process_tree_complete": true,
+      "cleanup_complete": true,
+      "cleanup_attempts": [],
+      "terminal": true,
+      "phase": "NATIVE_COMPLETE",
+      "events": [
+        {
+          "event": "resumed",
+          "utc": "2026-11-29T11:46:38.458521+00:00",
+          "seconds": 0.0327763999812305
+        }
+      ],
+      "readiness": null,
+      "started_utc": "2026-11-29T11:46:38.457121+00:00",
+      "started_seconds": 0.031390899792313576,
+      "job_accounting": {
+        "active_processes": 0,
+        "total_processes": 3,
+        "terminated_processes": 0
+      },
+      "native_exit_observed_seconds": 0.21247769985347986,
+      "process_tree_complete_seconds": 0.21248280024155974,
+      "finished_utc": "2026-11-29T11:46:38.638272+00:00",
+      "finished_seconds": 0.21252850024029613
+    },
+    "job_accounting": {
+      "active_processes": 0,
+      "total_processes": 3,
+      "terminated_processes": 0
+    },
+    "watchdog_join": {
+      "completed": true,
+      "seconds": 0.00018109986558556557,
+      "configured_bound": 8.0
+    },
+    "persistence_state": "ACKNOWLEDGED",
+    "persistence": {
+      "complete": true,
+      "completed_seconds": 0.27187310019508004,
+      "receipt_sha256": "c4172b84fcdfa0bd2dee794f62ebf5fb43f9861a9464ccd438e03907e0739976",
+      "log_sha256": "b2296e53e4958e05489b8c40fe03082f7f4217d0ad87603d5b6df85aba6e614f",
+      "log_bytes": 41,
+      "writer_thread_complete": true,
+      "wait_seconds": 0.08420589985325933,
+      "configured_wait_seconds": 15.0
+    },
+    "persistence_diagnostics": {
+      "event_limit": 128,
+      "events": [
+        {
+          "event": "submitted",
+          "seconds": 0.03182609984651208,
+          "thread_ident": 46200,
+          "native_thread_id": 46200,
+          "sequence": 1,
+          "final": false,
+          "coalesced_final": false
+        },
+        {
+          "event": "writer-started",
+          "seconds": 0.03247420024126768,
+          "thread_ident": 17600,
+          "native_thread_id": 17600
+        },
+        {
+          "event": "consumed",
+          "seconds": 0.03249760018661618,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "sequence": 1,
+          "final": false
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.03254840010777116,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-open",
+          "sequence": 1,
+          "final": false,
+          "path": "D:\\rk-alu-261129-3b13c9\\persistence-261129-7a9c21\\diagnostic-instrumented\\git-001.log.receipt.json",
+          "mode": "x"
+        },
+        {
+          "event": "submitted",
+          "seconds": 0.033161900006234646,
+          "thread_ident": 46200,
+          "native_thread_id": 46200,
+          "sequence": 2,
+          "final": false,
+          "coalesced_final": false
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.03338959999382496,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-open",
+          "sequence": 1,
+          "final": false,
+          "path": "D:\\rk-alu-261129-3b13c9\\persistence-261129-7a9c21\\diagnostic-instrumented\\git-001.log.receipt.json",
+          "mode": "x"
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.033438799902796745,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-json-serialize-and-write",
+          "sequence": 1,
+          "final": false
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.03375620022416115,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-json-serialize-and-write",
+          "sequence": 1,
+          "final": false
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.03378539998084307,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-newline-write",
+          "sequence": 1,
+          "final": false
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.033800399862229824,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-newline-write",
+          "sequence": 1,
+          "final": false
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.033814200200140476,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-flush",
+          "sequence": 1,
+          "final": false
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.034088400192558765,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-flush",
+          "sequence": 1,
+          "final": false
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.03411420015618205,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-fsync",
+          "sequence": 1,
+          "final": false
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.044631400145590305,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-fsync",
+          "sequence": 1,
+          "final": false
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.0447133001871407,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-close",
+          "sequence": 1,
+          "final": false
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.04660770017653704,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-close",
+          "sequence": 1,
+          "final": false
+        },
+        {
+          "event": "snapshot-finished",
+          "seconds": 0.046716699842363596,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "sequence": 1,
+          "final": false
+        },
+        {
+          "event": "consumed",
+          "seconds": 0.0467845001257956,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "sequence": 2,
+          "final": false
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.046901300083845854,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-open",
+          "sequence": 2,
+          "final": false,
+          "path": "D:\\rk-alu-261129-3b13c9\\persistence-261129-7a9c21\\diagnostic-instrumented\\git-001.log.receipt.json.pending-babacc1be87648259f1b2ffb1343bfa5",
+          "mode": "w"
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.047600300051271915,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-open",
+          "sequence": 2,
+          "final": false,
+          "path": "D:\\rk-alu-261129-3b13c9\\persistence-261129-7a9c21\\diagnostic-instrumented\\git-001.log.receipt.json.pending-babacc1be87648259f1b2ffb1343bfa5",
+          "mode": "w"
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.04766769986599684,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-json-serialize-and-write",
+          "sequence": 2,
+          "final": false
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.048171000089496374,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-json-serialize-and-write",
+          "sequence": 2,
+          "final": false
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.04819810017943382,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-newline-write",
+          "sequence": 2,
+          "final": false
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.04821569984778762,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-newline-write",
+          "sequence": 2,
+          "final": false
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.04823420010507107,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-flush",
+          "sequence": 2,
+          "final": false
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.04857760015875101,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-flush",
+          "sequence": 2,
+          "final": false
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.04861380020156503,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-fsync",
+          "sequence": 2,
+          "final": false
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.058157400228083134,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-fsync",
+          "sequence": 2,
+          "final": false
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.05827330006286502,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-close",
+          "sequence": 2,
+          "final": false
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.06401879992336035,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-close",
+          "sequence": 2,
+          "final": false
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.0641121999360621,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-replace",
+          "sequence": 2,
+          "final": false,
+          "source": "D:\\rk-alu-261129-3b13c9\\persistence-261129-7a9c21\\diagnostic-instrumented\\git-001.log.receipt.json.pending-babacc1be87648259f1b2ffb1343bfa5",
+          "destination": "D:\\rk-alu-261129-3b13c9\\persistence-261129-7a9c21\\diagnostic-instrumented\\git-001.log.receipt.json"
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.0700543001294136,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-replace",
+          "sequence": 2,
+          "final": false,
+          "source": "D:\\rk-alu-261129-3b13c9\\persistence-261129-7a9c21\\diagnostic-instrumented\\git-001.log.receipt.json.pending-babacc1be87648259f1b2ffb1343bfa5",
+          "destination": "D:\\rk-alu-261129-3b13c9\\persistence-261129-7a9c21\\diagnostic-instrumented\\git-001.log.receipt.json"
+        },
+        {
+          "event": "snapshot-finished",
+          "seconds": 0.07014189986512065,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "sequence": 2,
+          "final": false
+        },
+        {
+          "event": "queue-wait-begin",
+          "seconds": 0.07016729982569814,
+          "thread_ident": 17600,
+          "native_thread_id": 17600
+        },
+        {
+          "event": "submitted",
+          "seconds": 0.21372839994728565,
+          "thread_ident": 46200,
+          "native_thread_id": 46200,
+          "sequence": 3,
+          "final": true,
+          "coalesced_final": true
+        },
+        {
+          "event": "queue-wait-return",
+          "seconds": 0.2138400999829173,
+          "thread_ident": 17600,
+          "native_thread_id": 17600
+        },
+        {
+          "event": "consumed",
+          "seconds": 0.2138685998506844,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "sequence": 3,
+          "final": true
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.21388720022514462,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "output-flush",
+          "sequence": 3,
+          "final": true
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.21391709987074137,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "output-flush",
+          "sequence": 3,
+          "final": true
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.21393309999257326,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "output-fsync",
+          "sequence": 3,
+          "final": true
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.22089149989187717,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "output-fsync",
+          "sequence": 3,
+          "final": true
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.2209732998162508,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "output-read",
+          "sequence": 3,
+          "final": true,
+          "path": "D:\\rk-alu-261129-3b13c9\\persistence-261129-7a9c21\\diagnostic-instrumented\\git-001.log"
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.24808620009571314,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "output-read",
+          "sequence": 3,
+          "final": true,
+          "path": "D:\\rk-alu-261129-3b13c9\\persistence-261129-7a9c21\\diagnostic-instrumented\\git-001.log"
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.24817659985274076,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "output-hash",
+          "sequence": 3,
+          "final": true
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.24825699999928474,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "output-hash",
+          "sequence": 3,
+          "final": true
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.24835459981113672,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-open",
+          "sequence": 3,
+          "final": true,
+          "path": "D:\\rk-alu-261129-3b13c9\\persistence-261129-7a9c21\\diagnostic-instrumented\\git-001.log.receipt.json.pending-babacc1be87648259f1b2ffb1343bfa5",
+          "mode": "w"
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.2490301001816988,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-open",
+          "sequence": 3,
+          "final": true,
+          "path": "D:\\rk-alu-261129-3b13c9\\persistence-261129-7a9c21\\diagnostic-instrumented\\git-001.log.receipt.json.pending-babacc1be87648259f1b2ffb1343bfa5",
+          "mode": "w"
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.24910259991884232,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-json-serialize-and-write",
+          "sequence": 3,
+          "final": true
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.24984259996563196,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-json-serialize-and-write",
+          "sequence": 3,
+          "final": true
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.24988909997045994,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-newline-write",
+          "sequence": 3,
+          "final": true
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.2499154000543058,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-newline-write",
+          "sequence": 3,
+          "final": true
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.2499453998170793,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-flush",
+          "sequence": 3,
+          "final": true
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.2503829002380371,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-flush",
+          "sequence": 3,
+          "final": true
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.2504162001423538,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-fsync",
+          "sequence": 3,
+          "final": true
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.2605213997885585,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-fsync",
+          "sequence": 3,
+          "final": true
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.2606097999960184,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-close",
+          "sequence": 3,
+          "final": true
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.2659244001843035,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-close",
+          "sequence": 3,
+          "final": true
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.2659970000386238,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-replace",
+          "sequence": 3,
+          "final": true,
+          "source": "D:\\rk-alu-261129-3b13c9\\persistence-261129-7a9c21\\diagnostic-instrumented\\git-001.log.receipt.json.pending-babacc1be87648259f1b2ffb1343bfa5",
+          "destination": "D:\\rk-alu-261129-3b13c9\\persistence-261129-7a9c21\\diagnostic-instrumented\\git-001.log.receipt.json"
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.2717846999876201,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-replace",
+          "sequence": 3,
+          "final": true,
+          "source": "D:\\rk-alu-261129-3b13c9\\persistence-261129-7a9c21\\diagnostic-instrumented\\git-001.log.receipt.json.pending-babacc1be87648259f1b2ffb1343bfa5",
+          "destination": "D:\\rk-alu-261129-3b13c9\\persistence-261129-7a9c21\\diagnostic-instrumented\\git-001.log.receipt.json"
+        },
+        {
+          "event": "legacy-completion-time-captured",
+          "seconds": 0.2718795002438128,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "sequence": 3,
+          "final": true,
+          "legacy_completed_seconds": 0.27187310019508004
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.2718998999334872,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-readback",
+          "sequence": 3,
+          "final": true,
+          "path": "D:\\rk-alu-261129-3b13c9\\persistence-261129-7a9c21\\diagnostic-instrumented\\git-001.log.receipt.json"
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.2975909002125263,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-readback",
+          "sequence": 3,
+          "final": true,
+          "path": "D:\\rk-alu-261129-3b13c9\\persistence-261129-7a9c21\\diagnostic-instrumented\\git-001.log.receipt.json"
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.2976716998964548,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-hash",
+          "sequence": 3,
+          "final": true
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.297751700039953,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "receipt-hash",
+          "sequence": 3,
+          "final": true
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.2977706999517977,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "ack-state-publication",
+          "sequence": 3,
+          "final": true
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.29779080022126436,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "ack-state-publication",
+          "sequence": 3,
+          "final": true
+        },
+        {
+          "event": "snapshot-finished",
+          "seconds": 0.29780220007523894,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "sequence": 3,
+          "final": true
+        },
+        {
+          "event": "operation-begin",
+          "seconds": 0.2978122001513839,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "done-event-signal",
+          "sequence": null,
+          "final": null
+        },
+        {
+          "event": "operation-return",
+          "seconds": 0.29785280022770166,
+          "thread_ident": 17600,
+          "native_thread_id": 17600,
+          "operation": "done-event-signal",
+          "sequence": null,
+          "final": null
+        }
+      ],
+      "dropped_events": 0,
+      "submitted_sequence": 3,
+      "final_submitted_sequence": 3,
+      "pending_sequence": null,
+      "in_flight_sequence": null,
+      "last_done_sequence": 3,
+      "pending_operation": null,
+      "last_operation": {
+        "event": "operation-return",
+        "seconds": 0.29785280022770166,
+        "thread_ident": 17600,
+        "native_thread_id": 17600,
+        "operation": "done-event-signal",
+        "sequence": null,
+        "final": null
+      },
+      "captured_seconds": 0.29861770011484623,
+      "writer_thread_ident": 17600,
+      "writer_native_thread_id": 17600,
+      "writer_alive": false,
+      "done_event_set": true,
+      "available_writer_state": {
+        "complete": true,
+        "completed_seconds": 0.27187310019508004,
+        "receipt_sha256": "c4172b84fcdfa0bd2dee794f62ebf5fb43f9861a9464ccd438e03907e0739976",
+        "log_sha256": "b2296e53e4958e05489b8c40fe03082f7f4217d0ad87603d5b6df85aba6e614f",
+        "log_bytes": 41
+      },
+      "budget_expired": false,
+      "caller_wait": {
+        "started_seconds": 0.2137886001728475,
+        "deadline_seconds": 15.213788600172848,
+        "returned_seconds": 0.297987500205636,
+        "wait_returned_signalled": true,
+        "observed_wait_seconds": 0.08419890003278852,
+        "legacy_acknowledged": true
+      }
+    },
+    "log_bytes": 41,
+    "receipt_sha256": "c4172b84fcdfa0bd2dee794f62ebf5fb43f9861a9464ccd438e03907e0739976"
+  },
+  "acknowledged_text": "26059eb48be7acb1d94d1e66c509d8b8cf7cb20d\n",
+  "input_sha256": {
+    "scripts\\process_lifecycle.py": "9dd5fffd529fc2a448426a6d91365f86fc10637e873a30f081c6ccfb821825cb",
+    "scripts\\run_alu_uvm.py": "4e35e96705a2570d8bcba1d02ab029b15a9fd20a28594388e5017ec3efd44aaa"
+  },
+  "writer_completion_after_return": [],
+  "all_writers_complete_before_final_hash": true,
+  "original_command_record_unchanged": true,
+  "runner_process": "still executing; outer guard records termination",
+  "final_files_after_writer_completion": {
+    "git-001.log": "b2296e53e4958e05489b8c40fe03082f7f4217d0ad87603d5b6df85aba6e614f",
+    "git-001.log.receipt.json": "c4172b84fcdfa0bd2dee794f62ebf5fb43f9861a9464ccd438e03907e0739976"
+  },
+  "exit_code": 0
+}

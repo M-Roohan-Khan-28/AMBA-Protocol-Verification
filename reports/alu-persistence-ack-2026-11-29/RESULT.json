@@ -1,0 +1,209 @@
+{
+  "status": "BLOCKED",
+  "eligible_for_separate_optimizer_task": false,
+  "gates": {
+    "diagnostic-recorded": true,
+    "legacy-defect-detected": true,
+    "persistence-focused-clock": true,
+    "candidate-lifecycle": false,
+    "candidate-predicates": true,
+    "integrated-01": false,
+    "integrated-02": false,
+    "no-simulator-command": true
+  },
+  "outcomes": {
+    "diagnostic-instrumented": {
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "NOT RUN": 0
+      },
+      "status": "PASS",
+      "aggregate_or_qualification_exit": 0,
+      "outer_native_exit": 0,
+      "outer_tree_complete": true,
+      "executed": true,
+      "finalized": true,
+      "outer_timed_out": false
+    },
+    "old-ack-control": {
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "NOT RUN": 0
+      },
+      "status": "FAIL",
+      "aggregate_or_qualification_exit": 1,
+      "outer_native_exit": 1,
+      "outer_tree_complete": true,
+      "executed": true,
+      "finalized": true,
+      "outer_timed_out": false
+    },
+    "persistence-focused": {
+      "counts": {
+        "PASS": 3,
+        "FAIL": 0,
+        "NOT RUN": 0
+      },
+      "status": "PASS",
+      "aggregate_or_qualification_exit": 0,
+      "outer_native_exit": 0,
+      "outer_tree_complete": true,
+      "executed": true,
+      "finalized": true,
+      "outer_timed_out": false
+    },
+    "persistence-focused-final": {
+      "counts": {
+        "PASS": 3,
+        "FAIL": 1,
+        "NOT RUN": 0
+      },
+      "status": "FAIL",
+      "aggregate_or_qualification_exit": 1,
+      "outer_native_exit": 1,
+      "outer_tree_complete": true,
+      "executed": true,
+      "finalized": true,
+      "outer_timed_out": false
+    },
+    "persistence-focused-clock": {
+      "counts": {
+        "PASS": 4,
+        "FAIL": 0,
+        "NOT RUN": 0
+      },
+      "status": "PASS",
+      "aggregate_or_qualification_exit": 0,
+      "outer_native_exit": 0,
+      "outer_tree_complete": true,
+      "executed": true,
+      "finalized": true,
+      "outer_timed_out": false
+    },
+    "candidate-lifecycle": {
+      "counts": {
+        "PASS": 18,
+        "FAIL": 1,
+        "NOT RUN": 4
+      },
+      "status": "FAIL",
+      "aggregate_or_qualification_exit": 1,
+      "outer_native_exit": 1,
+      "outer_tree_complete": true,
+      "executed": true,
+      "finalized": false,
+      "outer_timed_out": true
+    },
+    "candidate-predicates": {
+      "counts": {
+        "PASS": 79,
+        "FAIL": 0,
+        "NOT RUN": 0
+      },
+      "status": "PASS",
+      "aggregate_or_qualification_exit": 0,
+      "outer_native_exit": 0,
+      "outer_tree_complete": true,
+      "executed": true,
+      "finalized": true,
+      "outer_timed_out": false
+    },
+    "integrated-01": {
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "NOT RUN": 0
+      },
+      "status": "NOT RUN",
+      "aggregate_or_qualification_exit": null,
+      "outer_native_exit": null,
+      "outer_tree_complete": null,
+      "executed": false,
+      "finalized": false,
+      "outer_timed_out": null
+    },
+    "integrated-02": {
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "NOT RUN": 0
+      },
+      "status": "NOT RUN",
+      "aggregate_or_qualification_exit": null,
+      "outer_native_exit": null,
+      "outer_tree_complete": null,
+      "executed": false,
+      "finalized": false,
+      "outer_timed_out": null
+    }
+  },
+  "blockers": [
+    "candidate-lifecycle: {'PASS': 18, 'FAIL': 1, 'NOT RUN': 4}; 1 inventory case(s) unrecorded; finalized=False, actual outer exit=1, outer timeout=True",
+    "integrated-01: NOT RUN because the required candidate lifecycle gate did not complete successfully; no detached integrated checkout/run is claimed",
+    "integrated-02: NOT RUN because the required candidate lifecycle gate did not complete successfully; no detached integrated checkout/run is claimed"
+  ],
+  "unexpected_simulator_commands": [],
+  "candidate_inventory_observation": {
+    "expected_case_count": 24,
+    "recorded_case_count": 23,
+    "recorded_counts": {
+      "PASS": 18,
+      "FAIL": 1,
+      "NOT RUN": 4
+    },
+    "unrecorded_cases": [
+      "persistence-late-after-return"
+    ],
+    "finalized": false,
+    "saved_partial_or_final_exit": 1,
+    "actual_outer_exit": 1,
+    "outer_timed_out": true,
+    "unrecorded_meaning": "No case result record exists; do not infer execution or fabricate NOT RUN records."
+  },
+  "final_diagnosis": {
+    "candidate": "0d062232ffecdffd2b45c528e4aa88a1d8ade6a3",
+    "partial_inventory_counts": {
+      "PASS": 18,
+      "FAIL": 1,
+      "NOT RUN": 4
+    },
+    "expected_inventory": 24,
+    "recorded_inventory": 23,
+    "unrecorded_inventory": [
+      "persistence-late-after-return"
+    ],
+    "normal_qualifier_completion_recorded": false,
+    "case_failure": "KeyError: 'process_tree_complete_seconds'",
+    "underlying_failure": "Native cleanup exit confirmation exceeded existing bound; not a persistence failure",
+    "ready_seconds": 0.5951515999622643,
+    "termination_return_seconds": 1.5304518998600543,
+    "cleanup_deadline_observed_seconds": 2.5502668996341527,
+    "fallback_finished_seconds": 3.564432399813086,
+    "persistence_ack_seconds": 4.689345499966294,
+    "persistence_complete": true,
+    "writer_thread_complete": true,
+    "outer": {
+      "exit_code": 1,
+      "timed_out": true,
+      "tree_complete": true
+    },
+    "integrated_01": "NOT RUN: candidate lifecycle prerequisite failed",
+    "integrated_02": "NOT RUN: candidate lifecycle prerequisite failed",
+    "no_unchanged_retry": true,
+    "no_retrospective_pass": true,
+    "original_15_second_stall_stage": "UNRESOLVED; preserve original failure",
+    "optimizer_eligible": false
+  },
+  "not_run": [
+    "Questa/ModelSim including version",
+    "optimizer diagnosis",
+    "ALU smoke",
+    "full HDL regression",
+    "functional coverage",
+    "constrained randomization",
+    "original advanced ALU/APB environments"
+  ],
+  "packaged_utc": "2026-11-29T12:13:48.686712+00:00"
+}

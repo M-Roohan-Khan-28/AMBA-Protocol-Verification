@@ -1,3 +1,33 @@
+## ALU persistence acknowledgement: focused controls pass; lifecycle blocked
+
+Candidate `0d062232ffecdffd2b45c528e4aa88a1d8ade6a3` adds bounded writer-stage
+observations and requires the exact final snapshot, completed readback/hash and
+actual writer-thread exit within the original absolute acknowledgement budget.
+The production 15-second allowance and READY/IPC behavior are unchanged.
+
+Four focused persistence controls passed; the preserved old-decision control
+failed specifically because it accepted a late acknowledgement. The new
+after-return control confirms that later writer completion leaves the returned
+failed record unchanged. All 79 predicate checks passed.
+
+The complete 24-case lifecycle attempt did **not** pass: its partial record has
+18 PASS, 1 FAIL and 4 NOT RUN; one case was not recorded before the outer
+180-second timeout (exit 1, owned-tree cleanup confirmed). The delayed-writer
+case's persistence succeeded, but native process exit was not confirmed within
+the existing cleanup bound. Both integrated selections remain **NOT RUN**.
+Lifecycle repeatability is not established; optimizer investigation is not eligible.
+
+[Separate raw evidence and concise diagnosis](reports/alu-persistence-ack-2026-11-29/SUMMARY.md),
+[source/input hashes](reports/alu-persistence-ack-2026-11-29/SOURCE_REVISIONS.json) and
+[actual commands](reports/alu-persistence-ack-2026-11-29/REPRODUCE.md) preserve all earlier failures.
+The original 15-second stalled operation remains unidentified; the natural
+instrumented diagnostic did not reproduce it. No USB or scheduler cause is assumed.
+No simulator, optimizer, smoke or full HDL regression ran. Functional coverage,
+constrained randomization and original advanced ALU/APB remain **NOT RUN**;
+physical implementation and hardware remain separate milestones.
+
+---
+
 # AMBA Protocol Verification
 
 ## ALU readiness handshake: standalone qualified; integrated persistence blocked
