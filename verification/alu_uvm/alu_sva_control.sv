@@ -4,7 +4,8 @@
 module alu_sva_control;
   alu_bus bus();
   alu_assertions assertions(bus);
-  string scenario, run_id, target, expected;
+  string scenario, run_id, target, expected, configured_expected;
+  bit has_expected;
   bit negative;
   int expected_result_count, expected_add_count, expected_nonadd_count;
 
@@ -39,7 +40,14 @@ module alu_sva_control;
       default: $fatal(1,"ALU_SVA_BAD_SCENARIO %s",scenario);
     endcase
     #1;
-    if (assertions.expected != (negative?expected:"")) $fatal(1,"ALU_SVA_EXPECTATION_CONFIG");
+    // Keep configuration validation local. A hierarchical dynamic-string
+    // ternary caused an observed Questa 2025.2 SIGSEGV in the legal control.
+    // Separate branches preserve the exact expected-diagnostic contract.
+    has_expected=$value$plusargs("EXPECT_SVA=%s",configured_expected);
+    if (negative) begin
+      if (!has_expected || configured_expected!=expected)
+        $fatal(1,"ALU_SVA_EXPECTATION_CONFIG");
+    end else if (has_expected) $fatal(1,"ALU_SVA_EXPECTATION_CONFIG");
     bus.active=1;
     // 16 hand-calculated legal samples: all eight opcodes, four ADD and twelve
     // non-ADD antecedents, both flags, and upper-b shift alias examples.

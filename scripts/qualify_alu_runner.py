@@ -75,7 +75,7 @@ def main():
     fixture('fault-valid',lambda:validate_fault(entry,outer,child,faultlog,parent,build),True)
     for field,value in [('exit_code',0),('exit_code',127),('timed_out',True),('child_run_id','stale'),('expected_library_sha256',{'wrong':'bytes'})]:
         o=copy.deepcopy(outer);o[field]=value
-        fixture('fault-parent-'+field,lambda o=o:validate_fault(entry,o,child,faultlog,parent,build),False)
+        fixture('fault-parent-'+field+'-'+str(value),lambda o=o:validate_fault(entry,o,child,faultlog,parent,build),False)
     for field,value in [('aggregate_exit_code',0),('raw_fault',False),('milestone_pass',True),('source_revision','0'*40),
                         ('input_sha256',{}),('run_id','stale'),('required_selected',[]),('environment_inputs_unchanged',False)]:
         c=copy.deepcopy(child);c[field]=value
