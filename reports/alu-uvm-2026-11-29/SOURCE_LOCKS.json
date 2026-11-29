@@ -1,0 +1,122 @@
+{
+  "environment": "7dd69692af6f408e07908e44717c916fc1236717",
+  "runner": "89962551ce6c327b340c2fc1803c11985cbb5f95",
+  "inventory": "251dcced6508b56389b472ea144db6d9947817d0",
+  "dut": {
+    "owner": "M-Roohan-Khan-28",
+    "account_id": 270144410,
+    "repository": "ALU-RTL-Verification",
+    "revision": "d87cb160e86f50f74b2836d247d3384e0c03fdba",
+    "execution_files": [
+      "rtl/design.sv",
+      "scripts/run_exhaustive.py",
+      "tb/tb_portable.sv",
+      "tb/tb_exhaustive.sv"
+    ],
+    "execution_sha256": {
+      "rtl/design.sv": "326336abda3260fbe79991f3e851ef2eb492f0d449704906b3fba56496c49c4f",
+      "scripts/run_exhaustive.py": "64dc4782c87c3bec2ec3c23f92a91d703ca2209efaf9a252ff89adb6c16bc717",
+      "tb/tb_portable.sv": "821b1af8fbd8ae637d23e2be82dcfb191d71b4280f2cd5fd9405e0f61b7bf26a",
+      "tb/tb_exhaustive.sv": "0adf4650fcab6f20b98cbfefcbd4b6d2c05bd232f20237c7a8c124506891050a"
+    },
+    "contract": "WIDTH=8; all8opcodes; known two-state inputs; no clock/reset/handshake",
+    "supplier": "https://github.com/M-Roohan-Khan-28/ALU-RTL-Verification.git",
+    "commands": [
+      {
+        "command": [
+          "git",
+          "clone",
+          "--quiet",
+          "--no-checkout",
+          "--no-hardlinks",
+          "--config",
+          "core.autocrlf=false",
+          "--config",
+          "core.longpaths=true",
+          "https://github.com/M-Roohan-Khan-28/ALU-RTL-Verification.git",
+          "D:\\rk-alu-261129-3b13c9\\full-run\\source"
+        ],
+        "cwd": "D:\\rk-alu-261129-3b13c9\\full-run",
+        "exit_code": 0,
+        "timed_out": false,
+        "log": "source-0.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "git",
+          "-C",
+          "D:\\rk-alu-261129-3b13c9\\full-run\\source",
+          "sparse-checkout",
+          "set",
+          "--no-cone",
+          "/rtl/design.sv",
+          "/scripts/run_exhaustive.py",
+          "/tb/tb_portable.sv",
+          "/tb/tb_exhaustive.sv",
+          "/.gitignore"
+        ],
+        "cwd": "D:\\rk-alu-261129-3b13c9\\full-run",
+        "exit_code": 0,
+        "timed_out": false,
+        "log": "source-1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "git",
+          "-C",
+          "D:\\rk-alu-261129-3b13c9\\full-run\\source",
+          "checkout",
+          "--quiet",
+          "--detach",
+          "d87cb160e86f50f74b2836d247d3384e0c03fdba"
+        ],
+        "cwd": "D:\\rk-alu-261129-3b13c9\\full-run",
+        "exit_code": 0,
+        "timed_out": false,
+        "log": "source-2.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "observed_revision": "d87cb160e86f50f74b2836d247d3384e0c03fdba",
+    "clean": true,
+    "execution_files_sha256": {
+      "rtl/design.sv": "326336abda3260fbe79991f3e851ef2eb492f0d449704906b3fba56496c49c4f",
+      "scripts/run_exhaustive.py": "64dc4782c87c3bec2ec3c23f92a91d703ca2209efaf9a252ff89adb6c16bc717",
+      "tb/tb_portable.sv": "821b1af8fbd8ae637d23e2be82dcfb191d71b4280f2cd5fd9405e0f61b7bf26a",
+      "tb/tb_exhaustive.sv": "0adf4650fcab6f20b98cbfefcbd4b6d2c05bd232f20237c7a8c124506891050a"
+    },
+    "clean_after_execution": true
+  },
+  "execution_input_sha256": {
+    "verification/alu_uvm/alu_assertions.sv": "0c3d1cd748b23d0e42bb729514c83643609599d51ef8721befea24b5ad2f7b3b",
+    "verification/alu_uvm/alu_bus.sv": "4d3462ba44d2c1bd064b2f35e300a2b8befa752a982597c130d117045645aca1",
+    "verification/alu_uvm/alu_sva_control.sv": "553b06429f5a57a0c298302deb280013c6395384a63d6ef5dc05b15f4d16c5a0",
+    "verification/alu_uvm/alu_uvm_pkg.sv": "87d7d83d03ae2eb3f496e7fc50a2c5cd8f70d7741b4caad646900d785f76f36b",
+    "verification/alu_uvm/alu_uvm_top.sv": "c1df0707164991f14904bd25740890aa3bd0cd3cf700f1b1fdd8914b5e0d03d1",
+    "verification/alu_uvm/inventory.json": "787937163c9ed7a67587e62500cddf407fd32be677874a1656cfa0858478e329",
+    "verification/alu_uvm/sources.json": "3ff037f08447662dc17a8182c709ae4aa962be4c7c11f3fc81f47b0261bb52df",
+    "scripts/run_alu_uvm.py": "91fd9df6898c9fa5805d83f0d71ea14f6a15dd660c8a4b50abd83ba4a66524cb",
+    "scripts/qualify_alu_runner.py": "e4e4c3b6e3fd0367b7e76d9b67a4d09376811c3000746f6ea23d35aaed82b621",
+    "scripts/advanced_sim.py": "94170c9d30d48fb96ab698832062d078a7659f66b6b23c82c711d50b7d163d93",
+    "scripts/render_alu_uvm_waves.py": "888070f2291cb5877f78e4debe56a76b803333a7bb0cf5fcf8a56ff6dc08c34f",
+    "tools/vcd_to_svg.py": "1bd16fc3708dfc41a2c0c157f59f955c11a3c4dc4918109716b8f790903c917e"
+  },
+  "configuration": {
+    "sim_bin": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64",
+    "uvm_lib": "C:\\MXR\\Quartus\\25.1\\questa_fse\\uvm-1.2",
+    "uvm_include": "C:\\MXR\\Quartus\\25.1\\questa_fse\\verilog_src\\uvm-1.2\\src",
+    "timeout_per_command": 180,
+    "exhaustive_timeout": 900,
+    "global_timeout": 3600,
+    "python_version": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+    "vendor_input_sha256": {
+      "C:\\MXR\\Quartus\\25.1\\questa_fse\\verilog_src\\uvm-1.2\\src\\uvm_pkg.sv": "53db9b260a652c160e5733c2e9d53f9e5ef5fe60080d8d7115efc929775a1aa2",
+      "C:\\MXR\\Quartus\\25.1\\questa_fse\\verilog_src\\uvm-1.2\\src\\uvm_macros.svh": "0fb102cbeaf168bc659c659a4442a722f0e137496f3dad3c837ee6794476cd51",
+      "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vlog.exe": "f3419a63d42323f11a61627a690dfc4f4877f7fa892a13cedffb4ddff83bc5d5",
+      "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe": "f32b69f6a944f605ddba774c496a92ca13a3b1c86d7f984f9b6a0167a14e2bc8",
+      "C:\\MXR\\Quartus\\25.1\\questa_fse\\modelsim.ini": "6ea1cb99b3396685b126b3353b35cdcafcc026ee97e5cb415a0585a9c5972b6f"
+    }
+  }
+}

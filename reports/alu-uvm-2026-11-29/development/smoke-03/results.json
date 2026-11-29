@@ -1,0 +1,400 @@
+{
+  "run_id": "99d2c5b286ff4c29b9f71b78260fd97a",
+  "started_utc": "2026-11-29T02:38:55.588491+00:00",
+  "command": [
+    "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "D:\\rk-alu-261129-3b13c9\\amba\\scripts\\run_alu_uvm.py",
+    "--output",
+    "D:\\rk-alu-261129-3b13c9\\smoke-03",
+    "--expected-env-sha",
+    "89962551ce6c327b340c2fc1803c11985cbb5f95",
+    "--select",
+    "smoke"
+  ],
+  "source_revision": "89962551ce6c327b340c2fc1803c11985cbb5f95",
+  "source_dirty": false,
+  "expected_environment_revision": "89962551ce6c327b340c2fc1803c11985cbb5f95",
+  "serial_execution": true,
+  "raw_fault": false,
+  "selection": [
+    "smoke"
+  ],
+  "expected_inventory": [
+    "runner-qualification",
+    "sva-result",
+    "sva-legal_result",
+    "sva-add_carry",
+    "sva-legal_add_carry",
+    "sva-nonadd_carry",
+    "sva-legal_nonadd_carry",
+    "sva-zero_flag",
+    "sva-legal_zero_flag",
+    "sva-known_outputs",
+    "sva-legal_known_outputs",
+    "smoke",
+    "directed",
+    "exhaustive",
+    "fault-result",
+    "fault-logic_result",
+    "fault-carry",
+    "fault-zero",
+    "fault-shift_alias",
+    "fault-driver_operand",
+    "fault-driver_opcode",
+    "fault-missing_observation",
+    "fault-duplicate_observation",
+    "fault-premature_completion",
+    "fault-missing_marker",
+    "portable"
+  ],
+  "required_selected": [
+    "smoke"
+  ],
+  "suites": [
+    {
+      "name": "smoke",
+      "kind": "functional",
+      "status": "PASS",
+      "commands": [
+        {
+          "command": [
+            "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe",
+            "-c",
+            "-onfinish",
+            "exit",
+            "-voptargs=+acc",
+            "-sv_seed",
+            "682016495",
+            "-L",
+            "C:\\MXR\\Quartus\\25.1\\questa_fse\\uvm-1.2",
+            "-ini",
+            "D:/rk-alu-261129-3b13c9/smoke-03/build-uvm/modelsim.ini",
+            "work.alu_uvm_top",
+            "+RUN_ID=99d2c5b286ff4c29b9f71b78260fd97a",
+            "+CASE=smoke",
+            "-do",
+            "onerror {quit -force -code 1}; run -all; quit -force -code 0"
+          ],
+          "cwd": "D:\\rk-alu-261129-3b13c9\\smoke-03\\smoke",
+          "exit_code": 0,
+          "timed_out": false,
+          "log": "simulation.log",
+          "sha256": "52c4fa0982d14a6d9ebb5653ea7382279798650c0b7dde83e914b35ae66b1d23"
+        }
+      ],
+      "expected_command": [
+        "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe",
+        "-c",
+        "-onfinish",
+        "exit",
+        "-voptargs=+acc",
+        "-sv_seed",
+        "682016495",
+        "-L",
+        "C:\\MXR\\Quartus\\25.1\\questa_fse\\uvm-1.2",
+        "-ini",
+        "D:/rk-alu-261129-3b13c9/smoke-03/build-uvm/modelsim.ini",
+        "work.alu_uvm_top",
+        "+RUN_ID=99d2c5b286ff4c29b9f71b78260fd97a",
+        "+CASE=smoke",
+        "-do",
+        "onerror {quit -force -code 1}; run -all; quit -force -code 0"
+      ],
+      "modelsim_ini_sha256": "d5212041abf0304897c20d8be97d505cd61566aec5472a2c7e6378236b67b3e2",
+      "library_before_sha256": {
+        "_info": "25c04b6c416c8313aa101ec328b750d75361e005577e9981a16471bccc451ab4",
+        "_lib.qdb": "d202647c96691bf0ca99e58b211d748af329fceb87ccc39bd0a6009ef4a8c9b5",
+        "_lib1_0.qdb": "a9d06250b81b6539c1b8f001cae713da397edf0373e20362da79e73b1920b5d7",
+        "_lib1_0.qpg": "0eda2278e160dd2e4abf89dee8def3fd2ea7378df143922d4422d02950df79b6",
+        "_lib1_0.qtl": "6516d03f1b8c2986ac186aadb217d7ef74dd79e3efe9bb85a0d49840cd8a1752",
+        "_vmake": "d287f8a335408d3f94fea840ad628f2cbed3775952c49131049ef8f60fd337c9"
+      },
+      "library_after_sha256": {
+        "@_opt/_data/exempt3en0ax": "c445123f86dabdc490199e88d1737d9795a0861c95653beea73e80ea16bae30c",
+        "@_opt/_data/exemptgfr9nc": "044d5655c21aa939ba63dac06f4d9d20dc536c07a47aed7c66fbf706e270d92e",
+        "@_opt/_data/exemptnsjre3": "dd6b9bed4006ecdee1ec42d60a220201f9df1f844bd10cfaacb8db3785329fc8",
+        "@_opt/_lib.qdb": "3f0e6d377ee054947921df2f6ec9886eb999555a398586b95fb9a56942b2d268",
+        "@_opt/_lib1_0.qdb": "65f3de4de2bc3d5ed4907e5d04a290de54c3a519eb8883f9e4ee21c3a0109d4a",
+        "@_opt/_lib1_0.qpg": "ceab42472ab8361e4d7506928f592219324e67c4b1ce477a2e8f2b5769386bda",
+        "@_opt/_lib1_0.qtl": "8ac528e5a70ba29b422f92453922b787d4545b293d4a1e7c01b358094a19dcb9",
+        "@_opt/_lib2_0.qdb": "244fd762ad8aea2953205cf711144e07f45d9c6efa0429ad1494d4d31062b01d",
+        "@_opt/_lib2_0.qpg": "3e280649600e81330de650739c5123715010a9ae9f63c74eba2f67b692efc78a",
+        "@_opt/_lib2_0.qtl": "d11d658d65dc9ed17e3fe1f4ca615d98c8ec787751299297c7229bb9522a9833",
+        "@_opt/_lib3_0.qdb": "7a1bb604bf670bfc0eef49658bf8a057b5ab2a078e1a5d1c4906f8db491c3787",
+        "@_opt/_lib3_0.qpg": "d63939558bbc189d9917552997111f67396b976a43d6209283132cf0a1f87387",
+        "@_opt/_lib3_0.qtl": "31eaca929791332c237178c51b0537437cb403807f1731c36d32c71a549dfe65",
+        "@_opt/_lib4_0.qdb": "6d96b3389c03828e5291b5ba135a953c9042fc2a1b817f6bfe524c0026300667",
+        "@_opt/_lib4_0.qpg": "dbc90d1188f2cfc98735018d5235de93befe94af660d9f5c47baeb1c43d9e6e5",
+        "@_opt/_lib4_0.qtl": "2f691ecb147a575c1c69235905213f1e9de3865ae50f0d9afff4dce7d2f2e1d4",
+        "@_opt/_lib5_0.qdb": "e4d550192a2cf7db1f6a1e07af18f2bf5768fa008df5863b8baeb16e083cdf84",
+        "@_opt/_lib5_0.qpg": "25cb6080d299b5e7df25d1fa701a8cbed9a8abdc37a0f66c0c169799f252e66b",
+        "@_opt/_lib5_0.qtl": "dd3b82247b367fb81b429570bbd6230392f65d7deb9bbfab1bb8bac709fb23a1",
+        "@_opt/_viscom/.env_list_file": "519a72e5a56eba76e4e5bdd929a71c592114002bdf07e3c15d6a9791782062db",
+        "@_opt/_viscom/.viscom_elab_file": "d753a654a28dbaf528cd7993623e102584aa7894eb5337f29ad6c3c9b58919b2",
+        "@_opt/_viscom/_info": "680d0b3f92325ee2965ade74ea44dcf0b108af982dda0f1e2479b04caef8d2d6",
+        "@_opt/_viscom/dulist": "925b6c4f5d944ff95d362b5b36f421ac859bffa6fe315f1134ce9d0d2c76cb0c",
+        "@_opt/href.log": "f5b413988157c35f395764a9cfe268d5d649de39cd5e60d55ee184a09b5254c2",
+        "_info": "a06ec0a9b56d7a328c86dc890977e407f4e1ab02da2ba4c6672ee997da6d1990",
+        "_lib.qdb": "0bc9ac98d4e0ab19db6b85e00cb15e1c334ed00a1221affe93681c676f61e3cc",
+        "_lib1_0.qdb": "31ad7657d026cf0261ac999c99b449014c287f8f6c7f12e558384705e40b5019",
+        "_lib1_0.qpg": "0eda2278e160dd2e4abf89dee8def3fd2ea7378df143922d4422d02950df79b6",
+        "_lib1_0.qtl": "77a3a4e0037ea785585f51d247d92a0e4632c92765364f888bbc3704cc48e7cf",
+        "_vmake": "d287f8a335408d3f94fea840ad628f2cbed3775952c49131049ef8f60fd337c9"
+      },
+      "functional_result": {
+        "case": "smoke",
+        "run_id": "99d2c5b286ff4c29b9f71b78260fd97a",
+        "generated": 18,
+        "applied": 18,
+        "observed": 18,
+        "checked": 18,
+        "comparisons": 54,
+        "exhaustive_tuples": 0,
+        "directed_vectors": 0,
+        "smoke_vectors": 18,
+        "intentional_repeats": 2,
+        "hand_vectors": 18,
+        "opcode_counts": [
+          4,
+          2,
+          1,
+          1,
+          1,
+          3,
+          2,
+          4
+        ],
+        "sva_count": 0,
+        "sva": {
+          "domain": 18,
+          "result": 18,
+          "add": 4,
+          "nonadd": 14,
+          "zero": 18,
+          "known": 18,
+          "opcode_bitmap": 255
+        }
+      },
+      "reason": "EXECUTED"
+    }
+  ],
+  "builds": {
+    "uvm": {
+      "kind": "uvm",
+      "environment_revision": "89962551ce6c327b340c2fc1803c11985cbb5f95",
+      "input_sha256": {
+        "verification/alu_uvm/alu_assertions.sv": "0c3d1cd748b23d0e42bb729514c83643609599d51ef8721befea24b5ad2f7b3b",
+        "verification/alu_uvm/alu_bus.sv": "4d3462ba44d2c1bd064b2f35e300a2b8befa752a982597c130d117045645aca1",
+        "verification/alu_uvm/alu_sva_control.sv": "563ace00b869ca36c6c2c8726cbcc5516f4ce89361990a902b5661ee97b6c03c",
+        "verification/alu_uvm/alu_uvm_pkg.sv": "87d7d83d03ae2eb3f496e7fc50a2c5cd8f70d7741b4caad646900d785f76f36b",
+        "verification/alu_uvm/alu_uvm_top.sv": "c1df0707164991f14904bd25740890aa3bd0cd3cf700f1b1fdd8914b5e0d03d1",
+        "verification/alu_uvm/inventory.json": "787937163c9ed7a67587e62500cddf407fd32be677874a1656cfa0858478e329",
+        "verification/alu_uvm/sources.json": "3ff037f08447662dc17a8182c709ae4aa962be4c7c11f3fc81f47b0261bb52df",
+        "scripts/run_alu_uvm.py": "91fd9df6898c9fa5805d83f0d71ea14f6a15dd660c8a4b50abd83ba4a66524cb",
+        "scripts/qualify_alu_runner.py": "4817d6892bfc531ba8bf6f19ff9ee03e64d1e51440f2dfab2f554260022f8bbb",
+        "scripts/advanced_sim.py": "94170c9d30d48fb96ab698832062d078a7659f66b6b23c82c711d50b7d163d93",
+        "scripts/render_alu_uvm_waves.py": "888070f2291cb5877f78e4debe56a76b803333a7bb0cf5fcf8a56ff6dc08c34f",
+        "tools/vcd_to_svg.py": "1bd16fc3708dfc41a2c0c157f59f955c11a3c4dc4918109716b8f790903c917e"
+      },
+      "compiled_input_sha256": {
+        "D:\\rk-alu-261129-3b13c9\\amba\\verification\\alu_uvm\\alu_bus.sv": "4d3462ba44d2c1bd064b2f35e300a2b8befa752a982597c130d117045645aca1",
+        "D:\\rk-alu-261129-3b13c9\\smoke-03\\source\\rtl\\design.sv": "326336abda3260fbe79991f3e851ef2eb492f0d449704906b3fba56496c49c4f",
+        "D:\\rk-alu-261129-3b13c9\\amba\\verification\\alu_uvm\\alu_assertions.sv": "0c3d1cd748b23d0e42bb729514c83643609599d51ef8721befea24b5ad2f7b3b",
+        "D:\\rk-alu-261129-3b13c9\\amba\\verification\\alu_uvm\\alu_uvm_pkg.sv": "87d7d83d03ae2eb3f496e7fc50a2c5cd8f70d7741b4caad646900d785f76f36b",
+        "D:\\rk-alu-261129-3b13c9\\amba\\verification\\alu_uvm\\alu_uvm_top.sv": "c1df0707164991f14904bd25740890aa3bd0cd3cf700f1b1fdd8914b5e0d03d1"
+      },
+      "commands": [
+        {
+          "command": [
+            "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vlib.exe",
+            "D:\\rk-alu-261129-3b13c9\\smoke-03\\build-uvm\\work"
+          ],
+          "cwd": "D:\\rk-alu-261129-3b13c9\\smoke-03\\build-uvm",
+          "exit_code": 0,
+          "timed_out": false,
+          "log": "vlib.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vlog.exe",
+            "-sv",
+            "-ini",
+            "D:/rk-alu-261129-3b13c9/smoke-03/build-uvm/modelsim.ini",
+            "-work",
+            "work",
+            "-L",
+            "C:\\MXR\\Quartus\\25.1\\questa_fse\\uvm-1.2",
+            "+incdir+C:\\MXR\\Quartus\\25.1\\questa_fse\\verilog_src\\uvm-1.2\\src",
+            "D:\\rk-alu-261129-3b13c9\\amba\\verification\\alu_uvm\\alu_bus.sv",
+            "D:\\rk-alu-261129-3b13c9\\smoke-03\\source\\rtl\\design.sv",
+            "D:\\rk-alu-261129-3b13c9\\amba\\verification\\alu_uvm\\alu_assertions.sv",
+            "D:\\rk-alu-261129-3b13c9\\amba\\verification\\alu_uvm\\alu_uvm_pkg.sv",
+            "D:\\rk-alu-261129-3b13c9\\amba\\verification\\alu_uvm\\alu_uvm_top.sv"
+          ],
+          "cwd": "D:\\rk-alu-261129-3b13c9\\smoke-03\\build-uvm",
+          "exit_code": 0,
+          "timed_out": false,
+          "log": "vlog.log",
+          "sha256": "74e89a3a7a1ad690a36361c826a33ba4c1ffd4a94b88c87972952612613e1e23"
+        }
+      ],
+      "work_library": "D:\\rk-alu-261129-3b13c9\\smoke-03\\build-uvm\\work",
+      "modelsim_ini": "D:\\rk-alu-261129-3b13c9\\smoke-03\\build-uvm\\modelsim.ini",
+      "modelsim_ini_sha256": "d5212041abf0304897c20d8be97d505cd61566aec5472a2c7e6378236b67b3e2",
+      "compiled_library_sha256": {
+        "_info": "25c04b6c416c8313aa101ec328b750d75361e005577e9981a16471bccc451ab4",
+        "_lib.qdb": "d202647c96691bf0ca99e58b211d748af329fceb87ccc39bd0a6009ef4a8c9b5",
+        "_lib1_0.qdb": "a9d06250b81b6539c1b8f001cae713da397edf0373e20362da79e73b1920b5d7",
+        "_lib1_0.qpg": "0eda2278e160dd2e4abf89dee8def3fd2ea7378df143922d4422d02950df79b6",
+        "_lib1_0.qtl": "6516d03f1b8c2986ac186aadb217d7ef74dd79e3efe9bb85a0d49840cd8a1752",
+        "_vmake": "d287f8a335408d3f94fea840ad628f2cbed3775952c49131049ef8f60fd337c9"
+      },
+      "receipt_path": "D:\\rk-alu-261129-3b13c9\\smoke-03\\build-uvm\\build.json",
+      "receipt_sha256": "754d6547811e2ec086c25964f4c460ba2fb9b914cdc6661c2744702b4235c2d9"
+    }
+  },
+  "aggregate_exit_code": 0,
+  "milestone_pass": false,
+  "seed": 682016495,
+  "seed_hex": "0x28A6BEEF",
+  "functional_coverage": "NOT RUN",
+  "constrained_randomization": "NOT RUN",
+  "original_advanced_alu_apb": "NOT RUN",
+  "input_sha256": {
+    "verification/alu_uvm/alu_assertions.sv": "0c3d1cd748b23d0e42bb729514c83643609599d51ef8721befea24b5ad2f7b3b",
+    "verification/alu_uvm/alu_bus.sv": "4d3462ba44d2c1bd064b2f35e300a2b8befa752a982597c130d117045645aca1",
+    "verification/alu_uvm/alu_sva_control.sv": "563ace00b869ca36c6c2c8726cbcc5516f4ce89361990a902b5661ee97b6c03c",
+    "verification/alu_uvm/alu_uvm_pkg.sv": "87d7d83d03ae2eb3f496e7fc50a2c5cd8f70d7741b4caad646900d785f76f36b",
+    "verification/alu_uvm/alu_uvm_top.sv": "c1df0707164991f14904bd25740890aa3bd0cd3cf700f1b1fdd8914b5e0d03d1",
+    "verification/alu_uvm/inventory.json": "787937163c9ed7a67587e62500cddf407fd32be677874a1656cfa0858478e329",
+    "verification/alu_uvm/sources.json": "3ff037f08447662dc17a8182c709ae4aa962be4c7c11f3fc81f47b0261bb52df",
+    "scripts/run_alu_uvm.py": "91fd9df6898c9fa5805d83f0d71ea14f6a15dd660c8a4b50abd83ba4a66524cb",
+    "scripts/qualify_alu_runner.py": "4817d6892bfc531ba8bf6f19ff9ee03e64d1e51440f2dfab2f554260022f8bbb",
+    "scripts/advanced_sim.py": "94170c9d30d48fb96ab698832062d078a7659f66b6b23c82c711d50b7d163d93",
+    "scripts/render_alu_uvm_waves.py": "888070f2291cb5877f78e4debe56a76b803333a7bb0cf5fcf8a56ff6dc08c34f",
+    "tools/vcd_to_svg.py": "1bd16fc3708dfc41a2c0c157f59f955c11a3c4dc4918109716b8f790903c917e"
+  },
+  "runner_revision": "89962551ce6c327b340c2fc1803c11985cbb5f95",
+  "inventory_revision": "251dcced6508b56389b472ea144db6d9947817d0",
+  "configuration": {
+    "sim_bin": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64",
+    "uvm_lib": "C:\\MXR\\Quartus\\25.1\\questa_fse\\uvm-1.2",
+    "uvm_include": "C:\\MXR\\Quartus\\25.1\\questa_fse\\verilog_src\\uvm-1.2\\src",
+    "timeout_per_command": 180,
+    "exhaustive_timeout": 900,
+    "global_timeout": 3600,
+    "python_version": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+    "vendor_input_sha256": {
+      "C:\\MXR\\Quartus\\25.1\\questa_fse\\verilog_src\\uvm-1.2\\src\\uvm_pkg.sv": "53db9b260a652c160e5733c2e9d53f9e5ef5fe60080d8d7115efc929775a1aa2",
+      "C:\\MXR\\Quartus\\25.1\\questa_fse\\verilog_src\\uvm-1.2\\src\\uvm_macros.svh": "0fb102cbeaf168bc659c659a4442a722f0e137496f3dad3c837ee6794476cd51",
+      "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vlog.exe": "f3419a63d42323f11a61627a690dfc4f4877f7fa892a13cedffb4ddff83bc5d5",
+      "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe": "f32b69f6a944f605ddba774c496a92ca13a3b1c86d7f984f9b6a0167a14e2bc8",
+      "C:\\MXR\\Quartus\\25.1\\questa_fse\\modelsim.ini": "6ea1cb99b3396685b126b3353b35cdcafcc026ee97e5cb415a0585a9c5972b6f"
+    }
+  },
+  "version_command": {
+    "command": [
+      "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe",
+      "-version"
+    ],
+    "cwd": "D:\\rk-alu-261129-3b13c9\\smoke-03",
+    "exit_code": 0,
+    "timed_out": false,
+    "log": "version.log",
+    "sha256": "a71963f93ee03a54d74604e817138348f3e2b38e53b985413fe97aa62e2e077f"
+  },
+  "simulator_version": "Questa Altera Starter FPGA Edition-64 vsim 2025.2 Simulator 2025.05 May 31 2025",
+  "source_lock": {
+    "owner": "M-Roohan-Khan-28",
+    "account_id": 270144410,
+    "repository": "ALU-RTL-Verification",
+    "revision": "d87cb160e86f50f74b2836d247d3384e0c03fdba",
+    "execution_files": [
+      "rtl/design.sv",
+      "scripts/run_exhaustive.py",
+      "tb/tb_portable.sv",
+      "tb/tb_exhaustive.sv"
+    ],
+    "execution_sha256": {
+      "rtl/design.sv": "326336abda3260fbe79991f3e851ef2eb492f0d449704906b3fba56496c49c4f",
+      "scripts/run_exhaustive.py": "64dc4782c87c3bec2ec3c23f92a91d703ca2209efaf9a252ff89adb6c16bc717",
+      "tb/tb_portable.sv": "821b1af8fbd8ae637d23e2be82dcfb191d71b4280f2cd5fd9405e0f61b7bf26a",
+      "tb/tb_exhaustive.sv": "0adf4650fcab6f20b98cbfefcbd4b6d2c05bd232f20237c7a8c124506891050a"
+    },
+    "contract": "WIDTH=8; all8opcodes; known two-state inputs; no clock/reset/handshake",
+    "supplier": "https://github.com/M-Roohan-Khan-28/ALU-RTL-Verification.git",
+    "commands": [
+      {
+        "command": [
+          "git",
+          "clone",
+          "--quiet",
+          "--no-checkout",
+          "--no-hardlinks",
+          "--config",
+          "core.autocrlf=false",
+          "--config",
+          "core.longpaths=true",
+          "https://github.com/M-Roohan-Khan-28/ALU-RTL-Verification.git",
+          "D:\\rk-alu-261129-3b13c9\\smoke-03\\source"
+        ],
+        "cwd": "D:\\rk-alu-261129-3b13c9\\smoke-03",
+        "exit_code": 0,
+        "timed_out": false,
+        "log": "source-0.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "git",
+          "-C",
+          "D:\\rk-alu-261129-3b13c9\\smoke-03\\source",
+          "sparse-checkout",
+          "set",
+          "--no-cone",
+          "/rtl/design.sv",
+          "/scripts/run_exhaustive.py",
+          "/tb/tb_portable.sv",
+          "/tb/tb_exhaustive.sv",
+          "/.gitignore"
+        ],
+        "cwd": "D:\\rk-alu-261129-3b13c9\\smoke-03",
+        "exit_code": 0,
+        "timed_out": false,
+        "log": "source-1.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "git",
+          "-C",
+          "D:\\rk-alu-261129-3b13c9\\smoke-03\\source",
+          "checkout",
+          "--quiet",
+          "--detach",
+          "d87cb160e86f50f74b2836d247d3384e0c03fdba"
+        ],
+        "cwd": "D:\\rk-alu-261129-3b13c9\\smoke-03",
+        "exit_code": 0,
+        "timed_out": false,
+        "log": "source-2.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "observed_revision": "d87cb160e86f50f74b2836d247d3384e0c03fdba",
+    "clean": true,
+    "execution_files_sha256": {
+      "rtl/design.sv": "326336abda3260fbe79991f3e851ef2eb492f0d449704906b3fba56496c49c4f",
+      "scripts/run_exhaustive.py": "64dc4782c87c3bec2ec3c23f92a91d703ca2209efaf9a252ff89adb6c16bc717",
+      "tb/tb_portable.sv": "821b1af8fbd8ae637d23e2be82dcfb191d71b4280f2cd5fd9405e0f61b7bf26a",
+      "tb/tb_exhaustive.sv": "0adf4650fcab6f20b98cbfefcbd4b6d2c05bd232f20237c7a8c124506891050a"
+    },
+    "clean_after_execution": true
+  },
+  "elapsed_seconds": 90.39995949994773,
+  "environment_inputs_unchanged": true,
+  "environment_clean_after_execution": true,
+  "vendor_inputs_unchanged": true,
+  "finished_utc": "2026-11-29T02:40:25.988264+00:00"
+}

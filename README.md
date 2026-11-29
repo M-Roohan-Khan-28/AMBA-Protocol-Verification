@@ -6,7 +6,10 @@ The [bounded ALU guide](docs/DETERMINISTIC_ALU_UVM.md) describes the new
 intent-aware deterministic UVM environment, sampled assertions and strict
 runner. It preserves the ALU RTL and all prior release locks and reports.
 Functional coverage, constrained randomization and original advanced ALU/APB
-environments remain **NOT RUN**. Validation results will be linked separately.
+environments remain **NOT RUN**. [Fresh-source evidence](reports/alu-uvm-2026-11-29/SUMMARY.md)
+records 26/26 required PASS: 524,288 UVM exhaustive tuples, 482 directed
+vectors, 18 smoke vectors, ten SVA controls and eleven qualified fault children.
+The preserved portable/exhaustive gate also passed; counts remain separate.
 
 ## Separate deterministic AXI4 DMA UVM/SVA milestone
 
