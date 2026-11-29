@@ -7,12 +7,14 @@ into an isolated copy of the old function, not into production configuration.
 It reproduces lost receipts after cleanup failure, not the Questa stall.
 """
 import argparse
+import copy
 import ctypes
 import datetime
 import hashlib
 import inspect
 import json
 import os
+import re
 import socket
 from pathlib import Path
 import subprocess
@@ -33,9 +35,11 @@ EXPECTED_FIXTURES = (
     'focus-pre-resume-persistence', 'focus-ready-terminate-error',
     'focus-ready-cleanup-deadline', 'focus-cleanup-deadline-removal',
     'focus-ready-delayed-persistence', 'focus-missing-readiness',
+    'persistence-fast-final', 'persistence-busy-final', 'persistence-expiry-late',
 )
 
-FOCUSED_FIXTURES = EXPECTED_FIXTURES[-6:]
+FOCUSED_FIXTURES = EXPECTED_FIXTURES[14:20]
+PERSISTENCE_FIXTURES = EXPECTED_FIXTURES[20:]
 # This is measurement tolerance, not extra command/cleanup budget. The mutant
 # deliberately exceeds the same predicate used by the passing deadline control.
 SCHEDULING_TOLERANCE_SECONDS = 0.5
@@ -52,6 +56,86 @@ def write_json(path, value):
 
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def canonical(value):
+    return json.dumps(value, sort_keys=True, separators=(',', ':')).encode('utf-8')
+
+
+class PersistenceControl:
+    """Finite private writer gates; real production durability operations still run.
+
+    The busy control holds a nonfinal receipt-fsync boundary until final submit.
+    The expiry control holds final receipt-readback until the test-only wait has
+    expired, then observes late completion before the caller's ACK decision.
+    No queue/observation lock may be held while calling these hooks.
+    """
+    def __init__(self, mode):
+        self.mode=mode;self.writer=None
+        self.entered=threading.Event();self.release=threading.Event()
+        self.lock=threading.Lock();self.state={'mode':mode,'events':[],'hold_bound_seconds':5.0}
+
+    def note(self, event, **fields):
+        row={'event':event,'monotonic_seconds':time.monotonic(),**fields}
+        with self.lock:
+            require(len(self.state['events'])<32,'PERSISTENCE_CONTROL_EVENT_LIMIT')
+            self.state['events'].append(row)
+        return row
+
+    def snapshot(self):
+        with self.lock:return copy.deepcopy(self.state)
+
+    def attach(self, writer):
+        require(self.writer is None,'PERSISTENCE_CONTROL_ATTACHED_TWICE')
+        self.writer=writer;self.note('attached')
+
+    def before_operation(self, writer, name, sequence, final):
+        wanted=(self.mode=='busy' and name=='receipt-fsync' and not final or
+                self.mode=='expiry' and name=='receipt-readback' and final)
+        if not wanted or self.entered.is_set():return
+        with self.lock:self.state.update(held_operation=name,held_sequence=sequence,held_final=bool(final))
+        self.note('operation-held',operation=name,sequence=sequence,final=bool(final))
+        self.entered.set()
+        signalled=self.release.wait(5.0)
+        self.note('operation-released',release_signalled=signalled)
+        require(signalled,'PERSISTENCE_TEST_GATE_RELEASE_TIMEOUT')
+
+    def submitted(self, writer, sequence, final):
+        self.note('snapshot-submitted',sequence=sequence,final=bool(final))
+        if final:
+            with self.lock:self.state['final_submitted_sequence']=sequence
+            if self.mode=='busy':
+                with self.lock:self.state['premature_ack_at_final_submit']=writer.done.is_set() or writer.state.get('complete') is True
+                self.release.set()
+        elif self.mode=='busy' and writer.thread.ident is not None:
+            # The initial submission precedes thread.start(). A later nonfinal
+            # submission waits for the actual writer boundary, not a guessed sleep.
+            require(self.entered.wait(5.0),'BUSY_INTERIM_WRITE_NOT_ENTERED')
+
+    def after_wait(self, writer, wait_result):
+        if self.mode!='expiry':return
+        expiry_observation=writer.diagnostics(budget_expired=not wait_result)
+        with self.lock:
+            self.state.update(wait_returned_signalled=bool(wait_result),
+                              at_wait_return=copy.deepcopy(expiry_observation),
+                              at_wait_return_sha256=hashlib.sha256(canonical(expiry_observation)).hexdigest())
+        self.note('caller-wait-returned',wait_returned_signalled=bool(wait_result))
+        self.release.set();self.note('late-writer-released')
+        writer.thread.join(5.0)
+        complete=not writer.thread.is_alive()
+        self.note('late-writer-join-returned',thread_complete=complete)
+        with self.lock:self.state['late_writer_thread_complete']=complete
+        require(complete,'LATE_PERSISTENCE_WRITER_JOIN_UNCONFIRMED')
+
+    def finish(self):
+        """Finite containment even when a control's intended predicate fails."""
+        self.release.set()
+        if self.writer is not None and self.writer.thread.ident is not None:
+            self.writer.thread.join(5.0)
+            complete=not self.writer.thread.is_alive()
+            with self.lock:self.state['final_observed_writer_thread_complete']=complete
+            return complete
+        return self.writer is None
 
 
 def process_identity(pid):
@@ -577,6 +661,125 @@ def main():
              'timeout':w['timeout_observed_seconds'],'owned_tree_complete':w['process_tree_complete_seconds'],
              'delay_end':end,'durable_ack':c['persistence']['completed_seconds']}
 
+    def persistence_case(folder, name):
+        nonlocal unsafe_to_continue
+        mode={'persistence-fast-final':'fast','persistence-busy-final':'busy',
+              'persistence-expiry-late':'expiry'}[name]
+        control=PersistenceControl(mode)
+        log=folder/'command.log'
+        budget=1.0 if mode=='expiry' else 15.0
+        item['scope']='Real bounded git command; production writer and durability calls; finite explicitly test-only writer gate'
+        item['configured_budgets']={'invocation_seconds':30.0,'persistence_seconds':budget,
+                                   'production_persistence_default_seconds':15.0,'test_gate_seconds':5.0}
+        try:
+            c,text=run(['git','--no-optional-locks','-C',str(repo),'rev-parse','HEAD'],
+                       repo,30.0,log,persistence_timeout=budget,_test_persistence=control)
+            item['receipt']=c
+        finally:
+            writer_complete=control.finish()
+            item['persistence_control']=control.snapshot()
+            if not writer_complete:unsafe_to_continue=True
+        require(writer_complete,'PERSISTENCE_WRITER_REMAINS_ACTIVE')
+        process=c.get('process') or {}
+        require(process.get('pid') and process.get('creation_time_100ns'),'PERSISTENCE_COMMAND_IDENTITY_UNKNOWN')
+        members={(process['pid'],process['creation_time_100ns']):process}
+        for member in c.get('observed_job_members',[]):
+            members[(member['pid'],member['creation_time_100ns'])]=member
+        rows=[{'identity':c['run_id']+':'+str(pid),'family':c['run_id'],'role':'persistence-git',
+               'pid':pid,'creation_time_100ns':creation,'expires_unix':time.time()}
+              for pid,creation in members]
+        remember(rows);observations=confirm_expired(rows)
+        item.update(identities=rows,final_process_observations=observations,
+                    writer_thread_complete_before_file_inspection=not control.writer.thread.is_alive())
+        require(all(x['complete'] for x in observations),'PERSISTENCE_COMMAND_PROCESS_REMAINS')
+        require(c['exit_code']==0 and c['native_exit_observed'] and not c['timed_out'] and
+                c['process_tree_complete'] and c['cleanup_complete'],'PERSISTENCE_NATIVE_COMMAND_FAILED')
+        require(control.writer.done.is_set() and not control.writer.thread.is_alive(),
+                'PERSISTENCE_WRITER_THREAD_EXIT_UNCONFIRMED')
+        state=control.snapshot();writer=control.writer
+        if mode=='expiry':
+            require(state.get('held_operation')=='receipt-readback' and state.get('held_final') is True,
+                    'EXPECTED_READBACK_STAGE_NOT_ENTERED')
+            require(state.get('wait_returned_signalled') is False,'TEST_ACK_DEADLINE_DID_NOT_EXPIRE')
+            at_wait=state['at_wait_return']
+            require(at_wait.get('pending_operation',{}).get('operation')=='receipt-readback' and
+                    not at_wait['done_event_set'] and at_wait['writer_alive'],
+                    'TEST_EXPIRY_NOT_AT_HELD_READBACK')
+            wait=c['persistence_diagnostics']['caller_wait']
+            held=next(e['monotonic_seconds']-writer.started for e in state['events'] if e['event']=='operation-held')
+            require(held<wait['deadline_seconds']<=wait['returned_seconds'] and
+                    wait['wait_returned_signalled'] is False,'EXPECTED_READBACK_NOT_HELD_BEFORE_ACK_DEADLINE')
+            # This predicate precedes any new successful-ACK invariants: the
+            # old wait-result-ignoring caller is rejected for this exact reason.
+            require(c.get('persistence_complete') is False and c.get('infrastructure_failure') is True and
+                    c.get('reason')=='PERSISTENCE_UNCONFIRMED','EXPIRED_PERSISTENCE_FALSELY_ACCEPTED')
+            original=canonical(c);original_hash=hashlib.sha256(original).hexdigest()
+            gate=InfrastructureGate();gate.observe(c);launches=0;blocked=False
+            try:
+                gate.check();launches+=1
+            except InfrastructureBlocked:blocked=True
+            require(blocked and launches==0,'ACK_TIMEOUT_DID_NOT_SUPPRESS_NEXT_COMMAND')
+            late=writer.diagnostics()
+            require(late['done_event_set'] and not late['writer_alive'] and
+                    late['available_writer_state'].get('complete') is True,'LATE_WRITER_DID_NOT_COMPLETE')
+            require(late['available_writer_state']['completed_seconds']>wait['deadline_seconds'],
+                    'LATE_WRITER_COMPLETION_NOT_AFTER_EXPIRED_BUDGET')
+            require(hashlib.sha256(canonical(state['at_wait_return'])).hexdigest()==state['at_wait_return_sha256'],
+                    'WAIT_EXPIRY_OBSERVATION_MUTATED')
+            frozen=c['persistence_wait_return_observation']
+            require(not frozen['done_event_set'] and frozen['writer_alive'] and
+                    frozen.get('pending_operation',{}).get('operation')=='receipt-readback',
+                    'ORIGINAL_FAILED_WAIT_OBSERVATION_MUTATED')
+            require(canonical(c)==original,'ORIGINAL_FAILED_RESULT_MUTATED')
+            item.update(expected_infrastructure_failure=True,subsequent_launch_blocked=blocked,
+                        actual_subsequent_launches=launches,original_failed_record_sha256=original_hash,
+                        original_failed_record_unchanged=True,late_writer_observation=late)
+        else:
+            healthy({'receipt':c},0)
+            require(c['persistence_complete'] is True and c['persistence']['writer_thread_complete'],
+                    'SUCCESSFUL_PERSISTENCE_ACK_MISSING')
+        # Files are inspected only after actual writer-thread exit, never after
+        # merely observing the native Git process or its done-event.
+        raw=log.read_bytes();receipt_path=folder/c['receipt']
+        saved=json.loads(receipt_path.read_bytes())
+        late_state=copy.deepcopy(writer.state)
+        require(re.fullmatch(rb'[0-9a-f]{40}\r?\n',raw) is not None,'PERSISTENCE_GIT_RESULT_MISSING')
+        require(saved['command']==c['command'] and saved['exit_code']==0 and
+                saved['run_id']==c['run_id'] and saved['persistence_state']=='ACK_PENDING',
+                'PERSISTENCE_FINAL_RECEIPT_IDENTITY')
+        require(saved['sha256']==hashlib.sha256(raw).hexdigest()==late_state['log_sha256'] and
+                sha(receipt_path)==late_state['receipt_sha256'],'PERSISTENCE_FINAL_BYTE_HASHES')
+        diag=writer.diagnostics();final_sequence=diag['final_submitted_sequence']
+        require(final_sequence is not None and diag['last_done_sequence']==final_sequence and
+                diag['pending_sequence'] is None and diag['in_flight_sequence'] is None,
+                'FINAL_SNAPSHOT_NOT_FULLY_CONSUMED')
+        events=diag['events']
+        consumed=[e for e in events if e['event']=='consumed' and e.get('sequence')==final_sequence and e.get('final')]
+        readbacks=[e for e in events if e['event']=='operation-return' and e.get('operation')=='receipt-readback' and e.get('sequence')==final_sequence]
+        hashes=[e for e in events if e['event']=='operation-return' and e.get('operation')=='receipt-hash' and e.get('sequence')==final_sequence]
+        acknowledgements=[e for e in events if e['event']=='operation-return' and e.get('operation')=='ack-state-publication' and e.get('sequence')==final_sequence]
+        require(len(consumed)==len(readbacks)==len(hashes)==len(acknowledgements)==1,
+                'FINAL_SEQUENCE_ACK_TRACE_MISSING')
+        require(consumed[0]['seconds']<=readbacks[0]['seconds']<=hashes[0]['seconds']<=
+                late_state['completed_seconds']<=acknowledgements[0]['seconds'],
+                'ACK_TIMESTAMP_PRECEDES_DURABLE_READBACK')
+        if mode=='busy':
+            require(state.get('held_operation')=='receipt-fsync' and state.get('held_final') is False and
+                    state['held_sequence']<state['final_submitted_sequence']==final_sequence,
+                    'FINAL_NOT_SUBMITTED_DURING_INTERIM_WRITE')
+            require(state.get('premature_ack_at_final_submit') is False,'PREMATURE_FINAL_ACK')
+            held=next(e['monotonic_seconds'] for e in state['events'] if e['event']=='operation-held')
+            submitted=next(e['monotonic_seconds'] for e in state['events'] if e['event']=='snapshot-submitted' and e['final'])
+            released=next(e['monotonic_seconds'] for e in state['events'] if e['event']=='operation-released')
+            require(held<=submitted<=released,'INTERIM_BUSY_FINAL_SUBMIT_ORDER')
+        if mode!='expiry':
+            require(c['sha256']==hashlib.sha256(raw).hexdigest() and c['receipt_sha256']==sha(receipt_path),
+                    'CALLER_ACK_HASHES_DIFFER')
+        item['stable_final_files']={'log_sha256':hashlib.sha256(raw).hexdigest(),
+            'receipt_sha256':sha(receipt_path),'git_stdout_revision':raw.decode().strip(),
+            'final_sequence':final_sequence,'writer_state':late_state,
+            'scope':'Observed only after writer-thread exit; late hashes never upgrade an expired command result'}
+
     for name in selected:
         folder = args.output/name
         folder.mkdir()
@@ -825,6 +1028,8 @@ def main():
                 require(blocked,'MISSING_NOTIFICATION_WRAPPER_DID_NOT_REJECT')
                 item.update(expected_infrastructure_failure=True,subsequent_launch_blocked=True,
                             scope='Notification deliberately omitted after timer/marker flush; actual child exit1 and gate rejection; no late-notification claim')
+            elif name in PERSISTENCE_FIXTURES:
+                persistence_case(folder,name)
             else:raise ValueError('UNIMPLEMENTED_REQUIRED_FIXTURE: '+name)
             item.update(status='PASS', passed=True)
         except Exception as exc:

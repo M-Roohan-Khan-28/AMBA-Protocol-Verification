@@ -529,7 +529,7 @@ class _EvidenceWriter:
     supplies the actual fsync/replace acknowledgement and hashes that receipt.
     A file cannot truthfully attest the completion of its own final write.
     """
-    def __init__(self,receipt,log,output,started,ready_event,pre_delay,ready_delay):
+    def __init__(self,receipt,log,output,started,ready_event,pre_delay,ready_delay,test_control=None):
         self.receipt,self.log,self.output,self.started=receipt,log,output,started
         self.ready_event=ready_event;self.pre_delay=pre_delay;self.ready_delay=ready_delay
         self.condition=threading.Condition();self.latest=None;self.final=False
@@ -543,6 +543,8 @@ class _EvidenceWriter:
                               pending_sequence=None,in_flight_sequence=None,
                               last_done_sequence=None,pending_operation=None)
         self.thread=threading.Thread(target=self._run,name='command-evidence-writer',daemon=True)
+        self.test_control=test_control
+        if test_control is not None:test_control.attach(self)
 
     def _trace(self,event,**fields):
         row=dict(event=event,seconds=time.monotonic()-self.started,
@@ -569,6 +571,8 @@ class _EvidenceWriter:
     def _operation(self,name,operation,*,sequence=None,final=None,**fields):
         self._trace('operation-begin',operation=name,sequence=sequence,final=final,**fields)
         try:
+            if self.test_control is not None:
+                self.test_control.before_operation(self,name,sequence,final)
             value=operation()
         except BaseException as exc:
             self._trace('operation-error',operation=name,sequence=sequence,final=final,
@@ -606,6 +610,8 @@ class _EvidenceWriter:
             self._trace('submitted',sequence=self.sequence,final=bool(final),
                         coalesced_final=bool(self.final))
             self.condition.notify()
+        if self.test_control is not None:self.test_control.submitted(self,self.sequence,bool(final))
+        return self.sequence
     def _run(self):
         reserved=False
         try:
@@ -636,6 +642,7 @@ class _EvidenceWriter:
                     row.update(sha256=log_hash,log_bytes=len(self.data),
                                log_complete=bool(row['process_tree_complete']))
                 row.update(persistence_complete=None,persistence_state='ACK_PENDING',
+                           evidence_snapshot=dict(sequence=sequence,final=bool(final)),
                            persistence_acknowledgement='Actual completion is recorded by caller; this receipt does not attest its own write')
                 path=self.receipt if not reserved else self.receipt.with_name(self.receipt.name+'.pending-'+row['run_id'])
                 stream=self._operation('receipt-open',lambda:path.open('x' if not reserved else 'w',encoding='utf-8',newline='\n'),
@@ -654,16 +661,11 @@ class _EvidenceWriter:
                                     source=str(path),destination=str(self.receipt))
                 reserved=True
                 if final:
-                    # Preserve the existing completion-candidate timestamp's
-                    # position before readback. This diagnostic change does not
-                    # repair the acknowledgement decision or its timing yet.
-                    completed_seconds=time.monotonic()-self.started
-                    self._trace('legacy-completion-time-captured',sequence=sequence,final=final,
-                                legacy_completed_seconds=completed_seconds)
                     receipt_bytes=self._operation('receipt-readback',self.receipt.read_bytes,sequence=sequence,final=final,path=str(self.receipt))
                     receipt_hash=self._operation('receipt-hash',lambda:hashlib.sha256(receipt_bytes).hexdigest(),sequence=sequence,final=final)
                     self._operation('ack-state-publication',lambda:self.state.update(
-                        complete=True,completed_seconds=completed_seconds,receipt_sha256=receipt_hash,
+                        complete=True,completed_seconds=time.monotonic()-self.started,
+                        acknowledged_sequence=sequence,receipt_sha256=receipt_hash,
                         log_sha256=row['sha256'],log_bytes=len(self.data)),sequence=sequence,final=final)
                     self._trace('snapshot-finished',sequence=sequence,final=final)
                     break
@@ -679,7 +681,7 @@ def run(command,cwd,timeout,log,*,cleanup_timeout=5.0,drain_timeout=2.0,poll_int
         persistence_timeout=15.0,_test_cleanup=None,_test_receipt_delay=None,
         _test_pre_resume_receipt_delay=None,_test_readiness=None,_test_setup_timeout=None,
         _test_trigger_after_ready=None,_test_remove_cleanup_deadline=False,_test_cleanup_failsafe=2.0,
-        _test_ready_action=None):
+        _test_ready_action=None,_test_persistence=None):
     """Invocation deadline never resets. Receipt I/O cannot block resume/cleanup.
 
     Native completion and evidence acknowledgement have separate finite budgets;
@@ -742,7 +744,7 @@ def run(command,cwd,timeout,log,*,cleanup_timeout=5.0,drain_timeout=2.0,poll_int
                                  _test_trigger_after_ready,_test_remove_cleanup_deadline,_test_cleanup_failsafe)
         monitor.thread.start();joined=False
         writer=_EvidenceWriter(receipt,log,output,started,monitor.ready_event,
-                               _test_pre_resume_receipt_delay,_test_receipt_delay)
+                               _test_pre_resume_receipt_delay,_test_receipt_delay,_test_persistence)
         writer.submit(record);writer.thread.start()
         if _test_pre_resume_receipt_delay is not None:
             # Bounded scheduler handshake only, never waits for persistence.
@@ -839,22 +841,38 @@ def run(command,cwd,timeout,log,*,cleanup_timeout=5.0,drain_timeout=2.0,poll_int
         record['finished_utc']=_utc();event('native-lifecycle-finished')
         if output:
             if writer is None:
-                writer=_EvidenceWriter(receipt,log,output,started,threading.Event(),None,None)
-                writer.submit(record,final=True);writer.thread.start()
-            else:writer.submit(record,final=True)
-            wait_started=time.monotonic();wait_result=writer.done.wait(persistence_timeout)
+                writer=_EvidenceWriter(receipt,log,output,started,threading.Event(),None,None,_test_persistence)
+                final_sequence=writer.submit(record,final=True);writer.thread.start()
+            else:final_sequence=writer.submit(record,final=True)
+            wait_started=time.monotonic();wait_deadline=wait_started+persistence_timeout
+            wait_result=writer.done.wait(max(0,wait_deadline-time.monotonic()))
             wait_returned=time.monotonic()
-            acknowledged=writer.done.is_set() and writer.state.get('complete') is True
+            record['persistence_wait_return_observation']=writer.diagnostics(
+                budget_expired=not wait_result or wait_returned>wait_deadline)
+            if _test_persistence is not None:_test_persistence.after_wait(writer,wait_result)
+            # A done signal is not thread exit. Join only within the SAME fixed
+            # acknowledgement budget; late completion cannot upgrade a failure.
+            join_started=time.monotonic()
+            writer.thread.join(max(0,wait_deadline-join_started))
+            join_returned=time.monotonic();writer_complete=not writer.thread.is_alive()
+            timely=(bool(wait_result) and wait_returned<=wait_deadline and join_returned<=wait_deadline)
+            exact_final=(writer.state.get('acknowledged_sequence')==final_sequence)
+            acknowledged=(timely and writer_complete and writer.done.is_set() and exact_final
+                          and writer.state.get('complete') is True
+                          and writer.state.get('completed_seconds',float('inf'))<=wait_deadline-started)
             record.update(persistence_complete=acknowledged,persistence_state='ACKNOWLEDGED' if acknowledged else 'UNCONFIRMED',
-                          persistence=dict(writer.state,writer_thread_complete=writer.done.is_set(),wait_seconds=time.monotonic()-wait_started,configured_wait_seconds=persistence_timeout))
-            # Observation only: preserve the existing acceptance predicate above
-            # and expose whether it disagrees with the bounded wait result.
+                          persistence=dict(writer.state,writer_thread_complete=writer_complete,
+                              done_event_set=writer.done.is_set(),wait_seconds=time.monotonic()-wait_started,
+                              configured_wait_seconds=persistence_timeout,final_submitted_sequence=final_sequence,
+                              exact_final_acknowledged=exact_final,acknowledgement_within_deadline=timely,
+                              join_started_seconds=join_started-started,join_returned_seconds=join_returned-started,
+                              absolute_deadline_seconds=wait_deadline-started))
             record['persistence_diagnostics']=writer.diagnostics(budget_expired=not wait_result)
             record['persistence_diagnostics']['caller_wait']=dict(
                 started_seconds=wait_started-started,deadline_seconds=wait_started-started+persistence_timeout,
                 returned_seconds=wait_returned-started,wait_returned_signalled=bool(wait_result),
                 observed_wait_seconds=wait_returned-wait_started,
-                legacy_acknowledged=bool(acknowledged))
+                acknowledged=bool(acknowledged))
             if acknowledged:
                 data=writer.data;record.update(sha256=hashlib.sha256(data).hexdigest(),log_bytes=len(data),
                                              log_complete=record['process_tree_complete'])
@@ -865,7 +883,7 @@ def run(command,cwd,timeout,log,*,cleanup_timeout=5.0,drain_timeout=2.0,poll_int
             if 'delay_started_seconds' in writer.state:
                 record['test_receipt_delay_started_seconds']=writer.state['delay_started_seconds']
                 record['test_receipt_delay_finished_seconds']=writer.state.get('delay_finished_seconds')
-            if writer.done.is_set():output.close()
+            if writer_complete:output.close()
         else:record.update(persistence_complete=False,log_not_created=True,infrastructure_failure=True)
         if _test_cleanup:record['test_cleanup_injection']=_test_cleanup
         if command_infrastructure_failed(record) or not record['persistence_complete']:
