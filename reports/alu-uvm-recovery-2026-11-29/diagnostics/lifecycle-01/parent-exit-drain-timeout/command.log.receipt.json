@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "run_id": "3d521944eaf94fdca4a19d02b7576055",
+  "command": [
+    "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-B",
+    "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\repo\\scripts\\qualify_process_lifecycle.py",
+    "--fixture",
+    "{\"identity\": \"693b5b20dd734a4a9e4948d4764bf98d\", \"family\": \"693b5b20dd734a4a9e4948d4764bf98d\", \"role\": \"command\", \"mode\": \"parent\", \"expires_unix\": 1795936972.3301144, \"hold\": 0.1, \"exit\": 0, \"depth\": 1, \"child_hold\": 6}"
+  ],
+  "cwd": "D:\\rk-alu-261129-3b13c9\\recovery-261129-c42e71\\lifecycle-01\\parent-exit-drain-timeout",
+  "exit_code": 0,
+  "native_exit_observed": true,
+  "timed_out": true,
+  "log": "command.log",
+  "receipt": "command.log.receipt.json",
+  "started_utc": "2026-11-29T07:22:40.331202+00:00",
+  "finished_utc": "2026-11-29T07:22:41.248744+00:00",
+  "seconds": 0.9176116003654897,
+  "timeout_seconds": 3.0,
+  "drain_timeout_seconds": 0.6,
+  "cleanup_timeout_seconds": 1.0,
+  "process": {
+    "pid": 43728,
+    "tid": 32040,
+    "creation_time_100ns": 134404105603441411,
+    "executable": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe"
+  },
+  "job_identity": "3d521944eaf94fdca4a19d02b7576055",
+  "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+  "cleanup_attempts": [
+    {
+      "started_utc": "2026-11-29T07:22:41.186849+00:00",
+      "deadline_seconds": 1.0,
+      "strategy": "TerminateJobObject",
+      "success": true,
+      "api_success": true,
+      "finished_utc": "2026-11-29T07:22:41.207954+00:00",
+      "seconds": 0.00018279999494552612
+    }
+  ],
+  "cleanup_complete": true,
+  "process_tree_complete": true,
+  "infrastructure_failure": true,
+  "status": "INFRASTRUCTURE_FAILURE",
+  "reason": "DESCENDANT_DRAIN_TIMEOUT",
+  "events": [
+    {
+      "event": "created-suspended-and-assigned",
+      "utc": "2026-11-29T07:22:40.350549+00:00",
+      "seconds": 0.01939660031348467
+    },
+    {
+      "event": "resumed",
+      "utc": "2026-11-29T07:22:40.368365+00:00",
+      "seconds": 0.03722970001399517
+    },
+    {
+      "event": "root-exited-descendants-pending",
+      "utc": "2026-11-29T07:22:40.538731+00:00",
+      "seconds": 0.20759270014241338
+    },
+    {
+      "event": "original-timeout",
+      "utc": "2026-11-29T07:22:41.164220+00:00",
+      "seconds": 0.8330697002820671
+    },
+    {
+      "event": "cleanup-started",
+      "utc": "2026-11-29T07:22:41.186886+00:00",
+      "seconds": 0.8557387003675103
+    },
+    {
+      "event": "cleanup-finished",
+      "utc": "2026-11-29T07:22:41.208000+00:00",
+      "seconds": 0.8768489002250135
+    },
+    {
+      "event": "final",
+      "utc": "2026-11-29T07:22:41.248760+00:00",
+      "seconds": 0.917609500233084
+    }
+  ],
+  "receipt_errors": [],
+  "observed_job_members": [
+    {
+      "pid": 43728,
+      "creation_time_100ns": 134404105603441411,
+      "verified_in_owned_job": true,
+      "observed_utc": "2026-11-29T07:22:40.350538+00:00"
+    },
+    {
+      "pid": 34684,
+      "creation_time_100ns": 134404105603709694,
+      "verified_in_owned_job": true,
+      "observed_utc": "2026-11-29T07:22:41.164185+00:00"
+    },
+    {
+      "pid": 39932,
+      "creation_time_100ns": 134404105604894718,
+      "verified_in_owned_job": true,
+      "observed_utc": "2026-11-29T07:22:41.164210+00:00"
+    }
+  ],
+  "sha256": "4b8c335e7ef13f2a3f212462b53c844fba9304a6e971c8dd90672bee6c982d2d",
+  "log_complete": true,
+  "job_accounting": {
+    "active_processes": 0,
+    "total_processes": 3,
+    "terminated_processes": 0
+  },
+  "log_bytes": 674
+}

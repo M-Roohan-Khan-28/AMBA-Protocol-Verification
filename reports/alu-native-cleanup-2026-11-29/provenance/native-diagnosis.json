@@ -1,0 +1,277 @@
+{
+  "instrumented_revision": "37d947abf6fa9f0a48fced325a37e7a436439133",
+  "fixture": "focus-ready-delayed-persistence",
+  "outcome": "PASS",
+  "outer_exit": 0,
+  "timings": {
+    "started_seconds": 0.03574070008471608,
+    "timeout_observed_seconds": 1.53805570024997,
+    "cleanup_started_seconds": 1.538116400130093,
+    "terminate_api_started_seconds": 1.5386890000663698,
+    "terminate_api_returned_seconds": 1.5388104999437928,
+    "native_exit_observed_seconds": 1.5896176001988351,
+    "process_tree_complete_seconds": 1.5896236998960376,
+    "cleanup_finished_seconds": 1.589651099871844,
+    "finished_seconds": 1.5896673002280295
+  },
+  "root_wait_transitions": [
+    {
+      "event": "root-wait",
+      "seconds": 0.03577789990231395,
+      "thread_ident": 4260,
+      "started_seconds": 0.035748499911278486,
+      "finished_seconds": 0.03577330010011792,
+      "handle_token": 492,
+      "raw_wait_result": 258,
+      "error": null,
+      "transition_key": "root-wait",
+      "previous": null,
+      "current": 258
+    },
+    {
+      "event": "root-wait",
+      "seconds": 1.5895277000963688,
+      "thread_ident": 4260,
+      "started_seconds": 1.5894932001829147,
+      "finished_seconds": 1.5895215002819896,
+      "handle_token": 492,
+      "raw_wait_result": 0,
+      "error": null,
+      "transition_key": "root-wait",
+      "previous": 258,
+      "current": 0
+    }
+  ],
+  "job_transitions": [
+    {
+      "event": "job-accounting",
+      "seconds": 0.036737500224262476,
+      "thread_ident": 4260,
+      "started_seconds": 0.03635960025712848,
+      "finished_seconds": 0.03673279983922839,
+      "job_handle_token": 484,
+      "success": true,
+      "error": null,
+      "accounting": {
+        "active_processes": 1,
+        "total_processes": 1,
+        "terminated_processes": 0
+      },
+      "transition_key": "job-accounting",
+      "previous": null,
+      "current": {
+        "active_processes": 1,
+        "total_processes": 1,
+        "terminated_processes": 0
+      }
+    },
+    {
+      "event": "job-accounting",
+      "seconds": 0.09626429993659258,
+      "thread_ident": 4260,
+      "started_seconds": 0.09624630026519299,
+      "finished_seconds": 0.09626210015267134,
+      "job_handle_token": 484,
+      "success": true,
+      "error": null,
+      "accounting": {
+        "active_processes": 2,
+        "total_processes": 2,
+        "terminated_processes": 0
+      },
+      "transition_key": "job-accounting",
+      "previous": {
+        "active_processes": 1,
+        "total_processes": 1,
+        "terminated_processes": 0
+      },
+      "current": {
+        "active_processes": 2,
+        "total_processes": 2,
+        "terminated_processes": 0
+      }
+    },
+    {
+      "event": "job-accounting",
+      "seconds": 1.5388588001951575,
+      "thread_ident": 4260,
+      "started_seconds": 1.538837400265038,
+      "finished_seconds": 1.538854300044477,
+      "job_handle_token": 484,
+      "success": true,
+      "error": null,
+      "accounting": {
+        "active_processes": 0,
+        "total_processes": 2,
+        "terminated_processes": 0
+      },
+      "transition_key": "job-accounting",
+      "previous": {
+        "active_processes": 2,
+        "total_processes": 2,
+        "terminated_processes": 0
+      },
+      "current": {
+        "active_processes": 0,
+        "total_processes": 2,
+        "terminated_processes": 0
+      }
+    }
+  ],
+  "identity_probes": {
+    "cleanup-entry": {
+      "started_seconds": 1.5384798999875784,
+      "omitted_handles": 0,
+      "probes": [
+        {
+          "stage": "cleanup-entry",
+          "role": "root",
+          "handle_token": 492,
+          "started_seconds": 1.5385035001672804,
+          "finished_seconds": 1.538553699851036,
+          "expected_pid": 32380,
+          "expected_creation_time_100ns": 134404297956059078,
+          "observed_pid": 32380,
+          "get_process_id_error": null,
+          "get_process_times_success": true,
+          "get_process_times_error": null,
+          "observed_creation_time_100ns": 134404297956059078,
+          "observed_exit_time_100ns": 0,
+          "get_exit_code_success": true,
+          "get_exit_code_error": null,
+          "raw_exit_code": 259,
+          "raw_wait_result": 258,
+          "wait_error": null,
+          "membership_success": true,
+          "in_owned_job": true,
+          "membership_error": null
+        },
+        {
+          "stage": "cleanup-entry",
+          "role": "retained-member",
+          "handle_token": 488,
+          "started_seconds": 1.5385728999972343,
+          "finished_seconds": 1.5386168002150953,
+          "expected_pid": 32380,
+          "expected_creation_time_100ns": 134404297956059078,
+          "observed_pid": 32380,
+          "get_process_id_error": null,
+          "get_process_times_success": true,
+          "get_process_times_error": null,
+          "observed_creation_time_100ns": 134404297956059078,
+          "observed_exit_time_100ns": 0,
+          "get_exit_code_success": true,
+          "get_exit_code_error": null,
+          "raw_exit_code": 259,
+          "raw_wait_result": 258,
+          "wait_error": null,
+          "membership_success": true,
+          "in_owned_job": true,
+          "membership_error": null
+        },
+        {
+          "stage": "cleanup-entry",
+          "role": "retained-member",
+          "handle_token": 536,
+          "started_seconds": 1.5386331002227962,
+          "finished_seconds": 1.5386625002138317,
+          "expected_pid": 46892,
+          "expected_creation_time_100ns": 134404297956412524,
+          "observed_pid": 46892,
+          "get_process_id_error": null,
+          "get_process_times_success": true,
+          "get_process_times_error": null,
+          "observed_creation_time_100ns": 134404297956412524,
+          "observed_exit_time_100ns": 0,
+          "get_exit_code_success": true,
+          "get_exit_code_error": null,
+          "raw_exit_code": 259,
+          "raw_wait_result": 258,
+          "wait_error": null,
+          "membership_success": true,
+          "in_owned_job": true,
+          "membership_error": null
+        }
+      ],
+      "finished_seconds": 1.538672000169754
+    },
+    "final-before-handle-close": {
+      "started_seconds": 1.5901013002730906,
+      "omitted_handles": 0,
+      "probes": [
+        {
+          "stage": "final-before-handle-close",
+          "role": "root",
+          "handle_token": 492,
+          "started_seconds": 1.5901144999079406,
+          "finished_seconds": 1.5901570999994874,
+          "expected_pid": 32380,
+          "expected_creation_time_100ns": 134404297956059078,
+          "observed_pid": 32380,
+          "get_process_id_error": null,
+          "get_process_times_success": true,
+          "get_process_times_error": null,
+          "observed_creation_time_100ns": 134404297956059078,
+          "observed_exit_time_100ns": 134404297971425729,
+          "get_exit_code_success": true,
+          "get_exit_code_error": null,
+          "raw_exit_code": 1,
+          "raw_wait_result": 0,
+          "wait_error": null,
+          "membership_success": true,
+          "in_owned_job": true,
+          "membership_error": null
+        },
+        {
+          "stage": "final-before-handle-close",
+          "role": "retained-member",
+          "handle_token": 488,
+          "started_seconds": 1.5901676998473704,
+          "finished_seconds": 1.5901867998763919,
+          "expected_pid": 32380,
+          "expected_creation_time_100ns": 134404297956059078,
+          "observed_pid": 32380,
+          "get_process_id_error": null,
+          "get_process_times_success": true,
+          "get_process_times_error": null,
+          "observed_creation_time_100ns": 134404297956059078,
+          "observed_exit_time_100ns": 134404297971425729,
+          "get_exit_code_success": true,
+          "get_exit_code_error": null,
+          "raw_exit_code": 1,
+          "raw_wait_result": 0,
+          "wait_error": null,
+          "membership_success": true,
+          "in_owned_job": true,
+          "membership_error": null
+        },
+        {
+          "stage": "final-before-handle-close",
+          "role": "retained-member",
+          "handle_token": 536,
+          "started_seconds": 1.590194100048393,
+          "finished_seconds": 1.5902106002904475,
+          "expected_pid": 46892,
+          "expected_creation_time_100ns": 134404297956412524,
+          "observed_pid": 46892,
+          "get_process_id_error": null,
+          "get_process_times_success": true,
+          "get_process_times_error": null,
+          "observed_creation_time_100ns": 134404297956412524,
+          "observed_exit_time_100ns": 134404297971449438,
+          "get_exit_code_success": true,
+          "get_exit_code_error": null,
+          "raw_exit_code": 1,
+          "raw_wait_result": 0,
+          "wait_error": null,
+          "membership_success": true,
+          "in_owned_job": true,
+          "membership_error": null
+        }
+      ],
+      "finished_seconds": 1.590215700212866
+    }
+  },
+  "conclusion": "Instrumented reproduction confirmed asynchronous job accounting/root signal order; original and retained handles agree with exact identities and no API failures. Historical multi-second unconfirmed exit was not reproduced and its cause remains unresolved. No supported native cleanup semantic fix; preserve finite timely-exit requirement and expose uncertainty.",
+  "constraints": "No production invocation/cleanup/persistence budget increased; no zero job count or later PID absence substituted for timely native exit."
+}

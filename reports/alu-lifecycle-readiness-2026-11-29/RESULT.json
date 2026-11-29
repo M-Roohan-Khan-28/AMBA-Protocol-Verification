@@ -1,0 +1,68 @@
+{
+  "status": "BLOCKED",
+  "lifecycle_repeatable": false,
+  "eligible_for_separate_optimizer_task": false,
+  "required_evidence_checks": {
+    "candidate_source_identity": true,
+    "focus-02": true,
+    "candidate-lifecycle": false,
+    "candidate-predicates": true,
+    "integrated-01": false,
+    "integrated-02": false
+  },
+  "preserved_non_gating_development_runs": [
+    "focus-01"
+  ],
+  "actual_run_outcomes": {
+    "focus-01": {
+      "PASS": 0,
+      "FAIL": 1,
+      "NOT RUN": 4
+    },
+    "focus-02": {
+      "PASS": 5,
+      "FAIL": 0,
+      "NOT RUN": 0
+    },
+    "candidate-lifecycle": {
+      "PASS": 16,
+      "FAIL": 1,
+      "NOT RUN": 2
+    },
+    "candidate-predicates": {
+      "PASS": 79,
+      "FAIL": 0,
+      "NOT RUN": 0
+    },
+    "integrated-01": {
+      "PASS": 0,
+      "FAIL": 0,
+      "NOT RUN": 0
+    },
+    "integrated-02": {
+      "PASS": 0,
+      "FAIL": 0,
+      "NOT RUN": 0
+    }
+  },
+  "unexecuted_integrated_selections": [
+    "integrated-01",
+    "integrated-02"
+  ],
+  "blockers": [
+    "candidate-lifecycle: 16 PASS, 1 FAIL (FOCUSED_CONTROL_SETUP_TIMED_OUT), 2 NOT RUN; source hashes match",
+    "integrated-01: NOT RUN because candidate lifecycle qualification failed; repeatability not established",
+    "integrated-02: NOT RUN because candidate lifecycle qualification failed; repeatability not established"
+  ],
+  "recorded_command_count_including_nested_duplicates": 44,
+  "unexpected_recorded_simulator_commands": [],
+  "not_run": [
+    "Questa/ModelSim including version",
+    "ALU smoke",
+    "full 27-substep ALU recovery",
+    "functional coverage",
+    "constrained randomization",
+    "original advanced ALU/APB environments"
+  ],
+  "packaged_utc": "2026-11-29T09:36:58.938873+00:00"
+}

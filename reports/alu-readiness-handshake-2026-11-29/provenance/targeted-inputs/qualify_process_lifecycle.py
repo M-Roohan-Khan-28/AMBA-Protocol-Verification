@@ -1,0 +1,836 @@
+#!/usr/bin/env python3
+"""Finite Windows process-lifecycle qualification; no HDL or simulator launch.
+
+All real fixture processes carry independent UUIDs and self-expiry timers.
+The legacy demonstration injects a failed taskkill and a shorter cleanup bound
+into an isolated copy of the old function, not into production configuration.
+It reproduces lost receipts after cleanup failure, not the Questa stall.
+"""
+import argparse
+import ctypes
+import datetime
+import hashlib
+import inspect
+import json
+import os
+import socket
+from pathlib import Path
+import subprocess
+import sys
+import threading
+import time
+import types
+import uuid
+
+EXPECTED_FIXTURES = (
+    'success', 'intentional-nonzero', 'timeout-owned-descendants',
+    'delayed-receipt-watchdog',
+    'parent-exit-finite-drain', 'parent-exit-drain-timeout',
+    'cleanup-terminate-error', 'cleanup-deadline',
+    'missing-executable-unknown-exit', 'suppress-later-launch',
+    'expected-fault-continuation', 'reject-library-lock',
+    'reject-library-optimizer-lock', 'legacy-cleanup-timeout-escape',
+    'focus-pre-resume-persistence', 'focus-ready-terminate-error',
+    'focus-ready-cleanup-deadline', 'focus-cleanup-deadline-removal',
+    'focus-ready-delayed-persistence', 'focus-missing-readiness',
+)
+
+FOCUSED_FIXTURES = EXPECTED_FIXTURES[-6:]
+# This is measurement tolerance, not extra command/cleanup budget. The mutant
+# deliberately exceeds the same predicate used by the passing deadline control.
+SCHEDULING_TOLERANCE_SECONDS = 0.5
+
+
+def require(condition, diagnostic):
+    if not condition:
+        raise ValueError(diagnostic)
+
+
+def write_json(path, value):
+    Path(path).write_text(json.dumps(value, indent=2) + '\n', encoding='utf-8')
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def process_identity(pid):
+    """Read only: distinguish an exited fixture from a reused Windows PID."""
+    from ctypes import wintypes
+    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+    kernel.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+    kernel.OpenProcess.restype = wintypes.HANDLE
+    kernel.GetProcessTimes.argtypes = [wintypes.HANDLE] + [ctypes.POINTER(wintypes.FILETIME)] * 4
+    kernel.GetExitCodeProcess.argtypes = [wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD)]
+    kernel.CloseHandle.argtypes = [wintypes.HANDLE]
+    handle = kernel.OpenProcess(0x1000, False, int(pid))
+    if not handle:
+        error = ctypes.get_last_error()
+        if error == 87:  # ERROR_INVALID_PARAMETER: PID no longer exists.
+            return {'pid': pid, 'present': False}
+        return {'pid': pid, 'present': None, 'error': error}
+    try:
+        creation, end, kernel_time, user_time = [wintypes.FILETIME() for _ in range(4)]
+        code = wintypes.DWORD()
+        if not kernel.GetProcessTimes(handle, ctypes.byref(creation), ctypes.byref(end),
+                                      ctypes.byref(kernel_time), ctypes.byref(user_time)):
+            return {'pid': pid, 'present': None, 'error': ctypes.get_last_error()}
+        if not kernel.GetExitCodeProcess(handle, ctypes.byref(code)):
+            return {'pid': pid, 'present': None, 'error': ctypes.get_last_error()}
+        return {'pid': pid, 'present': True, 'creation_time_100ns':
+                (creation.dwHighDateTime << 32) | creation.dwLowDateTime,
+                'active': code.value == 259, 'observed_exit_code': code.value}
+    finally:
+        kernel.CloseHandle(handle)
+
+
+def fixture_process(payload):
+    """Only synthetic finite processes enter here, never a vendor executable."""
+    startup_ns=time.monotonic_ns()
+    remaining = max(0.01, payload['expires_unix'] - time.time())
+    expiry = threading.Timer(remaining, lambda: os._exit(88))
+    expiry.daemon = True
+    expiry.start()
+    timer_armed_ns=time.monotonic_ns()
+    own = process_identity(os.getpid())
+    row = {'identity': payload['identity'], 'family': payload['family'],
+           'pid': os.getpid(), 'ppid': os.getppid(), 'role': payload['role'],
+           'expires_unix': payload['expires_unix'],
+           'creation_time_100ns': own.get('creation_time_100ns')}
+    marker_write_ns=time.monotonic_ns()
+    start_line='LIFECYCLE_FIXTURE_START '+json.dumps(row,sort_keys=True)
+    partial_line='LIFECYCLE_PARTIAL_OUTPUT '+payload['identity']
+    print(start_line+'\n'+partial_line,flush=True)
+    marker_flush_return_ns=time.monotonic_ns()
+    startup={'startup_ns':startup_ns,'timer_armed_ns':timer_armed_ns,
+             'marker_write_ns':marker_write_ns,'marker_flush_return_ns':marker_flush_return_ns}
+    if payload.get('readiness_endpoint') and payload.get('notification_mode')=='missing':
+        print('LIFECYCLE_READINESS_STARTUP '+json.dumps(dict(startup,identity=payload['identity'],
+              notification_mode=payload.get('notification_mode','normal')),sort_keys=True),flush=True)
+    mode = payload['mode']
+    if mode in ('tree', 'parent') and payload.get('depth', 0):
+        child = dict(payload, identity=uuid.uuid4().hex,
+                     role=payload['role'] + '.child', depth=payload['depth'] - 1)
+        if mode == 'parent':
+            child.update(mode='normal', hold=payload['child_hold'])
+        subprocess.Popen([sys.executable, '-B', str(Path(__file__).resolve()),
+                          '--fixture', json.dumps(child)], close_fds=True)
+    if payload.get('readiness_endpoint') and payload.get('notification_mode')!='missing':
+        # All descendants are started before any fixture waits for acceptance.
+        # This handshake carries the exact lines just flushed to stdout. The
+        # parent must still reconcile the final raw log before qualification.
+        endpoint=tuple(payload['readiness_endpoint'])
+        notification_ns=time.monotonic_ns()
+        packet={'family':payload['family'],'row':row,'start_line':start_line,
+                'partial_line':partial_line,'timeline':dict(startup,notification_ns=notification_ns)}
+        encoded=json.dumps(packet,sort_keys=True).encode('utf-8')
+        if len(encoded)>8192:raise ValueError('FIXTURE_READINESS_PACKET_LIMIT')
+        with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as channel:
+            channel.bind(('127.0.0.1',0));channel.settimeout(0.05)
+            while time.time()<payload['expires_unix']:
+                channel.sendto(encoded,endpoint)
+                try:
+                    response,origin=channel.recvfrom(2048)
+                except socket.timeout:continue
+                ack=json.loads(response)
+                if origin==endpoint and ack=={'accepted':payload['identity'],'family':payload['family']}:
+                    print('LIFECYCLE_READINESS_ACK '+json.dumps({'identity':payload['identity'],
+                          'received_ns':time.monotonic_ns()},sort_keys=True),flush=True)
+                    break
+            else:raise TimeoutError('FIXTURE_READINESS_ACK_EXPIRED')
+    if mode != 'parent':
+        time.sleep(payload.get('hold', 0.1))
+    for line in payload.get('extra_lines', []):
+        print(line, flush=True)
+    print('LIFECYCLE_FIXTURE_END ' + payload['identity'], flush=True)
+    return payload.get('exit', 0)
+
+
+def identities(text):
+    rows = []
+    for line in text.splitlines():
+        if line.startswith('LIFECYCLE_FIXTURE_START '):
+            rows.append(json.loads(line.split(' ', 1)[1]))
+    require(len({r['identity'] for r in rows}) == len(rows), 'DUPLICATE_FIXTURE_UUID')
+    return rows
+
+
+class ReadinessHandshake:
+    """Per-launch loopback IPC, never a command.log reader.
+
+    Each bounded datagram duplicates exact START/PARTIAL logical lines only
+    after the fixture flushed them. Kernel identity and owned-job validation
+    precede acceptance. Final raw-log matching/hashing remains mandatory.
+    """
+    def __init__(self,family,expected_processes):
+        self.family,self.expected=family,expected_processes
+        self.socket=socket.socket(socket.AF_INET,socket.SOCK_DGRAM)
+        self.socket.bind(('127.0.0.1',0));self.socket.setblocking(False)
+        self.endpoint=self.socket.getsockname();self.packets={};self.addresses={}
+        self.events=[];self.dropped_events=0;self.probes=0;self.datagrams=0
+        self.verdict='NO_NOTIFICATION';self.closed=False;self.invalid=False
+        self.note('listener-bound',endpoint=self.endpoint)
+    def note(self,event,**fields):
+        row=dict(event=event,monotonic_ns=time.monotonic_ns(),**fields)
+        if len(self.events)<64:self.events.append(row)
+        else:self.dropped_events+=1
+    def reject(self,reason,**fields):
+        self.verdict=reason;self.invalid=True;self.note('notification-rejected',reason=reason,**fields)
+    def __call__(self):
+        self.probes+=1
+        for _ in range(8):
+            try:raw,address=self.socket.recvfrom(8193)
+            except BlockingIOError:break
+            self.datagrams+=1;received_ns=time.monotonic_ns()
+            if address[0]!='127.0.0.1' or len(raw)>8192:
+                self.reject('PACKET_OR_ORIGIN_LIMIT');continue
+            try:
+                packet=json.loads(raw);row=packet['row'];identity=row['identity'];t=packet['timeline']
+                require(packet['family']==self.family==row['family'],'FAMILY_NONCE_MISMATCH')
+                require(packet['start_line']=='LIFECYCLE_FIXTURE_START '+json.dumps(row,sort_keys=True),'START_MARKER_MISMATCH')
+                require(packet['partial_line']=='LIFECYCLE_PARTIAL_OUTPUT '+identity,'PARTIAL_MARKER_MISMATCH')
+                times=[t[k] for k in ('startup_ns','timer_armed_ns','marker_write_ns','marker_flush_return_ns','notification_ns')]
+                require(all(isinstance(x,int) for x in times) and times==sorted(times) and times[-1]<=received_ns,'CHILD_STARTUP_ORDER')
+                if identity in self.packets:
+                    require(self.packets[identity]['payload']==packet and self.addresses[identity]==address,'CONFLICTING_NOTIFICATION_RETRY')
+                    self.packets[identity]['retries']+=1;continue
+                require(len(self.packets)<self.expected,'EXCESS_FIXTURE_NOTIFICATIONS')
+                self.packets[identity]={'payload':packet,'first_received_ns':received_ns,'retries':0,
+                                        'packet_sha256':hashlib.sha256(raw).hexdigest()}
+                self.addresses[identity]=address
+                self.note('notification-received',identity=identity,pid=row['pid'],received_ns=received_ns)
+            except (ValueError,KeyError,TypeError) as exc:self.reject(str(exc))
+        if self.invalid:return None
+        if len(self.packets)!=self.expected:
+            self.verdict='WAITING_FOR_NOTIFICATION' if not self.packets else 'WAITING_FOR_DESCENDANTS'
+            return None
+        rows=sorted((v['payload']['row'] for v in self.packets.values()),key=lambda r:r['role'].count('.child'))
+        if len({(r['pid'],r['creation_time_100ns']) for r in rows})!=self.expected:
+            self.reject('DUPLICATE_KERNEL_IDENTITY');return None
+        if rows[0]['identity']!=self.family or [r['role'] for r in rows]!=[rows[0]['role']+'.child'*i for i in range(self.expected)]:
+            self.reject('FIXTURE_ROOT_OR_DESCENDANT_ROLE_MISMATCH');return None
+        observations=[]
+        for row in rows:
+            observed=process_identity(row['pid'])
+            if not (observed.get('present') is True and observed.get('active') is True and
+                    observed.get('creation_time_100ns')==row['creation_time_100ns']):
+                self.reject('KERNEL_IDENTITY_NOT_LIVE_OR_CHANGED',identity=row['identity'],observed=observed);return None
+            observations.append(observed)
+        self.verdict='KERNEL_IDENTITIES_VERIFIED_PENDING_JOB_VALIDATION'
+        self.note('kernel-identities-verified',count=len(rows))
+        return {'family':self.family,'identities':rows,'markers_verified':True,
+                'marker_verification_scope':'Exact IPC logical lines sent after flush; final raw log reconciliation mandatory',
+                'kernel_identities_verified':True,'kernel_observations':observations,
+                'expected_processes':self.expected,'transport':'per-launch loopback UDP with finite retry/ACK',
+                'notifications':list(self.packets.values())}
+    def accepted(self):
+        # No USB I/O or blocking call may precede ACK delivery.
+        for identity,address in self.addresses.items():
+            packet=json.dumps({'accepted':identity,'family':self.family}).encode('utf-8')
+            send_started_ns=time.monotonic_ns()
+            try:count=self.socket.sendto(packet,address)
+            except OSError as exc:
+                self.reject('ACK_SEND_FAILED',error=repr(exc));raise
+            require(count==len(packet),'ACK_SEND_INCOMPLETE')
+            self.note('ack-sent',identity=identity,send_started_ns=send_started_ns,send_returned_ns=time.monotonic_ns())
+        self.verdict='ACK_SENT_AFTER_OWNED_JOB_ACCEPTANCE'
+    def drain_accepted(self):
+        # A bounded retry pump for lost ACKs. It never accepts new identities,
+        # re-arms the injection or changes the invocation deadline.
+        for _ in range(8):
+            try:raw,address=self.socket.recvfrom(8193)
+            except BlockingIOError:break
+            self.datagrams+=1
+            packet=json.loads(raw);identity=packet['row']['identity']
+            require(len(raw)<=8192 and identity in self.packets and
+                    self.packets[identity]['payload']==packet and self.addresses[identity]==address,
+                    'UNVALIDATED_POST_ACCEPT_NOTIFICATION')
+            self.packets[identity]['retries']+=1
+            ack=json.dumps({'accepted':identity,'family':self.family}).encode('utf-8')
+            began=time.monotonic_ns();count=self.socket.sendto(ack,address)
+            require(count==len(ack),'RETRY_ACK_SEND_INCOMPLETE')
+            self.note('ack-retransmitted',identity=identity,send_started_ns=began,send_returned_ns=time.monotonic_ns())
+
+    def snapshot(self):
+        return {'transport':'loopback UDP','endpoint':self.endpoint,'family':self.family,
+                'expected_processes':self.expected,'probe_count':self.probes,'datagram_count':self.datagrams,
+                'verdict':self.verdict,'events':list(self.events),'dropped_events':self.dropped_events,
+                'notifications':list(self.packets.values()),'closed':self.closed,
+                'repeated_usb_log_reads':0}
+    def close(self):
+        self.socket.close();self.closed=True
+
+
+def confirm_expired(rows):
+    """Never terminate anything; bounded wait for owned finite identities only."""
+    deadline = max([r['expires_unix'] for r in rows] + [time.time()]) + 2.0
+    observations = []
+    while True:
+        observations = []
+        for row in rows:
+            current = process_identity(row['pid'])
+            same = (current.get('creation_time_100ns') == row['creation_time_100ns'])
+            complete = current.get('present') is False or (current.get('present') is True
+                       and (not same or not current.get('active', True)))
+            observations.append({'fixture': row, 'observed': current, 'complete': complete})
+        if all(x['complete'] for x in observations) or time.time() >= deadline:
+            return observations
+        time.sleep(0.05)
+
+
+def expected_fault_predicate(outer, run_id, repo):
+    """Synthetic record qualification calls the actual production predicate."""
+    from run_alu_uvm import DO, mutation_receipt, validate_fault
+    inv = json.loads((repo / 'verification/alu_uvm/inventory.json').read_bytes())
+    entry = next(x for x in inv['required_substeps'] if x['name'] == 'fault-result')
+    inputs = {'synthetic-input': 'fixture-digest'}
+    lock = {'observed_revision': 'a' * 40, 'execution_files_sha256': {'rtl/design.sv': 'b' * 64},
+            'clean_after_execution': True}
+    build = {'receipt_sha256': 'c' * 64, 'modelsim_ini_sha256': 'e' * 64}
+    parent = {'source_revision': 'd' * 40, 'input_sha256': inputs, 'source_lock': lock}
+    argv = ['vsim.exe', '-ini', 'fixture/modelsim.ini', 'work.alu_uvm_top',
+            '+RUN_ID=' + run_id, '+CASE=smoke', '+FAULT=result', '-do', DO]
+    native = {'exit_code': 0, 'timed_out': False, 'command': argv,
+              'process_tree_complete': True, 'infrastructure_failure': False}
+    log = (f'# ALU_RUN_ID {run_id}\n# UVM_FATAL file @ 1: [ALU_RESULT_MISMATCH] wrong\n'
+           '# UVM_FATAL : 1\n')
+    result = {'name': entry['name'], 'status': 'FAIL', 'reason': 'UVM_FATAL',
+              'commands': [native], 'expected_command': argv,
+              'mutation': mutation_receipt(entry, inputs, lock, build),
+              'library_before_sha256': {'file': 'h'}, 'library_after_sha256': {'file': 'h'},
+              'modelsim_ini_sha256': 'e' * 64}
+    child = {'run_id': run_id, 'aggregate_exit_code': 1, 'raw_fault': True,
+             'milestone_pass': False, 'source_revision': parent['source_revision'],
+             'input_sha256': inputs, 'required_selected': [entry['name']],
+             'environment_inputs_unchanged': True, 'source_lock': lock,
+             'builds': {'uvm': build}, 'suites': [result]}
+    receipt = dict(outer, child_run_id=run_id, expected_library_sha256={'file': 'h'})
+    accepted = validate_fault(entry, receipt, child, log, parent, build)
+    require(accepted['status'] == 'PASS', 'EXPECTED_FAULT_PREDICATE_REJECTED')
+    return {'status': accepted['status'], 'reason': accepted['reason'],
+            'scope': 'synthetic HDL records; real finite exit-1 process receipt; no HDL executed'}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--select', nargs='+', choices=EXPECTED_FIXTURES,
+                        help='Run only named finite controls, in inventory order')
+    args = parser.parse_args()
+    requested = args.select or list(EXPECTED_FIXTURES)
+    require(len(requested) == len(set(requested)), 'DUPLICATE_SELECTED_FIXTURE')
+    if 'suppress-later-launch' in requested:
+        require('timeout-owned-descendants' in requested,
+                'SELECT_REQUIRES_TIMEOUT_CONTROL_FOR_SUPPRESSION')
+    selected = [name for name in EXPECTED_FIXTURES if name in requested]
+    require(os.name == 'nt', 'WINDOWS_REQUIRED')
+    require(not args.output.exists(), 'FRESH_OUTPUT_REQUIRED')
+    args.output.mkdir(parents=True)
+    from process_lifecycle import run
+    from run_alu_uvm import (InfrastructureBlocked, InfrastructureGate,
+                            library_hashes, require_usable_library)
+    import advanced_sim
+    repo = Path(__file__).resolve().parents[1]
+    start = time.monotonic()
+    cases = []
+    all_rows = []
+    unsafe_to_continue = False
+    result = {'scope': 'finite Windows process lifecycle and synthetic production predicates; no HDL',
+              'run_id': uuid.uuid4().hex, 'started_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              'expected_fixtures': list(EXPECTED_FIXTURES), 'required_selected': selected,
+              'complete_inventory_requested': selected == list(EXPECTED_FIXTURES),
+              'cases': cases,
+              'status': 'FAIL', 'exit_code': 1,
+              'input_sha256': {str(p.relative_to(repo)): sha(p) for p in
+                  [Path(__file__).resolve(), repo/'scripts/process_lifecycle.py',
+                   repo/'scripts/advanced_sim.py', repo/'scripts/run_alu_uvm.py']}}
+    timeout_receipt = None
+
+    def remember(rows):
+        for row in rows:
+            previous = next((x for x in all_rows if x['identity']==row['identity']), None)
+            if previous is not None:
+                require(previous['pid']==row['pid'] and
+                        previous['creation_time_100ns']==row['creation_time_100ns'],
+                        'FIXTURE_IDENTITY_REUSED_BY_DIFFERENT_PROCESS')
+            else:
+                all_rows.append(row)
+
+    def launch(folder, mode='normal', *, hold=0.1, code=0, timeout=3.0,
+               depth=0, child_hold=0.1, drain_timeout=2.0, injection=None,
+               receipt_delay=None, pre_resume_delay=None, ready_processes=None,
+               ready_trigger=None, remove_cleanup_deadline=False, label='command',notification_mode='normal'):
+        nonlocal unsafe_to_continue
+        identity = uuid.uuid4().hex
+        payload = {'identity': identity, 'family': identity, 'role': label, 'mode': mode,
+                   'expires_unix': time.time() + 12.0, 'hold': hold, 'exit': code,
+                   'depth': depth, 'child_hold': child_hold}
+        cmd = [sys.executable, '-B', str(Path(__file__).resolve()), '--fixture', json.dumps(payload)]
+        options = dict(cleanup_timeout=1.0, drain_timeout=drain_timeout, _test_cleanup=injection)
+        log = folder/(label+'.log')
+        channel=None
+        if ready_processes is not None:
+            channel=ReadinessHandshake(identity,ready_processes)
+            payload.update(readiness_endpoint=channel.endpoint,notification_mode=notification_mode)
+            cmd[-1]=json.dumps(payload)
+            options.update(_test_readiness=channel,_test_setup_timeout=timeout,
+                           _test_trigger_after_ready=ready_trigger,_test_ready_action=channel.accepted)
+        if receipt_delay is not None:
+            options['_test_receipt_delay'] = receipt_delay
+        if pre_resume_delay is not None:
+            options['_test_pre_resume_receipt_delay'] = pre_resume_delay
+        if remove_cleanup_deadline:
+            options.update(_test_remove_cleanup_deadline=True, _test_cleanup_failsafe=2.0)
+        try:
+            receipt, text = run(cmd, folder, timeout, log, **options)
+        except Exception:
+            # A helper that escapes before its receipt cannot prove ownership
+            # completion. Preserve any durable log and suppress later fixtures.
+            unsafe_to_continue = True
+            if (folder/(label+'.log')).is_file():
+                remember(identities((folder/(label+'.log')).read_text(errors='replace')))
+            raise
+        finally:
+            if channel:channel.close()
+        rows = identities(text)
+        # Preserve actual phase/receipt information even if a following strict
+        # qualification check fails (for example, setup never reaches READY).
+        item.setdefault('launch_attempts', []).append({'receipt': receipt,
+                                                      'identities': rows})
+        # Verify completion before any validation exception can start the next
+        # fixture. The root receipt remains useful if startup output is absent.
+        process = receipt.get('process') or {}
+        observed_rows = rows or [{**payload, 'pid': process.get('pid', 0),
+                                 'creation_time_100ns': process.get('creation_time_100ns')}]
+        if not all(r.get('pid') and r.get('creation_time_100ns') for r in observed_rows):
+            unsafe_to_continue = True
+            raise ValueError('FIXTURE_PROCESS_IDENTITY_UNKNOWN')
+        remember(observed_rows)
+        observations = confirm_expired(observed_rows)
+        unsafe_to_continue = not all(x['complete'] for x in observations)
+        require(all(x['complete'] for x in observations), 'FINITE_FIXTURE_STILL_RUNNING_OR_UNKNOWN')
+        require(rows and rows[0]['identity'] == identity, 'MISSING_FIXTURE_START')
+        require(all(r['family'] == identity and r['creation_time_100ns'] for r in rows),
+                'FIXTURE_OWNERSHIP_METADATA')
+        require(all(text.splitlines().count('LIFECYCLE_PARTIAL_OUTPUT ' + r['identity']) == 1
+                    for r in rows), 'PARTIAL_OUTPUT_LOST')
+        require(sha(folder/(label+'.log')) == receipt['sha256'], 'DURABLE_LOG_HASH')
+        require((folder/receipt['receipt']).is_file(), 'DURABLE_RECEIPT_MISSING')
+        saved = json.loads((folder/receipt['receipt']).read_bytes())
+        require(saved['command'] == receipt['command'] and saved['exit_code'] == receipt['exit_code'],
+                'DURABLE_RECEIPT_DIFFERS')
+        require(saved.get('persistence_state')=='ACK_PENDING' and
+                receipt.get('receipt_sha256')==sha(folder/receipt['receipt']),
+                'PERSISTENCE_ACK_HASH_LINK_MISSING')
+        require(receipt.get('persistence_complete') is True,
+                'FINAL_RECEIPT_PERSISTENCE_NOT_CONFIRMED')
+        return {'receipt': receipt, 'identities': rows, 'final_process_observations': observations,
+                'text': text, 'configured_budgets': {
+                    'invocation_seconds': timeout, 'cleanup_seconds': 1.0,
+                    'drain_seconds': drain_timeout,
+                    'setup_absolute_invocation_seconds': timeout if ready_processes is not None else None,
+                    'scheduling_tolerance_seconds': SCHEDULING_TOLERANCE_SECONDS,
+                    'independent_self_expiry_seconds': 12.0},
+                'readiness_expected_processes': ready_processes}
+
+    def healthy(row, code):
+        c = row['receipt']
+        require(c['exit_code'] == code and not c['timed_out'], 'NATIVE_EXIT_OR_TIMEOUT')
+        require(c['process_tree_complete'] and not c['infrastructure_failure'], 'PROCESS_STATE_UNRESOLVED')
+
+    def ready(item, expected_count):
+        c = item['receipt']
+        r = c.get('readiness')
+        require(r is not None,'FIXTURE_READINESS_NOT_ESTABLISHED')
+        resumes = [x['seconds'] for x in c['events'] if x['event'] == 'resumed']
+        require(len(resumes) == 1 and r.get('job_members_verified') is True,
+                'FIXTURE_RESUME_OR_JOB_MEMBERSHIP_UNPROVEN')
+        details = r['details']
+        require(details.get('markers_verified') is True and
+                details.get('kernel_identities_verified') is True,
+                'FIXTURE_READY_WITHOUT_PUBLIC_MARKERS_AND_IDENTITY')
+        require(len(details['identities']) == len(item['identities']) == expected_count,
+                'FIXTURE_READY_PROCESS_COUNT')
+        known = {(x['identity'], x['pid'], x['creation_time_100ns']) for x in item['identities']}
+        require(known == {(x['identity'], x['pid'], x['creation_time_100ns'])
+                          for x in details['identities']}, 'READY_IDENTITY_DIFFERS_FROM_CAPTURE')
+        require(resumes[0] <= r['ready_seconds'] <= r['action_armed_seconds'],
+                'INJECTION_ARMED_BEFORE_READINESS')
+        require(r['ready_seconds'] < c['timeout_seconds'], 'READY_RESETS_INVOCATION_DEADLINE')
+        origin=c['invocation_monotonic_origin_seconds']
+        accepted_ns=int((origin+r['ready_seconds'])*1e9)
+        trace=c['readiness_observation']
+        require(trace['repeated_usb_log_reads']==0 and trace['verdict']=='ACK_SENT_AFTER_OWNED_JOB_ACCEPTANCE',
+                'READINESS_HANDSHAKE_ACK_UNCONFIRMED')
+        final_lines=item['text'].splitlines()
+        ack_rows=[json.loads(x.split(' ',1)[1]) for x in final_lines if x.startswith('LIFECYCLE_READINESS_ACK ')]
+        require(len(ack_rows)==expected_count,'ACK_CONSUMPTION_MARKER_COUNT')
+        for note in details['notifications']:
+            payload=note['payload'];identity=payload['row']['identity']
+            require(final_lines.count(payload['start_line'])==1 and final_lines.count(payload['partial_line'])==1,
+                    'IPC_MARKERS_DIFFER_FROM_FINAL_RAW_LOG')
+            require(payload['timeline']['notification_ns']<=note['first_received_ns']<=accepted_ns,
+                    'NOTIFICATION_NOT_BEFORE_READY')
+            ack=next((a for a in ack_rows if a['identity']==identity),None)
+            sent=next((e['send_started_ns'] for e in trace['events'] if e['event']=='ack-sent' and e['identity']==identity),None)
+            require(ack is not None and sent is not None and accepted_ns<=sent<=ack['received_ns'],
+                    'ACK_TIMELINE_INVALID')
+
+        item['readiness_timeline'] = {'resumed_seconds': resumes[0],
+                                     'ready_seconds': r['ready_seconds'],
+                                     'action_armed_seconds': r['action_armed_seconds'],
+                                     'invocation_deadline_seconds': c['timeout_seconds']}
+        return r
+
+    def failed_cleanup(item, kind, removed=False):
+        from process_lifecycle import command_infrastructure_failed
+        c=item['receipt'];ready(item,1)
+        require(command_infrastructure_failed(c) and not c['cleanup_complete'], 'FAILED_CLEANUP_FALSELY_PASSED')
+        require(len(c['cleanup_attempts'])==1, 'CLEANUP_ATTEMPT_COUNT')
+        a=c['cleanup_attempts'][0];r=c['readiness']
+        require(r['action_armed_seconds'] <= a['started_seconds'], 'CLEANUP_BEFORE_READY')
+        require(a['injection_armed'] and not a['native_termination_invoked'] and not a['success'],
+                'TEST_STUB_MUST_NOT_CLAIM_NATIVE_TERMINATION')
+        f=a['fallback']
+        require(f['success'] and a['started_seconds'] <= f['started_seconds'] <= f['finished_seconds'],
+                'FALLBACK_ORDER_OR_API_FAILURE')
+        require(f['known_member_exit_observations'] and
+                all(x['exit_observed'] for x in f['known_member_exit_observations']),
+                'FALLBACK_KNOWN_IDENTITIES_NOT_EXITED')
+        end=datetime.datetime.fromisoformat(c['started_utc']).timestamp()+f['finished_seconds']
+        require(end < min(x['expires_unix'] for x in item['identities']), 'SELF_EXPIRY_NOT_CLEANUP_PROOF')
+        gate=InfrastructureGate();gate.observe(c);blocked=False
+        try:gate.check()
+        except InfrastructureBlocked:blocked=True
+        require(blocked,'FAILED_CLEANUP_DID_NOT_BLOCK_NEXT_LAUNCH')
+        item['subsequent_launch_blocked']=blocked
+        if kind=='terminate_error':
+            require('injected terminate_error' in a['error'], 'INTENDED_TERMINATION_ERROR_MISSING')
+        else:
+            require(a['loop_observations']>1, 'COMMON_CLEANUP_LOOP_NOT_EXERCISED')
+            elapsed=(a.get('deadline_observed_seconds',f['started_seconds'])-a['started_seconds'])
+            within=elapsed <= c['cleanup_timeout_seconds']+SCHEDULING_TOLERANCE_SECONDS
+            item['independent_timing_assertion']={'observed_seconds':elapsed,
+                'cleanup_bound_seconds':c['cleanup_timeout_seconds'],
+                'scheduling_tolerance_seconds':SCHEDULING_TOLERANCE_SECONDS,'passed':within}
+            if removed:
+                require('INDEPENDENT_FAILSAFE_FIRED_WITHOUT_CLEANUP_DEADLINE' in a['error'], 'MUTANT_WRONG_DIAGNOSTIC')
+                require('deadline_observed_seconds' not in a and not within, 'REMOVED_DEADLINE_NOT_REJECTED')
+                x=a['external_failsafe']
+                require(x['thread_complete'] and x['native_termination_invoked'] and x['native_api_success'],
+                        'EXTERNAL_FAILSAFE_UNCONFIRMED')
+                item['expected_timing_rejection']='CLEANUP_LOOP_EXCEEDED_BOUND'
+            else:
+                require('CLEANUP_DEADLINE_EXCEEDED: owned tree remains active' in a['error'], 'ACTUAL_DEADLINE_DIAGNOSTIC_MISSING')
+                require(c['cleanup_timeout_seconds'] <= elapsed and within, 'CLEANUP_LOOP_EXCEEDED_BOUND')
+                require(a['deadline_observed_seconds'] <= f['started_seconds'], 'FALLBACK_PRECEDED_DEADLINE')
+
+    def delayed_writer(item, before_resume=False):
+        c=item['receipt'];r=ready(item,1);w=c['watchdog']
+        begin=c['test_receipt_delay_started_seconds'];end=c['test_receipt_delay_finished_seconds']
+        resume=item['readiness_timeline']['resumed_seconds']
+        if before_resume:
+            require(begin<=resume<r['ready_seconds']<end,'PRE_RESUME_PAUSE_DID_NOT_OVERLAP_STARTUP')
+            require(c.get('test_late_resume_accepted') is False and any(x['event']=='resume-refused-terminal-or-expired' for x in c['events']),
+                    'TERMINAL_TRANSITION_DID_NOT_REFUSE_LATE_RESUME')
+        else:require(r['ready_seconds']<=begin,'WRITER_DELAY_BEFORE_READINESS')
+        require(begin < w['timeout_observed_seconds'] <= w['process_tree_complete_seconds'] < end,
+                'PERSISTENCE_BLOCKED_NATIVE_DEADLINE')
+        require(w['timeout_observed_seconds']>=c['timeout_seconds'] and
+                w['timeout_observed_seconds']<=c['timeout_seconds']+SCHEDULING_TOLERANCE_SECONDS,
+                'INVOCATION_DEADLINE_RESET_OR_EXCESSIVE_LATENESS')
+        require(c['timed_out'] and c['exit_code']==1 and c['native_exit_observed'] and
+                c['cleanup_complete'] and c['process_tree_complete'] and c['persistence_complete'],
+                'DELAYED_WRITER_COMPLETION_MISSING')
+        require(w['thread_complete'] and c['persistence']['completed_seconds']>=end,
+                'DURABLE_ACK_BEFORE_WRITER_FINISHED')
+        end_utc=datetime.datetime.fromisoformat(c['started_utc']).timestamp()+w['process_tree_complete_seconds']
+        require(end_utc<item['identities'][0]['expires_unix'],'SELF_EXPIRY_NOT_WATCHDOG_PROOF')
+        item['persistence_timeline']={'delay_begin':begin,'resume':resume,'ready':r['ready_seconds'],
+             'timeout':w['timeout_observed_seconds'],'owned_tree_complete':w['process_tree_complete_seconds'],
+             'delay_end':end,'durable_ack':c['persistence']['completed_seconds']}
+
+    for name in selected:
+        folder = args.output/name
+        folder.mkdir()
+        begun = time.monotonic()
+        item = {'name': name, 'status': 'FAIL', 'passed': False}
+        cases.append(item)
+        if unsafe_to_continue:
+            item.update(status='NOT RUN', diagnostic='PRIOR_QUALIFICATION_FAILURE_OR_PROCESS_STATE_UNRESOLVED',
+                        elapsed_seconds=0.0)
+            write_json(folder/'qualification.json', item)
+            write_json(args.output/'results.json', result)
+            continue
+        try:
+            if name in ('success', 'intentional-nonzero'):
+                item.update(launch(folder, code=0 if name == 'success' else 7))
+                healthy(item, 0 if name == 'success' else 7)
+            elif name == 'timeout-owned-descendants':
+                item.update(launch(folder, 'tree', hold=9, depth=2, timeout=3,
+                                   ready_processes=3))
+                c = item['receipt']
+                ready(item, 3)
+                require(len(item['identities']) == 3, 'CHILD_GRANDCHILD_NOT_EXERCISED')
+                require(c['timed_out'] and c['infrastructure_failure'], 'TIMEOUT_NOT_RECORDED')
+                require(c['process_tree_complete'] and c['cleanup_attempts'], 'OWNED_TREE_NOT_CLEANED')
+                timeout_receipt = c
+            elif name == 'delayed-receipt-watchdog':
+                item.update(launch(folder, hold=9, timeout=1.5, receipt_delay=3.0,
+                                   ready_processes=1))
+                c = item['receipt']
+                ready(item, 1)
+                w = c['watchdog']
+                begin = c['test_receipt_delay_started_seconds']
+                end = c['test_receipt_delay_finished_seconds']
+                times = [w[k] for k in ['timeout_observed_seconds', 'terminate_api_started_seconds',
+                         'terminate_api_returned_seconds', 'process_tree_complete_seconds', 'finished_seconds']]
+                require(c['timed_out'] and c['infrastructure_failure'] and c['exit_code']==1
+                        and c['native_exit_observed'] and c['process_tree_complete']
+                        and c['cleanup_complete'], 'DELAYED_WRITER_EXIT_OR_COMPLETION')
+                require(w['thread_complete'] and w['timed_out'] and w['native_exit_code']==1,
+                        'WATCHDOG_COMPLETION_UNPROVEN')
+                require(all(isinstance(v,(int,float)) for v in times) and times==sorted(times),
+                        'WATCHDOG_TIMESTAMPS_INVALID')
+                require(begin < times[0] <= times[3] < end and end-begin>=3.0,
+                        'WATCHDOG_DID_NOT_FINISH_DURING_BLOCKED_WRITER')
+                require(times[0] >= c['timeout_seconds'] and times[3]-times[1] <= 1.5,
+                        'WATCHDOG_CLEANUP_BOUND')
+                observed_end = datetime.datetime.fromisoformat(c['started_utc']).timestamp()+times[3]
+                require(observed_end < item['identities'][0]['expires_unix'],
+                        'FIXTURE_SELF_EXPIRY_CANNOT_PROVE_WATCHDOG')
+                item.update(blocked_writer_seconds=end-begin,
+                            watchdog_cleanup_seconds=times[3]-times[1],
+                            termination_before_self_expiry=True,
+                            scope='finite Python control: command watchdog runs independently of delayed receipt persistence; no simulator')
+            elif name == 'parent-exit-finite-drain':
+                item.update(launch(folder, 'parent', depth=1, child_hold=0.4, drain_timeout=2, ready_processes=2))
+                ready(item,2)
+                require(len(item['identities']) == 2, 'DESCENDANT_NOT_EXERCISED')
+                healthy(item, 0)
+            elif name == 'parent-exit-drain-timeout':
+                item.update(launch(folder, 'parent', depth=1, child_hold=6, drain_timeout=0.6, ready_processes=2))
+                c = item['receipt']
+                ready(item,2)
+                require(len(item['identities']) == 2, 'DESCENDANT_NOT_EXERCISED')
+                require(c['exit_code'] == 0 and c['timed_out'] and c['infrastructure_failure'],
+                        'PARENT_EXIT_MUST_NOT_HIDE_LIVE_DESCENDANT')
+                require(c['process_tree_complete'], 'DESCENDANT_CLEANUP_UNCONFIRMED')
+            elif name in ('cleanup-terminate-error', 'cleanup-deadline'):
+                injection = 'terminate_error' if name.endswith('error') else 'cleanup_timeout'
+                item['retained_invocation_bound'] = {
+                    'seconds': 5.0,
+                    'reason': 'Preserved previous command deadline unchanged. Readiness, not added time, now gates the intended injection; setup and command deadlines remain absolute from invocation.',
+                    'scope': 'Finite Python cleanup-injection fixtures; production and simulator bounds unchanged',
+                    'hold_seconds': 9, 'independent_self_expiry_seconds': 12,
+                }
+                item.update(launch(folder, hold=9, timeout=5.0, injection=injection,
+                                   ready_processes=1))
+                c = item['receipt']
+                ready(item, 1)
+                require(c['timed_out'] and c['infrastructure_failure'] and c['cleanup_attempts'],
+                        'CLEANUP_FAILURE_NOT_PRESERVED')
+                require(injection in json.dumps(c), 'TEST_INJECTION_NOT_LABELLED')
+                require(not c['cleanup_complete'], 'FAILED_CLEANUP_FALSELY_PASSED')
+                failed_cleanup(item,injection)
+            elif name == 'missing-executable-unknown-exit':
+                identity = uuid.uuid4().hex
+                c, text = run([str(folder/(identity+'-nonexistent.exe'))], folder, 1,
+                              folder/'missing.log')
+                item.update(receipt=c, text=text, identity=identity)
+                require(c['exit_code'] is None and c['infrastructure_failure'], 'UNOBSERVED_NATIVE_EXIT_FABRICATED')
+                require((folder/c['receipt']).is_file() and sha(folder/'missing.log') == c['sha256'],
+                        'SPAWN_FAILURE_EVIDENCE_MISSING')
+            elif name == 'suppress-later-launch':
+                require(timeout_receipt is not None, 'TIMEOUT_CONTROL_UNAVAILABLE')
+                gate = InfrastructureGate()
+                gate.observe(timeout_receipt)
+                launches = 0
+                blocked = False
+                try:
+                    gate.check()
+                    launches += 1
+                    item['unexpected_launch'] = launch(folder, label='should-not-launch')
+                except InfrastructureBlocked:
+                    blocked = True
+                item.update(actual_later_launches=launches, blocked=blocked)
+                require(blocked and launches == 0, 'LATER_LAUNCH_NOT_SUPPRESSED')
+            elif name == 'expected-fault-continuation':
+                child = launch(folder, code=1, label='expected-child')
+                healthy(child, 1)
+                item['child'] = child
+                item['predicate'] = expected_fault_predicate(child['receipt'], uuid.uuid4().hex, repo)
+                gate = InfrastructureGate()
+                gate.observe(child['receipt'])
+                gate.check()
+                item['following'] = launch(folder, label='permitted-following')
+                healthy(item['following'], 0)
+            elif name in ('reject-library-lock', 'reject-library-optimizer-lock'):
+                library = folder/'synthetic-library'
+                library.mkdir()
+                lock_name = '_lock' if name=='reject-library-lock' else '_opt__lock'
+                (library/lock_name).write_text('Synthetic qualifier lock; not a simulator library\n', encoding='utf-8')
+                before = library_hashes(library)
+                rejected = False
+                try:
+                    require_usable_library(library)
+                except InfrastructureBlocked as exc:
+                    rejected = True
+                    item['intended_diagnostic'] = str(exc)
+                clear = folder/'separate-clear-control'
+                clear.mkdir()
+                require_usable_library(clear)
+                item.update(rejected=rejected, clear_control_accepted=True,
+                            byte_snapshot=before, snapshot_unchanged=before==library_hashes(library),
+                            scope='synthetic directory only; no old work library or lock accessed')
+                require(rejected and item['snapshot_unchanged'] and
+                        'RESIDUAL_WORK_LIBRARY_LOCK' in item.get('intended_diagnostic', ''),
+                        'CONTAMINATED_LIBRARY_ACCEPTED')
+            elif name == 'legacy-cleanup-timeout-escape':
+                original = inspect.getsource(advanced_sim.run)
+                identity = uuid.uuid4().hex
+                payload = {'identity': identity, 'family': identity, 'role': 'legacy-parent',
+                           'mode': 'parent', 'expires_unix': time.time()+8, 'hold': 0,
+                           'exit': 0, 'depth': 1, 'child_hold': 3.0}
+                command = [sys.executable, '-B', str(Path(__file__).resolve()), '--fixture', json.dumps(payload)]
+                process = None
+                cleanup_calls = []
+                communicate_calls = []
+
+                class LegacyProxy:
+                    def __init__(self, *a, **k):
+                        nonlocal process
+                        self.inner = subprocess.Popen(*a, **k)
+                        process = self.inner
+                        own = process_identity(process.pid)
+                        remember([{**payload, 'pid': process.pid,
+                                   'creation_time_100ns': own.get('creation_time_100ns')}])
+
+                    def communicate(self, timeout):
+                        effective = 0.2 if timeout == 15 else timeout
+                        call = {'requested_timeout': timeout, 'effective_timeout': effective}
+                        communicate_calls.append(call)
+                        try:
+                            returned = self.inner.communicate(timeout=effective)
+                            call['outcome'] = 'returned'
+                            return returned
+                        except subprocess.TimeoutExpired:
+                            call['outcome'] = 'TimeoutExpired'
+                            raise
+
+                    def __getattr__(self, attr):
+                        return getattr(self.inner, attr)
+
+                def injected_cleanup(command, **kwargs):
+                    cleanup_calls.append({'command': command, 'native_execution': False,
+                                          'injected_exit': 1, 'reason': 'finite qualification only'})
+                    return subprocess.CompletedProcess(command, 1, b'', b'injected cleanup failure')
+
+                facade = types.SimpleNamespace(Popen=LegacyProxy, run=injected_cleanup,
+                          TimeoutExpired=subprocess.TimeoutExpired, PIPE=subprocess.PIPE,
+                          STDOUT=subprocess.STDOUT, CREATE_NEW_PROCESS_GROUP=subprocess.CREATE_NEW_PROCESS_GROUP)
+                namespace = dict(subprocess=facade, os=os, Path=Path, hashlib=hashlib)
+                exec(compile(original, 'isolated-historical-advanced_sim.run', 'exec'), namespace)
+                escaped = None
+                try:
+                    namespace['run'](command, folder, 0.5, folder/'old-helper.log')
+                except subprocess.TimeoutExpired as exc:
+                    escaped = {'type': type(exc).__name__, 'timeout': exc.timeout}
+                    (folder/'escaped-partial-output.log').write_bytes(exc.output or b'')
+                require(process is not None, 'LEGACY_FIXTURE_NOT_STARTED')
+                data, _ = process.communicate(timeout=10)
+                (folder/'collected-after-finite-expiry.log').write_bytes(data)
+                rows = identities(data.decode('utf-8', errors='replace'))
+                remember(rows)
+                observations = confirm_expired(rows)
+                item.update(escaped_exception=escaped, injected_cleanup=cleanup_calls,
+                            communicate_calls=communicate_calls,
+                            old_helper_log_created=(folder/'old-helper.log').exists(),
+                            collected_native_exit=process.returncode, identities=rows,
+                            final_process_observations=observations,
+                            old_function_sha256=hashlib.sha256(original.encode()).hexdigest(),
+                            old_module_sha256=sha(Path(advanced_sim.__file__)),
+                            injection_scope='isolated function globals only; original 15-second cleanup wait scaled to 0.2 seconds; taskkill result injected as1',
+                            scope='reproduces runner cleanup/receipt weakness, not the initial Questa optimizer stall')
+                require(escaped and len(communicate_calls)==2 and
+                        all(x['outcome']=='TimeoutExpired' for x in communicate_calls) and
+                        cleanup_calls and not item['old_helper_log_created'],
+                        'OLD_HELPER_WEAKNESS_NOT_REPRODUCED')
+                require(len(rows) == 2 and all(x['complete'] for x in observations),
+                        'LEGACY_FINITE_DESCENDANT_NOT_CONFIRMED_COMPLETE')
+            elif name in ('focus-pre-resume-persistence','focus-ready-delayed-persistence'):
+                before=name=='focus-pre-resume-persistence'
+                item.update(launch(folder,hold=9,timeout=1.5,ready_processes=1,
+                    pre_resume_delay=3.0 if before else None,receipt_delay=None if before else 3.0))
+                delayed_writer(item,before)
+            elif name in ('focus-ready-terminate-error','focus-ready-cleanup-deadline','focus-cleanup-deadline-removal'):
+                kind='terminate_error' if name.endswith('terminate-error') else 'cleanup_timeout'
+                removed=name=='focus-cleanup-deadline-removal'
+                item.update(launch(folder,hold=9,timeout=3.0,ready_processes=1,
+                    ready_trigger=0.2,injection=kind,remove_cleanup_deadline=removed))
+                require(item['receipt']['reason']=='TEST_READY_TRIGGER','FOCUSED_CONTROL_SETUP_TIMED_OUT')
+                failed_cleanup(item,kind,removed)
+            elif name=='focus-missing-readiness':
+                item.update(launch(folder,hold=9,timeout=1.5,ready_processes=1,
+                                   ready_trigger=0.2,injection='cleanup_timeout',notification_mode='missing'))
+                c=item['receipt'];trace=c['readiness_observation']
+                startup=[json.loads(x.split(' ',1)[1]) for x in item['text'].splitlines() if x.startswith('LIFECYCLE_READINESS_STARTUP ')]
+                require(len(startup)==1 and startup[0]['identity']==item['identities'][0]['identity'] and startup[0]['notification_mode']=='missing','MISSING_CONTROL_STARTUP_IDENTITY')
+                ticks=[startup[0][k] for k in ['startup_ns','timer_armed_ns','marker_write_ns','marker_flush_return_ns']]
+                require(ticks==sorted(ticks) and ticks[-1]/1e9-c['invocation_monotonic_origin_seconds']<c['timeout_seconds'],'MISSING_CONTROL_NOT_READY_BEFORE_DEADLINE')
+                require(c.get('readiness') is None and c['reason']=='COMMAND_TIMEOUT',
+                        'MISSING_NOTIFICATION_ACCEPTED_OR_WRONG_FAILURE')
+                require(trace['verdict']=='WAITING_FOR_NOTIFICATION' and trace['datagram_count']==0 and trace['probe_count']>0,
+                        'MISSING_NOTIFICATION_NOT_OBSERVED')
+                require(c['timed_out'] and c['exit_code']==1 and c['native_exit_observed'] and
+                        c['cleanup_complete'] and c['process_tree_complete'] and c['persistence_complete'],
+                        'MISSING_NOTIFICATION_NOT_CONTAINED')
+                a=c['cleanup_attempts'][0]
+                require(not a['injection_armed'] and a['native_termination_invoked'] and a['success'],
+                        'MISSING_READINESS_ARMED_INJECTION')
+                require(c['watchdog']['process_tree_complete_seconds']<3.0,'MISSING_READY_CLEANUP_BOUND')
+                gate=InfrastructureGate();gate.observe(c);blocked=False
+                try:gate.check()
+                except InfrastructureBlocked:blocked=True
+                require(blocked,'MISSING_NOTIFICATION_WRAPPER_DID_NOT_REJECT')
+                item.update(expected_infrastructure_failure=True,subsequent_launch_blocked=True,
+                            scope='Notification deliberately omitted after timer/marker flush; actual child exit1 and gate rejection; no late-notification claim')
+            else:raise ValueError('UNIMPLEMENTED_REQUIRED_FIXTURE: '+name)
+            item.update(status='PASS', passed=True)
+        except Exception as exc:
+            unsafe_to_continue=True
+            item.update(status='FAIL', diagnostic=type(exc).__name__+': '+str(exc))
+            # In particular, an old-helper demonstration still has only finite
+            # synthetic children. Independently observe them before returning.
+            observations = confirm_expired(all_rows)
+            if not all(x['complete'] for x in observations):
+                unsafe_to_continue = True
+            item['failure_process_observations'] = observations
+        item.pop('text', None)
+        item['elapsed_seconds'] = time.monotonic()-begun
+        write_json(folder/'qualification.json', item)
+        write_json(args.output/'results.json', result)
+
+    final_observations = confirm_expired(all_rows)
+    processes_complete = bool(all_rows) and all(x['complete'] for x in final_observations)
+    result.update(checks=len(cases), passed=sum(x['status']=='PASS' for x in cases),
+                  failures=sum(x['status']!='PASS' for x in cases),
+                  processes_complete=processes_complete,
+                  final_process_observations=final_observations,
+                  real_fixture_processes=len(all_rows),
+                  unique_fixture_process_identities=len({x['identity'] for x in all_rows}),
+                  elapsed_seconds=time.monotonic()-start,
+                  finished_utc=datetime.datetime.now(datetime.timezone.utc).isoformat())
+    good = (len(cases)==len(selected) and [x['name'] for x in cases]==selected
+            and all(x['status']=='PASS' for x in cases)
+            and len(all_rows)==len({x['identity'] for x in all_rows}) and processes_complete)
+    result.update(status='PASS' if good else 'FAIL', exit_code=0 if good else 1)
+    write_json(args.output/'results.json', result)
+    print(f'PROCESS_LIFECYCLE_QUALIFICATION_{result["status"]} checks={len(cases)} failures={result["failures"]}')
+    return result['exit_code']
+
+
+if __name__ == '__main__':
+    if len(sys.argv)>2 and sys.argv[1]=='--fixture':
+        sys.exit(fixture_process(json.loads(sys.argv[2])))
+    sys.exit(main())

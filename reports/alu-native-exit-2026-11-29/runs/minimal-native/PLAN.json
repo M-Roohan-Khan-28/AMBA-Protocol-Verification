@@ -1,0 +1,59 @@
+{
+  "conditions": [
+    {
+      "name": "normal-bounded-exit",
+      "count": 1,
+      "purpose": "Observe natural bounded exit without a termination API"
+    },
+    {
+      "name": "explicit-terminate-job",
+      "count": 1,
+      "purpose": "Observe explicit owned-job termination with exit code 1"
+    },
+    {
+      "name": "kill-on-close",
+      "count": 1,
+      "purpose": "Observe last-job-handle closure; no extra job handle is retained"
+    }
+  ],
+  "qualified_python": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+  "python_version": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "source_revision_declared": "1ef11064098259be522635e6f5f2d27563dbb3d1",
+  "environment": {
+    "TEMP": "D:\\rk-alu-261129-3b13c9\\native-exit-261129-4f2c8d\\tmp",
+    "TMP": "D:\\rk-alu-261129-3b13c9\\native-exit-261129-4f2c8d\\tmp",
+    "PYTHONOPTIMIZE": "0",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "input_sha256": {
+    "diagnose_native_exit.py": "7c44f8a36a1ac139480d0c7b7fb61c7409fd737b8dcb81bb4b1e9bf671ba7919",
+    "process_lifecycle.py": "2d8d3d3b67690a68ec499a41e484a97711c77ac23ea88c55dafbf0f53bf148c7"
+  },
+  "command": [
+    "scripts/diagnose_native_exit.py",
+    "--source-revision",
+    "1ef11064098259be522635e6f5f2d27563dbb3d1",
+    "--output",
+    "D:\\rk-alu-261129-3b13c9\\native-exit-261129-4f2c8d\\minimal-native"
+  ],
+  "creation_flags": "CREATE_SUSPENDED|EXTENDED_STARTUPINFO_PRESENT|CREATE_NO_WINDOW",
+  "creation_flags_hex": "0x08080004",
+  "job_limit_flags_hex": "0x2000",
+  "job_handle_duplicated": false,
+  "stdout_stderr": "same task-owned USB file handle",
+  "stdin": "NUL",
+  "setup_absolute_seconds": 3.0,
+  "post_notification_delay_seconds": 0.2,
+  "normal_original_invocation_seconds": 3.0,
+  "termination_original_action_seconds": 1.0,
+  "late_diagnostic_window_seconds": 10.0,
+  "finite_child_timer_seconds": 9.0,
+  "normal_hold_seconds": 0.3,
+  "termination_hold_seconds": 8.0,
+  "differences": [
+    "Minimal -c child; no production qualifier imports, UDP READY, asynchronous writer or persistence acknowledgement",
+    "Independent named-event startup notification after timer arming and marker flush",
+    "Late window retains same process handles; never extends the original pass criterion"
+  ],
+  "scope": "Native diagnostic only; no lifecycle inventory, integrated gate, optimizer or HDL pass claim"
+}

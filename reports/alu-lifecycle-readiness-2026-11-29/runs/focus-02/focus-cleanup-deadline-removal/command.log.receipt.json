@@ -1,0 +1,339 @@
+{
+  "schema": 2,
+  "run_id": "f63bf33aeda14ff4849bd29f3bf72dd8",
+  "command": [
+    "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-B",
+    "D:\\rk-alu-261129-3b13c9\\lifecycle-261129-b8c4e2\\repo\\scripts\\qualify_process_lifecycle.py",
+    "--fixture",
+    "{\"identity\": \"c4d970eb58e04ababbabe6977cf2b723\", \"family\": \"c4d970eb58e04ababbabe6977cf2b723\", \"role\": \"command\", \"mode\": \"normal\", \"expires_unix\": 1795944577.754819, \"hold\": 9, \"exit\": 0, \"depth\": 0, \"child_hold\": 0.1}"
+  ],
+  "cwd": "D:\\rk-alu-261129-3b13c9\\lifecycle-261129-b8c4e2\\focus-02\\focus-cleanup-deadline-removal",
+  "exit_code": 1,
+  "native_exit_observed": true,
+  "timed_out": false,
+  "log": "command.log",
+  "receipt": "command.log.receipt.json",
+  "started_utc": "2026-11-29T09:29:25.755709+00:00",
+  "finished_utc": "2026-11-29T09:29:28.226548+00:00",
+  "seconds": 0.0,
+  "timeout_seconds": 3.0,
+  "drain_timeout_seconds": 2.0,
+  "cleanup_timeout_seconds": 1.0,
+  "persistence_timeout_seconds": 15.0,
+  "process": {
+    "pid": 30828,
+    "tid": 29564,
+    "creation_time_100ns": 134404181657573156,
+    "executable": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe"
+  },
+  "job_identity": "f63bf33aeda14ff4849bd29f3bf72dd8",
+  "ownership": "suspended root assigned to private job before serialized resume",
+  "cleanup_attempts": [
+    {
+      "started_utc": "2026-11-29T09:29:26.202348+00:00",
+      "started_seconds": 0.4470838997513056,
+      "deadline_seconds": 1.0,
+      "strategy": "TEST_WITHHOLD_NATIVE_TERMINATION",
+      "success": false,
+      "status": "FAILED",
+      "native_termination_invoked": false,
+      "injection_armed": true,
+      "timing_scope": "common cleanup loop; no evidence I/O",
+      "api_success": false,
+      "controlled_deadline_check_removed": true,
+      "loop_observations": 41,
+      "error": "RuntimeError: INDEPENDENT_FAILSAFE_FIRED_WITHOUT_CLEANUP_DEADLINE",
+      "external_failsafe": {
+        "started_seconds": 2.4552626996301115,
+        "native_termination_invoked": true,
+        "native_api_success": true,
+        "finished_seconds": 2.4554500998929143,
+        "configured_seconds": 2.0,
+        "thread_complete": true
+      },
+      "fallback": {
+        "strategy": "CloseHandle(job:KILL_ON_JOB_CLOSE)",
+        "started_seconds": 2.469811499584466,
+        "started_utc": "2026-11-29T09:29:28.225085+00:00",
+        "success": true,
+        "completion_confirmed": false,
+        "known_member_exit_observations": [
+          {
+            "pid": 30828,
+            "creation_time_100ns": 134404181657573156,
+            "verified_in_owned_job": true,
+            "exit_observed": true,
+            "exit_code": 1
+          },
+          {
+            "pid": 38776,
+            "creation_time_100ns": 134404181657670076,
+            "verified_in_owned_job": true,
+            "exit_observed": true,
+            "exit_code": 1
+          }
+        ],
+        "finished_seconds": 2.4699153997935355,
+        "finished_utc": "2026-11-29T09:29:28.225183+00:00"
+      },
+      "finished_seconds": 2.4699345999397337,
+      "finished_utc": "2026-11-29T09:29:28.225202+00:00",
+      "seconds": 2.0228587999008596
+    }
+  ],
+  "cleanup_complete": false,
+  "process_tree_complete": false,
+  "persistence_complete": null,
+  "infrastructure_failure": true,
+  "status": "INFRASTRUCTURE_FAILURE",
+  "reason": "TEST_READY_TRIGGER",
+  "events": [
+    {
+      "event": "preparation-started",
+      "utc": "2026-11-29T09:29:25.755726+00:00",
+      "seconds": 0.00046209990978240967
+    },
+    {
+      "event": "created-suspended-and-assigned",
+      "utc": "2026-11-29T09:29:25.763883+00:00",
+      "seconds": 0.008626899681985378
+    },
+    {
+      "event": "resumed",
+      "utc": "2026-11-29T09:29:25.764423+00:00",
+      "seconds": 0.009164499584585428,
+      "monitor_event": true
+    },
+    {
+      "event": "fixture-ready-and-injection-armed",
+      "utc": "2026-11-29T09:29:25.959829+00:00",
+      "seconds": 0.20457269996404648,
+      "monitor_event": true
+    },
+    {
+      "event": "terminal-test_ready_trigger",
+      "utc": "2026-11-29T09:29:26.202329+00:00",
+      "seconds": 0.44707769993692636,
+      "monitor_event": true
+    },
+    {
+      "event": "native-lifecycle-finished",
+      "utc": "2026-11-29T09:29:28.226575+00:00",
+      "seconds": 2.4713166998699307
+    }
+  ],
+  "receipt_errors": [],
+  "observed_job_members": [
+    {
+      "pid": 30828,
+      "creation_time_100ns": 134404181657573156,
+      "verified_in_owned_job": true
+    }
+  ],
+  "sha256": "44a02ef385d39cf81f93b463a75952cee85e92d622b9334da40f5f8a2f5b8c1c",
+  "log_complete": false,
+  "watchdog": {
+    "thread_complete": true,
+    "timed_out": false,
+    "infrastructure_failure": true,
+    "reason": "TEST_READY_TRIGGER",
+    "native_exit_code": 1,
+    "process_tree_complete": false,
+    "cleanup_complete": false,
+    "cleanup_attempts": [
+      {
+        "started_utc": "2026-11-29T09:29:26.202348+00:00",
+        "started_seconds": 0.4470838997513056,
+        "deadline_seconds": 1.0,
+        "strategy": "TEST_WITHHOLD_NATIVE_TERMINATION",
+        "success": false,
+        "status": "FAILED",
+        "native_termination_invoked": false,
+        "injection_armed": true,
+        "timing_scope": "common cleanup loop; no evidence I/O",
+        "api_success": false,
+        "controlled_deadline_check_removed": true,
+        "loop_observations": 41,
+        "error": "RuntimeError: INDEPENDENT_FAILSAFE_FIRED_WITHOUT_CLEANUP_DEADLINE",
+        "external_failsafe": {
+          "started_seconds": 2.4552626996301115,
+          "native_termination_invoked": true,
+          "native_api_success": true,
+          "finished_seconds": 2.4554500998929143,
+          "configured_seconds": 2.0,
+          "thread_complete": true
+        },
+        "fallback": {
+          "strategy": "CloseHandle(job:KILL_ON_JOB_CLOSE)",
+          "started_seconds": 2.469811499584466,
+          "started_utc": "2026-11-29T09:29:28.225085+00:00",
+          "success": true,
+          "completion_confirmed": false,
+          "known_member_exit_observations": [
+            {
+              "pid": 30828,
+              "creation_time_100ns": 134404181657573156,
+              "verified_in_owned_job": true,
+              "exit_observed": true,
+              "exit_code": 1
+            },
+            {
+              "pid": 38776,
+              "creation_time_100ns": 134404181657670076,
+              "verified_in_owned_job": true,
+              "exit_observed": true,
+              "exit_code": 1
+            }
+          ],
+          "finished_seconds": 2.4699153997935355,
+          "finished_utc": "2026-11-29T09:29:28.225183+00:00"
+        },
+        "finished_seconds": 2.4699345999397337,
+        "finished_utc": "2026-11-29T09:29:28.225202+00:00",
+        "seconds": 2.0228587999008596
+      }
+    ],
+    "terminal": true,
+    "phase": "CLEANUP",
+    "events": [
+      {
+        "event": "resumed",
+        "utc": "2026-11-29T09:29:25.764423+00:00",
+        "seconds": 0.009164499584585428
+      },
+      {
+        "event": "fixture-ready-and-injection-armed",
+        "utc": "2026-11-29T09:29:25.959829+00:00",
+        "seconds": 0.20457269996404648
+      },
+      {
+        "event": "terminal-test_ready_trigger",
+        "utc": "2026-11-29T09:29:26.202329+00:00",
+        "seconds": 0.44707769993692636
+      }
+    ],
+    "readiness": {
+      "details": {
+        "family": "c4d970eb58e04ababbabe6977cf2b723",
+        "identities": [
+          {
+            "creation_time_100ns": 134404181657573156,
+            "expires_unix": 1795944577.754819,
+            "family": "c4d970eb58e04ababbabe6977cf2b723",
+            "identity": "c4d970eb58e04ababbabe6977cf2b723",
+            "pid": 30828,
+            "ppid": 36360,
+            "role": "command"
+          }
+        ],
+        "markers_verified": true,
+        "kernel_identities_verified": true,
+        "kernel_observations": [
+          {
+            "pid": 30828,
+            "present": true,
+            "creation_time_100ns": 134404181657573156,
+            "active": true,
+            "observed_exit_code": 259
+          }
+        ],
+        "expected_processes": 1,
+        "flushed_log_sha256_at_readiness": "44a02ef385d39cf81f93b463a75952cee85e92d622b9334da40f5f8a2f5b8c1c"
+      },
+      "job_members_verified": true,
+      "actual_job_members": [
+        [
+          30828,
+          134404181657573156
+        ],
+        [
+          38776,
+          134404181657670076
+        ]
+      ],
+      "additional_owned_members": [
+        [
+          38776,
+          134404181657670076
+        ]
+      ],
+      "ready_seconds": 0.2045534998178482,
+      "action_armed_seconds": 0.2045534998178482
+    },
+    "started_utc": "2026-11-29T09:29:25.764113+00:00",
+    "started_seconds": 0.008858799934387207,
+    "job_accounting": {
+      "active_processes": 0,
+      "total_processes": 2,
+      "terminated_processes": 0
+    },
+    "timeout_observed_seconds": 0.4470462999306619,
+    "cleanup_started_seconds": 0.4470838997513056,
+    "native_exit_observed_seconds": 2.4697289997711778,
+    "cleanup_finished_seconds": 2.469942799769342,
+    "finished_utc": "2026-11-29T09:29:28.225233+00:00",
+    "finished_seconds": 2.469969999976456
+  },
+  "job_accounting": {
+    "active_processes": 0,
+    "total_processes": 2,
+    "terminated_processes": 0
+  },
+  "readiness": {
+    "details": {
+      "family": "c4d970eb58e04ababbabe6977cf2b723",
+      "identities": [
+        {
+          "creation_time_100ns": 134404181657573156,
+          "expires_unix": 1795944577.754819,
+          "family": "c4d970eb58e04ababbabe6977cf2b723",
+          "identity": "c4d970eb58e04ababbabe6977cf2b723",
+          "pid": 30828,
+          "ppid": 36360,
+          "role": "command"
+        }
+      ],
+      "markers_verified": true,
+      "kernel_identities_verified": true,
+      "kernel_observations": [
+        {
+          "pid": 30828,
+          "present": true,
+          "creation_time_100ns": 134404181657573156,
+          "active": true,
+          "observed_exit_code": 259
+        }
+      ],
+      "expected_processes": 1,
+      "flushed_log_sha256_at_readiness": "44a02ef385d39cf81f93b463a75952cee85e92d622b9334da40f5f8a2f5b8c1c"
+    },
+    "job_members_verified": true,
+    "actual_job_members": [
+      [
+        30828,
+        134404181657573156
+      ],
+      [
+        38776,
+        134404181657670076
+      ]
+    ],
+    "additional_owned_members": [
+      [
+        38776,
+        134404181657670076
+      ]
+    ],
+    "ready_seconds": 0.2045534998178482,
+    "action_armed_seconds": 0.2045534998178482
+  },
+  "watchdog_join": {
+    "completed": true,
+    "seconds": 0.00018119998276233673,
+    "configured_bound": 4.0
+  },
+  "log_bytes": 305,
+  "persistence_state": "ACK_PENDING",
+  "persistence_acknowledgement": "Actual completion is recorded by caller; this receipt does not attest its own write"
+}

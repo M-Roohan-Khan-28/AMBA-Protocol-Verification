@@ -1,0 +1,111 @@
+{
+  "status": "BLOCKED",
+  "lifecycle_repeatable": false,
+  "eligible_for_separate_optimizer_task": false,
+  "required_evidence_checks": {
+    "candidate_source_identity": true,
+    "targeted-final": true,
+    "candidate-lifecycle": true,
+    "candidate-predicates": true,
+    "integrated-01": false,
+    "integrated-02": false
+  },
+  "preserved_non_gating_development_runs": [
+    "targeted-ready",
+    "targeted-ready-v2",
+    "targeted-controls",
+    "targeted-missing-v3"
+  ],
+  "actual_run_outcomes": {
+    "targeted-ready": {
+      "PASS": 0,
+      "FAIL": 1,
+      "NOT RUN": 0
+    },
+    "targeted-ready-v2": {
+      "PASS": 1,
+      "FAIL": 0,
+      "NOT RUN": 0
+    },
+    "targeted-controls": {
+      "PASS": 4,
+      "FAIL": 1,
+      "NOT RUN": 0
+    },
+    "targeted-missing-v3": {
+      "PASS": 1,
+      "FAIL": 0,
+      "NOT RUN": 0
+    },
+    "targeted-final": {
+      "PASS": 6,
+      "FAIL": 0,
+      "NOT RUN": 0
+    },
+    "candidate-lifecycle": {
+      "PASS": 20,
+      "FAIL": 0,
+      "NOT RUN": 0
+    },
+    "candidate-predicates": {
+      "PASS": 79,
+      "FAIL": 0,
+      "NOT RUN": 0
+    },
+    "integrated-01": {
+      "PASS": 0,
+      "FAIL": 0,
+      "NOT RUN": 2
+    },
+    "integrated-02": {
+      "PASS": 0,
+      "FAIL": 0,
+      "NOT RUN": 0
+    }
+  },
+  "integrated_infrastructure_failures": {
+    "integrated-01": [
+      {
+        "command": [
+          "git",
+          "--no-optional-locks",
+          "-C",
+          "D:\\rk-alu-261129-3b13c9\\handshake-261129-cfb03a\\detached",
+          "rev-parse",
+          "HEAD"
+        ],
+        "reason": "PERSISTENCE_UNCONFIRMED",
+        "native_exit_code": 0,
+        "native_exit_observed": true,
+        "owned_tree_complete": true,
+        "owned_tree_complete_seconds": 0.07306159986183047,
+        "persistence_complete": false,
+        "persistence_wait_seconds": 15.01335859997198,
+        "persistence_bound_seconds": 15.0,
+        "writer_thread_complete_at_return": false,
+        "git_stdout_matches_candidate": true,
+        "independently_hashed_raw_log_sha256": "d5362f497b5838370b5bed664f636dfce3073c90f4ee1346a29a676a4bde9e0c",
+        "recorded_command_sha256": null,
+        "note": "Later independent hashing does not change the original unconfirmed persistence receipt."
+      }
+    ]
+  },
+  "unexecuted_integrated_selections": [
+    "integrated-02"
+  ],
+  "blockers": [
+    "integrated-01: PERSISTENCE_UNCONFIRMED before required qualifications; native Git exit alone is not a passing wrapper result",
+    "integrated-02: NOT RUN after first integrated persistence failure; no unchanged retry and no repeatability claim"
+  ],
+  "recorded_command_count_including_nested_duplicates": 72,
+  "unexpected_recorded_simulator_commands": [],
+  "not_run": [
+    "Questa/ModelSim including version",
+    "ALU smoke",
+    "full 27-substep ALU recovery",
+    "functional coverage",
+    "constrained randomization",
+    "original advanced ALU/APB environments"
+  ],
+  "packaged_utc": "2026-11-29T11:05:13.945259+00:00"
+}

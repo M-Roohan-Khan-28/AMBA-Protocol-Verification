@@ -1,15 +1,250 @@
+## Current ALU OS-trace diagnostic: blocked before capture
+
+The [separate preflight report](reports/alu-os-trace-preflight-2026-11-29/SUMMARY.md)
+records an unelevated token without the kernel profiling privilege. No recording or
+fixture ran. The stopped campaign remains failed; no production fix or repeatability
+is claimed. PR22 stays open; see the report for the prepared capture plan.
+
+## Fixed runner-qualification campaign: BLOCKED at Stage A
+
+At frozen source `99786fd90edca1e623c1d1d873a5dd87efd1c812`, the complete26-case lifecycle
+inventory was invoked once: **0 PASS, 1 FAIL, 25 NOT RUN**, qualifier and outer
+exits 1. The first `success` fixture exceeded its unchanged 3s invocation bound;
+native cleanup and persistence subsequently completed without upgrading the failure.
+Stages B (79 predicates), C and D (both selected integrated runs) were NOT RUN.
+All 14 production inputs remained unchanged in the clean detached checkout.
+
+The historical native signalling cause remains unresolved. This run showed an
+active process before termination, rather than the earlier populated-exit-fields
+condition. Next is one separately scoped bounded OS process/thread and file-I/O
+trace of this normal fixture under unchanged bounds. No retry or source correction
+was made. Optimizer investigation remains ineligible; the ALU milestone is incomplete.
+
+[Separate campaign evidence](reports/alu-runner-campaign-2026-11-29/SUMMARY.md)
+retains the exact plan, raw failure, full inventory accounting and source hashes.
+No simulator/HDL execution occurred. Coverage, constrained randomization and
+original advanced environments remain NOT RUN; physical implementation is separate.
+The earlier sections below are historical records.
+
+---
+
+## Native process-exit diagnostic: failure NOT REPRODUCED; recovery gate remains blocked
+
+Three minimal native conditions passed their original bounds, and one original
+cleanup-deadline fixture passed its expected-failure qualification. Both enclosing
+wrappers exited 0. The original intentional native cleanup failure was preserved;
+no late observation upgraded it. Newly observed additional members were verified
+as conhost.exe; the historical unidentified member remains unknown.
+
+No concrete production defect or causal host explanation was demonstrated, so
+production code and deadlines are unchanged. The single next diagnostic is a
+separately scoped OS-level process-exit/scheduling trace under the existing bounds.
+Full 26-case lifecycle qualification, both integrated selections, optimizer work
+and ALU closeout remain incomplete; repeatability is not established.
+
+Tested diagnostic revisions: `1ef11064098259be522635e6f5f2d27563dbb3d1` (minimal)
+and `67696a52c7762f5898343f711333c18f057ac23d` (original fixture). All 14 production
+execution-input hashes still match candidate `a0e7b6dcb5b0af9786edf66b10979587f134320f`.
+[Separate measured evidence](reports/alu-native-exit-2026-11-29/SUMMARY.md)
+preserves every prior failure. No simulator, optimizer, smoke or full HDL run was
+performed. Functional coverage, constrained randomization and original advanced
+ALU/APB remain NOT RUN; physical-implementation limits are unchanged.
+
+The prior sections below are historical records.
+
+---
+
+## ALU native cleanup observation: failure reporting qualified, gate blocked
+
+Candidate `a0e7b6dcb5b0af9786edf66b10979587f134320f` preserves the READY/IPC handshake, serialized lifecycle,
+actual cleanup-deadline controls and corrected persistence acknowledgement.
+It adds bounded native API observations and checks native completion before
+reading its timestamp. Planned cases are recorded up front; failure suppresses
+all remaining cases before final packaging. Full results are written once,
+with execution, process-observation and report-writing timings kept separate.
+No invocation, cleanup, fallback or persistence deadline increased.
+
+The initial instrumented delayed-persistence fixture passed. A later focused
+cleanup-deadline control failed: both verified root handles remained unsignalled
+within the existing fallback bound despite populated exit fields; the child
+was signalled, and no API/identity error was observed. The underlying native
+delay remains unresolved. No speculative semantic cleanup fix is claimed.
+The complete selected result was **0 PASS, 1 FAIL, 4 NOT RUN**, outer exit 1;
+all five cases were accounted for without an outer timeout.
+
+Two independent reporting controls passed, including an intentional child
+failure with actual exit 1, one FAIL and one suppressed NOT RUN, exact markers
+and no second launch. All **79/79 predicate checks passed** at the candidate.
+The original 24 lifecycle cases remain; two required reporting controls make
+the defined inventory 26. The full 26-case run and both integrated selections
+are **NOT RUN**, because the native prerequisite failed. Lifecycle repeatability
+is not established and optimizer investigation is **not eligible**.
+
+[Separate evidence and actual outcomes](reports/alu-native-cleanup-2026-11-29/SUMMARY.md),
+[measured diagnosis and uncertainty](reports/alu-native-cleanup-2026-11-29/DIAGNOSIS.md),
+[source/input hashes](reports/alu-native-cleanup-2026-11-29/SOURCE_REVISIONS.json) and
+[exact commands](reports/alu-native-cleanup-2026-11-29/REPRODUCE.md) preserve the earlier failed and partial
+reports. Focused correction inputs match the candidate commit byte for byte;
+the focused tests preceded the commit, and the predicates ran at the commit.
+
+No simulator, optimizer, ALU smoke or HDL regression ran. Functional coverage,
+constrained randomization and original advanced ALU/APB remain **NOT RUN**.
+Full compliance, coverage closure, synthesis, timing, FPGA and hardware remain
+separate milestones. The earlier sections below are historical records.
+
+---
+
+## ALU persistence acknowledgement: focused controls pass; lifecycle blocked
+
+Candidate `0d062232ffecdffd2b45c528e4aa88a1d8ade6a3` adds bounded writer-stage
+observations and requires the exact final snapshot, completed readback/hash and
+actual writer-thread exit within the original absolute acknowledgement budget.
+The production 15-second allowance and READY/IPC behavior are unchanged.
+
+Four focused persistence controls passed; the preserved old-decision control
+failed specifically because it accepted a late acknowledgement. The new
+after-return control confirms that later writer completion leaves the returned
+failed record unchanged. All 79 predicate checks passed.
+
+The complete 24-case lifecycle attempt did **not** pass: its partial record has
+18 PASS, 1 FAIL and 4 NOT RUN; one case was not recorded before the outer
+180-second timeout (exit 1, owned-tree cleanup confirmed). The delayed-writer
+case's persistence succeeded, but native process exit was not confirmed within
+the existing cleanup bound. Both integrated selections remain **NOT RUN**.
+Lifecycle repeatability is not established; optimizer investigation is not eligible.
+
+[Separate raw evidence and concise diagnosis](reports/alu-persistence-ack-2026-11-29/SUMMARY.md),
+[source/input hashes](reports/alu-persistence-ack-2026-11-29/SOURCE_REVISIONS.json) and
+[actual commands](reports/alu-persistence-ack-2026-11-29/REPRODUCE.md) preserve all earlier failures.
+The original 15-second stalled operation remains unidentified; the natural
+instrumented diagnostic did not reproduce it. No USB or scheduler cause is assumed.
+No simulator, optimizer, smoke or full HDL regression ran. Functional coverage,
+constrained randomization and original advanced ALU/APB remain **NOT RUN**;
+physical implementation and hardware remain separate milestones.
+
+---
+
 # AMBA Protocol Verification
 
-## Separate deterministic WIDTH=8 ALU UVM/SVA milestone
+## ALU readiness handshake: standalone qualified; integrated persistence blocked
 
-The [bounded ALU guide](docs/DETERMINISTIC_ALU_UVM.md) describes the new
-intent-aware deterministic UVM environment, sampled assertions and strict
-runner. It preserves the ALU RTL and all prior release locks and reports.
+The [new separate report](reports/alu-readiness-handshake-2026-11-29/SUMMARY.md)
+tests implementation `47919c63e6e2d2de3c08b774e48f74ba413a830e`.
+Latest targeted controls passed **6/6**; committed lifecycle qualification
+passed **20/20** (all previous 19 retained); existing predicates passed
+**79/79**. Each actual outer wrapper exited 0. Earlier failed development
+attempts and their exact source snapshots remain separate evidence.
+
+The first selected integrated run from a fresh clean detached checkout
+**failed, aggregate/outer exits 1/1**, before either suite executed. Initial
+`git rev-parse HEAD` returned the correct candidate and native exit 0; its
+owned job was empty at 0.073062 s. The writer did not acknowledge persistence
+within its unchanged 15 s limit (observed wait 15.013359 s), so
+`PERSISTENCE_UNCONFIRMED` correctly blocked later commands. Both selected
+suites were NOT RUN; the second integrated run is **NOT RUN**. A later
+receipt file does not retroactively confirm timely persistence. Integrated
+repeatability remains unproven and optimizer diagnosis is **not eligible**.
+
+A per-launch loopback IPC handshake replaces repeatedly reopening the USB
+log. The child establishes identity, arms its finite timer, flushes exact
+START/PARTIAL lines, then notifies. Bounded observations record startup,
+flush, notification, parent probe/verdict, kernel identity, private-job
+membership, acceptance, ACK consumption, injection arming and terminal events.
+Final raw log/marker/hash checks remain mandatory. In the committed former
+failing case, marker flush returned at 0.157371 s and READY was accepted at
+0.201223 s; the actual cleanup deadline and fallback qualified. A separate
+missing-READY control proves ordinary cleanup and nonzero child failure
+without arming the injection. Its startup-progress packets are not READY.
+
+No invocation, setup, cleanup, persistence or global budget was increased or
+reset. Asynchronous persistence, serialized terminal/resume transitions,
+real cleanup-loop controls and honest acknowledgement classification remain.
+The historical failure's silent log-poll result cannot identify its underlying
+I/O or scheduling cause; none is inferred. New diagnostic telemetry uses IPC
+rather than additional fixture stdout writes. Earlier failed attempts remain FAIL.
+
+No simulator, version probe, optimizer diagnostic, ALU smoke or full 27-substep
+regression ran. Functional coverage, constrained randomization and original
+advanced ALU/APB remain **NOT RUN**. DUT lock
+`d87cb160e86f50f74b2836d247d3384e0c03fdba`, prior releases, source locks,
+licences, attribution and historical reports are unchanged. No synthesis,
+timing, FPGA, hardware or full-compliance claim is made.
+[Actual commands and blocked reproduction boundary](reports/alu-readiness-handshake-2026-11-29/REPRODUCE.md).
+
+
+## Lifecycle readiness correction: repeatability remains BLOCKED
+
+The [separate lifecycle report](reports/alu-lifecycle-readiness-2026-11-29/SUMMARY.md)
+records candidate `2574f0051688bfc06c265899273c147663dfb840`. The five focused
+controls passed (outer exit 0), and all 79 existing predicate checks passed
+(outer exit 0). The committed-candidate lifecycle run then finished with
+**16 PASS, 1 FAIL and 2 NOT RUN**, wrapper/outer exits **1/1**.
+`focus-ready-cleanup-deadline` failed `FOCUSED_CONTROL_SETUP_TIMED_OUT`:
+resume occurred at 0.011884 s, READY was not established, the unchanged
+3 s invocation deadline was observed at 3.052147 s, the actual job was empty
+at 3.254327 s, and persistence was acknowledged at 3.310563 s. Final captured
+START/PARTIAL markers do not establish when readiness could have been observed.
+No USB, RTL or optimizer cause is inferred. All observed fixture identities
+and the enclosing owned tree were independently confirmed complete.
+
+The two fresh-detached integrated selections are **NOT RUN** because the
+committed-candidate prerequisite failed; no repeated unchanged attempt was made.
+Lifecycle repeatability is unproven and is **not eligible** to gate optimizer
+diagnosis. No Questa/ModelSim command, version probe, smoke or full 27-substep
+regression ran in this task. The earlier optimizer blocker remains unresolved.
+
+This correction serializes resume and terminal transitions, separates durable
+receipt persistence from native monitoring, and requires verified flushed markers
+and identities before cleanup injections. The real cleanup loop is exercised
+with termination deliberately withheld (never labelled native success); removing
+its deadline fails an independent timing check, with a separate native failsafe.
+The named lifecycle inventory retains all 14 prior cases and adds five focused
+controls. Production invocation/global deadlines remain unchanged. The separate
+15 s persistence-acknowledgement limit is finite and does not restart the command
+clock. Pending on-disk receipts are linked to the actual acknowledgement and hash
+in enclosing results. Missing acknowledgement remains nonpassing.
+
+DUT lock `d87cb160e86f50f74b2836d247d3384e0c03fdba`, source locks, historical
+reports, other milestone runners, licences and attribution remain unchanged.
 Functional coverage, constrained randomization and original advanced ALU/APB
-environments remain **NOT RUN**. [Fresh-source evidence](reports/alu-uvm-2026-11-29/SUMMARY.md)
-records 26/26 required PASS: 524,288 UVM exhaustive tuples, 482 directed
-vectors, 18 smoke vectors, ten SVA controls and eleven qualified fault children.
-The preserved portable/exhaustive gate also passed; counts remain separate.
+remain **NOT RUN**. No synthesis, timing, FPGA or hardware result is claimed.
+[Actual commands and unexecuted gated reproduction](reports/alu-lifecycle-readiness-2026-11-29/REPRODUCE.md).
+
+
+## ALU runner recovery: candidate correction; repeatability and HDL blocked
+
+The [new recovery evidence](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/4d8fc62b5075079e5576f7dfe1bad31499db3999/reports/alu-uvm-recovery-2026-11-29/SUMMARY.md) records a candidate Windows
+process-lifecycle correction at `9b1f1967d7072e571446e8972c47272628654e0b`. One standalone run
+passed 14/14 lifecycle fixtures and all 79 existing predicate fixtures passed.
+The subsequent fresh detached GitHub selection passed the predicate substep,
+but its lifecycle qualification passed only 13/14: `cleanup-terminate-error`
+failed `MISSING_FIXTURE_START`. The selected aggregate and actual outer exits
+were 1/1; all 16 finite process identities were confirmed complete. This is
+an unresolved fixture-repeatability blocker, not a qualification PASS. A separate
+watchdog enforces owned-job deadlines without waiting for receipt-file I/O;
+every attempted command retains live output, process identity and observed or explicitly unknown exits.
+Infrastructure failures stop later simulator/fault launches; residual `_lock`
+and `_opt__lock` artifacts cannot qualify a reused library.
+
+**The ALU HDL milestone remains BLOCKED.** A fresh selected smoke probe at
+`57c86c379966760fc05d56f8123c05625ef04943` timed out during optimization before
+UVM startup. Its selected aggregate and actual outer exits were 1/1; owned-tree
+cleanup completed. The optimizer's cause is unresolved. The final watchdog
+correction has partial process-fixture validation, not a successful HDL execution.
+The second smoke and the complete 27-substep regression are **NOT RUN** because
+the prerequisite smoke gate failed. No new completed waveform is claimed.
+
+The [attempt and qualification commands](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/4d8fc62b5075079e5576f7dfe1bad31499db3999/reports/alu-uvm-recovery-2026-11-29/REPRODUCE.md) distinguish actual
+executions from the future full-run command. Historical review-stage 26/26 PASS,
+the failed merged-source attempt in [PR #21](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/pull/21),
+and its separately passing portable gate remain unchanged. Executable DUT lock:
+`d87cb160e86f50f74b2836d247d3384e0c03fdba`. The shared helper and other milestone
+runners are unchanged; this correction is specific to the ALU runner. The
+[bounded ALU guide](docs/DETERMINISTIC_ALU_UVM.md) retains the implemented contract and historical reproduction.
+
+Functional coverage, constrained randomization and original advanced ALU/APB
+remain **NOT RUN**. Scope remains WIDTH=8 known-input simulation, with no other
+widths, X/Z verification, coverage closure or physical-implementation claims.
 
 ## Separate deterministic AXI4 DMA UVM/SVA milestone
 

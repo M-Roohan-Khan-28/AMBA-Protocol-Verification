@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WindowsPerformanceRecorder Version="1.0">
+  <Profiles>
+    <SystemCollector Id="ALUSuccessCollector" Name="NT Kernel Logger">
+      <BufferSize Value="1024"/>
+      <Buffers Value="64"/>
+    </SystemCollector>
+    <SystemProvider Id="ALUSuccessKernel">
+      <Keywords>
+        <Keyword Value="ProcessThread" Strict="true"/>
+        <Keyword Value="Loader" Strict="true"/>
+        <Keyword Value="CSwitch" Strict="true"/>
+        <Keyword Value="ReadyThread" Strict="true"/>
+        <Keyword Value="Filename" Strict="true"/>
+        <Keyword Value="FileIO" Strict="true"/>
+        <Keyword Value="FileIOInit" Strict="true"/>
+        <Keyword Value="DiskIO" Strict="true"/>
+        <Keyword Value="DiskIOInitialization" Strict="true"/>
+      </Keywords>
+    </SystemProvider>
+    <Profile Id="ALUSuccess.Verbose.Memory" Name="ALUSuccess" Description="Bounded normal ALU fixture process and file IO diagnostic" LoggingMode="Memory" DetailLevel="Verbose">
+      <Collectors>
+        <SystemCollectorId Value="ALUSuccessCollector">
+          <SystemProviderId Value="ALUSuccessKernel"/>
+        </SystemCollectorId>
+      </Collectors>
+    </Profile>
+    <Profile Id="ALUSuccess.Verbose.File" Name="ALUSuccess" Description="Compatibility definition only; file mode is not authorized" LoggingMode="File" DetailLevel="Verbose">
+      <Collectors>
+        <SystemCollectorId Value="ALUSuccessCollector">
+          <SystemProviderId Value="ALUSuccessKernel"/>
+        </SystemCollectorId>
+      </Collectors>
+    </Profile>
+  </Profiles>
+</WindowsPerformanceRecorder>

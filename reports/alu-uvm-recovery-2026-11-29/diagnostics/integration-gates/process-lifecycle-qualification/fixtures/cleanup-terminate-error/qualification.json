@@ -1,0 +1,196 @@
+{
+  "name": "cleanup-terminate-error",
+  "status": "FAIL",
+  "passed": false,
+  "synthetic_startup_bound": {
+    "seconds": 5.0,
+    "reason": "Prior finite control was killed while suspended: pre-resume receipt persistence lasted 3.6058 seconds; allow approximately 1.39 seconds setup margin to exercise the intended cleanup injection.",
+    "scope": "Only these two finite Python cleanup-injection fixtures; production and simulator bounds unchanged",
+    "hold_seconds": 9,
+    "independent_self_expiry_seconds": 12
+  },
+  "diagnostic": "ValueError: MISSING_FIXTURE_START",
+  "failure_process_observations": [
+    {
+      "fixture": {
+        "creation_time_100ns": 134404127549857161,
+        "expires_unix": 1795939166.9715128,
+        "family": "1d5ffff5c42349879ca4683f536e868c",
+        "identity": "1d5ffff5c42349879ca4683f536e868c",
+        "pid": 40212,
+        "ppid": 11920,
+        "role": "command"
+      },
+      "observed": {
+        "pid": 40212,
+        "present": false
+      },
+      "complete": true
+    },
+    {
+      "fixture": {
+        "creation_time_100ns": 134404127586298739,
+        "expires_unix": 1795939170.6069303,
+        "family": "4dfd1a24a4e04e39ad729231b53ca378",
+        "identity": "4dfd1a24a4e04e39ad729231b53ca378",
+        "pid": 33696,
+        "ppid": 11920,
+        "role": "command"
+      },
+      "observed": {
+        "pid": 33696,
+        "present": false
+      },
+      "complete": true
+    },
+    {
+      "fixture": {
+        "creation_time_100ns": 134404127598406276,
+        "expires_unix": 1795939171.7580433,
+        "family": "7c843cce9ecc4e35b0e447c2f53fb3df",
+        "identity": "7c843cce9ecc4e35b0e447c2f53fb3df",
+        "pid": 35100,
+        "ppid": 11920,
+        "role": "command"
+      },
+      "observed": {
+        "pid": 35100,
+        "present": false
+      },
+      "complete": true
+    },
+    {
+      "fixture": {
+        "creation_time_100ns": 134404127602054934,
+        "expires_unix": 1795939171.7580433,
+        "family": "7c843cce9ecc4e35b0e447c2f53fb3df",
+        "identity": "e983bdff86454411b7d6e99bd95d67a7",
+        "pid": 34324,
+        "ppid": 35100,
+        "role": "command.child"
+      },
+      "observed": {
+        "pid": 34324,
+        "present": false
+      },
+      "complete": true
+    },
+    {
+      "fixture": {
+        "creation_time_100ns": 134404127604072936,
+        "expires_unix": 1795939171.7580433,
+        "family": "7c843cce9ecc4e35b0e447c2f53fb3df",
+        "identity": "dfd0708b1eaf44f9bad1bbac362f7ca1",
+        "pid": 44292,
+        "ppid": 34324,
+        "role": "command.child.child"
+      },
+      "observed": {
+        "pid": 44292,
+        "present": false
+      },
+      "complete": true
+    },
+    {
+      "fixture": {
+        "creation_time_100ns": 134404127756602117,
+        "expires_unix": 1795939187.6416283,
+        "family": "016ac78495034217a89305bf34af9fd2",
+        "identity": "016ac78495034217a89305bf34af9fd2",
+        "pid": 16332,
+        "ppid": 11920,
+        "role": "command"
+      },
+      "observed": {
+        "pid": 16332,
+        "present": false
+      },
+      "complete": true
+    },
+    {
+      "fixture": {
+        "creation_time_100ns": 134404127916565920,
+        "expires_unix": 1795939203.6333742,
+        "family": "bef3499323724441bad4df03daa01cb2",
+        "identity": "bef3499323724441bad4df03daa01cb2",
+        "pid": 33408,
+        "ppid": 11920,
+        "role": "command"
+      },
+      "observed": {
+        "pid": 33408,
+        "present": false
+      },
+      "complete": true
+    },
+    {
+      "fixture": {
+        "creation_time_100ns": 134404127918024636,
+        "expires_unix": 1795939203.6333742,
+        "family": "bef3499323724441bad4df03daa01cb2",
+        "identity": "c0b37de6dff34b5aaee9af5dd0b5677b",
+        "pid": 44292,
+        "ppid": 33408,
+        "role": "command.child"
+      },
+      "observed": {
+        "pid": 44292,
+        "present": false
+      },
+      "complete": true
+    },
+    {
+      "fixture": {
+        "creation_time_100ns": 134404127924693322,
+        "expires_unix": 1795939204.450575,
+        "family": "9318a76f1660474dba9a5039df49d73f",
+        "identity": "9318a76f1660474dba9a5039df49d73f",
+        "pid": 23564,
+        "ppid": 11920,
+        "role": "command"
+      },
+      "observed": {
+        "pid": 23564,
+        "present": false
+      },
+      "complete": true
+    },
+    {
+      "fixture": {
+        "creation_time_100ns": 134404127926138378,
+        "expires_unix": 1795939204.450575,
+        "family": "9318a76f1660474dba9a5039df49d73f",
+        "identity": "15c2e911dc544d7d84641ed0bf87f8c3",
+        "pid": 29372,
+        "ppid": 23564,
+        "role": "command.child"
+      },
+      "observed": {
+        "pid": 29372,
+        "present": false
+      },
+      "complete": true
+    },
+    {
+      "fixture": {
+        "identity": "7526b1a029d6420ebdf011dcf8afcdf9",
+        "family": "7526b1a029d6420ebdf011dcf8afcdf9",
+        "role": "command",
+        "mode": "normal",
+        "expires_unix": 1795939205.3980854,
+        "hold": 9,
+        "exit": 0,
+        "depth": 0,
+        "child_hold": 0.1,
+        "pid": 38788,
+        "creation_time_100ns": 134404127934184889
+      },
+      "observed": {
+        "pid": 38788,
+        "present": false
+      },
+      "complete": true
+    }
+  ],
+  "elapsed_seconds": 21.853707100264728
+}

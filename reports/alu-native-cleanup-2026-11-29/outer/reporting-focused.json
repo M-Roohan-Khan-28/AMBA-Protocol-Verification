@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "run_id": "2f0fa08665d644dfb325eb7903a031ce",
+  "command": [
+    "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-B",
+    "scripts/qualify_process_lifecycle.py",
+    "--output",
+    "D:\\rk-alu-261129-3b13c9\\cleanup-261129-f612a7\\reporting-focused",
+    "--select",
+    "focus-ready-cleanup-deadline",
+    "focus-ready-delayed-persistence",
+    "focus-missing-readiness",
+    "native-cleanup-reporting-guard",
+    "failure-finalization"
+  ],
+  "cwd": "D:\\rk-alu-261129-3b13c9\\cleanup-261129-f612a7\\repo",
+  "exit_code": 1,
+  "native_exit_observed": true,
+  "timed_out": false,
+  "log": "reporting-focused.log",
+  "receipt": "reporting-focused.log.receipt.json",
+  "started_utc": "2026-11-29T12:49:29.616145+00:00",
+  "finished_utc": "2026-11-29T12:49:44.262934+00:00",
+  "seconds": 14.646947800181806,
+  "timeout_seconds": 90.0,
+  "drain_timeout_seconds": 5,
+  "cleanup_timeout_seconds": 5.0,
+  "process": {
+    "pid": 30532,
+    "tid": 44156,
+    "creation_time_100ns": 134404301696280665,
+    "executable": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe"
+  },
+  "job_identity": "2f0fa08665d644dfb325eb7903a031ce",
+  "ownership": "new suspended process assigned to fresh Windows Job Object before resume",
+  "cleanup_attempts": [],
+  "cleanup_complete": true,
+  "process_tree_complete": true,
+  "infrastructure_failure": false,
+  "status": "COMPLETED",
+  "reason": null,
+  "events": [
+    {
+      "event": "created-suspended-and-assigned",
+      "utc": "2026-11-29T12:49:29.635138+00:00",
+      "seconds": 0.019067800138145685
+    },
+    {
+      "event": "resumed",
+      "utc": "2026-11-29T12:49:32.951716+00:00",
+      "seconds": 3.3356679999269545
+    },
+    {
+      "event": "running",
+      "utc": "2026-11-29T12:49:37.838240+00:00",
+      "seconds": 8.222207599785179
+    },
+    {
+      "event": "running",
+      "utc": "2026-11-29T12:49:40.626615+00:00",
+      "seconds": 11.010556899942458
+    },
+    {
+      "event": "running",
+      "utc": "2026-11-29T12:49:41.645799+00:00",
+      "seconds": 12.029755599796772
+    },
+    {
+      "event": "running",
+      "utc": "2026-11-29T12:49:44.198535+00:00",
+      "seconds": 14.582494600210339
+    },
+    {
+      "event": "watchdog-completed",
+      "utc": "2026-11-29T12:49:44.222156+00:00",
+      "seconds": 14.606110100168735
+    },
+    {
+      "event": "final",
+      "utc": "2026-11-29T12:49:44.262957+00:00",
+      "seconds": 14.646890500094742
+    }
+  ],
+  "receipt_errors": [],
+  "observed_job_members": [
+    {
+      "pid": 30532,
+      "creation_time_100ns": 134404301696280665,
+      "verified_in_owned_job": true,
+      "observed_utc": "2026-11-29T12:49:29.634471+00:00"
+    }
+  ],
+  "sha256": "765a647fa6cfab464f4ead7f244ae49062bcb850195ecca0e1fa9fc338a5677f",
+  "log_complete": true,
+  "watchdog": {
+    "thread_complete": true,
+    "timed_out": false,
+    "infrastructure_failure": false,
+    "reason": null,
+    "native_exit_code": 1,
+    "process_tree_complete": true,
+    "cleanup_complete": true,
+    "cleanup_attempts": [],
+    "started_utc": "2026-11-29T12:49:29.635064+00:00",
+    "started_seconds": 0.01900009997189045,
+    "job_accounting": {
+      "active_processes": 0,
+      "total_processes": 4,
+      "terminated_processes": 0
+    },
+    "native_exit_observed_seconds": 14.575423799920827,
+    "process_tree_complete_seconds": 14.575462599750608,
+    "finished_utc": "2026-11-29T12:49:44.191556+00:00",
+    "finished_seconds": 14.575511800125241
+  },
+  "job_accounting": {
+    "active_processes": 0,
+    "total_processes": 4,
+    "terminated_processes": 0
+  },
+  "watchdog_join": {
+    "completed": true,
+    "seconds": 6.200000643730164e-05,
+    "configured_bound": 6.05
+  },
+  "log_bytes": 58,
+  "outer_helper_source": "9b1f1967d7072e571446e8972c47272628654e0b",
+  "outer_helper_sha256": "848858e9083a1219deee67d53b5ea9c4a1d0bcd9f7ddb0983a503042e5ee3887",
+  "outer_scope": "Independent enclosing owned-job guard; not the helper under qualification"
+}

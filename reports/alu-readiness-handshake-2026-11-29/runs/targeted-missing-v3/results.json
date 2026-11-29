@@ -1,0 +1,1233 @@
+{
+  "scope": "finite Windows process lifecycle and synthetic production predicates; no HDL",
+  "run_id": "a1ae5437021a4f34a97eff9184c3f103",
+  "started_utc": "2026-11-29T10:55:03.755718+00:00",
+  "expected_fixtures": [
+    "success",
+    "intentional-nonzero",
+    "timeout-owned-descendants",
+    "delayed-receipt-watchdog",
+    "parent-exit-finite-drain",
+    "parent-exit-drain-timeout",
+    "cleanup-terminate-error",
+    "cleanup-deadline",
+    "missing-executable-unknown-exit",
+    "suppress-later-launch",
+    "expected-fault-continuation",
+    "reject-library-lock",
+    "reject-library-optimizer-lock",
+    "legacy-cleanup-timeout-escape",
+    "focus-pre-resume-persistence",
+    "focus-ready-terminate-error",
+    "focus-ready-cleanup-deadline",
+    "focus-cleanup-deadline-removal",
+    "focus-ready-delayed-persistence",
+    "focus-missing-readiness"
+  ],
+  "required_selected": [
+    "focus-missing-readiness"
+  ],
+  "complete_inventory_requested": false,
+  "cases": [
+    {
+      "name": "focus-missing-readiness",
+      "status": "PASS",
+      "passed": true,
+      "launch_attempts": [
+        {
+          "receipt": {
+            "schema": 2,
+            "run_id": "e17461994897424a94b0702832c10575",
+            "command": [
+              "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+              "-B",
+              "D:\\rk-alu-261129-3b13c9\\handshake-261129-cfb03a\\repo\\scripts\\qualify_process_lifecycle.py",
+              "--fixture",
+              "{\"identity\": \"16caebfe806d49aaa2c1317fc69d54db\", \"family\": \"16caebfe806d49aaa2c1317fc69d54db\", \"role\": \"command\", \"mode\": \"normal\", \"expires_unix\": 1795949715.760903, \"hold\": 9, \"exit\": 0, \"depth\": 0, \"child_hold\": 0.1, \"readiness_endpoint\": [\"127.0.0.1\", 62048], \"notification_mode\": \"missing\"}"
+            ],
+            "cwd": "D:\\rk-alu-261129-3b13c9\\handshake-261129-cfb03a\\targeted-missing-v3\\focus-missing-readiness",
+            "exit_code": 1,
+            "native_exit_observed": true,
+            "timed_out": true,
+            "log": "command.log",
+            "receipt": "command.log.receipt.json",
+            "started_utc": "2026-11-29T10:55:03.763998+00:00",
+            "finished_utc": "2026-11-29T10:55:05.401773+00:00",
+            "seconds": 1.638799900189042,
+            "invocation_monotonic_origin_seconds": 3286374.3041326,
+            "monotonic_clock_implementation": "QueryPerformanceCounter()",
+            "timeout_seconds": 1.5,
+            "drain_timeout_seconds": 2.0,
+            "cleanup_timeout_seconds": 1.0,
+            "persistence_timeout_seconds": 15.0,
+            "process": {
+              "pid": 46872,
+              "tid": 7188,
+              "creation_time_100ns": 134404233037676751,
+              "executable": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe"
+            },
+            "job_identity": "e17461994897424a94b0702832c10575",
+            "ownership": "suspended root assigned to private job before serialized resume",
+            "cleanup_attempts": [
+              {
+                "started_utc": "2026-11-29T10:55:05.276633+00:00",
+                "started_seconds": 1.5136493002064526,
+                "deadline_seconds": 1.0,
+                "strategy": "TerminateJobObject",
+                "success": true,
+                "status": "COMPLETE",
+                "native_termination_invoked": true,
+                "injection_armed": false,
+                "timing_scope": "common cleanup loop; no evidence I/O",
+                "api_success": true,
+                "loop_observations": 2,
+                "finished_seconds": 1.5645008003339171,
+                "finished_utc": "2026-11-29T10:55:05.327497+00:00",
+                "seconds": 0.05089469999074936
+              }
+            ],
+            "cleanup_complete": true,
+            "process_tree_complete": true,
+            "persistence_complete": true,
+            "infrastructure_failure": true,
+            "status": "INFRASTRUCTURE_FAILURE",
+            "reason": "COMMAND_TIMEOUT",
+            "events": [
+              {
+                "event": "preparation-started",
+                "utc": "2026-11-29T10:55:03.764052+00:00",
+                "seconds": 0.0010696002282202244
+              },
+              {
+                "event": "created-suspended-and-assigned",
+                "utc": "2026-11-29T10:55:03.775666+00:00",
+                "seconds": 0.012684800196439028
+              },
+              {
+                "event": "resumed",
+                "utc": "2026-11-29T10:55:03.776639+00:00",
+                "seconds": 0.013655800372362137,
+                "monitor_event": true
+              },
+              {
+                "event": "terminal-command_timeout",
+                "utc": "2026-11-29T10:55:05.276597+00:00",
+                "seconds": 1.513631199952215,
+                "monitor_event": true
+              },
+              {
+                "event": "native-lifecycle-finished",
+                "utc": "2026-11-29T10:55:05.328762+00:00",
+                "seconds": 1.5657774000428617
+              }
+            ],
+            "receipt_errors": [],
+            "observed_job_members": [
+              {
+                "pid": 46872,
+                "creation_time_100ns": 134404233037676751,
+                "verified_in_owned_job": true
+              }
+            ],
+            "sha256": "007a905e53be0a96885e29adcd64990f146f8d7739a0afe29ce73cc9830348f8",
+            "log_complete": true,
+            "readiness_probes": {
+              "attempted": 24,
+              "retained_limit": 64,
+              "dropped": 0,
+              "observations": [
+                {
+                  "ordinal": 1,
+                  "started_seconds": 0.07734400033950806,
+                  "verdict": "WAITING_FOR_NOTIFICATION",
+                  "callback_finished_seconds": 0.07759130001068115,
+                  "details_returned": false,
+                  "finished_seconds": 0.07760079996660352,
+                  "elapsed_seconds": 0.0002567996270954609,
+                  "completed_after_invocation_deadline": false,
+                  "monitor_done_at_completion": false
+                },
+                {
+                  "ordinal": 2,
+                  "started_seconds": 0.14093950018286705,
+                  "verdict": "WAITING_FOR_NOTIFICATION",
+                  "callback_finished_seconds": 0.14115060027688742,
+                  "details_returned": false,
+                  "finished_seconds": 0.1411569002084434,
+                  "elapsed_seconds": 0.00021740002557635307,
+                  "completed_after_invocation_deadline": false,
+                  "monitor_done_at_completion": false
+                },
+                {
+                  "ordinal": 3,
+                  "started_seconds": 0.20329950004816055,
+                  "verdict": "WAITING_FOR_NOTIFICATION",
+                  "callback_finished_seconds": 0.20361650036647916,
+                  "details_returned": false,
+                  "finished_seconds": 0.2036292003467679,
+                  "elapsed_seconds": 0.0003297002986073494,
+                  "completed_after_invocation_deadline": false,
+                  "monitor_done_at_completion": false
+                },
+                {
+                  "ordinal": 4,
+                  "started_seconds": 0.26539009995758533,
+                  "verdict": "WAITING_FOR_NOTIFICATION",
+                  "callback_finished_seconds": 0.2655239002779126,
+                  "details_returned": false,
+                  "finished_seconds": 0.2655365001410246,
+                  "elapsed_seconds": 0.00014640018343925476,
+                  "completed_after_invocation_deadline": false,
+                  "monitor_done_at_completion": false
+                },
+                {
+                  "ordinal": 5,
+                  "started_seconds": 0.3279471001587808,
+                  "verdict": "WAITING_FOR_NOTIFICATION",
+                  "callback_finished_seconds": 0.32808070024475455,
+                  "details_returned": false,
+                  "finished_seconds": 0.32809159997850657,
+                  "elapsed_seconds": 0.00014449981972575188,
+                  "completed_after_invocation_deadline": false,
+                  "monitor_done_at_completion": false
+                },
+                {
+                  "ordinal": 6,
+                  "started_seconds": 0.38874350022524595,
+                  "verdict": "WAITING_FOR_NOTIFICATION",
+                  "callback_finished_seconds": 0.3889679000712931,
+                  "details_returned": false,
+                  "finished_seconds": 0.38898070016875863,
+                  "elapsed_seconds": 0.00023719994351267815,
+                  "completed_after_invocation_deadline": false,
+                  "monitor_done_at_completion": false
+                },
+                {
+                  "ordinal": 7,
+                  "started_seconds": 0.4508591000922024,
+                  "verdict": "WAITING_FOR_NOTIFICATION",
+                  "callback_finished_seconds": 0.45098330033943057,
+                  "details_returned": false,
+                  "finished_seconds": 0.450995699968189,
+                  "elapsed_seconds": 0.00013659987598657608,
+                  "completed_after_invocation_deadline": false,
+                  "monitor_done_at_completion": false
+                },
+                {
+                  "ordinal": 8,
+                  "started_seconds": 0.5127088003791869,
+                  "verdict": "WAITING_FOR_NOTIFICATION",
+                  "callback_finished_seconds": 0.5128315002657473,
+                  "details_returned": false,
+                  "finished_seconds": 0.5128434002399445,
+                  "elapsed_seconds": 0.00013459986075758934,
+                  "completed_after_invocation_deadline": false,
+                  "monitor_done_at_completion": false
+                },
+                {
+                  "ordinal": 9,
+                  "started_seconds": 0.5749091999605298,
+                  "verdict": "WAITING_FOR_NOTIFICATION",
+                  "callback_finished_seconds": 0.5750307999551296,
+                  "details_returned": false,
+                  "finished_seconds": 0.5750436000525951,
+                  "elapsed_seconds": 0.00013440009206533432,
+                  "completed_after_invocation_deadline": false,
+                  "monitor_done_at_completion": false
+                },
+                {
+                  "ordinal": 10,
+                  "started_seconds": 0.6363848000764847,
+                  "verdict": "WAITING_FOR_NOTIFICATION",
+                  "callback_finished_seconds": 0.6365304002538323,
+                  "details_returned": false,
+                  "finished_seconds": 0.6365453000180423,
+                  "elapsed_seconds": 0.0001604999415576458,
+                  "completed_after_invocation_deadline": false,
+                  "monitor_done_at_completion": false
+                },
+                {
+                  "ordinal": 11,
+                  "started_seconds": 0.6985510000959039,
+                  "verdict": "WAITING_FOR_NOTIFICATION",
+                  "callback_finished_seconds": 0.6987859001383185,
+                  "details_returned": false,
+                  "finished_seconds": 0.6988010001368821,
+                  "elapsed_seconds": 0.0002500000409781933,
+                  "completed_after_invocation_deadline": false,
+                  "monitor_done_at_completion": false
+                },
+                {
+                  "ordinal": 12,
+                  "started_seconds": 0.7610109001398087,
+                  "verdict": "WAITING_FOR_NOTIFICATION",
+                  "callback_finished_seconds": 0.7613380001857877,
+                  "details_returned": false,
+                  "finished_seconds": 0.7613527001813054,
+                  "elapsed_seconds": 0.0003418000414967537,
+                  "completed_after_invocation_deadline": false,
+                  "monitor_done_at_completion": false
+                },
+                {
+                  "ordinal": 13,
+                  "started_seconds": 0.8233702001161873,
+                  "verdict": "WAITING_FOR_NOTIFICATION",
+                  "callback_finished_seconds": 0.8234463999979198,
+                  "details_returned": false,
+                  "finished_seconds": 0.8234538999386132,
+                  "elapsed_seconds": 8.369982242584229e-05,
+                  "completed_after_invocation_deadline": false,
+                  "monitor_done_at_completion": false
+                },
+                {
+                  "ordinal": 14,
+                  "started_seconds": 0.8857638002373278,
+                  "verdict": "WAITING_FOR_NOTIFICATION",
+                  "callback_finished_seconds": 0.8859683000482619,
+                  "details_returned": false,
+                  "finished_seconds": 0.8859831001609564,
+                  "elapsed_seconds": 0.00021929992362856865,
+                  "completed_after_invocation_deadline": false,
+                  "monitor_done_at_completion": false
+                },
+                {
+                  "ordinal": 15,
+                  "started_seconds": 0.9483292000368237,
+                  "verdict": "WAITING_FOR_NOTIFICATION",
+                  "callback_finished_seconds": 0.9484295002184808,
+                  "details_returned": false,
+                  "finished_seconds": 0.9484401000663638,
+                  "elapsed_seconds": 0.00011090002954006195,
+                  "completed_after_invocation_deadline": false,
+                  "monitor_done_at_completion": false
+                },
+                {
+                  "ordinal": 16,
+                  "started_seconds": 1.0111328000202775,
+                  "verdict": "WAITING_FOR_NOTIFICATION",
+                  "callback_finished_seconds": 1.0114665003493428,
+                  "details_returned": false,
+                  "finished_seconds": 1.0114811002276838,
+                  "elapsed_seconds": 0.0003483002074062824,
+                  "completed_after_invocation_deadline": false,
+                  "monitor_done_at_completion": false
+                },
+                {
+                  "ordinal": 17,
+                  "started_seconds": 1.0745633002370596,
+                  "verdict": "WAITING_FOR_NOTIFICATION",
+                  "callback_finished_seconds": 1.0746546001173556,
+                  "details_returned": false,
+                  "finished_seconds": 1.0746627002954483,
+                  "elapsed_seconds": 9.940005838871002e-05,
+                  "completed_after_invocation_deadline": false,
+                  "monitor_done_at_completion": false
+                },
+                {
+                  "ordinal": 18,
+                  "started_seconds": 1.1379140000790358,
+                  "verdict": "WAITING_FOR_NOTIFICATION",
+                  "callback_finished_seconds": 1.1380094001069665,
+                  "details_returned": false,
+                  "finished_seconds": 1.138019900303334,
+                  "elapsed_seconds": 0.00010590022429823875,
+                  "completed_after_invocation_deadline": false,
+                  "monitor_done_at_completion": false
+                },
+                {
+                  "ordinal": 19,
+                  "started_seconds": 1.2007403001189232,
+                  "verdict": "WAITING_FOR_NOTIFICATION",
+                  "callback_finished_seconds": 1.2008398999460042,
+                  "details_returned": false,
+                  "finished_seconds": 1.2008487000130117,
+                  "elapsed_seconds": 0.0001083998940885067,
+                  "completed_after_invocation_deadline": false,
+                  "monitor_done_at_completion": false
+                },
+                {
+                  "ordinal": 20,
+                  "started_seconds": 1.263993600383401,
+                  "verdict": "WAITING_FOR_NOTIFICATION",
+                  "callback_finished_seconds": 1.2640658002346754,
+                  "details_returned": false,
+                  "finished_seconds": 1.2640748000703752,
+                  "elapsed_seconds": 8.119968697428703e-05,
+                  "completed_after_invocation_deadline": false,
+                  "monitor_done_at_completion": false
+                },
+                {
+                  "ordinal": 21,
+                  "started_seconds": 1.325772600248456,
+                  "verdict": "WAITING_FOR_NOTIFICATION",
+                  "callback_finished_seconds": 1.3259849003516138,
+                  "details_returned": false,
+                  "finished_seconds": 1.326003100257367,
+                  "elapsed_seconds": 0.0002305000089108944,
+                  "completed_after_invocation_deadline": false,
+                  "monitor_done_at_completion": false
+                },
+                {
+                  "ordinal": 22,
+                  "started_seconds": 1.387368000112474,
+                  "verdict": "WAITING_FOR_NOTIFICATION",
+                  "callback_finished_seconds": 1.3875198001042008,
+                  "details_returned": false,
+                  "finished_seconds": 1.3875325000844896,
+                  "elapsed_seconds": 0.00016449997201561928,
+                  "completed_after_invocation_deadline": false,
+                  "monitor_done_at_completion": false
+                },
+                {
+                  "ordinal": 23,
+                  "started_seconds": 1.4502524002455175,
+                  "verdict": "WAITING_FOR_NOTIFICATION",
+                  "callback_finished_seconds": 1.4503672001883388,
+                  "details_returned": false,
+                  "finished_seconds": 1.4503784999251366,
+                  "elapsed_seconds": 0.00012609967961907387,
+                  "completed_after_invocation_deadline": false,
+                  "monitor_done_at_completion": false
+                },
+                {
+                  "ordinal": 24,
+                  "started_seconds": 1.5133341001346707,
+                  "verdict": "WAITING_FOR_NOTIFICATION",
+                  "callback_finished_seconds": 1.5134348003193736,
+                  "details_returned": false,
+                  "finished_seconds": 1.5134447999298573,
+                  "elapsed_seconds": 0.00011069979518651962,
+                  "completed_after_invocation_deadline": true,
+                  "monitor_done_at_completion": false
+                }
+              ]
+            },
+            "watchdog": {
+              "thread_complete": true,
+              "timed_out": true,
+              "infrastructure_failure": true,
+              "reason": "COMMAND_TIMEOUT",
+              "native_exit_code": 1,
+              "process_tree_complete": true,
+              "cleanup_complete": true,
+              "cleanup_attempts": [
+                {
+                  "started_utc": "2026-11-29T10:55:05.276633+00:00",
+                  "started_seconds": 1.5136493002064526,
+                  "deadline_seconds": 1.0,
+                  "strategy": "TerminateJobObject",
+                  "success": true,
+                  "status": "COMPLETE",
+                  "native_termination_invoked": true,
+                  "injection_armed": false,
+                  "timing_scope": "common cleanup loop; no evidence I/O",
+                  "api_success": true,
+                  "loop_observations": 2,
+                  "finished_seconds": 1.5645008003339171,
+                  "finished_utc": "2026-11-29T10:55:05.327497+00:00",
+                  "seconds": 0.05089469999074936
+                }
+              ],
+              "terminal": true,
+              "phase": "CLEANUP",
+              "events": [
+                {
+                  "event": "resumed",
+                  "utc": "2026-11-29T10:55:03.776639+00:00",
+                  "seconds": 0.013655800372362137
+                },
+                {
+                  "event": "terminal-command_timeout",
+                  "utc": "2026-11-29T10:55:05.276597+00:00",
+                  "seconds": 1.513631199952215
+                }
+              ],
+              "readiness": null,
+              "started_utc": "2026-11-29T10:55:03.776301+00:00",
+              "started_seconds": 0.013322100043296814,
+              "job_accounting": {
+                "active_processes": 0,
+                "total_processes": 2,
+                "terminated_processes": 0
+              },
+              "timeout_observed_seconds": 1.5135782002471387,
+              "cleanup_started_seconds": 1.5136493002064526,
+              "terminate_api_started_seconds": 1.5139285000041127,
+              "terminate_api_returned_seconds": 1.5140281999483705,
+              "native_exit_observed_seconds": 1.5644817999564111,
+              "process_tree_complete_seconds": 1.5644946000538766,
+              "cleanup_finished_seconds": 1.5645404001697898,
+              "finished_utc": "2026-11-29T10:55:05.327548+00:00",
+              "finished_seconds": 1.5645647002384067
+            },
+            "job_accounting": {
+              "active_processes": 0,
+              "total_processes": 2,
+              "terminated_processes": 0
+            },
+            "watchdog_join": {
+              "completed": true,
+              "seconds": 0.00013100029900670052,
+              "configured_bound": 4.0
+            },
+            "readiness_observation": {
+              "transport": "loopback UDP",
+              "endpoint": [
+                "127.0.0.1",
+                62048
+              ],
+              "family": "16caebfe806d49aaa2c1317fc69d54db",
+              "expected_processes": 1,
+              "probe_count": 24,
+              "datagram_count": 2,
+              "ready_notification_count": 0,
+              "startup_progress": {
+                "16caebfe806d49aaa2c1317fc69d54db": {
+                  "marker-write-about-to-start": {
+                    "payload": {
+                      "family": "16caebfe806d49aaa2c1317fc69d54db",
+                      "kind": "progress",
+                      "notification_mode": "missing",
+                      "row": {
+                        "creation_time_100ns": 134404233037676751,
+                        "expires_unix": 1795949715.760903,
+                        "family": "16caebfe806d49aaa2c1317fc69d54db",
+                        "identity": "16caebfe806d49aaa2c1317fc69d54db",
+                        "pid": 46872,
+                        "ppid": 11456,
+                        "role": "command"
+                      },
+                      "stage": "marker-write-about-to-start",
+                      "timeline": {
+                        "marker_write_about_to_start_ns": 3286374439260500,
+                        "startup_ns": 3286374435125700,
+                        "timer_armed_ns": 3286374435925800
+                      }
+                    },
+                    "parent_received_ns": 3286374445114600,
+                    "endpoint": [
+                      "127.0.0.1",
+                      62049
+                    ]
+                  },
+                  "marker-flush-returned": {
+                    "payload": {
+                      "family": "16caebfe806d49aaa2c1317fc69d54db",
+                      "kind": "progress",
+                      "notification_mode": "missing",
+                      "row": {
+                        "creation_time_100ns": 134404233037676751,
+                        "expires_unix": 1795949715.760903,
+                        "family": "16caebfe806d49aaa2c1317fc69d54db",
+                        "identity": "16caebfe806d49aaa2c1317fc69d54db",
+                        "pid": 46872,
+                        "ppid": 11456,
+                        "role": "command"
+                      },
+                      "stage": "marker-flush-returned",
+                      "timeline": {
+                        "marker_flush_return_ns": 3286374439518300,
+                        "marker_write_about_to_start_ns": 3286374439260500,
+                        "marker_write_ns": 3286374439435100,
+                        "startup_ns": 3286374435125700,
+                        "timer_armed_ns": 3286374435925800
+                      }
+                    },
+                    "parent_received_ns": 3286374445208600,
+                    "endpoint": [
+                      "127.0.0.1",
+                      62049
+                    ]
+                  }
+                }
+              },
+              "verdict": "WAITING_FOR_NOTIFICATION",
+              "events": [
+                {
+                  "event": "listener-bound",
+                  "monotonic_ns": 3286374304059300,
+                  "endpoint": [
+                    "127.0.0.1",
+                    62048
+                  ]
+                },
+                {
+                  "event": "child-marker-write-about-to-start",
+                  "monotonic_ns": 3286374445196200,
+                  "identity": "16caebfe806d49aaa2c1317fc69d54db",
+                  "received_ns": 3286374445114600
+                },
+                {
+                  "event": "child-marker-flush-returned",
+                  "monotonic_ns": 3286374445246100,
+                  "identity": "16caebfe806d49aaa2c1317fc69d54db",
+                  "received_ns": 3286374445208600
+                }
+              ],
+              "dropped_events": 0,
+              "notifications": [],
+              "ack_consumed": [],
+              "closed": false,
+              "repeated_usb_log_reads": 0
+            },
+            "readiness_observation_captured_seconds": 1.565743800252676,
+            "readiness_observation_snapshot_seconds": 0.000157299917191267,
+            "persistence_state": "ACKNOWLEDGED",
+            "persistence": {
+              "complete": true,
+              "completed_seconds": 1.6127109001390636,
+              "receipt_sha256": "fb4a49fd18b1ef1d0891ea61623d8231ef2398d9967464f8779897d6fe5276c2",
+              "log_sha256": "007a905e53be0a96885e29adcd64990f146f8d7739a0afe29ce73cc9830348f8",
+              "log_bytes": 305,
+              "writer_thread_complete": true,
+              "wait_seconds": 0.06746080005541444,
+              "configured_wait_seconds": 15.0
+            },
+            "log_bytes": 305,
+            "receipt_sha256": "fb4a49fd18b1ef1d0891ea61623d8231ef2398d9967464f8779897d6fe5276c2",
+            "test_cleanup_injection": "cleanup_timeout"
+          },
+          "identities": [
+            {
+              "creation_time_100ns": 134404233037676751,
+              "expires_unix": 1795949715.760903,
+              "family": "16caebfe806d49aaa2c1317fc69d54db",
+              "identity": "16caebfe806d49aaa2c1317fc69d54db",
+              "pid": 46872,
+              "ppid": 11456,
+              "role": "command"
+            }
+          ]
+        }
+      ],
+      "receipt": {
+        "schema": 2,
+        "run_id": "e17461994897424a94b0702832c10575",
+        "command": [
+          "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "-B",
+          "D:\\rk-alu-261129-3b13c9\\handshake-261129-cfb03a\\repo\\scripts\\qualify_process_lifecycle.py",
+          "--fixture",
+          "{\"identity\": \"16caebfe806d49aaa2c1317fc69d54db\", \"family\": \"16caebfe806d49aaa2c1317fc69d54db\", \"role\": \"command\", \"mode\": \"normal\", \"expires_unix\": 1795949715.760903, \"hold\": 9, \"exit\": 0, \"depth\": 0, \"child_hold\": 0.1, \"readiness_endpoint\": [\"127.0.0.1\", 62048], \"notification_mode\": \"missing\"}"
+        ],
+        "cwd": "D:\\rk-alu-261129-3b13c9\\handshake-261129-cfb03a\\targeted-missing-v3\\focus-missing-readiness",
+        "exit_code": 1,
+        "native_exit_observed": true,
+        "timed_out": true,
+        "log": "command.log",
+        "receipt": "command.log.receipt.json",
+        "started_utc": "2026-11-29T10:55:03.763998+00:00",
+        "finished_utc": "2026-11-29T10:55:05.401773+00:00",
+        "seconds": 1.638799900189042,
+        "invocation_monotonic_origin_seconds": 3286374.3041326,
+        "monotonic_clock_implementation": "QueryPerformanceCounter()",
+        "timeout_seconds": 1.5,
+        "drain_timeout_seconds": 2.0,
+        "cleanup_timeout_seconds": 1.0,
+        "persistence_timeout_seconds": 15.0,
+        "process": {
+          "pid": 46872,
+          "tid": 7188,
+          "creation_time_100ns": 134404233037676751,
+          "executable": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe"
+        },
+        "job_identity": "e17461994897424a94b0702832c10575",
+        "ownership": "suspended root assigned to private job before serialized resume",
+        "cleanup_attempts": [
+          {
+            "started_utc": "2026-11-29T10:55:05.276633+00:00",
+            "started_seconds": 1.5136493002064526,
+            "deadline_seconds": 1.0,
+            "strategy": "TerminateJobObject",
+            "success": true,
+            "status": "COMPLETE",
+            "native_termination_invoked": true,
+            "injection_armed": false,
+            "timing_scope": "common cleanup loop; no evidence I/O",
+            "api_success": true,
+            "loop_observations": 2,
+            "finished_seconds": 1.5645008003339171,
+            "finished_utc": "2026-11-29T10:55:05.327497+00:00",
+            "seconds": 0.05089469999074936
+          }
+        ],
+        "cleanup_complete": true,
+        "process_tree_complete": true,
+        "persistence_complete": true,
+        "infrastructure_failure": true,
+        "status": "INFRASTRUCTURE_FAILURE",
+        "reason": "COMMAND_TIMEOUT",
+        "events": [
+          {
+            "event": "preparation-started",
+            "utc": "2026-11-29T10:55:03.764052+00:00",
+            "seconds": 0.0010696002282202244
+          },
+          {
+            "event": "created-suspended-and-assigned",
+            "utc": "2026-11-29T10:55:03.775666+00:00",
+            "seconds": 0.012684800196439028
+          },
+          {
+            "event": "resumed",
+            "utc": "2026-11-29T10:55:03.776639+00:00",
+            "seconds": 0.013655800372362137,
+            "monitor_event": true
+          },
+          {
+            "event": "terminal-command_timeout",
+            "utc": "2026-11-29T10:55:05.276597+00:00",
+            "seconds": 1.513631199952215,
+            "monitor_event": true
+          },
+          {
+            "event": "native-lifecycle-finished",
+            "utc": "2026-11-29T10:55:05.328762+00:00",
+            "seconds": 1.5657774000428617
+          }
+        ],
+        "receipt_errors": [],
+        "observed_job_members": [
+          {
+            "pid": 46872,
+            "creation_time_100ns": 134404233037676751,
+            "verified_in_owned_job": true
+          }
+        ],
+        "sha256": "007a905e53be0a96885e29adcd64990f146f8d7739a0afe29ce73cc9830348f8",
+        "log_complete": true,
+        "readiness_probes": {
+          "attempted": 24,
+          "retained_limit": 64,
+          "dropped": 0,
+          "observations": [
+            {
+              "ordinal": 1,
+              "started_seconds": 0.07734400033950806,
+              "verdict": "WAITING_FOR_NOTIFICATION",
+              "callback_finished_seconds": 0.07759130001068115,
+              "details_returned": false,
+              "finished_seconds": 0.07760079996660352,
+              "elapsed_seconds": 0.0002567996270954609,
+              "completed_after_invocation_deadline": false,
+              "monitor_done_at_completion": false
+            },
+            {
+              "ordinal": 2,
+              "started_seconds": 0.14093950018286705,
+              "verdict": "WAITING_FOR_NOTIFICATION",
+              "callback_finished_seconds": 0.14115060027688742,
+              "details_returned": false,
+              "finished_seconds": 0.1411569002084434,
+              "elapsed_seconds": 0.00021740002557635307,
+              "completed_after_invocation_deadline": false,
+              "monitor_done_at_completion": false
+            },
+            {
+              "ordinal": 3,
+              "started_seconds": 0.20329950004816055,
+              "verdict": "WAITING_FOR_NOTIFICATION",
+              "callback_finished_seconds": 0.20361650036647916,
+              "details_returned": false,
+              "finished_seconds": 0.2036292003467679,
+              "elapsed_seconds": 0.0003297002986073494,
+              "completed_after_invocation_deadline": false,
+              "monitor_done_at_completion": false
+            },
+            {
+              "ordinal": 4,
+              "started_seconds": 0.26539009995758533,
+              "verdict": "WAITING_FOR_NOTIFICATION",
+              "callback_finished_seconds": 0.2655239002779126,
+              "details_returned": false,
+              "finished_seconds": 0.2655365001410246,
+              "elapsed_seconds": 0.00014640018343925476,
+              "completed_after_invocation_deadline": false,
+              "monitor_done_at_completion": false
+            },
+            {
+              "ordinal": 5,
+              "started_seconds": 0.3279471001587808,
+              "verdict": "WAITING_FOR_NOTIFICATION",
+              "callback_finished_seconds": 0.32808070024475455,
+              "details_returned": false,
+              "finished_seconds": 0.32809159997850657,
+              "elapsed_seconds": 0.00014449981972575188,
+              "completed_after_invocation_deadline": false,
+              "monitor_done_at_completion": false
+            },
+            {
+              "ordinal": 6,
+              "started_seconds": 0.38874350022524595,
+              "verdict": "WAITING_FOR_NOTIFICATION",
+              "callback_finished_seconds": 0.3889679000712931,
+              "details_returned": false,
+              "finished_seconds": 0.38898070016875863,
+              "elapsed_seconds": 0.00023719994351267815,
+              "completed_after_invocation_deadline": false,
+              "monitor_done_at_completion": false
+            },
+            {
+              "ordinal": 7,
+              "started_seconds": 0.4508591000922024,
+              "verdict": "WAITING_FOR_NOTIFICATION",
+              "callback_finished_seconds": 0.45098330033943057,
+              "details_returned": false,
+              "finished_seconds": 0.450995699968189,
+              "elapsed_seconds": 0.00013659987598657608,
+              "completed_after_invocation_deadline": false,
+              "monitor_done_at_completion": false
+            },
+            {
+              "ordinal": 8,
+              "started_seconds": 0.5127088003791869,
+              "verdict": "WAITING_FOR_NOTIFICATION",
+              "callback_finished_seconds": 0.5128315002657473,
+              "details_returned": false,
+              "finished_seconds": 0.5128434002399445,
+              "elapsed_seconds": 0.00013459986075758934,
+              "completed_after_invocation_deadline": false,
+              "monitor_done_at_completion": false
+            },
+            {
+              "ordinal": 9,
+              "started_seconds": 0.5749091999605298,
+              "verdict": "WAITING_FOR_NOTIFICATION",
+              "callback_finished_seconds": 0.5750307999551296,
+              "details_returned": false,
+              "finished_seconds": 0.5750436000525951,
+              "elapsed_seconds": 0.00013440009206533432,
+              "completed_after_invocation_deadline": false,
+              "monitor_done_at_completion": false
+            },
+            {
+              "ordinal": 10,
+              "started_seconds": 0.6363848000764847,
+              "verdict": "WAITING_FOR_NOTIFICATION",
+              "callback_finished_seconds": 0.6365304002538323,
+              "details_returned": false,
+              "finished_seconds": 0.6365453000180423,
+              "elapsed_seconds": 0.0001604999415576458,
+              "completed_after_invocation_deadline": false,
+              "monitor_done_at_completion": false
+            },
+            {
+              "ordinal": 11,
+              "started_seconds": 0.6985510000959039,
+              "verdict": "WAITING_FOR_NOTIFICATION",
+              "callback_finished_seconds": 0.6987859001383185,
+              "details_returned": false,
+              "finished_seconds": 0.6988010001368821,
+              "elapsed_seconds": 0.0002500000409781933,
+              "completed_after_invocation_deadline": false,
+              "monitor_done_at_completion": false
+            },
+            {
+              "ordinal": 12,
+              "started_seconds": 0.7610109001398087,
+              "verdict": "WAITING_FOR_NOTIFICATION",
+              "callback_finished_seconds": 0.7613380001857877,
+              "details_returned": false,
+              "finished_seconds": 0.7613527001813054,
+              "elapsed_seconds": 0.0003418000414967537,
+              "completed_after_invocation_deadline": false,
+              "monitor_done_at_completion": false
+            },
+            {
+              "ordinal": 13,
+              "started_seconds": 0.8233702001161873,
+              "verdict": "WAITING_FOR_NOTIFICATION",
+              "callback_finished_seconds": 0.8234463999979198,
+              "details_returned": false,
+              "finished_seconds": 0.8234538999386132,
+              "elapsed_seconds": 8.369982242584229e-05,
+              "completed_after_invocation_deadline": false,
+              "monitor_done_at_completion": false
+            },
+            {
+              "ordinal": 14,
+              "started_seconds": 0.8857638002373278,
+              "verdict": "WAITING_FOR_NOTIFICATION",
+              "callback_finished_seconds": 0.8859683000482619,
+              "details_returned": false,
+              "finished_seconds": 0.8859831001609564,
+              "elapsed_seconds": 0.00021929992362856865,
+              "completed_after_invocation_deadline": false,
+              "monitor_done_at_completion": false
+            },
+            {
+              "ordinal": 15,
+              "started_seconds": 0.9483292000368237,
+              "verdict": "WAITING_FOR_NOTIFICATION",
+              "callback_finished_seconds": 0.9484295002184808,
+              "details_returned": false,
+              "finished_seconds": 0.9484401000663638,
+              "elapsed_seconds": 0.00011090002954006195,
+              "completed_after_invocation_deadline": false,
+              "monitor_done_at_completion": false
+            },
+            {
+              "ordinal": 16,
+              "started_seconds": 1.0111328000202775,
+              "verdict": "WAITING_FOR_NOTIFICATION",
+              "callback_finished_seconds": 1.0114665003493428,
+              "details_returned": false,
+              "finished_seconds": 1.0114811002276838,
+              "elapsed_seconds": 0.0003483002074062824,
+              "completed_after_invocation_deadline": false,
+              "monitor_done_at_completion": false
+            },
+            {
+              "ordinal": 17,
+              "started_seconds": 1.0745633002370596,
+              "verdict": "WAITING_FOR_NOTIFICATION",
+              "callback_finished_seconds": 1.0746546001173556,
+              "details_returned": false,
+              "finished_seconds": 1.0746627002954483,
+              "elapsed_seconds": 9.940005838871002e-05,
+              "completed_after_invocation_deadline": false,
+              "monitor_done_at_completion": false
+            },
+            {
+              "ordinal": 18,
+              "started_seconds": 1.1379140000790358,
+              "verdict": "WAITING_FOR_NOTIFICATION",
+              "callback_finished_seconds": 1.1380094001069665,
+              "details_returned": false,
+              "finished_seconds": 1.138019900303334,
+              "elapsed_seconds": 0.00010590022429823875,
+              "completed_after_invocation_deadline": false,
+              "monitor_done_at_completion": false
+            },
+            {
+              "ordinal": 19,
+              "started_seconds": 1.2007403001189232,
+              "verdict": "WAITING_FOR_NOTIFICATION",
+              "callback_finished_seconds": 1.2008398999460042,
+              "details_returned": false,
+              "finished_seconds": 1.2008487000130117,
+              "elapsed_seconds": 0.0001083998940885067,
+              "completed_after_invocation_deadline": false,
+              "monitor_done_at_completion": false
+            },
+            {
+              "ordinal": 20,
+              "started_seconds": 1.263993600383401,
+              "verdict": "WAITING_FOR_NOTIFICATION",
+              "callback_finished_seconds": 1.2640658002346754,
+              "details_returned": false,
+              "finished_seconds": 1.2640748000703752,
+              "elapsed_seconds": 8.119968697428703e-05,
+              "completed_after_invocation_deadline": false,
+              "monitor_done_at_completion": false
+            },
+            {
+              "ordinal": 21,
+              "started_seconds": 1.325772600248456,
+              "verdict": "WAITING_FOR_NOTIFICATION",
+              "callback_finished_seconds": 1.3259849003516138,
+              "details_returned": false,
+              "finished_seconds": 1.326003100257367,
+              "elapsed_seconds": 0.0002305000089108944,
+              "completed_after_invocation_deadline": false,
+              "monitor_done_at_completion": false
+            },
+            {
+              "ordinal": 22,
+              "started_seconds": 1.387368000112474,
+              "verdict": "WAITING_FOR_NOTIFICATION",
+              "callback_finished_seconds": 1.3875198001042008,
+              "details_returned": false,
+              "finished_seconds": 1.3875325000844896,
+              "elapsed_seconds": 0.00016449997201561928,
+              "completed_after_invocation_deadline": false,
+              "monitor_done_at_completion": false
+            },
+            {
+              "ordinal": 23,
+              "started_seconds": 1.4502524002455175,
+              "verdict": "WAITING_FOR_NOTIFICATION",
+              "callback_finished_seconds": 1.4503672001883388,
+              "details_returned": false,
+              "finished_seconds": 1.4503784999251366,
+              "elapsed_seconds": 0.00012609967961907387,
+              "completed_after_invocation_deadline": false,
+              "monitor_done_at_completion": false
+            },
+            {
+              "ordinal": 24,
+              "started_seconds": 1.5133341001346707,
+              "verdict": "WAITING_FOR_NOTIFICATION",
+              "callback_finished_seconds": 1.5134348003193736,
+              "details_returned": false,
+              "finished_seconds": 1.5134447999298573,
+              "elapsed_seconds": 0.00011069979518651962,
+              "completed_after_invocation_deadline": true,
+              "monitor_done_at_completion": false
+            }
+          ]
+        },
+        "watchdog": {
+          "thread_complete": true,
+          "timed_out": true,
+          "infrastructure_failure": true,
+          "reason": "COMMAND_TIMEOUT",
+          "native_exit_code": 1,
+          "process_tree_complete": true,
+          "cleanup_complete": true,
+          "cleanup_attempts": [
+            {
+              "started_utc": "2026-11-29T10:55:05.276633+00:00",
+              "started_seconds": 1.5136493002064526,
+              "deadline_seconds": 1.0,
+              "strategy": "TerminateJobObject",
+              "success": true,
+              "status": "COMPLETE",
+              "native_termination_invoked": true,
+              "injection_armed": false,
+              "timing_scope": "common cleanup loop; no evidence I/O",
+              "api_success": true,
+              "loop_observations": 2,
+              "finished_seconds": 1.5645008003339171,
+              "finished_utc": "2026-11-29T10:55:05.327497+00:00",
+              "seconds": 0.05089469999074936
+            }
+          ],
+          "terminal": true,
+          "phase": "CLEANUP",
+          "events": [
+            {
+              "event": "resumed",
+              "utc": "2026-11-29T10:55:03.776639+00:00",
+              "seconds": 0.013655800372362137
+            },
+            {
+              "event": "terminal-command_timeout",
+              "utc": "2026-11-29T10:55:05.276597+00:00",
+              "seconds": 1.513631199952215
+            }
+          ],
+          "readiness": null,
+          "started_utc": "2026-11-29T10:55:03.776301+00:00",
+          "started_seconds": 0.013322100043296814,
+          "job_accounting": {
+            "active_processes": 0,
+            "total_processes": 2,
+            "terminated_processes": 0
+          },
+          "timeout_observed_seconds": 1.5135782002471387,
+          "cleanup_started_seconds": 1.5136493002064526,
+          "terminate_api_started_seconds": 1.5139285000041127,
+          "terminate_api_returned_seconds": 1.5140281999483705,
+          "native_exit_observed_seconds": 1.5644817999564111,
+          "process_tree_complete_seconds": 1.5644946000538766,
+          "cleanup_finished_seconds": 1.5645404001697898,
+          "finished_utc": "2026-11-29T10:55:05.327548+00:00",
+          "finished_seconds": 1.5645647002384067
+        },
+        "job_accounting": {
+          "active_processes": 0,
+          "total_processes": 2,
+          "terminated_processes": 0
+        },
+        "watchdog_join": {
+          "completed": true,
+          "seconds": 0.00013100029900670052,
+          "configured_bound": 4.0
+        },
+        "readiness_observation": {
+          "transport": "loopback UDP",
+          "endpoint": [
+            "127.0.0.1",
+            62048
+          ],
+          "family": "16caebfe806d49aaa2c1317fc69d54db",
+          "expected_processes": 1,
+          "probe_count": 24,
+          "datagram_count": 2,
+          "ready_notification_count": 0,
+          "startup_progress": {
+            "16caebfe806d49aaa2c1317fc69d54db": {
+              "marker-write-about-to-start": {
+                "payload": {
+                  "family": "16caebfe806d49aaa2c1317fc69d54db",
+                  "kind": "progress",
+                  "notification_mode": "missing",
+                  "row": {
+                    "creation_time_100ns": 134404233037676751,
+                    "expires_unix": 1795949715.760903,
+                    "family": "16caebfe806d49aaa2c1317fc69d54db",
+                    "identity": "16caebfe806d49aaa2c1317fc69d54db",
+                    "pid": 46872,
+                    "ppid": 11456,
+                    "role": "command"
+                  },
+                  "stage": "marker-write-about-to-start",
+                  "timeline": {
+                    "marker_write_about_to_start_ns": 3286374439260500,
+                    "startup_ns": 3286374435125700,
+                    "timer_armed_ns": 3286374435925800
+                  }
+                },
+                "parent_received_ns": 3286374445114600,
+                "endpoint": [
+                  "127.0.0.1",
+                  62049
+                ]
+              },
+              "marker-flush-returned": {
+                "payload": {
+                  "family": "16caebfe806d49aaa2c1317fc69d54db",
+                  "kind": "progress",
+                  "notification_mode": "missing",
+                  "row": {
+                    "creation_time_100ns": 134404233037676751,
+                    "expires_unix": 1795949715.760903,
+                    "family": "16caebfe806d49aaa2c1317fc69d54db",
+                    "identity": "16caebfe806d49aaa2c1317fc69d54db",
+                    "pid": 46872,
+                    "ppid": 11456,
+                    "role": "command"
+                  },
+                  "stage": "marker-flush-returned",
+                  "timeline": {
+                    "marker_flush_return_ns": 3286374439518300,
+                    "marker_write_about_to_start_ns": 3286374439260500,
+                    "marker_write_ns": 3286374439435100,
+                    "startup_ns": 3286374435125700,
+                    "timer_armed_ns": 3286374435925800
+                  }
+                },
+                "parent_received_ns": 3286374445208600,
+                "endpoint": [
+                  "127.0.0.1",
+                  62049
+                ]
+              }
+            }
+          },
+          "verdict": "WAITING_FOR_NOTIFICATION",
+          "events": [
+            {
+              "event": "listener-bound",
+              "monotonic_ns": 3286374304059300,
+              "endpoint": [
+                "127.0.0.1",
+                62048
+              ]
+            },
+            {
+              "event": "child-marker-write-about-to-start",
+              "monotonic_ns": 3286374445196200,
+              "identity": "16caebfe806d49aaa2c1317fc69d54db",
+              "received_ns": 3286374445114600
+            },
+            {
+              "event": "child-marker-flush-returned",
+              "monotonic_ns": 3286374445246100,
+              "identity": "16caebfe806d49aaa2c1317fc69d54db",
+              "received_ns": 3286374445208600
+            }
+          ],
+          "dropped_events": 0,
+          "notifications": [],
+          "ack_consumed": [],
+          "closed": false,
+          "repeated_usb_log_reads": 0
+        },
+        "readiness_observation_captured_seconds": 1.565743800252676,
+        "readiness_observation_snapshot_seconds": 0.000157299917191267,
+        "persistence_state": "ACKNOWLEDGED",
+        "persistence": {
+          "complete": true,
+          "completed_seconds": 1.6127109001390636,
+          "receipt_sha256": "fb4a49fd18b1ef1d0891ea61623d8231ef2398d9967464f8779897d6fe5276c2",
+          "log_sha256": "007a905e53be0a96885e29adcd64990f146f8d7739a0afe29ce73cc9830348f8",
+          "log_bytes": 305,
+          "writer_thread_complete": true,
+          "wait_seconds": 0.06746080005541444,
+          "configured_wait_seconds": 15.0
+        },
+        "log_bytes": 305,
+        "receipt_sha256": "fb4a49fd18b1ef1d0891ea61623d8231ef2398d9967464f8779897d6fe5276c2",
+        "test_cleanup_injection": "cleanup_timeout"
+      },
+      "identities": [
+        {
+          "creation_time_100ns": 134404233037676751,
+          "expires_unix": 1795949715.760903,
+          "family": "16caebfe806d49aaa2c1317fc69d54db",
+          "identity": "16caebfe806d49aaa2c1317fc69d54db",
+          "pid": 46872,
+          "ppid": 11456,
+          "role": "command"
+        }
+      ],
+      "final_process_observations": [
+        {
+          "fixture": {
+            "creation_time_100ns": 134404233037676751,
+            "expires_unix": 1795949715.760903,
+            "family": "16caebfe806d49aaa2c1317fc69d54db",
+            "identity": "16caebfe806d49aaa2c1317fc69d54db",
+            "pid": 46872,
+            "ppid": 11456,
+            "role": "command"
+          },
+          "observed": {
+            "pid": 46872,
+            "present": false
+          },
+          "complete": true
+        }
+      ],
+      "configured_budgets": {
+        "invocation_seconds": 1.5,
+        "cleanup_seconds": 1.0,
+        "drain_seconds": 2.0,
+        "setup_absolute_invocation_seconds": 1.5,
+        "scheduling_tolerance_seconds": 0.5,
+        "independent_self_expiry_seconds": 12.0
+      },
+      "readiness_expected_processes": 1,
+      "expected_infrastructure_failure": true,
+      "subsequent_launch_blocked": true,
+      "scope": "Notification deliberately omitted after timer/marker flush; actual child exit1 and gate rejection; no late-notification claim",
+      "elapsed_seconds": 1.6418890999630094
+    }
+  ],
+  "status": "PASS",
+  "exit_code": 0,
+  "input_sha256": {
+    "scripts\\qualify_process_lifecycle.py": "f57013ef149a351beb1bbcdf093ed712565049f10debd68bca64d1d8fda51ab9",
+    "scripts\\process_lifecycle.py": "8e6f1b4b9c09a6cb246004f8d337322e2bf33c28f948e45646d2f110dc6e04a5",
+    "scripts\\advanced_sim.py": "94170c9d30d48fb96ab698832062d078a7659f66b6b23c82c711d50b7d163d93",
+    "scripts\\run_alu_uvm.py": "4e35e96705a2570d8bcba1d02ab029b15a9fd20a28594388e5017ec3efd44aaa"
+  },
+  "checks": 1,
+  "passed": 1,
+  "failures": 0,
+  "processes_complete": true,
+  "final_process_observations": [
+    {
+      "fixture": {
+        "creation_time_100ns": 134404233037676751,
+        "expires_unix": 1795949715.760903,
+        "family": "16caebfe806d49aaa2c1317fc69d54db",
+        "identity": "16caebfe806d49aaa2c1317fc69d54db",
+        "pid": 46872,
+        "ppid": 11456,
+        "role": "command"
+      },
+      "observed": {
+        "pid": 46872,
+        "present": false
+      },
+      "complete": true
+    }
+  ],
+  "real_fixture_processes": 1,
+  "unique_fixture_process_identities": 1,
+  "elapsed_seconds": 1.6725909002125263,
+  "finished_utc": "2026-11-29T10:55:05.428287+00:00"
+}
