@@ -1,0 +1,577 @@
+{
+  "scope": "WIDTH=8 known-input deterministic ALU; no DUT clock/reset/handshake",
+  "seed": 682016495,
+  "seed_usage": "Simulator seed recorded; no randomized stimulus",
+  "required_substeps": [
+    {
+      "name": "runner-qualification",
+      "kind": "runner"
+    },
+    {
+      "name": "sva-result",
+      "kind": "sva",
+      "scenario": "result",
+      "expected_detection": "RESULT",
+      "expected_counts": {
+        "domain": 17,
+        "result": 17,
+        "add": 4,
+        "nonadd": 13,
+        "zero": 17,
+        "known": 17
+      }
+    },
+    {
+      "name": "sva-legal_result",
+      "kind": "sva",
+      "scenario": "legal_result",
+      "expected_detection": "",
+      "expected_counts": {
+        "domain": 17,
+        "result": 17,
+        "add": 4,
+        "nonadd": 13,
+        "zero": 17,
+        "known": 17
+      }
+    },
+    {
+      "name": "sva-add_carry",
+      "kind": "sva",
+      "scenario": "add_carry",
+      "expected_detection": "ADD_CARRY",
+      "expected_counts": {
+        "domain": 17,
+        "result": 17,
+        "add": 5,
+        "nonadd": 12,
+        "zero": 17,
+        "known": 17
+      }
+    },
+    {
+      "name": "sva-legal_add_carry",
+      "kind": "sva",
+      "scenario": "legal_add_carry",
+      "expected_detection": "",
+      "expected_counts": {
+        "domain": 17,
+        "result": 17,
+        "add": 5,
+        "nonadd": 12,
+        "zero": 17,
+        "known": 17
+      }
+    },
+    {
+      "name": "sva-nonadd_carry",
+      "kind": "sva",
+      "scenario": "nonadd_carry",
+      "expected_detection": "NONADD_CARRY",
+      "expected_counts": {
+        "domain": 17,
+        "result": 17,
+        "add": 4,
+        "nonadd": 13,
+        "zero": 17,
+        "known": 17
+      }
+    },
+    {
+      "name": "sva-legal_nonadd_carry",
+      "kind": "sva",
+      "scenario": "legal_nonadd_carry",
+      "expected_detection": "",
+      "expected_counts": {
+        "domain": 17,
+        "result": 17,
+        "add": 4,
+        "nonadd": 13,
+        "zero": 17,
+        "known": 17
+      }
+    },
+    {
+      "name": "sva-zero_flag",
+      "kind": "sva",
+      "scenario": "zero_flag",
+      "expected_detection": "ZERO_FLAG",
+      "expected_counts": {
+        "domain": 17,
+        "result": 17,
+        "add": 5,
+        "nonadd": 12,
+        "zero": 17,
+        "known": 17
+      }
+    },
+    {
+      "name": "sva-legal_zero_flag",
+      "kind": "sva",
+      "scenario": "legal_zero_flag",
+      "expected_detection": "",
+      "expected_counts": {
+        "domain": 17,
+        "result": 17,
+        "add": 5,
+        "nonadd": 12,
+        "zero": 17,
+        "known": 17
+      }
+    },
+    {
+      "name": "sva-known_outputs",
+      "kind": "sva",
+      "scenario": "known_outputs",
+      "expected_detection": "KNOWN_OUTPUTS",
+      "expected_counts": {
+        "domain": 17,
+        "result": 16,
+        "add": 4,
+        "nonadd": 12,
+        "zero": 16,
+        "known": 17
+      }
+    },
+    {
+      "name": "sva-legal_known_outputs",
+      "kind": "sva",
+      "scenario": "legal_known_outputs",
+      "expected_detection": "",
+      "expected_counts": {
+        "domain": 17,
+        "result": 17,
+        "add": 5,
+        "nonadd": 12,
+        "zero": 17,
+        "known": 17
+      }
+    },
+    {
+      "name": "smoke",
+      "kind": "functional",
+      "case": "smoke",
+      "capture": false,
+      "expected_counts": {
+        "vectors": 18,
+        "opcode_counts": [
+          4,
+          2,
+          1,
+          1,
+          1,
+          3,
+          2,
+          4
+        ],
+        "intentional_repeats": 2,
+        "hand_vectors": 18,
+        "exhaustive_tuples": 0,
+        "directed_vectors": 0,
+        "smoke_vectors": 18
+      }
+    },
+    {
+      "name": "directed",
+      "kind": "functional",
+      "case": "directed",
+      "capture": true,
+      "expected_counts": {
+        "vectors": 482,
+        "opcode_counts": [
+          44,
+          42,
+          29,
+          29,
+          37,
+          135,
+          134,
+          32
+        ],
+        "intentional_repeats": 9,
+        "hand_vectors": 18,
+        "exhaustive_tuples": 0,
+        "directed_vectors": 482,
+        "smoke_vectors": 0
+      }
+    },
+    {
+      "name": "exhaustive",
+      "kind": "functional",
+      "case": "exhaustive",
+      "capture": false,
+      "expected_counts": {
+        "vectors": 524288,
+        "opcode_counts": [
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536,
+          65536
+        ],
+        "intentional_repeats": 0,
+        "hand_vectors": 0,
+        "exhaustive_tuples": 524288,
+        "directed_vectors": 0,
+        "smoke_vectors": 0
+      }
+    },
+    {
+      "name": "fault-result",
+      "kind": "fault",
+      "case": "smoke",
+      "fault": "result",
+      "expected_fatal": "ALU_RESULT_MISMATCH",
+      "expected_counts": {
+        "vectors": 18,
+        "opcode_counts": [
+          4,
+          2,
+          1,
+          1,
+          1,
+          3,
+          2,
+          4
+        ],
+        "intentional_repeats": 2,
+        "hand_vectors": 18,
+        "exhaustive_tuples": 0,
+        "directed_vectors": 0,
+        "smoke_vectors": 18
+      },
+      "passing_control": "smoke"
+    },
+    {
+      "name": "fault-logic_result",
+      "kind": "fault",
+      "case": "smoke",
+      "fault": "logic_result",
+      "expected_fatal": "ALU_RESULT_MISMATCH",
+      "expected_counts": {
+        "vectors": 18,
+        "opcode_counts": [
+          4,
+          2,
+          1,
+          1,
+          1,
+          3,
+          2,
+          4
+        ],
+        "intentional_repeats": 2,
+        "hand_vectors": 18,
+        "exhaustive_tuples": 0,
+        "directed_vectors": 0,
+        "smoke_vectors": 18
+      },
+      "passing_control": "smoke"
+    },
+    {
+      "name": "fault-carry",
+      "kind": "fault",
+      "case": "smoke",
+      "fault": "carry",
+      "expected_fatal": "ALU_CARRY_MISMATCH",
+      "expected_counts": {
+        "vectors": 18,
+        "opcode_counts": [
+          4,
+          2,
+          1,
+          1,
+          1,
+          3,
+          2,
+          4
+        ],
+        "intentional_repeats": 2,
+        "hand_vectors": 18,
+        "exhaustive_tuples": 0,
+        "directed_vectors": 0,
+        "smoke_vectors": 18
+      },
+      "passing_control": "smoke"
+    },
+    {
+      "name": "fault-zero",
+      "kind": "fault",
+      "case": "smoke",
+      "fault": "zero",
+      "expected_fatal": "ALU_ZERO_MISMATCH",
+      "expected_counts": {
+        "vectors": 18,
+        "opcode_counts": [
+          4,
+          2,
+          1,
+          1,
+          1,
+          3,
+          2,
+          4
+        ],
+        "intentional_repeats": 2,
+        "hand_vectors": 18,
+        "exhaustive_tuples": 0,
+        "directed_vectors": 0,
+        "smoke_vectors": 18
+      },
+      "passing_control": "smoke"
+    },
+    {
+      "name": "fault-shift_alias",
+      "kind": "fault",
+      "case": "smoke",
+      "fault": "shift_alias",
+      "expected_fatal": "ALU_RESULT_MISMATCH",
+      "expected_counts": {
+        "vectors": 18,
+        "opcode_counts": [
+          4,
+          2,
+          1,
+          1,
+          1,
+          3,
+          2,
+          4
+        ],
+        "intentional_repeats": 2,
+        "hand_vectors": 18,
+        "exhaustive_tuples": 0,
+        "directed_vectors": 0,
+        "smoke_vectors": 18
+      },
+      "passing_control": "smoke"
+    },
+    {
+      "name": "fault-driver_operand",
+      "kind": "fault",
+      "case": "smoke",
+      "fault": "driver_operand",
+      "expected_fatal": "ALU_STIMULUS_MISMATCH",
+      "expected_counts": {
+        "vectors": 18,
+        "opcode_counts": [
+          4,
+          2,
+          1,
+          1,
+          1,
+          3,
+          2,
+          4
+        ],
+        "intentional_repeats": 2,
+        "hand_vectors": 18,
+        "exhaustive_tuples": 0,
+        "directed_vectors": 0,
+        "smoke_vectors": 18
+      },
+      "passing_control": "smoke"
+    },
+    {
+      "name": "fault-driver_opcode",
+      "kind": "fault",
+      "case": "smoke",
+      "fault": "driver_opcode",
+      "expected_fatal": "ALU_STIMULUS_MISMATCH",
+      "expected_counts": {
+        "vectors": 18,
+        "opcode_counts": [
+          4,
+          2,
+          1,
+          1,
+          1,
+          3,
+          2,
+          4
+        ],
+        "intentional_repeats": 2,
+        "hand_vectors": 18,
+        "exhaustive_tuples": 0,
+        "directed_vectors": 0,
+        "smoke_vectors": 18
+      },
+      "passing_control": "smoke"
+    },
+    {
+      "name": "fault-missing_observation",
+      "kind": "fault",
+      "case": "smoke",
+      "fault": "missing_observation",
+      "expected_fatal": "ALU_MISSING_OBSERVATION",
+      "expected_counts": {
+        "vectors": 18,
+        "opcode_counts": [
+          4,
+          2,
+          1,
+          1,
+          1,
+          3,
+          2,
+          4
+        ],
+        "intentional_repeats": 2,
+        "hand_vectors": 18,
+        "exhaustive_tuples": 0,
+        "directed_vectors": 0,
+        "smoke_vectors": 18
+      },
+      "passing_control": "smoke"
+    },
+    {
+      "name": "fault-duplicate_observation",
+      "kind": "fault",
+      "case": "smoke",
+      "fault": "duplicate_observation",
+      "expected_fatal": "ALU_DUPLICATE_OBSERVATION",
+      "expected_counts": {
+        "vectors": 18,
+        "opcode_counts": [
+          4,
+          2,
+          1,
+          1,
+          1,
+          3,
+          2,
+          4
+        ],
+        "intentional_repeats": 2,
+        "hand_vectors": 18,
+        "exhaustive_tuples": 0,
+        "directed_vectors": 0,
+        "smoke_vectors": 18
+      },
+      "passing_control": "smoke"
+    },
+    {
+      "name": "fault-premature_completion",
+      "kind": "fault",
+      "case": "smoke",
+      "fault": "premature_completion",
+      "expected_fatal": "ALU_COUNT_MISMATCH",
+      "expected_counts": {
+        "vectors": 18,
+        "opcode_counts": [
+          4,
+          2,
+          1,
+          1,
+          1,
+          3,
+          2,
+          4
+        ],
+        "intentional_repeats": 2,
+        "hand_vectors": 18,
+        "exhaustive_tuples": 0,
+        "directed_vectors": 0,
+        "smoke_vectors": 18
+      },
+      "passing_control": "smoke"
+    },
+    {
+      "name": "fault-missing_marker",
+      "kind": "fault",
+      "case": "smoke",
+      "fault": "missing_marker",
+      "expected_fatal": null,
+      "expected_counts": {
+        "vectors": 18,
+        "opcode_counts": [
+          4,
+          2,
+          1,
+          1,
+          1,
+          3,
+          2,
+          4
+        ],
+        "intentional_repeats": 2,
+        "hand_vectors": 18,
+        "exhaustive_tuples": 0,
+        "directed_vectors": 0,
+        "smoke_vectors": 18
+      },
+      "passing_control": "smoke"
+    },
+    {
+      "name": "portable",
+      "kind": "portable"
+    }
+  ],
+  "functional_cases": [
+    {
+      "case": "smoke",
+      "vectors": 18,
+      "opcode_counts": [
+        4,
+        2,
+        1,
+        1,
+        1,
+        3,
+        2,
+        4
+      ],
+      "intentional_repeats": 2,
+      "hand_vectors": 18,
+      "exhaustive_tuples": 0,
+      "directed_vectors": 0,
+      "smoke_vectors": 18
+    },
+    {
+      "case": "directed",
+      "vectors": 482,
+      "opcode_counts": [
+        44,
+        42,
+        29,
+        29,
+        37,
+        135,
+        134,
+        32
+      ],
+      "intentional_repeats": 9,
+      "hand_vectors": 18,
+      "exhaustive_tuples": 0,
+      "directed_vectors": 482,
+      "smoke_vectors": 0
+    },
+    {
+      "case": "exhaustive",
+      "vectors": 524288,
+      "opcode_counts": [
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536,
+        65536
+      ],
+      "intentional_repeats": 0,
+      "hand_vectors": 0,
+      "exhaustive_tuples": 524288,
+      "directed_vectors": 0,
+      "smoke_vectors": 0
+    }
+  ],
+  "optional_not_run": [
+    "functional coverage",
+    "constrained randomization",
+    "original advanced ALU/APB"
+  ]
+}

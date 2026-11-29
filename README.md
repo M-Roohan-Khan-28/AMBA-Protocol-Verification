@@ -1,5 +1,13 @@
 # AMBA Protocol Verification
 
+## Separate deterministic WIDTH=8 ALU UVM/SVA milestone
+
+The [bounded ALU guide](docs/DETERMINISTIC_ALU_UVM.md) describes the new
+intent-aware deterministic UVM environment, sampled assertions and strict
+runner. It preserves the ALU RTL and all prior release locks and reports.
+Functional coverage, constrained randomization and original advanced ALU/APB
+environments remain **NOT RUN**. Validation results will be linked separately.
+
 ## Separate deterministic AXI4 DMA UVM/SVA milestone
 
 The [DMA contract and requirements guide](docs/DETERMINISTIC_DMA_UVM.md) describes
