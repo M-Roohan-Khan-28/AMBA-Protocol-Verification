@@ -232,6 +232,9 @@ def worker(args):
     from execution_evidence import provenance,accept_qualification,BundleError,load_bundle
     from run_journal import RunJournal
     journal=RunJournal(args.output,bounded_io)
+    run_intent=bounded_io(lambda:json.loads((args.output/'run-intent.json').read_text()))
+    require(run_intent.get('schema')=='rv32i-run-journal-v1' and run_intent.get('run_id')==journal.run_id,
+            'RUN_INTENT_IDENTITY_MISMATCH')
     selected=[r for r in SPEC['cases'] if not args.select or r['name'] in args.select]
     record={'status':'FAIL','acceptance':'CANDIDATE_ONLY','source_lock':SPEC['soc_revision'],
         'seed':SPEC['seed'],'suites':[dict(r,status='NOT RUN') for r in selected],
@@ -250,7 +253,8 @@ def worker(args):
         provenance_receipts=[{'label':c.get('label'),'status':c.get('status'),'exit_code':c.get('exit_code'),
                               'process_complete':c.get('process_complete'),'finished_at':c.get('finished_at')}
                              for c in session.commands[provenance_start:]]
-        require(expected['revision']==SPEC['soc_revision'],'SOC_SOURCE_LOCK_MISMATCH')
+        require(expected['revision']==SPEC['soc_revision']==run_intent['source_locks']['soc_revision'],
+                'SOC_SOURCE_LOCK_MISMATCH')
         record['execution_provenance']=expected
         journal.emit('source_provenance_observed',revision=expected['revision'],inputs=expected['inputs'],
                      command_receipts=provenance_receipts)
@@ -260,10 +264,22 @@ def worker(args):
         require(not journal_command(session,journal,'amba-clean',
             ['git','--no-optional-locks','-C',str(ROOT),'status','--porcelain'],args.output,15).strip(),
             'AMBA_SOURCE_NOT_CLEAN')
+        require(record['amba_revision']==run_intent['source_locks']['amba_revision'],
+                'AMBA_REVISION_CHANGED_AFTER_INTENT')
         record['soc_inputs_before']=hashes(args.soc_root,('rtl','tb','programs','scripts'))
         record['amba_inputs_before']=hashes(ROOT,('verification/rv32_uvm',))
         record['amba_inputs_before']['scripts/run_rv32_soc.py']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
         record['amba_inputs_before']['scripts/run_journal.py']=hashlib.sha256((ROOT/'scripts/run_journal.py').read_bytes()).hexdigest()
+        require(record['soc_inputs_before']==run_intent['source_inputs_sha256']['soc'] and
+                record['amba_inputs_before']==run_intent['source_inputs_sha256']['amba'],
+                'EXECUTION_INPUTS_CHANGED_AFTER_INTENT')
+        qualification_after={name:hashlib.sha256((args.qualification_json.parent/name).read_bytes()).hexdigest()
+                             for name in ('results.json','outer.json','observation.json','controller.log')}
+        require(qualification_after==run_intent['source_inputs_sha256']['qualification_bundle'],
+                'QUALIFICATION_INPUTS_CHANGED_AFTER_INTENT')
+        journal.emit('worker_intent_reconciled',run_id=run_intent['run_id'],amba_revision=record['amba_revision'],
+                     soc_revision=expected['revision'],soc_input_count=len(record['soc_inputs_before']),
+                     amba_input_count=len(record['amba_inputs_before']),qualification_inputs=qualification_after)
         record['simulator_version']=journal_command(session,journal,'version',
             [str(SIM/'vsim.exe'),'-version'],args.output,15).strip()
         journal.emit('worker_inputs_verified',soc_revision=expected['revision'],amba_revision=record['amba_revision'],
