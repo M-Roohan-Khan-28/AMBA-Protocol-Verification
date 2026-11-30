@@ -1,0 +1,164 @@
+"""No-HDL integration qualification for the production RV32I controller path."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+RUNNER = HERE / "run_rv32_soc.py"
+JOURNAL_QUALIFIER = HERE / "qualify_run_journal.py"
+MODES = ("normal", "failure", "bookkeeping", "unconfirmed")
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def require(condition, diagnostic):
+    if not condition:
+        raise RuntimeError(diagnostic)
+
+
+def parse_events(path):
+    raw = Path(path).read_bytes().splitlines()
+    return [json.loads(line) for line in raw]
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--soc-root", type=Path, required=True)
+    parser.add_argument("--qualification-dir", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    args.soc_root = args.soc_root.resolve()
+    args.qualification_dir = args.qualification_dir.resolve()
+    args.output = args.output.resolve()
+    args.output.mkdir(parents=True, exist_ok=False)
+    sys.path.insert(0, str(args.soc_root / "scripts"))
+    from soc_exec import run_owned, read_log, save_json
+
+    records = {"existing_journal_controls": {"status": "NOT RUN"}}
+    for mode in MODES:
+        records[mode] = {"status": "NOT RUN", "controller_receipt": None}
+    report = {"schema": "rv32i-controller-qualification-v1", "status": "FAIL",
+              "simulator_launches": 0, "modes": records, "failures": []}
+    python = sys.executable
+    try:
+        journal_out = args.output / "existing-journal-controls"
+        journal_log = args.output / "existing-journal-controls.outer.log"
+        journal_cmd = [python, "-B", str(JOURNAL_QUALIFIER), "--output", str(journal_out),
+                       "--soc-root", str(args.soc_root)]
+        journal_receipt = run_owned(journal_cmd, ROOT, journal_log, 90)
+        report["existing_journal_controls_receipt"] = journal_receipt
+        journal_text = read_log(journal_log).decode("utf-8", errors="replace")
+        journal_result = json.loads((journal_out / "qualification.json").read_text(encoding="utf-8"))
+        require(journal_receipt.get("status") == "COMPLETE" and
+                journal_receipt.get("process_complete") is True and journal_receipt.get("exit_code") == 0 and
+                not journal_receipt.get("unresolved_owned") and journal_result.get("qualifier_exit") == 0 and
+                journal_result.get("counts") == {"PASS": 4, "FAIL": 0, "NOT RUN": 0} and
+                journal_text.count("JOURNAL_QUALIFICATION_PASS") == 1,
+                "EXISTING_JOURNAL_CONTROLS_FAILED")
+        records["existing_journal_controls"] = {"status": "PASS", "counts": journal_result["counts"],
+                                                 "receipt": journal_receipt,
+                                                 "qualification_sha256": sha(journal_out / "qualification.json")}
+
+        for mode in MODES:
+            out = args.output / mode
+            log = args.output / (mode + ".controller.log")
+            command = [python, "-B", str(RUNNER), "--soc-root", str(args.soc_root),
+                       "--output", str(out), "--qualification-json", str(args.qualification_dir / "results.json"),
+                       "--controller-fixture-mode", mode]
+            controller_receipt = run_owned(command, ROOT, log, 120)
+            records[mode]["controller_receipt"] = controller_receipt
+            text = read_log(log).decode("utf-8", errors="replace")
+            outer_path = out / "outer.json"
+            receipt_path = out / "worker-receipt.json"
+            require(controller_receipt.get("status") == "COMPLETE" and
+                    controller_receipt.get("process_complete") is True and
+                    not controller_receipt.get("unresolved_owned"), mode + ":CONTROLLER_PROCESS_INCOMPLETE")
+            require(not re.search(r"(?:vlog|vopt|vsim|vlib)\.exe|TraceRpt\.exe", text, re.I),
+                    mode + ":UNEXPECTED_SIMULATOR_OR_DECODER_LAUNCH")
+            require(outer_path.is_file(), mode + ":OUTER_REPORT_MISSING")
+            outer = json.loads(outer_path.read_text(encoding="utf-8"))
+            records[mode].update({"outer": outer, "outer_sha256": sha(outer_path),
+                                 "controller_log_sha256": sha(log), "status": "FAIL"})
+            if mode in ("normal", "failure", "bookkeeping"):
+                require(receipt_path.is_file() and outer.get("worker_receipt_persisted") is True,
+                        mode + ":WORKER_RECEIPT_NOT_PERSISTED")
+                worker = json.loads(receipt_path.read_text(encoding="utf-8"))
+                require(worker.get("process_complete") is True and worker.get("status") == "COMPLETE" and
+                        not worker.get("unresolved_owned"), mode + ":WORKER_OWNERSHIP_NOT_COMPLETE")
+                require(outer.get("worker_exit") == worker.get("exit_code"), mode + ":WORKER_EXIT_NOT_RETAINED")
+            else:
+                require(receipt_path.is_file() and outer.get("worker_receipt_persisted") is True,
+                        "unconfirmed:WORKER_RECEIPT_NOT_PERSISTED")
+                worker = json.loads(receipt_path.read_text(encoding="utf-8"))
+                require(worker.get("status") == "FAIL" and worker.get("error") == "COMMAND_DEADLINE" and
+                        outer.get("secondary_reporting_error") == "WORKER_COMPLETION_NOT_CONFIRMED",
+                        "UNCONFIRMED_WORKER_NOT_REJECTED")
+            events = parse_events(out / "progress.jsonl")
+            if mode in ("normal", "failure", "unconfirmed"):
+                require([event.get("sequence") for event in events] == list(range(1, len(events) + 1)),
+                        mode + ":PROGRESS_SEQUENCE_NOT_UNIQUE")
+            if mode == "normal":
+                require(controller_receipt.get("exit_code") == 0 and outer.get("outer_exit") == 0 and
+                        outer.get("status") == "PASS" and outer.get("primary_worker_error") is None and
+                        outer.get("secondary_reporting_error") is None and
+                        any(e.get("event") == "case_result_accepted" for e in events) and
+                        outer.get("progress_reconciliation", {}).get("cases", [{}])[0].get("reconciliation") ==
+                        "ACCEPTED_COMPLETED_RESULT", "NORMAL_CONTROLLER_REOPEN_RECONCILE_FAILED")
+                records[mode]["status"] = "PASS"
+            elif mode == "failure":
+                require(controller_receipt.get("exit_code") == 1 and outer.get("outer_exit") == 1 and
+                        outer.get("worker_exit") == 23 and outer.get("primary_worker_error") ==
+                        "CONTROLLED_WORKER_FAILURE" and outer.get("secondary_reporting_error") is None and
+                        not any(e.get("event") == "case_result_accepted" for e in events) and
+                        outer.get("progress_reconciliation", {}).get("cases", [{}])[0].get("reconciliation") ==
+                        "TERMINAL_FAIL_NOT_ACCEPTED", "INTENDED_WORKER_FAILURE_NOT_RECONCILED")
+                records[mode]["status"] = "PASS"
+            elif mode == "bookkeeping":
+                require(controller_receipt.get("exit_code") == 1 and outer.get("outer_exit") == 1 and
+                        outer.get("worker_exit") == 0 and outer.get("primary_worker_error") is None and
+                        "JOURNAL_SEQUENCE_INVALID" in str(outer.get("secondary_reporting_error")) and
+                        events[-1].get("event") == "fixture_invalid_duplicate_sequence" and
+                        not any(e.get("event") in ("worker_receipt_observed", "outer_failed", "case_result_accepted")
+                                for e in events), "POST_RECEIPT_FAILURE_USED_STALE_JOURNAL")
+                records[mode]["status"] = "PASS"
+            else:
+                require(controller_receipt.get("exit_code") == 1 and outer.get("outer_exit") == 1 and
+                        not any(e.get("event") in ("worker_receipt_observed", "outer_failed", "case_result_accepted")
+                                for e in events) and
+                        outer.get("progress_reconciliation", {}).get("cases", [{}])[0].get("reconciliation") ==
+                        "INCOMPLETE_NO_TERMINAL", "UNCONFIRMED_WORKER_WAS_APPENDED_OR_ACCEPTED")
+                records[mode]["status"] = "PASS"
+
+        report["status"] = "PASS"
+    except Exception as exc:
+        report["failures"].append({"diagnostic": str(exc), "type": type(exc).__name__})
+        for key, row in records.items():
+            if row.get("status") == "NOT RUN":
+                row["status"] = "NOT RUN"
+        report["status"] = "FAIL"
+    report["counts"] = {status: sum(row.get("status") == status for row in records.values())
+                        for status in ("PASS", "FAIL", "NOT RUN")}
+    report["source_sha256"] = {str(path.relative_to(ROOT)): sha(path) for path in (
+        RUNNER, HERE / "run_journal.py", HERE / "controller_fixture_worker.py",
+        HERE / "qualify_run_journal.py", HERE / "qualify_rv32_controller.py",
+        ROOT / "verification/rv32_uvm/rv32_soc_uvm.sv")}
+    report["soc_revision"] = __import__("subprocess").check_output(
+        ["git", "--no-optional-locks", "-C", str(args.soc_root), "rev-parse", "HEAD"], text=True).strip()
+    report["amba_revision"] = __import__("subprocess").check_output(
+        ["git", "--no-optional-locks", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
+    report["qualifier_exit"] = 0 if report["status"] == "PASS" and report["counts"] == {
+        "PASS": 5, "FAIL": 0, "NOT RUN": 0} else 1
+    save_json(args.output / "qualification.json", report)
+    print("RV32_CONTROLLER_QUALIFICATION_" + report["status"] + " " +
+          json.dumps(report["counts"], sort_keys=True), flush=True)
+    return report["qualifier_exit"]
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

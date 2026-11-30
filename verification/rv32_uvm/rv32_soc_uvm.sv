@@ -30,12 +30,15 @@ endinterface
 // handshake; no payload/VALID is withdrawn under a stall.
 module rv32_uvm_link(axi_lite_if.SLAVE up,axi_lite_if.MASTER dn,rv32_uvm_if v);
   int count[5],seen[5];
-  function automatic int delay_for(int channel);
-    case(v.mode)
+  // All state that drives the delay policy is an explicit function input.
+  // Continuous gates therefore re-evaluate when mode or completed-transfer
+  // count changes, rather than relying on implicit package/interface reads.
+  function automatic int delay_for(input int mode,input int channel,input int completed);
+    case(mode)
       1: return channel==1 ? 7 : channel==0 ? 0 : 3;
       2: return channel==0 ? 7 : channel==1 ? 0 : 3;
       3: return 0;
-      4: return 1+(seen[channel]*3+channel*5)%11;
+      4: return 1+(completed*3+channel*5)%11;
       5: return channel==1 ? 30 : 0;
       6: return channel==0 ? 30 : 0;
       7,9: return channel==4 ? 30 : 0;
@@ -43,9 +46,9 @@ module rv32_uvm_link(axi_lite_if.SLAVE up,axi_lite_if.MASTER dn,rv32_uvm_if v);
       default: return 0;
     endcase
   endfunction
-  wire ao=count[0]>=delay_for(0),wo=count[1]>=delay_for(1);
-  wire bo=count[2]>=delay_for(2),aro=count[3]>=delay_for(3);
-  wire ro=count[4]>=delay_for(4);
+  wire ao=count[0]>=delay_for(v.mode,0,seen[0]),wo=count[1]>=delay_for(v.mode,1,seen[1]);
+  wire bo=count[2]>=delay_for(v.mode,2,seen[2]),aro=count[3]>=delay_for(v.mode,3,seen[3]);
+  wire ro=count[4]>=delay_for(v.mode,4,seen[4]);
   assign dn.awaddr=up.awaddr;assign dn.awprot=up.awprot;
   assign dn.awvalid=up.awvalid&&ao;assign up.awready=dn.awready&&ao;
   assign dn.wdata=up.wdata;assign dn.wstrb=up.wstrb;

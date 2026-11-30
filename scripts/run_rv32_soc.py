@@ -64,11 +64,13 @@ def process_command_line():
     fn.restype=ctypes.c_wchar_p
     return fn()
 
-def prelaunch_journal(args, budget):
+def prelaunch_journal(args, budget, worker_argv_override=None, selected_override=None):
     from soc_exec import run_owned, read_log, bounded_io, CLEANUP_SECONDS, FINALIZE_SECONDS
     from run_journal import RunJournal
-    selected_names = [r['name'] for r in SPEC['cases'] if not args.select or r['name'] in args.select]
-    worker_argv = [sys.executable, '-B', str(Path(__file__).resolve()), *sys.argv[1:], '--worker']
+    selected_names = (list(selected_override) if selected_override is not None else
+                      [r['name'] for r in SPEC['cases'] if not args.select or r['name'] in args.select])
+    worker_argv = (list(map(str, worker_argv_override)) if worker_argv_override is not None else
+                   [sys.executable, '-B', str(Path(__file__).resolve()), *sys.argv[1:], '--worker'])
     def git_observe(label, repo, tail):
         argv = ['git', '--no-optional-locks', '-C', str(repo), *tail]
         receipt = run_owned(argv, ROOT, args.output / (label + '.log'), 15)
@@ -89,6 +91,9 @@ def prelaunch_journal(args, budget):
     amba_inputs = hashes(ROOT, ('verification/rv32_uvm',))
     amba_inputs['scripts/run_rv32_soc.py'] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     amba_inputs['scripts/run_journal.py'] = hashlib.sha256((ROOT/'scripts/run_journal.py').read_bytes()).hexdigest()
+    if args.controller_fixture_mode:
+        amba_inputs['scripts/controller_fixture_worker.py'] = hashlib.sha256(
+            (ROOT/'scripts/controller_fixture_worker.py').read_bytes()).hexdigest()
     intent = {
         'run_id': uuid.uuid4().hex,
         'created_monotonic': __import__('time').monotonic(),
@@ -112,7 +117,8 @@ def prelaunch_journal(args, budget):
                            'external_observer':os.environ.get('RV32_EXTERNAL_OBSERVER_SECONDS','NOT_RECORDED_IN_PROCESS')},
         'outputs':{'run_directory':str(args.output),'worker_log':str(args.output/'worker.log'),
                    'progress':str(args.output/'progress.jsonl'),'intent':str(args.output/'run-intent.json'),
-                   'results':str(args.output/'results.json'),'outer':str(args.output/'outer.json')},
+                   'results':str(args.output/'results.json'),'outer':str(args.output/'outer.json'),
+                   'worker_receipt':str(args.output/'worker-receipt.json')},
         'authority':'PLAN_ONLY_UNTIL_RUNNER_ACCEPTS_FINAL_BUNDLE'
     }
     journal = RunJournal(args.output, bounded_io, create=True)
@@ -130,7 +136,8 @@ def mutation(soc, out, name):
         'control': ('rtl/cpu/riscv_core.sv', 'assign debug_reg_write=debug_retire && reg_write && rd!=0;', 'assign debug_reg_write=debug_retire && reg_write && rd!=0 && 1\'b0;'),
         'duplicate_write': ('rtl/axi/axi_lite_master.sv', 'WRITE: if(axi.bvalid && axi.bready) begin response_error<=axi.bresp!=0; state<=DONE; end', 'WRITE: if(axi.bvalid && axi.bready) begin response_error<=axi.bresp!=0; state<=WRITE; axi.awvalid<=1; axi.wvalid<=1; end'),
         'duplicate_read': ('rtl/axi/axi_lite_master.sv', 'response_data<=axi.rdata; response_error<=axi.rresp!=0; state<=DONE;', 'response_data<=axi.rdata; response_error<=axi.rresp!=0; state<=READ; axi.arvalid<=1;'),
-        'progress': ('verification/rv32_uvm/rv32_soc_uvm.sv', 'wire ro=count[4]>=delay_for(4);', "wire ro=1'b0;")}
+        'progress': ('verification/rv32_uvm/rv32_soc_uvm.sv',
+                     'wire ro=count[4]>=delay_for(v.mode,4,seen[4]);', "wire ro=1'b0;")}
     if name == 'fetch':
         original = soc/'programs/isa.hex'; data = original.read_text().splitlines()
         before = data[0]; data[0] = f'{int(before,16) ^ (1<<20):08x}'
@@ -372,28 +379,56 @@ def main():
     p.add_argument('--select',nargs='+',choices=[r['name'] for r in SPEC['cases']])
     p.add_argument('--worker',action='store_true');p.add_argument('--existing-output',action='store_true')
     p.add_argument('--fault-child',choices=[r['fault'] for r in SPEC['cases'] if r['kind']=='fault'])
+    p.add_argument('--controller-fixture-mode',choices=('normal','failure','bookkeeping','unconfirmed'))
     args=p.parse_args();args.soc_root=args.soc_root.resolve();args.output=args.output.resolve()
     sys.path.insert(0,str(args.soc_root/'scripts'))
-    from soc_exec import run_owned,bounded_io
+    from soc_exec import run_owned,bounded_io,save_json
     from execution_evidence import finalize_controller
-    from run_journal import read_events,reconcile
-    if args.fault_child:return fault_child(args)
-    if args.worker:return worker(args)
-    report={'status':'FAIL','outer_exit':1,'worker_exit':None,'error':None}
+    from run_journal import RunJournal,read_events,reconcile
+    if args.fault_child:
+        require(not args.controller_fixture_mode,'CONTROLLER_FIXTURE_ARGUMENT_CONFLICT')
+        return fault_child(args)
+    if args.worker:
+        require(not args.controller_fixture_mode,'CONTROLLER_FIXTURE_ARGUMENT_CONFLICT')
+        return worker(args)
+    report={'status':'FAIL','outer_exit':1,'worker_exit':None,'error':None,
+            'primary_worker_error':None,'secondary_reporting_error':None}
     journal=None;intent=None;data=None
     try:
         if not args.existing_output:bounded_io(lambda:args.output.mkdir(parents=True,exist_ok=False))
         budget=SPEC['enclosing_seconds'] if not args.select or 'portable_baseline' in args.select else SPEC['advanced_seconds']
-        journal,intent=prelaunch_journal(args,budget)
+        worker_argv_override=None;selected_override=None
+        if args.controller_fixture_mode:
+            require(not args.worker and not args.fault_child and not args.select and not args.existing_output,
+                    'CONTROLLER_FIXTURE_ARGUMENT_CONFLICT')
+            worker_argv_override=[sys.executable,'-B',str(ROOT/'scripts/controller_fixture_worker.py'),
+                                  '--mode',args.controller_fixture_mode,'--output',str(args.output)]
+            selected_override=['controller_fixture_case']
+        worker_seconds=.5 if args.controller_fixture_mode=='unconfirmed' else budget-15
+        journal,intent=prelaunch_journal(args,budget,worker_argv_override,selected_override)
         worker_argv=intent['worker_argv']
-        journal.emit('worker_launch_requested',argv=worker_argv,cwd=str(ROOT),budget_seconds=budget-15)
-        receipt=run_owned(worker_argv,ROOT,args.output/'worker.log',budget-15)
+        journal.emit('worker_launch_requested',argv=worker_argv,cwd=str(ROOT),budget_seconds=worker_seconds)
+        # The parent relinquishes journal ownership before the worker can append.
+        # A fresh instance is opened only after the executor confirms timely completion.
+        journal=None
+        receipt=run_owned(worker_argv,ROOT,args.output/'worker.log',worker_seconds)
+        report.update(worker=receipt,worker_exit=receipt.get('exit_code'),
+                      primary_worker_error=receipt.get('error'))
+        try:
+            save_json(args.output/'worker-receipt.json',receipt)
+            report['worker_receipt_persisted']=True
+        except Exception as persist_exc:
+            report['secondary_reporting_error']='WORKER_RECEIPT_PERSIST_FAILED:'+repr(persist_exc)
+            raise
+        if receipt.get('status')!='COMPLETE' or receipt.get('process_complete') is not True:
+            report['secondary_reporting_error']='WORKER_COMPLETION_NOT_CONFIRMED'
+            raise RuntimeError('WORKER_COMPLETION_NOT_CONFIRMED')
         journal=RunJournal(args.output,bounded_io)
         journal.emit('worker_receipt_observed',status=receipt.get('status'),process_complete=receipt.get('process_complete'),
                      exit_code=receipt.get('exit_code'),finished_at=receipt.get('finished_at'),
                      unresolved_owned=receipt.get('unresolved_owned'))
-        report.update(worker=receipt,worker_exit=receipt.get('exit_code'))
         data=bounded_io(lambda:json.loads((args.output/'results.json').read_text()))
+        report['primary_worker_error']=data.get('error')
         selected=intent['selected_inventory']
         case_names=[r.get('name') for r in data.get('suites',[])]
         require(receipt.get('status')=='COMPLETE' and receipt.get('process_complete') is True and
@@ -409,15 +444,16 @@ def main():
         report.update(status='FAIL',outer_exit=1,error='OUTER_INTERRUPTED:'+type(exc).__name__)
         if journal is not None:
             try:
-                journal=RunJournal(args.output,bounded_io)
                 journal.emit('outer_interrupted',diagnostic=type(exc).__name__)
-            except Exception:pass
+            except Exception as reporting_exc:
+                report['secondary_reporting_error']='OUTER_INTERRUPTION_JOURNAL_FAILED:'+repr(reporting_exc)
     except Exception as exc:
         report['error']=str(exc)
         if journal is not None:
-            try:journal.emit('outer_failed',diagnostic=str(exc))
-            except Exception:pass
-    if journal is not None and intent is not None:
+            try: journal.emit('outer_failed',diagnostic=str(exc))
+            except Exception as reporting_exc:
+                report['secondary_reporting_error']='OUTER_FAILURE_JOURNAL_FAILED:'+repr(reporting_exc)
+    if intent is not None:
         try:
             events=read_events(args.output/'progress.jsonl')
             accepted=[r['name'] for r in data.get('suites',[]) if report.get('outer_exit')==0 and r.get('status')=='PASS'] if data else []
@@ -426,8 +462,12 @@ def main():
             report['intent_sha256']=hashlib.sha256((args.output/'run-intent.json').read_bytes()).hexdigest()
         except Exception as exc:
             report.update(status='FAIL',outer_exit=1,progress_reconciliation_error=str(exc))
-    try:finalize_controller(args.output,report,args.output/'results.json')
-    except Exception as exc:report.update(status='FAIL',outer_exit=1,error=str(exc))
+            if report.get('worker') is not None:
+                report['secondary_reporting_error']=report.get('secondary_reporting_error') or str(exc)
+    try: finalize_controller(args.output,report,args.output/'results.json')
+    except Exception as exc:
+        report.update(status='FAIL',outer_exit=1)
+        report['secondary_reporting_error']=report.get('secondary_reporting_error') or 'OUTER_FINALIZATION_FAILED:'+repr(exc)
     print(json.dumps({k:v for k,v in report.items() if k!='worker'}),flush=True)
     return report['outer_exit']
 
