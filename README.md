@@ -222,3 +222,7 @@ captured child/controller/outer exit. The 25-entry advanced inventory has no
 accepted outcome for this run; its first observed functional case is incomplete.
 Cause is unresolved. Stage 4 is **BLOCKED**; no unchanged retry was made. See
 [partial-run status and byte manifest](reports/rv32i-advanced-continuation-2026-11-30/advanced-faults-01/PARTIAL_RUN_STATE.json).
+
+## RV32I controller acceptance correction — BLOCKED (30 November 2026)
+
+The [separate controller correction report](reports/rv32i-controller-acceptance-correction-2026-11-30/SUMMARY.md) records the tested AMBA source `915a5d640e636871ef3cbb96edc052945a5e9d93` and locked SoC source `4c50d2236e4a38057d9145457f3bb2c1a81ee1d5`. The no-HDL controller qualification passed 5/5 with zero simulator launches; the selected scenario-4 `isa_varying_stalls` case passed with seed `682016495`, all five channel stalls observed, and worker/controller exits 0. The subsequent 25-entry run stopped at its first `assertion_qualification` command deadline during Questa optimization: 0 PASS / 1 FAIL / 24 NOT RUN, wrapper exit 124 and controller/outer exits 1. It remains blocked; this is not a complete SoC suite result. The report includes raw attempts, source-input hashes, reused qualification inputs and reproduction commands. Historical reports and the locked eleven-project release remain unchanged. Coverage, constrained randomization, original advanced ALU/APB, complete ISA/protocol compliance, synthesis, timing, FPGA and hardware remain NOT RUN or unverified.

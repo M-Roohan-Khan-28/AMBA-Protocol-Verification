@@ -1,0 +1,30 @@
+{
+  "status": "FAIL",
+  "outer_exit": 1,
+  "worker_exit": null,
+  "error": "PRELAUNCH_SOURCE_LOCK_OR_CLEAN_TREE_MISMATCH",
+  "controller_run_id": "abfb5cb914994bcaaadcd58d31558dfc",
+  "controller_phase": "FINALIZATION",
+  "worker_launch": {
+    "requested": false,
+    "observed": false,
+    "requested_monotonic": null,
+    "observed_monotonic": null,
+    "argv_sha256": null
+  },
+  "primary_controller_error": {
+    "phase": "PRELAUNCH_JOURNAL",
+    "type": "RuntimeError",
+    "message": "PRELAUNCH_SOURCE_LOCK_OR_CLEAN_TREE_MISMATCH",
+    "repr": "RuntimeError('PRELAUNCH_SOURCE_LOCK_OR_CLEAN_TREE_MISMATCH')",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\amba\\scripts\\run_rv32_soc.py\", line 460, in main\n    journal,intent=prelaunch_journal(args,budget,worker_argv_override,selected_override,\n                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                     controller_run_id,args.controller_fixture_fault)\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\amba\\scripts\\run_rv32_soc.py\", line 88, in prelaunch_journal\n    require(soc_head['stdout'] == SPEC['soc_revision'] and not soc_clean['stdout'] and not amba_clean['stdout'],\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            'PRELAUNCH_SOURCE_LOCK_OR_CLEAN_TREE_MISMATCH')\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\amba\\scripts\\run_rv32_soc.py\", line 28, in require\n    if not ok: raise RuntimeError(why)\n               ^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: PRELAUNCH_SOURCE_LOCK_OR_CLEAN_TREE_MISMATCH\n",
+    "cause_chain": [],
+    "operation_context": null,
+    "structured_observations": null
+  },
+  "primary_worker_error": null,
+  "secondary_reporting_error": null,
+  "finalization_error": null,
+  "acceptance": "CANDIDATE_ONLY",
+  "candidate_sha256": null
+}
