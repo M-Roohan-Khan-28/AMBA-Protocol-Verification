@@ -88,10 +88,10 @@ package rv32_uvm_pkg;
     `uvm_component_utils(rv32_driver)
     virtual rv32_uvm_if v;
     function new(string n,uvm_component p);super.new(n,p);endfunction
-    function void build_phase(uvm_phase p);
+    function void build_phase(uvm_phase phase);
       if(!uvm_config_db#(virtual rv32_uvm_if)::get(this,"","vif",v)) `uvm_fatal("SOC_CONFIG","missing interface")
     endfunction
-    task run_phase(uvm_phase p);
+    task run_phase(uvm_phase phase);
       rv32_item item;bit trigger;
       forever begin
         seq_item_port.get_next_item(item);
@@ -133,10 +133,10 @@ package rv32_uvm_pkg;
     virtual rv32_uvm_if v;
     uvm_analysis_port#(rv32_sample) ap;
     function new(string n,uvm_component p);super.new(n,p);ap=new("ap",this);endfunction
-    function void build_phase(uvm_phase p);
+    function void build_phase(uvm_phase phase);
       if(!uvm_config_db#(virtual rv32_uvm_if)::get(this,"","vif",v)) `uvm_fatal("SOC_CONFIG","missing monitor interface")
     endfunction
-    task run_phase(uvm_phase p);
+    task run_phase(uvm_phase phase);
       forever begin
         rv32_sample item;@(posedge v.clk);item=new;item.f=v.pins;ap.write(item);
       end
@@ -157,7 +157,7 @@ package rv32_uvm_pkg;
     int good_w=0,bad_w=0,good_r=0,bad_r=0,age=0,resets=0;
     int aw_first=0,w_first=0,together=0,stall[5];
     function new(string n,uvm_component p);super.new(n,p);analysis=new("analysis",this);endfunction
-    function void build_phase(uvm_phase p);
+    function void build_phase(uvm_phase phase);
       string path;
       if(!uvm_config_db#(virtual rv32_uvm_if)::get(this,"","vif",v)) `uvm_fatal("SOC_CONFIG","missing scoreboard interface")
       if(!$value$plusargs("GOLDEN=%s",path)) `uvm_fatal("SOC_IMAGE","golden image path required")
@@ -257,7 +257,7 @@ package rv32_uvm_pkg;
         demand(!f.we&&!f.retire&&!f.req,"SOC_FAULT_EFFECT","fault did not suppress side effects");v.finished=1;
       end
     endfunction
-    function void check_phase(uvm_phase p);
+    function void check_phase(uvm_phase phase);
       demand(v.finished&&!active,"SOC_FINISH","unfinished request/scenario");
       demand(accepted==completed+faulted+cancelled,"SOC_ACCOUNTING","CPU totals do not reconcile");
       demand(aw==good_w+bad_w+caw&&w==good_w+bad_w+cw&&b==good_w+bad_w+cb,"SOC_ACCOUNTING","write totals do not reconcile");
@@ -275,27 +275,27 @@ package rv32_uvm_pkg;
       $display("SOC_UVM_ACCOUNTING good_w=%0d bad_w=%0d good_r=%0d bad_r=%0d cancelled_aw=%0d cancelled_w=%0d cancelled_b=%0d cancelled_ar=%0d cancelled_r=%0d resets=%0d aw_first=%0d w_first=%0d together=%0d stall_aw=%0d stall_w=%0d stall_b=%0d stall_ar=%0d stall_r=%0d instruction_mask=%h branch_mask=%h",good_w,bad_w,good_r,bad_r,caw,cw,cb,car,cr,resets,aw_first,w_first,together,stall[0],stall[1],stall[2],stall[3],stall[4],model.instruction_hits,model.branch_hits);
       if(v.scenario==4)foreach(stall[k])demand(stall[k]>0,"SOC_STALL_INVENTORY","channel stall missing");
     endfunction
-    function void report_phase(uvm_phase p);$display("SOC_UVM_PASS scenario=%0d",v.scenario);endfunction
+    function void report_phase(uvm_phase phase);$display("SOC_UVM_PASS scenario=%0d",v.scenario);endfunction
   endclass
   class rv32_environment extends uvm_env;
     `uvm_component_utils(rv32_environment)
     uvm_sequencer#(rv32_item) sequencer;rv32_driver driver;rv32_monitor monitor;rv32_scoreboard scoreboard;
     function new(string n,uvm_component p);super.new(n,p);endfunction
-    function void build_phase(uvm_phase p);
+    function void build_phase(uvm_phase phase);
       sequencer=new("sequencer",this);driver=rv32_driver::type_id::create("driver",this);
       monitor=rv32_monitor::type_id::create("monitor",this);scoreboard=rv32_scoreboard::type_id::create("scoreboard",this);
     endfunction
-    function void connect_phase(uvm_phase p);driver.seq_item_port.connect(sequencer.seq_item_export);monitor.ap.connect(scoreboard.analysis);endfunction
+    function void connect_phase(uvm_phase phase);driver.seq_item_port.connect(sequencer.seq_item_export);monitor.ap.connect(scoreboard.analysis);endfunction
   endclass
   class rv32_test extends uvm_test;
     `uvm_component_utils(rv32_test)
     rv32_environment env;virtual rv32_uvm_if v;
     function new(string n,uvm_component p);super.new(n,p);endfunction
-    function void build_phase(uvm_phase p);
+    function void build_phase(uvm_phase phase);
       env=rv32_environment::type_id::create("env",this);
       if(!uvm_config_db#(virtual rv32_uvm_if)::get(this,"","vif",v)) `uvm_fatal("SOC_CONFIG","missing test interface")
     endfunction
-    task run_phase(uvm_phase p);rv32_sequence seq=rv32_sequence::type_id::create("seq");p.raise_objection(this);seq.mode=v.scenario;seq.start(env.sequencer);p.drop_objection(this);endtask
+    task run_phase(uvm_phase phase);rv32_sequence seq=rv32_sequence::type_id::create("seq");phase.raise_objection(this);seq.mode=v.scenario;seq.start(env.sequencer);phase.drop_objection(this);endtask
   endclass
 endpackage
 

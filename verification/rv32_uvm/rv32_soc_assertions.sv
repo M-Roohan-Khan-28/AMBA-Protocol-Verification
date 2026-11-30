@@ -61,7 +61,7 @@ module rv32_sva_controls;
     a.arvalid=1;a.arready=1;tick();edge_drive();a.arvalid=0;
   endtask
   initial begin
-    string codes[12]='{"","B_ELIGIBILITY","R_ELIGIBILITY","B_ELIGIBILITY","R_ELIGIBILITY","AW_HOLD","W_HOLD","AR_HOLD","B_HOLD","R_HOLD","CPU_HOLD","CPU_EARLY"};
+    static string codes[12]='{"","B_ELIGIBILITY","R_ELIGIBILITY","B_ELIGIBILITY","R_ELIGIBILITY","AW_HOLD","W_HOLD","AR_HOLD","B_HOLD","R_HOLD","CPU_HOLD","CPU_EARLY"};
     for(int id=0;id<12;id++)begin
       clear();assertion_checker.expected=codes[id];assertion_checker.detections=0;
       case(id)
