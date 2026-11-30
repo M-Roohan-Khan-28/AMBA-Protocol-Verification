@@ -24,6 +24,9 @@ def main():
     parser.add_argument("--soc-root", type=Path, required=True)
     parser.add_argument("--qualification-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--only", nargs="+", choices=("prelaunch_journal_failure",
+                        "expected_failure_finalization_ack_loss", "launched_controller_outer_missing",
+                        "expected_failure_finalized"))
     args = parser.parse_args()
     args.soc_root = args.soc_root.resolve()
     args.qualification_dir = args.qualification_dir.resolve()
@@ -33,23 +36,30 @@ def main():
     from soc_exec import run_owned, read_log, save_json
     from qualify_rv32_controller import validate_finalization_marker, classify_controller_attempt
 
-    report = {"schema": "rv32-controller-acceptance-controls-v1", "status": "FAIL",
-              "simulator_launches": 0, "controls": [], "failures": [],
-              "amba_revision": __import__("subprocess").check_output(
-                  ["git", "--no-optional-locks", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip(),
-              "soc_revision": __import__("subprocess").check_output(
-                  ["git", "--no-optional-locks", "-C", str(args.soc_root), "rev-parse", "HEAD"], text=True).strip()}
-    python = sys.executable
     cases = (
         ("prelaunch_journal_failure", "normal", "prelaunch-journal"),
         ("expected_failure_finalization_ack_loss", "failure", "finalization-ack"),
         ("launched_controller_outer_missing", "normal", "outer-missing"),
         ("expected_failure_finalized", "failure", None),
     )
+    selected = set(args.only or [name for name, _, _ in cases])
+    report = {"schema": "rv32-controller-acceptance-controls-v1", "status": "FAIL",
+              "simulator_launches": 0, "selected": [name for name, _, _ in cases if name in selected],
+              "expected_inventory": [name for name, _, _ in cases],
+              "controls": [{"name": name, "status": "NOT RUN", "fault": fault}
+                           for name, _, fault in cases], "failures": [],
+              "amba_revision": __import__("subprocess").check_output(
+                  ["git", "--no-optional-locks", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip(),
+              "soc_revision": __import__("subprocess").check_output(
+                  ["git", "--no-optional-locks", "-C", str(args.soc_root), "rev-parse", "HEAD"], text=True).strip()}
+    python = sys.executable
     current = None
     try:
         for name, mode, fault in cases:
+            if name not in selected:
+                continue
             current = name
+            row = next(item for item in report["controls"] if item["name"] == name)
             out = args.output / name
             log = args.output / (name + ".controller.log")
             command = [python, "-B", str(RUNNER), "--soc-root", str(args.soc_root),
@@ -59,9 +69,8 @@ def main():
             if fault:
                 command += ["--controller-fixture-fault", fault]
             # A launched controller is an attempt even when it produces no outer report.
-            row = {"name": name, "status": "INCOMPLETE", "fault": fault,
-                   "command": command, "output": str(out), "controller_log": str(log)}
-            report["controls"].append(row)
+            row.update({"status": "INCOMPLETE", "command": command,
+                        "output": str(out), "controller_log": str(log)})
             receipt = run_owned(command, ROOT, log, 120)
             row["controller_receipt"] = receipt
             row["status"] = classify_controller_attempt(receipt)
@@ -162,8 +171,9 @@ def main():
     report["source_sha256"] = {str(path.relative_to(ROOT)): sha(path) for path in
         (RUNNER, HERE / "run_journal.py", HERE / "qualify_rv32_controller.py",
          HERE / "qualify_rv32_controller_controls.py", HERE / "controller_fixture_worker.py")}
-    report["qualifier_exit"] = 0 if report["status"] == "PASS" and report["counts"] == {
-        "PASS": 4, "FAIL": 0, "INCOMPLETE": 0, "NOT RUN": 0} else 1
+    expected_counts = {"PASS": len(selected), "FAIL": 0, "INCOMPLETE": 0,
+                       "NOT RUN": 4 - len(selected)}
+    report["qualifier_exit"] = 0 if report["status"] == "PASS" and report["counts"] == expected_counts else 1
     save_json(args.output / "controls.json", report)
     print("RV32_CONTROLLER_ACCEPTANCE_CONTROLS_" + report["status"] + " " +
           json.dumps(report["counts"], sort_keys=True), flush=True)

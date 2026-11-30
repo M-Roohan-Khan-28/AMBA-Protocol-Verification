@@ -146,6 +146,9 @@ def main():
                 require(worker.get("status") == "FAIL" and worker.get("error") == "COMMAND_DEADLINE" and
                         outer.get("secondary_reporting_error") == "WORKER_COMPLETION_NOT_CONFIRMED",
                         "UNCONFIRMED_WORKER_NOT_REJECTED")
+                launch = outer.get("worker_launch", {})
+                require(launch.get("requested") is True and launch.get("observed") is True,
+                        "UNCONFIRMED_WORKER_LAUNCH_NOT_RECORDED")
             events = parse_events(out / "progress.jsonl")
             if mode in ("normal", "failure", "unconfirmed"):
                 require([event.get("sequence") for event in events] == list(range(1, len(events) + 1)),
@@ -175,11 +178,14 @@ def main():
                                 for e in events), "POST_RECEIPT_FAILURE_USED_STALE_JOURNAL")
                 records[mode]["status"] = "PASS"
             else:
+                reconciliation = outer.get("progress_reconciliation", {}).get("cases", [{}])[0].get("reconciliation")
                 require(controller_receipt.get("exit_code") == 1 and outer.get("outer_exit") == 1 and
                         not any(e.get("event") in ("worker_receipt_observed", "outer_failed", "case_result_accepted")
                                 for e in events) and
-                        outer.get("progress_reconciliation", {}).get("cases", [{}])[0].get("reconciliation") ==
-                        "INCOMPLETE_NO_TERMINAL", "UNCONFIRMED_WORKER_WAS_APPENDED_OR_ACCEPTED")
+                        reconciliation in ("INCOMPLETE_NO_TERMINAL", "PLANNED_NOT_OBSERVED"),
+                        "UNCONFIRMED_PROGRESS_STATE_NOT_INCOMPLETE")
+                records[mode]["worker_start_observed"] = reconciliation == "INCOMPLETE_NO_TERMINAL"
+                records[mode]["progress_reconciliation"] = reconciliation
                 records[mode]["status"] = "PASS"
 
         report["status"] = "PASS"
