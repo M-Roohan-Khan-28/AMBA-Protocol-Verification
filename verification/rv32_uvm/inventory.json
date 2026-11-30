@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "soc_revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+  "seed": 682016495,
+  "compile_seconds": 120,
+  "simulation_seconds": 120,
+  "advanced_seconds": 3600,
+  "portable_seconds": 3900,
+  "enclosing_seconds": 7800,
+  "cases": [
+    {
+      "name": "assertion_qualification",
+      "kind": "assertions"
+    },
+    {
+      "name": "smoke",
+      "kind": "functional",
+      "scenario": 0,
+      "program": "integration",
+      "depth": 1024
+    },
+    {
+      "name": "isa_aw_first",
+      "kind": "functional",
+      "scenario": 1,
+      "program": "isa",
+      "depth": 1024
+    },
+    {
+      "name": "isa_w_first",
+      "kind": "functional",
+      "scenario": 2,
+      "program": "isa",
+      "depth": 1024
+    },
+    {
+      "name": "isa_simultaneous",
+      "kind": "functional",
+      "scenario": 3,
+      "program": "isa",
+      "depth": 1024
+    },
+    {
+      "name": "isa_varying_stalls",
+      "kind": "functional",
+      "scenario": 4,
+      "program": "isa",
+      "depth": 1024
+    },
+    {
+      "name": "reset_aw_only",
+      "kind": "functional",
+      "scenario": 5,
+      "program": "isa",
+      "depth": 1024
+    },
+    {
+      "name": "reset_w_only",
+      "kind": "functional",
+      "scenario": 6,
+      "program": "isa",
+      "depth": 1024
+    },
+    {
+      "name": "reset_ar_pending",
+      "kind": "functional",
+      "scenario": 7,
+      "program": "isa",
+      "depth": 1024
+    },
+    {
+      "name": "reset_b_held",
+      "kind": "functional",
+      "scenario": 8,
+      "program": "isa",
+      "depth": 1024
+    },
+    {
+      "name": "reset_r_held",
+      "kind": "functional",
+      "scenario": 9,
+      "program": "isa",
+      "depth": 1024
+    },
+    {
+      "name": "reset_before_cpu_completion",
+      "kind": "functional",
+      "scenario": 10,
+      "program": "isa",
+      "depth": 1024
+    },
+    {
+      "name": "depth_one_smoke",
+      "kind": "functional",
+      "scenario": 11,
+      "program": "integration",
+      "depth": 1
+    },
+    {
+      "name": "depth_three_smoke",
+      "kind": "functional",
+      "scenario": 12,
+      "program": "integration",
+      "depth": 3
+    },
+    {
+      "name": "illegal_instruction",
+      "kind": "functional",
+      "scenario": 13,
+      "program": "illegal",
+      "depth": 1024
+    },
+    {
+      "name": "misaligned_store",
+      "kind": "functional",
+      "scenario": 14,
+      "program": "alignment",
+      "depth": 1024
+    },
+    {
+      "name": "out_of_range_store",
+      "kind": "functional",
+      "scenario": 15,
+      "program": "bus_error",
+      "depth": 1024
+    },
+    {
+      "name": "fault_data",
+      "kind": "fault",
+      "fault": "data",
+      "diagnostic": "CPU pc="
+    },
+    {
+      "name": "fault_address",
+      "kind": "fault",
+      "fault": "address",
+      "diagnostic": "SOC_BUS_ADDRESS"
+    },
+    {
+      "name": "fault_control",
+      "kind": "fault",
+      "fault": "control",
+      "diagnostic": "CPU write-enable"
+    },
+    {
+      "name": "fault_duplicate_write",
+      "kind": "fault",
+      "fault": "duplicate_write",
+      "diagnostic": "SOC_DUPLICATE_AW"
+    },
+    {
+      "name": "fault_duplicate_read",
+      "kind": "fault",
+      "fault": "duplicate_read",
+      "diagnostic": "SOC_DUPLICATE_AR"
+    },
+    {
+      "name": "fault_fetch",
+      "kind": "fault",
+      "fault": "fetch",
+      "diagnostic": "SOC_FETCH_IMAGE"
+    },
+    {
+      "name": "fault_progress",
+      "kind": "fault",
+      "fault": "progress",
+      "diagnostic": "SOC_PROGRESS"
+    },
+    {
+      "name": "portable_baseline",
+      "kind": "portable"
+    }
+  ]
+}
