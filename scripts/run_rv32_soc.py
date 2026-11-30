@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import re
 import sys
+import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 ENV = ROOT / 'verification/rv32_uvm'
@@ -28,6 +29,98 @@ def require(ok, why):
 def hashes(base, directories):
     return {p.relative_to(base).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
             for d in directories for p in sorted((base/d).rglob('*')) if p.is_file()}
+
+
+def journal_command(session, journal, label, argv, cwd, seconds, allowed=(0,), required=(), forbidden=()):
+    if journal is None:
+        return session.command(label, argv, cwd, seconds, allowed=allowed, required=required, forbidden=forbidden)
+    journal.emit('command_launch_requested', label=label, argv=list(map(str, argv)), cwd=str(cwd),
+                 budget_seconds=seconds, allowed_exit_codes=list(allowed),
+                 required_markers=list(required), forbidden_patterns=list(forbidden))
+    before = len(session.commands)
+    try:
+        result = session.command(label, argv, cwd, seconds, allowed=allowed, required=required, forbidden=forbidden)
+    except BaseException as exc:
+        rec = session.commands[-1] if len(session.commands) > before else None
+        if rec and rec.get('status') != 'NOT RUN':
+            journal.emit('command_receipt_observed', label=label, status=rec.get('status'),
+                         exit_code=rec.get('exit_code'), process_complete=rec.get('process_complete'),
+                         error=rec.get('error'), finished_at=rec.get('finished_at'))
+        else:
+            journal.emit('command_observation_unavailable', label=label, reason=type(exc).__name__)
+        raise
+    rec = session.commands[-1]
+    journal.emit('command_receipt_observed', label=label, status=rec.get('status'),
+                 exit_code=rec.get('exit_code'), process_complete=rec.get('process_complete'),
+                 finished_at=rec.get('finished_at'), log_sha256=rec.get('log_sha256'))
+    return result
+
+
+def process_command_line():
+    if os.name != "nt":
+        return None
+    import ctypes
+    fn=ctypes.windll.kernel32.GetCommandLineW
+    fn.restype=ctypes.c_wchar_p
+    return fn()
+
+def prelaunch_journal(args, budget):
+    from soc_exec import run_owned, read_log, bounded_io, CLEANUP_SECONDS, FINALIZE_SECONDS
+    from run_journal import RunJournal
+    selected_names = [r['name'] for r in SPEC['cases'] if not args.select or r['name'] in args.select]
+    worker_argv = [sys.executable, '-B', str(Path(__file__).resolve()), *sys.argv[1:], '--worker']
+    def git_observe(label, repo, tail):
+        argv = ['git', '--no-optional-locks', '-C', str(repo), *tail]
+        receipt = run_owned(argv, ROOT, args.output / (label + '.log'), 15)
+        require(receipt.get('status') == 'COMPLETE' and receipt.get('process_complete') is True and
+                receipt.get('exit_code') == 0 and not receipt.get('unresolved_owned'), 'PRELAUNCH_GIT_OBSERVATION_FAILED:'+label)
+        text = read_log(receipt['log']).decode('utf-8', errors='strict').strip()
+        return {'argv':argv, 'receipt':receipt, 'stdout':text}
+    soc_head = git_observe('prelaunch-soc-head', args.soc_root, ['rev-parse', 'HEAD'])
+    soc_clean = git_observe('prelaunch-soc-clean', args.soc_root, ['status', '--porcelain'])
+    amba_head = git_observe('prelaunch-amba-head', ROOT, ['rev-parse', 'HEAD'])
+    amba_clean = git_observe('prelaunch-amba-clean', ROOT, ['status', '--porcelain'])
+    require(soc_head['stdout'] == SPEC['soc_revision'] and not soc_clean['stdout'] and not amba_clean['stdout'],
+            'PRELAUNCH_SOURCE_LOCK_OR_CLEAN_TREE_MISMATCH')
+    qualification_files = {}
+    for name in ('results.json', 'outer.json', 'observation.json', 'controller.log'):
+        path = args.qualification_json.parent / name
+        qualification_files[name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    amba_inputs = hashes(ROOT, ('verification/rv32_uvm',))
+    amba_inputs['scripts/run_rv32_soc.py'] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    amba_inputs['scripts/run_journal.py'] = hashlib.sha256((ROOT/'scripts/run_journal.py').read_bytes()).hexdigest()
+    intent = {
+        'run_id': uuid.uuid4().hex,
+        'created_monotonic': __import__('time').monotonic(),
+        'parent_argv': [sys.executable, *sys.argv],
+        'parent_process_command_line':process_command_line(), 'parent_sys_argv':list(sys.argv),
+        'parent_python_flags': {'dont_write_bytecode':sys.dont_write_bytecode, 'optimize':sys.flags.optimize},
+        'parent_cwd': os.getcwd(), 'worker_argv':worker_argv, 'worker_cwd':str(ROOT),
+        'global_inventory':[r['name'] for r in SPEC['cases']],
+        'requested_selection':list(args.select or []), 'selected_inventory':selected_names,
+        'complete_inventory':not bool(args.select),
+        'source_locks':{'amba_revision':amba_head['stdout'], 'soc_revision':soc_head['stdout'],
+                        'required_soc_revision':SPEC['soc_revision']},
+        'source_inputs_sha256':{'soc':hashes(args.soc_root,('rtl','tb','programs','scripts')),
+                                'amba':amba_inputs,
+                                'qualification_bundle':qualification_files},
+        'prelaunch_git_observations':{'soc_head':soc_head,'soc_clean':soc_clean,
+                                      'amba_head':amba_head,'amba_clean':amba_clean},
+        'budgets_seconds':{'compile':SPEC['compile_seconds'],'simulation':SPEC['simulation_seconds'],
+                           'worker_advanced':SPEC['advanced_seconds'],'worker_enclosing':SPEC['enclosing_seconds'],
+                           'selected_outer_worker':budget-15,'cleanup':CLEANUP_SECONDS,'finalization':FINALIZE_SECONDS,
+                           'external_observer':os.environ.get('RV32_EXTERNAL_OBSERVER_SECONDS','NOT_RECORDED_IN_PROCESS')},
+        'outputs':{'run_directory':str(args.output),'worker_log':str(args.output/'worker.log'),
+                   'progress':str(args.output/'progress.jsonl'),'intent':str(args.output/'run-intent.json'),
+                   'results':str(args.output/'results.json'),'outer':str(args.output/'outer.json')},
+        'authority':'PLAN_ONLY_UNTIL_RUNNER_ACCEPTS_FINAL_BUNDLE'
+    }
+    journal = RunJournal(args.output, bounded_io, create=True)
+    journal.write_intent(intent)
+    journal.emit('run_planned', run_id=intent['run_id'], global_inventory=intent['global_inventory'],
+                 requested_selection=intent['requested_selection'], selected_inventory=selected_names,
+                 source_locks=intent['source_locks'])
+    return journal, intent
 
 
 def mutation(soc, out, name):
@@ -54,21 +147,21 @@ def mutation(soc, out, name):
         'mutated_sha256':hashlib.sha256(target.read_bytes()).hexdigest()}
 
 
-def compile_design(session, soc, out, replacements=None):
+def compile_design(session, soc, out, replacements=None, journal=None):
     replacements = replacements or {}
     build = out/'build'; build.mkdir()
     files = [soc/x for x in (soc/'scripts/cpu.f').read_text().split()]
     files = [soc/'tb/axi_lite_if.sv', *files, soc/'rtl/memory/sram.sv',
              soc/'rtl/axi/axi_lite_master.sv', soc/'rtl/axi/axi_lite_slave.sv',
              ENV/'rv32_soc_uvm.sv', ENV/'rv32_soc_assertions.sv']
-    session.command('vlib', [str(SIM/'vlib.exe'),'work'], build, 30)
-    session.command('compile', [str(SIM/'vlog.exe'),'-sv','-L',str(UVM),
+    journal_command(session,journal,'vlib',[str(SIM/'vlib.exe'),'work'],build,30)
+    journal_command(session,journal,'compile', [str(SIM/'vlog.exe'),'-sv','-L',str(UVM),
         '+incdir+'+str(INC), '+incdir+'+str(ENV),
         *[str(replacements.get(str(f), f)) for f in files]], build, SPEC['compile_seconds'], forbidden=BAD)
     return build
 
 
-def simulation(session, soc, out, build, row, replacements=None):
+def simulation(session, soc, out, build, row, replacements=None, journal=None):
     replacements = replacements or {}
     assertions = row['kind']=='assertions'
     cmd=[str(SIM/'vsim.exe'),'-c','-onfinish','stop','-sv_seed',str(SPEC['seed']),'-L',str(UVM),
@@ -81,7 +174,7 @@ def simulation(session, soc, out, build, row, replacements=None):
     cmd += ['-do','onerror {quit -force -code 1}; run -all; quit -force -code 0']
     marker = (r'^# SOC_ASSERT_QUALIFICATION_PASS legal=1 negative=11\s*$' if assertions else
               rf"^# SOC_UVM_PASS scenario={row['scenario']}\s*$")
-    text=session.command(row['name'],cmd,build,SPEC['simulation_seconds'],required=(marker,),forbidden=BAD)
+    text=journal_command(session,journal,row['name'],cmd,build,SPEC['simulation_seconds'],required=(marker,),forbidden=BAD)
     if assertions:
         got=re.findall(r'^# SOC_ASSERT_CASE_PASS case=(\d+) detections=(\d+) code=(\w*)',text,re.M)
         codes=['','B_ELIGIBILITY','R_ELIGIBILITY','B_ELIGIBILITY','R_ELIGIBILITY','AW_HOLD','W_HOLD','AR_HOLD','B_HOLD','R_HOLD','CPU_HOLD','CPU_EARLY']
@@ -135,67 +228,126 @@ def fault_child(args):
 
 
 def worker(args):
-    from soc_exec import Session,save_json,run_owned,bounded_io
+    from soc_exec import Session,save_json,run_owned,bounded_io,read_log
     from execution_evidence import provenance,accept_qualification,BundleError,load_bundle
+    from run_journal import RunJournal
+    journal=RunJournal(args.output,bounded_io)
     selected=[r for r in SPEC['cases'] if not args.select or r['name'] in args.select]
     record={'status':'FAIL','acceptance':'CANDIDATE_ONLY','source_lock':SPEC['soc_revision'],
         'seed':SPEC['seed'],'suites':[dict(r,status='NOT RUN') for r in selected],
-        'inventory':[r['name'] for r in SPEC['cases']], 'complete_inventory':not bool(args.select),
-        'coverage':'NOT RUN','randomization':'NOT RUN','original_advanced_ALU_APB':'NOT RUN','error':None}
+        'inventory':[r['name'] for r in SPEC['cases']],
+        'requested_selection':list(args.select or []),'selected_inventory':[r['name'] for r in selected],
+        'complete_inventory':not bool(args.select), 'coverage':'NOT RUN','randomization':'NOT RUN',
+        'original_advanced_ALU_APB':'NOT RUN','error':None}
     session=Session(args.output,SPEC['advanced_seconds'])
+    active_case=None
+    journal.emit('worker_started',argv=[sys.executable,*sys.argv],cwd=os.getcwd(),pid=os.getpid(),
+                 selected_inventory=record['selected_inventory'])
     try:
+        provenance_start=len(session.commands)
+        journal.emit('source_provenance_validation_started',soc_root=str(args.soc_root))
         expected=provenance(session,args.soc_root)
+        provenance_receipts=[{'label':c.get('label'),'status':c.get('status'),'exit_code':c.get('exit_code'),
+                              'process_complete':c.get('process_complete'),'finished_at':c.get('finished_at')}
+                             for c in session.commands[provenance_start:]]
         require(expected['revision']==SPEC['soc_revision'],'SOC_SOURCE_LOCK_MISMATCH')
         record['execution_provenance']=expected
+        journal.emit('source_provenance_observed',revision=expected['revision'],inputs=expected['inputs'],
+                     command_receipts=provenance_receipts)
         record['qualification']=accept_qualification(args.qualification_json.parent,expected)
-        record['amba_revision']=session.command('amba-head',['git','--no-optional-locks','-C',str(ROOT),'rev-parse','HEAD'],args.output,15).strip()
-        require(not session.command('amba-clean',['git','--no-optional-locks','-C',str(ROOT),'status','--porcelain'],args.output,15).strip(),'AMBA_SOURCE_NOT_CLEAN')
+        record['amba_revision']=journal_command(session,journal,'amba-head',
+            ['git','--no-optional-locks','-C',str(ROOT),'rev-parse','HEAD'],args.output,15).strip()
+        require(not journal_command(session,journal,'amba-clean',
+            ['git','--no-optional-locks','-C',str(ROOT),'status','--porcelain'],args.output,15).strip(),
+            'AMBA_SOURCE_NOT_CLEAN')
         record['soc_inputs_before']=hashes(args.soc_root,('rtl','tb','programs','scripts'))
         record['amba_inputs_before']=hashes(ROOT,('verification/rv32_uvm',))
         record['amba_inputs_before']['scripts/run_rv32_soc.py']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
-        record['simulator_version']=session.command('version',[str(SIM/'vsim.exe'),'-version'],args.output,15).strip()
+        record['amba_inputs_before']['scripts/run_journal.py']=hashlib.sha256((ROOT/'scripts/run_journal.py').read_bytes()).hexdigest()
+        record['simulator_version']=journal_command(session,journal,'version',
+            [str(SIM/'vsim.exe'),'-version'],args.output,15).strip()
+        journal.emit('worker_inputs_verified',soc_revision=expected['revision'],amba_revision=record['amba_revision'],
+                     soc_file_count=len(record['soc_inputs_before']),amba_file_count=len(record['amba_inputs_before']))
         build=None
-        for row in record['suites']:
+        for index,row in enumerate(record['suites'],1):
+            active_case=row
             row['status']='FAIL'
-            if row['kind'] in ('functional','assertions'):
-                if build is None:build=compile_design(session,args.soc_root,args.output)
-                row['result']=simulation(session,args.soc_root,args.output,build,row)
-            elif row['kind']=='fault':
-                out=args.output/row['name'];out.mkdir()
-                cmd=[sys.executable,'-B',__file__,'--soc-root',str(args.soc_root),'--output',str(out),
-                     '--qualification-json',str(args.qualification_json),'--fault-child',row['fault']]
-                receipt=run_owned(cmd,ROOT,out/'child.log',330,session.deadline-10)
-                row['child']=receipt
-                child=bounded_io(lambda:json.loads((out/'fault-results.json').read_text()))
-                require(receipt['status']=='COMPLETE' and receipt['process_complete'] and receipt['exit_code']==1 and
-                    not receipt['unresolved_owned'] and child.get('expected_detection') is True,'FAULT_QUALIFICATION_FAILED')
-                row['result']=child
-            else:
-                out=args.output/'portable';portable=Session(args.output,SPEC['portable_seconds'])
-                cmd=[sys.executable,'-B',str(args.soc_root/'scripts/observe_execution.py'),'--output',str(out),
-                     '--cwd',str(args.soc_root),'--budget',str(SPEC['portable_seconds']),'--',sys.executable,'-B',
-                     str(args.soc_root/'scripts/soc_runner.py'),'regression','--output-dir',str(out),'--existing-output']
-                os.environ['MODELSIM_BIN']='C:/intelFPGA/20.1/modelsim_ase/win32aloem'
-                portable.command('portable-enclosing',cmd,args.output,SPEC['portable_seconds']-10,required=('OBSERVED_EXECUTION_PASS',))
-                data,_,_=load_bundle(out)
-                require(data['status']=='PASS' and data['passed_runs']==data['expected_runs']==24 and
-                        data['checker_qualification']['positive']==1 and data['checker_qualification']['expected_negative']==8,'PORTABLE_INVENTORY')
-                row['result']={'runs':24,'checker':data['checker_qualification'],'commands':portable.commands}
-            row['status']='PASS'
-            print('SOC_REQUIRED_PASS '+row['name'],flush=True)
+            journal.emit('case_start',case=row['name'],kind=row['kind'],selected_index=index,
+                         selected_count=len(record['suites']))
+            try:
+                if row['kind'] in ('functional','assertions'):
+                    if build is None:
+                        build=compile_design(session,args.soc_root,args.output,journal=journal)
+                    row['result']=simulation(session,args.soc_root,args.output,build,row,journal=journal)
+                elif row['kind']=='fault':
+                    out=args.output/row['name'];out.mkdir()
+                    cmd=[sys.executable,'-B',__file__,'--soc-root',str(args.soc_root),'--output',str(out),
+                         '--qualification-json',str(args.qualification_json),'--fault-child',row['fault']]
+                    journal.emit('command_launch_requested',case=row['name'],label='fault_child',argv=cmd,cwd=str(ROOT),budget_seconds=330)
+                    receipt=run_owned(cmd,ROOT,out/'child.log',330,session.deadline-10)
+                    journal.emit('command_receipt_observed',case=row['name'],label='fault_child',status=receipt.get('status'),
+                                 exit_code=receipt.get('exit_code'),process_complete=receipt.get('process_complete'),
+                                 finished_at=receipt.get('finished_at'),unresolved_owned=receipt.get('unresolved_owned'))
+                    row['child']=receipt
+                    child=bounded_io(lambda:json.loads((out/'fault-results.json').read_text()))
+                    require(receipt['status']=='COMPLETE' and receipt['process_complete'] and receipt['exit_code']==1 and
+                        not receipt['unresolved_owned'] and child.get('expected_detection') is True,'FAULT_QUALIFICATION_FAILED')
+                    row['result']=child
+                else:
+                    out=args.output/'portable';portable=Session(args.output,SPEC['portable_seconds'])
+                    cmd=[sys.executable,'-B',str(args.soc_root/'scripts/observe_execution.py'),'--output',str(out),
+                         '--cwd',str(args.soc_root),'--budget',str(SPEC['portable_seconds']),'--',sys.executable,'-B',
+                         str(args.soc_root/'scripts/soc_runner.py'),'regression','--output-dir',str(out),'--existing-output']
+                    os.environ['MODELSIM_BIN']='C:/intelFPGA/20.1/modelsim_ase/win32aloem'
+                    journal_command(portable,journal,'portable-enclosing',cmd,args.output,SPEC['portable_seconds']-10,
+                                    required=('OBSERVED_EXECUTION_PASS',))
+                    data,_,_=load_bundle(out)
+                    require(data['status']=='PASS' and data['passed_runs']==data['expected_runs']==24 and
+                        data['checker_qualification']['positive']==1 and data['checker_qualification']['expected_negative']==8,
+                        'PORTABLE_INVENTORY')
+                    row['result']={'runs':24,'checker':data['checker_qualification'],'commands':portable.commands}
+                journal.emit('case_terminal',case=row['name'],outcome='PASS_CANDIDATE')
+                row['status']='PASS'
+                print('SOC_REQUIRED_PASS '+row['name'],flush=True)
+            except KeyboardInterrupt as exc:
+                row['status']='INCOMPLETE';row['error']='WORKER_INTERRUPTED'
+                journal.emit('case_terminal',case=row['name'],outcome='INCOMPLETE',diagnostic=type(exc).__name__)
+                raise
+            except Exception as exc:
+                row['status']='FAIL';row['error']=str(exc)
+                journal.emit('case_terminal',case=row['name'],outcome='FAIL',diagnostic=str(exc))
+                raise
+            finally:
+                active_case=None
         require(record['soc_inputs_before']==hashes(args.soc_root,('rtl','tb','programs','scripts')),'SOC_INPUT_CHANGED')
         after=hashes(ROOT,('verification/rv32_uvm',));after['scripts/run_rv32_soc.py']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+        after['scripts/run_journal.py']=hashlib.sha256((ROOT/'scripts/run_journal.py').read_bytes()).hexdigest()
         require(record['amba_inputs_before']==after,'AMBA_INPUT_CHANGED')
         record['input_hashes_unchanged']=True;record['status']='PASS'
+        journal.emit('worker_candidate_complete',selected_inventory=record['selected_inventory'],
+                     input_hashes_unchanged=True)
+    except KeyboardInterrupt as exc:
+        record['error']='WORKER_INTERRUPTED'
+        try: journal.emit('worker_interrupted',diagnostic=type(exc).__name__,active_case=active_case.get('name') if active_case else None)
+        except Exception: pass
     except Exception as exc:
         record['error']=str(exc)
         if isinstance(exc,BundleError):record['error_detail']=exc.details
+        try: journal.emit('worker_failed',diagnostic=str(exc),active_case=active_case.get('name') if active_case else None)
+        except Exception: pass
     record['commands']=session.commands
-    record['counts']={s:sum(r['status']==s for r in record['suites']) for s in ('PASS','FAIL','NOT RUN')}
-    save_json(args.output/'results.json',record)
+    record['counts']={s:sum(r['status']==s for r in record['suites']) for s in ('PASS','FAIL','INCOMPLETE','NOT RUN')}
+    try:
+        save_json(args.output/'results.json',record)
+        journal.emit('worker_result_candidate_written',status=record['status'],counts=record['counts'],
+                     results_sha256=hashlib.sha256((args.output/'results.json').read_bytes()).hexdigest())
+    except Exception as exc:
+        try: journal.emit('worker_result_write_failed',diagnostic=str(exc))
+        except Exception: pass
+        print('WORKER_RESULT_FINALIZATION_FAILED '+repr(exc),flush=True)
+        return 1
     print(json.dumps({k:record[k] for k in ('status','counts','error')}),flush=True)
     return 0 if record['status']=='PASS' else 1
-
 
 def main():
     p=argparse.ArgumentParser()
@@ -208,23 +360,60 @@ def main():
     sys.path.insert(0,str(args.soc_root/'scripts'))
     from soc_exec import run_owned,bounded_io
     from execution_evidence import finalize_controller
+    from run_journal import read_events,reconcile
     if args.fault_child:return fault_child(args)
     if args.worker:return worker(args)
     report={'status':'FAIL','outer_exit':1,'worker_exit':None,'error':None}
+    journal=None;intent=None;data=None
     try:
         if not args.existing_output:bounded_io(lambda:args.output.mkdir(parents=True,exist_ok=False))
         budget=SPEC['enclosing_seconds'] if not args.select or 'portable_baseline' in args.select else SPEC['advanced_seconds']
-        receipt=run_owned([sys.executable,'-B',__file__,*sys.argv[1:],'--worker'],ROOT,args.output/'worker.log',budget-15)
-        report.update(worker=receipt,worker_exit=receipt['exit_code'])
+        journal,intent=prelaunch_journal(args,budget)
+        worker_argv=intent['worker_argv']
+        journal.emit('worker_launch_requested',argv=worker_argv,cwd=str(ROOT),budget_seconds=budget-15)
+        receipt=run_owned(worker_argv,ROOT,args.output/'worker.log',budget-15)
+        journal=RunJournal(args.output,bounded_io)
+        journal.emit('worker_receipt_observed',status=receipt.get('status'),process_complete=receipt.get('process_complete'),
+                     exit_code=receipt.get('exit_code'),finished_at=receipt.get('finished_at'),
+                     unresolved_owned=receipt.get('unresolved_owned'))
+        report.update(worker=receipt,worker_exit=receipt.get('exit_code'))
         data=bounded_io(lambda:json.loads((args.output/'results.json').read_text()))
-        require(receipt['status']=='COMPLETE' and receipt['process_complete'] and receipt['exit_code']==0 and data['status']=='PASS','SOC_REQUIRED_FAILED')
-        report.update(status='PASS',outer_exit=0)
-    except Exception as exc:report['error']=str(exc)
+        selected=intent['selected_inventory']
+        case_names=[r.get('name') for r in data.get('suites',[])]
+        require(receipt.get('status')=='COMPLETE' and receipt.get('process_complete') is True and
+                receipt.get('exit_code')==0 and not receipt.get('unresolved_owned') and data.get('status')=='PASS',
+                'SOC_REQUIRED_FAILED')
+        require(data.get('selected_inventory')==selected and case_names==selected and
+                data.get('counts')=={'PASS':len(selected),'FAIL':0,'INCOMPLETE':0,'NOT RUN':0} and
+                all(r.get('status')=='PASS' for r in data.get('suites',[])), 'SOC_SELECTED_RESULT_INVENTORY_MISMATCH')
+        for name in selected:
+            journal.emit('case_result_accepted',case=name,basis='VALIDATED_FINAL_RESULT_BUNDLE')
+        report.update(status='PASS',outer_exit=0,selected_inventory=selected)
+    except KeyboardInterrupt as exc:
+        report.update(status='FAIL',outer_exit=1,error='OUTER_INTERRUPTED:'+type(exc).__name__)
+        if journal is not None:
+            try:
+                journal=RunJournal(args.output,bounded_io)
+                journal.emit('outer_interrupted',diagnostic=type(exc).__name__)
+            except Exception:pass
+    except Exception as exc:
+        report['error']=str(exc)
+        if journal is not None:
+            try:journal.emit('outer_failed',diagnostic=str(exc))
+            except Exception:pass
+    if journal is not None and intent is not None:
+        try:
+            events=read_events(args.output/'progress.jsonl')
+            accepted=[r['name'] for r in data.get('suites',[]) if report.get('outer_exit')==0 and r.get('status')=='PASS'] if data else []
+            report['progress_reconciliation']=reconcile(intent,events,accepted)
+            report['progress_sha256']=hashlib.sha256((args.output/'progress.jsonl').read_bytes()).hexdigest()
+            report['intent_sha256']=hashlib.sha256((args.output/'run-intent.json').read_bytes()).hexdigest()
+        except Exception as exc:
+            report.update(status='FAIL',outer_exit=1,progress_reconciliation_error=str(exc))
     try:finalize_controller(args.output,report,args.output/'results.json')
     except Exception as exc:report.update(status='FAIL',outer_exit=1,error=str(exc))
     print(json.dumps({k:v for k,v in report.items() if k!='worker'}),flush=True)
     return report['outer_exit']
-
 
 if __name__=='__main__':
     try:sys.exit(main())
