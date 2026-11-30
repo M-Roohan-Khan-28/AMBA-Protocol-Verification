@@ -8,7 +8,7 @@ import re
 import sys
 import time
 
-SOC_REVISION='91c33f81f0f8817886a7618e25b2260efb01e540'
+SOC_REVISION='4c50d2236e4a38057d9145457f3bb2c1a81ee1d5'
 ROOT=Path(__file__).resolve().parents[1]
 BUDGET=450
 SIM=Path('C:/MXR/Quartus/25.1/questa_fse/win64')
@@ -28,7 +28,7 @@ def main():
     args=p.parse_args();soc=args.soc_root.resolve();out=args.output.resolve()
     sys.path.insert(0,str(soc/'scripts'))
     from soc_exec import Session,run_owned,save_json,bounded_io
-    from execution_evidence import provenance,accept_qualification,finalize_controller,sha
+    from execution_evidence import provenance,accept_qualification,finalize_controller,sha,BundleError
     if not args.worker:
         report={'status':'FAIL','worker_exit':None,'outer_exit':1,'error':None}
         try:
@@ -89,7 +89,9 @@ def main():
                 if detections!=(['CAP_ACK'] if case else []):raise RuntimeError('WRONG_ASSERTION_DETECTION')
                 row.update(status='PASS',detections=detections)
             record['status']='PASS'
-    except Exception as exc:record['error']=str(exc)
+    except Exception as exc:
+        record['error']=str(exc)
+        if isinstance(exc,BundleError):record['error_detail']=exc.details
     return finish(record,session,out)
 
 
