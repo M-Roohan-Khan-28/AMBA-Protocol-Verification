@@ -11,6 +11,8 @@ import os
 from pathlib import Path
 import re
 import sys
+import time
+import traceback
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,7 +66,8 @@ def process_command_line():
     fn.restype=ctypes.c_wchar_p
     return fn()
 
-def prelaunch_journal(args, budget, worker_argv_override=None, selected_override=None):
+def prelaunch_journal(args, budget, worker_argv_override=None, selected_override=None,
+                      controller_run_id=None, fixture_fault=None):
     from soc_exec import run_owned, read_log, bounded_io, CLEANUP_SECONDS, FINALIZE_SECONDS
     from run_journal import RunJournal
     selected_names = (list(selected_override) if selected_override is not None else
@@ -95,7 +98,7 @@ def prelaunch_journal(args, budget, worker_argv_override=None, selected_override
         amba_inputs['scripts/controller_fixture_worker.py'] = hashlib.sha256(
             (ROOT/'scripts/controller_fixture_worker.py').read_bytes()).hexdigest()
     intent = {
-        'run_id': uuid.uuid4().hex,
+        'run_id': controller_run_id or uuid.uuid4().hex,
         'created_monotonic': __import__('time').monotonic(),
         'parent_argv': [sys.executable, *sys.argv],
         'parent_process_command_line':process_command_line(), 'parent_sys_argv':list(sys.argv),
@@ -118,15 +121,48 @@ def prelaunch_journal(args, budget, worker_argv_override=None, selected_override
         'outputs':{'run_directory':str(args.output),'worker_log':str(args.output/'worker.log'),
                    'progress':str(args.output/'progress.jsonl'),'intent':str(args.output/'run-intent.json'),
                    'results':str(args.output/'results.json'),'outer':str(args.output/'outer.json'),
-                   'worker_receipt':str(args.output/'worker-receipt.json')},
+                   'worker_receipt':str(args.output/'worker-receipt.json'),
+                   'finalization_marker':str(args.output/'finalization-complete.json')},
         'authority':'PLAN_ONLY_UNTIL_RUNNER_ACCEPTS_FINAL_BUNDLE'
     }
-    journal = RunJournal(args.output, bounded_io, create=True)
+    journal = RunJournal(args.output, bounded_io, create=True,
+                         test_fault='create_progress' if fixture_fault == 'prelaunch-journal' else None)
     journal.write_intent(intent)
     journal.emit('run_planned', run_id=intent['run_id'], global_inventory=intent['global_inventory'],
                  requested_selection=intent['requested_selection'], selected_inventory=selected_names,
                  source_locks=intent['source_locks'])
     return journal, intent
+
+
+def exception_record(exc, phase):
+    chain=[];current=exc.__cause__ or exc.__context__
+    while current is not None and len(chain)<8:
+        chain.append({'type':type(current).__name__,'message':str(current),'repr':repr(current)})
+        current=current.__cause__ or current.__context__
+    return {'phase':phase,'type':type(exc).__name__,'message':str(exc),'repr':repr(exc),
+            'traceback':''.join(traceback.format_exception(type(exc),exc,exc.__traceback__))[-8192:],
+            'cause_chain':chain,'operation_context':getattr(exc,'operation_context',None),
+            'structured_observations':getattr(exc,'observations',None)}
+
+
+def write_finalization_marker(out, report, run_id, bounded_io, seconds):
+    """A neutral ACK written only after the locked controller finalizer returns."""
+    path=Path(out)/'finalization-complete.json'
+    payload={}
+    def write():
+        raw=(Path(out)/'outer.json').read_bytes()
+        marker={'schema':'rv32-controller-finalization-v1','controller_run_id':run_id,
+                'output_identity':str(Path(out).resolve()),'outer_path':str((Path(out)/'outer.json').resolve()),
+                'outer_sha256':hashlib.sha256(raw).hexdigest(),'outer_size_bytes':len(raw),
+                'outer_status':report.get('status'),'outer_exit':report.get('outer_exit'),
+                'finalizer_return_observed_monotonic':time.monotonic()}
+        data=(json.dumps(marker,sort_keys=True,separators=(',',':'))+'\n').encode('utf-8')
+        with path.open('xb',buffering=0) as stream:
+            stream.write(data);stream.flush();os.fsync(stream.fileno())
+        payload.update(marker)
+    bounded_io(write,seconds)
+    print('CONTROLLER_FINALIZATION_COMPLETE '+json.dumps(payload,sort_keys=True),flush=True)
+    return payload
 
 
 def mutation(soc, out, name):
@@ -380,9 +416,11 @@ def main():
     p.add_argument('--worker',action='store_true');p.add_argument('--existing-output',action='store_true')
     p.add_argument('--fault-child',choices=[r['fault'] for r in SPEC['cases'] if r['kind']=='fault'])
     p.add_argument('--controller-fixture-mode',choices=('normal','failure','bookkeeping','unconfirmed'))
+    p.add_argument('--controller-fixture-fault',choices=('prelaunch-journal','finalization-ack','outer-missing'))
     args=p.parse_args();args.soc_root=args.soc_root.resolve();args.output=args.output.resolve()
     sys.path.insert(0,str(args.soc_root/'scripts'))
-    from soc_exec import run_owned,bounded_io,save_json
+    import soc_exec as soc_exec_module
+    from soc_exec import run_owned,bounded_io,save_json,FINALIZE_SECONDS
     from execution_evidence import finalize_controller
     from run_journal import RunJournal,read_events,reconcile
     if args.fault_child:
@@ -391,9 +429,22 @@ def main():
     if args.worker:
         require(not args.controller_fixture_mode,'CONTROLLER_FIXTURE_ARGUMENT_CONFLICT')
         return worker(args)
+    require(not args.controller_fixture_fault or bool(args.controller_fixture_mode),
+            'CONTROLLER_FIXTURE_FAULT_REQUIRES_FIXTURE_MODE')
+    require(not args.controller_fixture_fault or
+            ((args.controller_fixture_fault=='prelaunch-journal' and args.controller_fixture_mode=='normal') or
+             (args.controller_fixture_fault=='finalization-ack' and args.controller_fixture_mode=='failure') or
+             (args.controller_fixture_fault=='outer-missing' and args.controller_fixture_mode=='normal')),
+            'CONTROLLER_FIXTURE_FAULT_MODE_MISMATCH')
+    controller_run_id=uuid.uuid4().hex
     report={'status':'FAIL','outer_exit':1,'worker_exit':None,'error':None,
-            'primary_worker_error':None,'secondary_reporting_error':None}
+            'controller_run_id':controller_run_id,'controller_phase':'OUTPUT_PREPARATION',
+            'worker_launch':{'requested':False,'observed':False,'requested_monotonic':None,
+                             'observed_monotonic':None,'argv_sha256':None},
+            'primary_controller_error':None,'primary_worker_error':None,
+            'secondary_reporting_error':None,'finalization_error':None}
     journal=None;intent=None;data=None
+    phase='OUTPUT_PREPARATION'
     try:
         if not args.existing_output:bounded_io(lambda:args.output.mkdir(parents=True,exist_ok=False))
         budget=SPEC['enclosing_seconds'] if not args.select or 'portable_baseline' in args.select else SPEC['advanced_seconds']
@@ -405,13 +456,23 @@ def main():
                                   '--mode',args.controller_fixture_mode,'--output',str(args.output)]
             selected_override=['controller_fixture_case']
         worker_seconds=.5 if args.controller_fixture_mode=='unconfirmed' else budget-15
-        journal,intent=prelaunch_journal(args,budget,worker_argv_override,selected_override)
+        phase='PRELAUNCH_JOURNAL'
+        report['controller_phase']=phase
+        journal,intent=prelaunch_journal(args,budget,worker_argv_override,selected_override,
+                                         controller_run_id,args.controller_fixture_fault)
         worker_argv=intent['worker_argv']
+        phase='WORKER_LAUNCH_REQUESTED';report['controller_phase']=phase
         journal.emit('worker_launch_requested',argv=worker_argv,cwd=str(ROOT),budget_seconds=worker_seconds)
+        report['worker_launch']={'requested':True,'observed':False,'requested_monotonic':time.monotonic(),
+                                 'observed_monotonic':None,
+                                 'argv_sha256':hashlib.sha256(json.dumps(worker_argv,separators=(',',':')).encode()).hexdigest()}
         # The parent relinquishes journal ownership before the worker can append.
         # A fresh instance is opened only after the executor confirms timely completion.
         journal=None
+        phase='WORKER_EXECUTION';report['controller_phase']=phase
         receipt=run_owned(worker_argv,ROOT,args.output/'worker.log',worker_seconds)
+        report['worker_launch']['observed']=True
+        report['worker_launch']['observed_monotonic']=time.monotonic()
         report.update(worker=receipt,worker_exit=receipt.get('exit_code'),
                       primary_worker_error=receipt.get('error'))
         try:
@@ -442,6 +503,7 @@ def main():
         report.update(status='PASS',outer_exit=0,selected_inventory=selected)
     except KeyboardInterrupt as exc:
         report.update(status='FAIL',outer_exit=1,error='OUTER_INTERRUPTED:'+type(exc).__name__)
+        report['primary_controller_error']=exception_record(exc,phase)
         if journal is not None:
             try:
                 journal.emit('outer_interrupted',diagnostic=type(exc).__name__)
@@ -449,6 +511,7 @@ def main():
                 report['secondary_reporting_error']='OUTER_INTERRUPTION_JOURNAL_FAILED:'+repr(reporting_exc)
     except Exception as exc:
         report['error']=str(exc)
+        report['primary_controller_error']=exception_record(exc,phase)
         if journal is not None:
             try: journal.emit('outer_failed',diagnostic=str(exc))
             except Exception as reporting_exc:
@@ -464,10 +527,23 @@ def main():
             report.update(status='FAIL',outer_exit=1,progress_reconciliation_error=str(exc))
             if report.get('worker') is not None:
                 report['secondary_reporting_error']=report.get('secondary_reporting_error') or str(exc)
-    try: finalize_controller(args.output,report,args.output/'results.json')
+    phase='FINALIZATION';report['controller_phase']=phase
+    original_module_bounded_io=soc_exec_module.bounded_io
+    try:
+        if args.controller_fixture_fault=='finalization-ack':
+            def missing_ack(fn,seconds=FINALIZE_SECONDS,observations=None,_control=None):
+                return original_module_bounded_io(fn,seconds,observations,'missing_ack')
+            soc_exec_module.bounded_io=missing_ack
+        if args.controller_fixture_fault=='outer-missing':
+            raise FileNotFoundError('CONTROLLED_OUTER_REPORT_MISSING')
+        finalize_controller(args.output,report,args.output/'results.json')
+        write_finalization_marker(args.output,report,controller_run_id,bounded_io,FINALIZE_SECONDS)
     except Exception as exc:
         report.update(status='FAIL',outer_exit=1)
-        report['secondary_reporting_error']=report.get('secondary_reporting_error') or 'OUTER_FINALIZATION_FAILED:'+repr(exc)
+        report['finalization_error']=exception_record(exc,phase)
+        print('CONTROLLER_FINALIZATION_ERROR '+json.dumps(report['finalization_error'],sort_keys=True),flush=True)
+    finally:
+        soc_exec_module.bounded_io=original_module_bounded_io
     print(json.dumps({k:v for k,v in report.items() if k!='worker'}),flush=True)
     return report['outer_exit']
 

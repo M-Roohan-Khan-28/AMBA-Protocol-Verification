@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import threading
 import time
+import traceback
 
 SCHEMA = "rv32i-run-journal-v1"
 MAX_EVENTS = 256
@@ -20,9 +21,33 @@ class JournalError(RuntimeError):
     pass
 
 
+class JournalOperationFailure(JournalError):
+    """A bounded journal operation failed with its original context retained."""
+    def __init__(self, context: dict):
+        self.operation_context = context
+        error = context["exception"]
+        super().__init__("JOURNAL_OPERATION_FAILED:{}:{}:{}:{}".format(
+            context["operation"], context["path"], error["type"], error["message"]))
+
+
+def _exception_context(exc: Exception) -> dict:
+    chain = []
+    current = exc.__cause__ or exc.__context__
+    while current is not None and len(chain) < 8:
+        chain.append({"type": type(current).__name__, "message": str(current), "repr": repr(current)})
+        current = current.__cause__ or current.__context__
+    observations = getattr(exc, "observations", None)
+    return {
+        "type": type(exc).__name__, "message": str(exc), "repr": repr(exc),
+        "traceback": "".join(traceback.format_exception(type(exc), exc, exc.__traceback__))[-8192:],
+        "cause_chain": chain,
+        "structured_observations": observations if isinstance(observations, list) else None,
+    }
+
+
 class RunJournal:
     """Append-only records. These records describe progress; they never authorize PASS."""
-    def __init__(self, output: Path, bounded_io, create: bool = False):
+    def __init__(self, output: Path, bounded_io, create: bool = False, test_fault=None):
         self.output = Path(output)
         self.intent_path = self.output / "run-intent.json"
         self.progress_path = self.output / "progress.jsonl"
@@ -30,6 +55,8 @@ class RunJournal:
         self._lock = threading.Lock()
         self._broken = False
         self.run_id = None
+        self.operation_observations = []
+        self._test_fault = test_fault
         if create:
             self._seq = 0
             self._bytes = 0
@@ -38,9 +65,11 @@ class RunJournal:
                 with self.progress_path.open("xb", buffering=0) as stream:
                     stream.flush()
                     os.fsync(stream.fileno())
-            self.bounded_io(create_progress, WRITE_SECONDS)
+            self._bounded("prelaunch_journal", "create_progress", self.progress_path,
+                          create_progress, WRITE_SECONDS)
         else:
-            data = self.bounded_io(lambda: self.progress_path.read_bytes(), WRITE_SECONDS)
+            data = self._bounded("journal_reopen", "read_progress", self.progress_path,
+                                 lambda: self.progress_path.read_bytes(), WRITE_SECONDS)
             if len(data) > MAX_PROGRESS_BYTES:
                 raise JournalError("JOURNAL_SIZE_LIMIT")
             self._bytes = len(data)
@@ -57,10 +86,39 @@ class RunJournal:
             if len(self._events) > MAX_EVENTS:
                 raise JournalError("JOURNAL_EVENT_LIMIT")
             self._seq = expected - 1
-            intent = json.loads(self.bounded_io(lambda: self.intent_path.read_text(encoding="utf-8"), WRITE_SECONDS))
+            intent = json.loads(self._bounded("journal_reopen", "read_intent", self.intent_path,
+                                              lambda: self.intent_path.read_text(encoding="utf-8"), WRITE_SECONDS))
             if intent.get("schema") != SCHEMA or not intent.get("run_id"):
                 raise JournalError("INTENT_IDENTITY_INVALID")
             self.run_id = intent["run_id"]
+
+    def _bounded(self, phase: str, operation: str, path: Path, fn, seconds: float):
+        started = time.monotonic()
+        try:
+            if self._test_fault == operation:
+                self._test_fault = None
+                raise OSError(5, "CONTROLLED_PRELAUNCH_JOURNAL_FAILURE")
+            value = self.bounded_io(fn, seconds)
+        except Exception as exc:
+            completed = time.monotonic()
+            context = {
+                "phase": phase, "operation": operation, "path": str(path),
+                "timeout_seconds": seconds, "started_monotonic": started,
+                "completed_monotonic": completed, "elapsed_seconds": completed - started,
+                "status": "FAILED", "exception": _exception_context(exc),
+            }
+            if len(self.operation_observations) < 16:
+                self.operation_observations.append(context)
+            raise JournalOperationFailure(context) from exc
+        completed = time.monotonic()
+        if len(self.operation_observations) < 16:
+            self.operation_observations.append({
+                "phase": phase, "operation": operation, "path": str(path),
+                "timeout_seconds": seconds, "started_monotonic": started,
+                "completed_monotonic": completed, "elapsed_seconds": completed - started,
+                "status": "COMPLETE",
+            })
+        return value
 
     def write_intent(self, intent: dict) -> None:
         record = {"schema": SCHEMA, "authority": "NON_AUTHORITATIVE_PROGRESS_ONLY", **intent}
@@ -72,7 +130,7 @@ class RunJournal:
                 stream.write(data)
                 stream.flush()
                 os.fsync(stream.fileno())
-        self.bounded_io(write, WRITE_SECONDS)
+        self._bounded("prelaunch_journal", "write_intent", self.intent_path, write, WRITE_SECONDS)
         self.run_id = record.get("run_id")
 
     def emit(self, event: str, **fields) -> dict:
@@ -95,7 +153,8 @@ class RunJournal:
                     stream.flush()
                     os.fsync(stream.fileno())
             try:
-                self.bounded_io(append, WRITE_SECONDS)
+                self._bounded("progress_journal", "append_event", self.progress_path,
+                              append, WRITE_SECONDS)
             except BaseException:
                 self._broken = True
                 raise
