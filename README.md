@@ -183,3 +183,20 @@ Byte verification passed against immutable content `215f7e3958b46eb36dfd7fde09f0
 The [historical review report](reports/vga-uvm-2026-11-11/SUMMARY.md) and all earlier releases remain unchanged.
 Coverage, randomization and original advanced ALU/APB remain **NOT RUN**; no external
 SRAM, physical display/board clock, synthesis, timing, FPGA or hardware result is claimed.
+
+## Acceptance follow-up ? Stage 2 blocked, 30 November 2026
+
+The [new separate report](reports/execution-acceptance-2026-11-30/SUMMARY.md)
+records 15 focused and 31 complete execution controls passing at SoC
+`91c33f81f0f8817886a7618e25b2260efb01e540`, with actual worker/controller/
+observed-wrapper exits 0. These are execution controls, not HDL results.
+
+The actual AMBA prerequisite-rejection control at
+`8ebc14a6e898ddea77420622899db81d2bc70c1c` failed its precise-diagnostic check:
+old incomplete evidence was rejected and no simulator launched, but the error
+omitted the missing record's filename and labelled a read error as finalization.
+Worker/controller/observed-wrapper and parent validation exited 1. No retry.
+FINALIZATION_ONLY, fresh capability and full advanced SoC remain **NOT RUN**.
+The historical two-simulation capability attempt remains overall FAIL.
+Coverage/randomization/original advanced ALU/APB and physical milestones remain
+NOT RUN. Neither review PR is merged.

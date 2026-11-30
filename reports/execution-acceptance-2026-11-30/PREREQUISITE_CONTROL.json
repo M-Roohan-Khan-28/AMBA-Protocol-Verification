@@ -1,0 +1,34 @@
+{
+  "status": "FAIL",
+  "kind": "actual AMBA entry-point negative control plus inline parent diagnostic validation",
+  "expected": "Missing observation.json explicitly identified; fail before any simulator launch",
+  "actual_diagnostic": "FINALIZATION_ERROR: FileNotFoundError(2, 'No such file or directory')",
+  "parent_assertion": "'observation.json' in r['error'] and 'No such file or directory' in r['error']",
+  "actual_parent_exit": 1,
+  "actual_observed_wrapper_exit": 1,
+  "actual_controller_exit": 1,
+  "actual_worker_exit": 1,
+  "process_complete": true,
+  "unresolved_owned": [],
+  "commands": [
+    "evidence-head",
+    "evidence-clean"
+  ],
+  "simulator_launches": 0,
+  "simulation_counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "NOT RUN": 2
+  },
+  "existing_bundle_inspection": {
+    "results.json": true,
+    "outer.json": true,
+    "observation.json": false,
+    "controller.log": false
+  },
+  "classification": "Required diagnostic absent; not credited as a passing negative control. No retry.",
+  "stage_2": "FAIL",
+  "finalization_only": "NOT RUN",
+  "fresh_capability": "NOT RUN",
+  "full_soc": "NOT RUN"
+}
