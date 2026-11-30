@@ -200,3 +200,25 @@ FINALIZATION_ONLY, fresh capability and full advanced SoC remain **NOT RUN**.
 The historical two-simulation capability attempt remains overall FAIL.
 Coverage/randomization/original advanced ALU/APB and physical milestones remain
 NOT RUN. Neither review PR is merged.
+
+
+## RV32I advanced execution follow-up ? 30 November 2026
+
+The corrected loader/prerequisite evidence is now in a separate report at
+[`reports/rv32i-advanced-continuation-2026-11-30/SUMMARY.md`](reports/rv32i-advanced-continuation-2026-11-30/SUMMARY.md).
+At SoC `4c50d2236e4a38057d9145457f3bb2c1a81ee1d5`, focused and full runner
+qualification passed 16/16 and 32/32; the actual prerequisite control passed,
+`FINALIZATION_ONLY` recorded zero HDL, and the fresh capability gate at AMBA
+`77d4e44a00bd17b00fb047b6ac755dcaa0dc1822` passed 2/2 with enclosing exits 0.
+These results do not complete the advanced SoC milestone.
+
+Targeted assertion plus smoke passed at AMBA
+`c91b4b5aa12bb06596a5e88ced95813c56d30223`: one legal plus eleven individual
+assertion detections; smoke 21 observations / 120 comparisons / 7 retired /
+2 accepted and completed CPU requests. The broader `advanced-faults-01` run
+then stopped producing evidence during Questa design optimization: it has a
+clean compile, one simulator launch, no marker, no result JSON, no VCD and no
+captured child/controller/outer exit. The 25-entry advanced inventory has no
+accepted outcome for this run; its first observed functional case is incomplete.
+Cause is unresolved. Stage 4 is **BLOCKED**; no unchanged retry was made. See
+[partial-run status and byte manifest](reports/rv32i-advanced-continuation-2026-11-30/advanced-faults-01/PARTIAL_RUN_STATE.json).
