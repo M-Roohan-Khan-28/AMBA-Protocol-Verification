@@ -132,7 +132,7 @@ def main():
                         outer.get("worker_exit") == 23 and
                         outer.get("primary_worker_error") == "CONTROLLED_WORKER_FAILURE" and
                         isinstance(outer.get("candidate_sha256"), str) and
-                        outer.get("candidate_sha256") == sha(args.qualification_dir / "results.json"),
+                        outer.get("candidate_sha256") == sha(out / "results.json"),
                         "ACK_LOSS_NATIVE_FAILURE_OR_CANDIDATE_READ_HASH_INVALID")
                 scope_lines = [line for line in text.splitlines()
                                if line.startswith("CONTROLLER_ACK_FAULT_SCOPE ")]
