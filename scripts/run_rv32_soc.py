@@ -529,11 +529,27 @@ def main():
                 report['secondary_reporting_error']=report.get('secondary_reporting_error') or str(exc)
     phase='FINALIZATION';report['controller_phase']=phase
     original_module_bounded_io=soc_exec_module.bounded_io
+    original_module_save_json=soc_exec_module.save_json
+    fault_scope=None
     try:
         if args.controller_fixture_fault=='finalization-ack':
-            def missing_ack(fn,seconds=FINALIZE_SECONDS,observations=None,_control=None):
-                return original_module_bounded_io(fn,seconds,observations,'missing_ack')
-            soc_exec_module.bounded_io=missing_ack
+            outer_path=(args.output/'outer.json').resolve()
+            fault_scope={'target_path':str(outer_path),'outer_save_calls':0,'bounded_ack_fault_calls':0}
+            def missing_ack_outer_save(path,record):
+                if Path(path).resolve()!=outer_path:
+                    return original_module_save_json(path,record)
+                fault_scope['outer_save_calls']+=1
+                def missing_ack_outer_write(fn,seconds=FINALIZE_SECONDS,observations=None,_control=None):
+                    fault_scope['bounded_ack_fault_calls']+=1
+                    return original_module_bounded_io(fn,seconds,observations,'missing_ack')
+                soc_exec_module.bounded_io=missing_ack_outer_write
+                try:
+                    return original_module_save_json(path,record)
+                finally:
+                    soc_exec_module.bounded_io=original_module_bounded_io
+            # execution_evidence imports save_json at call time. This targets only
+            # its outer.json persistence boundary; candidate read/hash stays normal.
+            soc_exec_module.save_json=missing_ack_outer_save
         if args.controller_fixture_fault=='outer-missing':
             raise FileNotFoundError('CONTROLLED_OUTER_REPORT_MISSING')
         finalize_controller(args.output,report,args.output/'results.json')
@@ -544,6 +560,9 @@ def main():
         print('CONTROLLER_FINALIZATION_ERROR '+json.dumps(report['finalization_error'],sort_keys=True),flush=True)
     finally:
         soc_exec_module.bounded_io=original_module_bounded_io
+        soc_exec_module.save_json=original_module_save_json
+        if fault_scope is not None:
+            print('CONTROLLER_ACK_FAULT_SCOPE '+json.dumps(fault_scope,sort_keys=True),flush=True)
     print(json.dumps({k:v for k,v in report.items() if k!='worker'}),flush=True)
     return report['outer_exit']
 

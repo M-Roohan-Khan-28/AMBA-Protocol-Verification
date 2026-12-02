@@ -73,14 +73,28 @@ def main():
                         "output": str(out), "controller_log": str(log)})
             receipt = run_owned(command, ROOT, log, 120)
             row["controller_receipt"] = receipt
+            process_complete = receipt.get("process_complete") is True
+            unresolved_owned = receipt.get("unresolved_owned") or []
+            log_finalization_complete = receipt.get("status") == "COMPLETE"
+            row["completion_observations"] = {
+                "process_complete": process_complete,
+                "unresolved_owned": unresolved_owned,
+                "log_finalization_complete": log_finalization_complete,
+                "receipt_status": receipt.get("status"),
+                "receipt_error": receipt.get("error")}
             row["status"] = classify_controller_attempt(receipt)
+            if process_complete and not unresolved_owned and not log_finalization_complete:
+                raise RuntimeError(name + ":CONTROLLER_PROCESS_COMPLETE_LOG_FINALIZATION_INCOMPLETE:" +
+                                   str(receipt.get("error")))
+            require(process_complete and not unresolved_owned,
+                    name + ":CONTROLLER_PROCESS_OWNERSHIP_INCOMPLETE")
+            require(log_finalization_complete,
+                    name + ":CONTROLLER_LOG_FINALIZATION_INCOMPLETE:" + str(receipt.get("error")))
             text = read_log(log).decode("utf-8", errors="replace")
             row["controller_log_sha256"] = sha(log)
             row["simulator_or_decoder_launches"] = 0 if not any(
                 token in text.lower() for token in ("vsim.exe", "vlog.exe", "vopt.exe", "vlib.exe", "tracert.exe")) else 1
             require(row["simulator_or_decoder_launches"] == 0, name + ":UNEXPECTED_TOOL_LAUNCH")
-            require(receipt.get("status") == "COMPLETE" and receipt.get("process_complete") is True and
-                    not receipt.get("unresolved_owned"), name + ":CONTROLLER_OWNERSHIP_INCOMPLETE")
 
             outer_path = out / "outer.json"
             if name == "prelaunch_journal_failure":
@@ -108,10 +122,26 @@ def main():
             elif name == "expected_failure_finalization_ack_loss":
                 require(receipt.get("exit_code") == 1 and outer_path.is_file(),
                         "ACK_LOSS_CONTROL_OUTER_OR_EXIT")
-                outer = json.loads(outer_path.read_text(encoding="utf-8"))
+                outer_bytes = outer_path.read_bytes()
+                outer = json.loads(outer_bytes.decode("utf-8"))
                 receipt_path = out / "worker-receipt.json"
                 worker = json.loads(receipt_path.read_text(encoding="utf-8"))
                 events = [json.loads(line) for line in (out / "progress.jsonl").read_text(encoding="utf-8").splitlines()]
+                require(worker.get("status") == "COMPLETE" and worker.get("process_complete") is True and
+                        worker.get("exit_code") == 23 and not worker.get("unresolved_owned") and
+                        outer.get("worker_exit") == 23 and
+                        outer.get("primary_worker_error") == "CONTROLLED_WORKER_FAILURE" and
+                        isinstance(outer.get("candidate_sha256"), str) and
+                        outer.get("candidate_sha256") == sha(args.qualification_dir / "results.json"),
+                        "ACK_LOSS_NATIVE_FAILURE_OR_CANDIDATE_READ_HASH_INVALID")
+                scope_lines = [line for line in text.splitlines()
+                               if line.startswith("CONTROLLER_ACK_FAULT_SCOPE ")]
+                require(len(scope_lines) == 1, "ACK_LOSS_FAULT_SCOPE_RECORD_MISSING")
+                scope = json.loads(scope_lines[0].split(" ", 1)[1])
+                require(scope.get("target_path") == str(outer_path.resolve()) and
+                        scope.get("outer_save_calls") == 1 and
+                        scope.get("bounded_ack_fault_calls") == 1,
+                        "ACK_LOSS_FAULT_SCOPE_NOT_OUTER_ONLY")
                 legacy_predicate = (outer.get("outer_exit") == 1 and outer.get("worker_exit") == 23 and
                     outer.get("primary_worker_error") == "CONTROLLED_WORKER_FAILURE" and
                     outer.get("secondary_reporting_error") is None and
@@ -134,10 +164,16 @@ def main():
                     raise RuntimeError("CORRECTED_QUALIFIER_ACCEPTED_MISSING_FINALIZATION_ACK")
                 require(corrected_diagnostic == "FINALIZATION_ACK_MISSING",
                         "ACK_LOSS_REJECTED_FOR_UNEXPECTED_REASON:" + corrected_diagnostic)
-                row.update({"outer_sha256": sha(outer_path), "worker_receipt_sha256": sha(receipt_path),
+                row.update({"outer_sha256": sha(outer_path), "outer_size_bytes": len(outer_bytes),
+                            "worker_receipt_sha256": sha(receipt_path),
+                            "candidate_result_sha256": outer.get("candidate_sha256"),
+                            "fault_scope": scope,
                             "legacy_predicate_would_accept": True,
                             "corrected_qualifier": "REJECTED:" + corrected_diagnostic,
-                            "finalization_error_line": final_error})
+                            "finalization_error_line": final_error,
+                            "finalization_complete_marker": False,
+                            "parent_validator_executed": True,
+                            "enclosing_process_and_log_finalization_complete": True})
                 row["status"] = "PASS"
 
             elif name == "launched_controller_outer_missing":

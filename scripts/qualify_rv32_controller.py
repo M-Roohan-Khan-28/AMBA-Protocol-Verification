@@ -117,14 +117,26 @@ def main():
             records[mode]["status"] = "INCOMPLETE"
             controller_receipt = run_owned(command, ROOT, log, 120)
             records[mode]["controller_receipt"] = controller_receipt
-            completed = (controller_receipt.get("status") == "COMPLETE" and
-                         controller_receipt.get("process_complete") is True and
-                         not controller_receipt.get("unresolved_owned"))
+            process_complete = controller_receipt.get("process_complete") is True
+            unresolved_owned = controller_receipt.get("unresolved_owned") or []
+            log_finalization_complete = controller_receipt.get("status") == "COMPLETE"
+            records[mode]["completion_observations"] = {
+                "process_complete": process_complete,
+                "unresolved_owned": unresolved_owned,
+                "log_finalization_complete": log_finalization_complete,
+                "receipt_status": controller_receipt.get("status"),
+                "receipt_error": controller_receipt.get("error")}
             records[mode]["status"] = classify_controller_attempt(controller_receipt)
+            if process_complete and not unresolved_owned and not log_finalization_complete:
+                raise RuntimeError(mode + ":CONTROLLER_PROCESS_COMPLETE_LOG_FINALIZATION_INCOMPLETE:" +
+                                   str(controller_receipt.get("error")))
+            require(process_complete and not unresolved_owned,
+                    mode + ":CONTROLLER_PROCESS_OWNERSHIP_INCOMPLETE")
+            require(log_finalization_complete,
+                    mode + ":CONTROLLER_LOG_FINALIZATION_INCOMPLETE:" + str(controller_receipt.get("error")))
             text = read_log(log).decode("utf-8", errors="replace")
             outer_path = out / "outer.json"
             receipt_path = out / "worker-receipt.json"
-            require(completed, mode + ":CONTROLLER_PROCESS_INCOMPLETE")
             require(not re.search(r"(?:vlog|vopt|vsim|vlib)\.exe|TraceRpt\.exe", text, re.I),
                     mode + ":UNEXPECTED_SIMULATOR_OR_DECODER_LAUNCH")
             require(outer_path.is_file(), mode + ":OUTER_REPORT_MISSING")
@@ -198,7 +210,7 @@ def main():
                     row["status"] = "FAIL"
         report["status"] = "FAIL"
     report["counts"] = {status: sum(row.get("status") == status for row in records.values())
-                        for status in ("PASS", "FAIL", "NOT RUN")}
+                        for status in ("PASS", "FAIL", "INCOMPLETE", "NOT RUN")}
     report["source_sha256"] = {str(path.relative_to(ROOT)): sha(path) for path in (
         RUNNER, HERE / "run_journal.py", HERE / "controller_fixture_worker.py",
         HERE / "qualify_run_journal.py", HERE / "qualify_rv32_controller.py",
@@ -208,8 +220,8 @@ def main():
         ["git", "--no-optional-locks", "-C", str(args.soc_root), "rev-parse", "HEAD"], text=True).strip()
     report["amba_revision"] = __import__("subprocess").check_output(
         ["git", "--no-optional-locks", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
-    report["qualifier_exit"] = 0 if report["status"] == "PASS" and report["counts"] == {
-        "PASS": 5, "FAIL": 0, "NOT RUN": 0} else 1
+    required_counts = {"PASS": 5, "FAIL": 0, "INCOMPLETE": 0, "NOT RUN": 0}
+    report["qualifier_exit"] = 0 if report["status"] == "PASS" and report["counts"] == required_counts else 1
     save_json(args.output / "qualification.json", report)
     print("RV32_CONTROLLER_QUALIFICATION_" + report["status"] + " " +
           json.dumps(report["counts"], sort_keys=True), flush=True)
