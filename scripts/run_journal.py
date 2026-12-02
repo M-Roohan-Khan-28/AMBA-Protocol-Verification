@@ -92,6 +92,10 @@ class RunJournal:
                 raise JournalError("INTENT_IDENTITY_INVALID")
             self.run_id = intent["run_id"]
 
+    @property
+    def broken(self):
+        return self._broken
+
     def _bounded(self, phase: str, operation: str, path: Path, fn, seconds: float):
         started = time.monotonic()
         try:

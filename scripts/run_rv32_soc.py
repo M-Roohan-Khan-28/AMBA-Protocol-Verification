@@ -33,6 +33,18 @@ def hashes(base, directories):
             for d in directories for p in sorted((base/d).rglob('*')) if p.is_file()}
 
 
+def emit_during_failure(journal, primary, event, **fields):
+    """Keep the original failure authoritative; a failed journal cannot authorize PASS."""
+    if journal is None or journal.broken:
+        return
+    try:
+        journal.emit(event, **fields)
+    except Exception as secondary:
+        errors = getattr(primary, 'secondary_reporting_errors', [])
+        errors.append(exception_record(secondary, event))
+        primary.secondary_reporting_errors = errors
+
+
 def journal_command(session, journal, label, argv, cwd, seconds, allowed=(0,), required=(), forbidden=()):
     if journal is None:
         return session.command(label, argv, cwd, seconds, allowed=allowed, required=required, forbidden=forbidden)
@@ -45,11 +57,11 @@ def journal_command(session, journal, label, argv, cwd, seconds, allowed=(0,), r
     except BaseException as exc:
         rec = session.commands[-1] if len(session.commands) > before else None
         if rec and rec.get('status') != 'NOT RUN':
-            journal.emit('command_receipt_observed', label=label, status=rec.get('status'),
+            emit_during_failure(journal, exc, 'command_receipt_observed', label=label, status=rec.get('status'),
                          exit_code=rec.get('exit_code'), process_complete=rec.get('process_complete'),
                          error=rec.get('error'), finished_at=rec.get('finished_at'))
         else:
-            journal.emit('command_observation_unavailable', label=label, reason=type(exc).__name__)
+            emit_during_failure(journal, exc, 'command_observation_unavailable', label=label, reason=type(exc).__name__)
         raise
     rec = session.commands[-1]
     journal.emit('command_receipt_observed', label=label, status=rec.get('status'),
@@ -143,6 +155,41 @@ def exception_record(exc, phase):
             'traceback':''.join(traceback.format_exception(type(exc),exc,exc.__traceback__))[-8192:],
             'cause_chain':chain,'operation_context':getattr(exc,'operation_context',None),
             'structured_observations':getattr(exc,'observations',None)}
+
+
+def persist_worker_result(record, journal, save_json, path):
+    """Report an unacknowledged save through the owned worker log, not a second save."""
+    phase = 'candidate_result_save'
+    def failure_evidence():
+        failed = [c for c in record.get('commands',[]) if c.get('status')=='FAIL']
+        return {**{k:record.get(k) for k in
+                 ('error','primary_failure','secondary_reporting_errors','result_persistence_error','counts')},
+                'failed_commands':failed,
+                'failed_case':record.get('failed_case')}
+    try:
+        save_json(path, record)
+        if not journal.broken:
+            phase = 'worker_result_candidate_written'
+            journal.emit(phase,status=record['status'],counts=record['counts'],
+                         results_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+    except Exception as exc:
+        detail = exception_record(exc, phase)
+        detail['path'] = str(path)
+        record['status'] = 'FAIL'
+        if not record.get('error'):
+            record['error'] = str(exc)
+            record['primary_failure'] = exception_record(exc, phase)
+        key = 'result_persistence_error' if phase == 'candidate_result_save' else 'secondary_reporting_errors'
+        if key == 'result_persistence_error':
+            record[key] = detail
+        else:
+            record.setdefault(key, []).append(detail)
+        print('WORKER_RESULT_FINALIZATION_FAILED '+repr(exc),flush=True)
+        print('WORKER_FAILURE_EVIDENCE '+json.dumps(failure_evidence()),flush=True)
+        return 1
+    if record['status'] != 'PASS':
+        print('WORKER_FAILURE_EVIDENCE '+json.dumps(failure_evidence()),flush=True)
+    return 0 if record['status']=='PASS' else 1
 
 
 def write_finalization_marker(out, report, run_id, bounded_io, seconds):
@@ -287,9 +334,9 @@ def worker(args):
         'original_advanced_ALU_APB':'NOT RUN','error':None}
     session=Session(args.output,SPEC['advanced_seconds'])
     active_case=None
-    journal.emit('worker_started',argv=[sys.executable,*sys.argv],cwd=os.getcwd(),pid=os.getpid(),
-                 selected_inventory=record['selected_inventory'])
     try:
+        journal.emit('worker_started',argv=[sys.executable,*sys.argv],cwd=os.getcwd(),pid=os.getpid(),
+                     selected_inventory=record['selected_inventory'])
         provenance_start=len(session.commands)
         journal.emit('source_provenance_validation_started',soc_root=str(args.soc_root))
         expected=provenance(session,args.soc_root)
@@ -344,16 +391,23 @@ def worker(args):
                          '--qualification-json',str(args.qualification_json),'--fault-child',row['fault']]
                     journal.emit('command_launch_requested',case=row['name'],label='fault_child',argv=cmd,cwd=str(ROOT),budget_seconds=330)
                     receipt=run_owned(cmd,ROOT,out/'child.log',330,session.deadline-10)
-                    journal.emit('command_receipt_observed',case=row['name'],label='fault_child',status=receipt.get('status'),
+                    row['child']=receipt
+                    fields=dict(case=row['name'],label='fault_child',status=receipt.get('status'),
                                  exit_code=receipt.get('exit_code'),process_complete=receipt.get('process_complete'),
                                  finished_at=receipt.get('finished_at'),unresolved_owned=receipt.get('unresolved_owned'))
-                    row['child']=receipt
-                    child=bounded_io(lambda:json.loads((out/'fault-results.json').read_text()))
-                    require(receipt['status']=='COMPLETE' and receipt['process_complete'] and receipt['exit_code']==1 and
-                        not receipt['unresolved_owned'] and child.get('expected_detection') is True,'FAULT_QUALIFICATION_FAILED')
+                    try:
+                        require(receipt['status']=='COMPLETE' and receipt['process_complete'] and receipt['exit_code']==1 and
+                            not receipt['unresolved_owned'], receipt.get('error') or 'FAULT_QUALIFICATION_FAILED')
+                        child=bounded_io(lambda:json.loads((out/'fault-results.json').read_text()))
+                        require(child.get('expected_detection') is True,'FAULT_QUALIFICATION_FAILED')
+                    except Exception as exc:
+                        emit_during_failure(journal,exc,'command_receipt_observed',**fields)
+                        raise
                     row['result']=child
+                    journal.emit('command_receipt_observed',**fields)
                 else:
                     out=args.output/'portable';portable=Session(args.output,SPEC['portable_seconds'])
+                    row['portable_commands']=portable.commands
                     cmd=[sys.executable,'-B',str(args.soc_root/'scripts/observe_execution.py'),'--output',str(out),
                          '--cwd',str(args.soc_root),'--budget',str(SPEC['portable_seconds']),'--',sys.executable,'-B',
                          str(args.soc_root/'scripts/soc_runner.py'),'regression','--output-dir',str(out),'--existing-output']
@@ -370,11 +424,12 @@ def worker(args):
                 print('SOC_REQUIRED_PASS '+row['name'],flush=True)
             except KeyboardInterrupt as exc:
                 row['status']='INCOMPLETE';row['error']='WORKER_INTERRUPTED'
-                journal.emit('case_terminal',case=row['name'],outcome='INCOMPLETE',diagnostic=type(exc).__name__)
+                emit_during_failure(journal,exc,'case_terminal',case=row['name'],outcome='INCOMPLETE',diagnostic=type(exc).__name__)
                 raise
             except Exception as exc:
                 row['status']='FAIL';row['error']=str(exc)
-                journal.emit('case_terminal',case=row['name'],outcome='FAIL',diagnostic=str(exc))
+                record['failed_case']=row['name']
+                emit_during_failure(journal,exc,'case_terminal',case=row['name'],outcome='FAIL',diagnostic=str(exc))
                 raise
             finally:
                 active_case=None
@@ -386,27 +441,19 @@ def worker(args):
         journal.emit('worker_candidate_complete',selected_inventory=record['selected_inventory'],
                      input_hashes_unchanged=True)
     except KeyboardInterrupt as exc:
-        record['error']='WORKER_INTERRUPTED'
-        try: journal.emit('worker_interrupted',diagnostic=type(exc).__name__,active_case=active_case.get('name') if active_case else None)
-        except Exception: pass
+        record.update(status='FAIL',error='WORKER_INTERRUPTED',primary_failure=exception_record(exc,'worker'))
+        emit_during_failure(journal,exc,'worker_interrupted',diagnostic=type(exc).__name__,active_case=active_case.get('name') if active_case else None)
+        record['secondary_reporting_errors']=getattr(exc,'secondary_reporting_errors',[])
     except Exception as exc:
-        record['error']=str(exc)
+        record.update(status='FAIL',error=str(exc),primary_failure=exception_record(exc,'worker'))
         if isinstance(exc,BundleError):record['error_detail']=exc.details
-        try: journal.emit('worker_failed',diagnostic=str(exc),active_case=active_case.get('name') if active_case else None)
-        except Exception: pass
+        emit_during_failure(journal,exc,'worker_failed',diagnostic=str(exc),active_case=active_case.get('name') if active_case else None)
+        record['secondary_reporting_errors']=getattr(exc,'secondary_reporting_errors',[])
     record['commands']=session.commands
     record['counts']={s:sum(r['status']==s for r in record['suites']) for s in ('PASS','FAIL','INCOMPLETE','NOT RUN')}
-    try:
-        save_json(args.output/'results.json',record)
-        journal.emit('worker_result_candidate_written',status=record['status'],counts=record['counts'],
-                     results_sha256=hashlib.sha256((args.output/'results.json').read_bytes()).hexdigest())
-    except Exception as exc:
-        try: journal.emit('worker_result_write_failed',diagnostic=str(exc))
-        except Exception: pass
-        print('WORKER_RESULT_FINALIZATION_FAILED '+repr(exc),flush=True)
-        return 1
+    code=persist_worker_result(record,journal,save_json,args.output/'results.json')
     print(json.dumps({k:record[k] for k in ('status','counts','error')}),flush=True)
-    return 0 if record['status']=='PASS' else 1
+    return code
 
 def main():
     p=argparse.ArgumentParser()
@@ -484,12 +531,24 @@ def main():
         if receipt.get('status')!='COMPLETE' or receipt.get('process_complete') is not True:
             report['secondary_reporting_error']='WORKER_COMPLETION_NOT_CONFIRMED'
             raise RuntimeError('WORKER_COMPLETION_NOT_CONFIRMED')
+        if not args.controller_fixture_mode and receipt.get('exit_code')!=0:
+            # Failure evidence is diagnostic only. Even if a candidate file was
+            # eventually written, the worker's nonzero exit cannot be accepted.
+            try:
+                from soc_exec import read_log
+                lines=[line for line in read_log(args.output/'worker.log').decode(errors='replace').splitlines()
+                       if line.startswith('WORKER_FAILURE_EVIDENCE ')]
+                require(len(lines)==1,'WORKER_FAILURE_EVIDENCE_MISSING_OR_DUPLICATE')
+                report['worker_failure_evidence']=json.loads(lines[0].split(' ',1)[1])
+                report['primary_worker_error']=report['worker_failure_evidence'].get('error') or report['primary_worker_error']
+            except Exception as evidence_exc:
+                report['worker_failure_evidence_read_error']=exception_record(evidence_exc,'worker_failure_evidence_read')
         journal=RunJournal(args.output,bounded_io)
         journal.emit('worker_receipt_observed',status=receipt.get('status'),process_complete=receipt.get('process_complete'),
                      exit_code=receipt.get('exit_code'),finished_at=receipt.get('finished_at'),
                      unresolved_owned=receipt.get('unresolved_owned'))
         data=bounded_io(lambda:json.loads((args.output/'results.json').read_text()))
-        report['primary_worker_error']=data.get('error')
+        report['primary_worker_error']=report.get('worker_failure_evidence',{}).get('error') or data.get('error')
         selected=intent['selected_inventory']
         case_names=[r.get('name') for r in data.get('suites',[])]
         require(receipt.get('status')=='COMPLETE' and receipt.get('process_complete') is True and
