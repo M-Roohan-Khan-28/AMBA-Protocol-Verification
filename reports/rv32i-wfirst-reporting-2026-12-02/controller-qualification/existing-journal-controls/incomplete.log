@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "D:\rk-soc-261130-9d6c42\wfirst-20261202-d62d17\amba\scripts\run_journal.py", line 105, in _bounded
+    value = self.bounded_io(fn, seconds)
+  File "D:\rk-soc-261130-9d6c42\controller-acceptance-20261130-6e9c76\soc-locked\scripts\soc_exec.py", line 62, in bounded_io
+    raise FinalizationError('FINALIZATION_UNCONFIRMED', observations)
+soc_exec.FinalizationError: FINALIZATION_UNCONFIRMED
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\rk-soc-261130-9d6c42\wfirst-20261202-d62d17\amba\scripts\journal_fixture.py", line 60, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "D:\rk-soc-261130-9d6c42\wfirst-20261202-d62d17\amba\scripts\journal_fixture.py", line 30, in main
+    journal.emit("run_planned", selected_inventory=intent["selected_inventory"])
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rk-soc-261130-9d6c42\wfirst-20261202-d62d17\amba\scripts\run_journal.py", line 160, in emit
+    self._bounded("progress_journal", "append_event", self.progress_path,
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                  append, WRITE_SECONDS)
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rk-soc-261130-9d6c42\wfirst-20261202-d62d17\amba\scripts\run_journal.py", line 116, in _bounded
+    raise JournalOperationFailure(context) from exc
+run_journal.JournalOperationFailure: JOURNAL_OPERATION_FAILED:append_event:D:\rk-soc-261130-9d6c42\wfirst-20261202-d62d17\controller-qualification\existing-journal-controls\incomplete\progress.jsonl:FinalizationError:FINALIZATION_UNCONFIRMED

@@ -1,5 +1,11 @@
 # RV32I run intent and progress records
 
+## Current RV32I reporting correction ? controller gate BLOCKED (2 December 2026)
+
+Candidate 446d531c0dcfc541bd8172aff830f9a7a79b05bd retains command errors and receipts across reporting failures; three synthetic reporting controls and four actual targeted controller controls passed, each parent exit 0. The affected complete controller qualification failed its existing journal group (0 PASS / 1 FAIL / 4 NOT RUN, exit 1): the incomplete fixture failed a run_planned append acknowledgement before the intended abrupt-stop marker. The W-first diagnostic and fresh 25-entry inventory are NOT RUN. The earlier full attempt remains failed, executor/source lock unchanged. See [new evidence and reproduction](../reports/rv32i-wfirst-reporting-2026-12-02/SUMMARY.md). No root-cause fix or repeatability is claimed.
+
+### Historical status (prior continuation)
+
 ## Current status — controller acceptance passed; full inventory BLOCKED (2 December 2026)
 
 At candidate `bb30fa4a19d22a2c6d37ef9c93953f2e8490d1e0`, the four actual targeted controller controls passed 4/4 and complete controller qualification passed 5/5, each with qualifier and enclosing exits 0. The journal-group accounting now records the attempt before launch and retains its receipt even on failure; three separately labelled synthetic reporting checks passed. The executor and its five-second finalization predicate were unchanged. A one-off observer retained close-thread/ACK observations without writing inside the timed close path; the historical close failure was not reproduced.

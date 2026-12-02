@@ -223,6 +223,12 @@ accepted outcome for this run; its first observed functional case is incomplete.
 Cause is unresolved. Stage 4 is **BLOCKED**; no unchanged retry was made. See
 [partial-run status and byte manifest](reports/rv32i-advanced-continuation-2026-11-30/advanced-faults-01/PARTIAL_RUN_STATE.json).
 
+## Current RV32I reporting correction ? controller gate BLOCKED (2 December 2026)
+
+Candidate 446d531c0dcfc541bd8172aff830f9a7a79b05bd retains command errors and receipts across reporting failures; three synthetic reporting controls and four actual targeted controller controls passed, each parent exit 0. The affected complete controller qualification failed its existing journal group (0 PASS / 1 FAIL / 4 NOT RUN, exit 1): the incomplete fixture failed a run_planned append acknowledgement before the intended abrupt-stop marker. The W-first diagnostic and fresh 25-entry inventory are NOT RUN. The earlier full attempt remains failed, executor/source lock unchanged. See [new evidence and reproduction](reports/rv32i-wfirst-reporting-2026-12-02/SUMMARY.md). No root-cause fix or repeatability is claimed.
+
+### Historical status (prior continuation)
+
 ## Latest RV32I verification status — controller gates passed; inventory BLOCKED (2 December 2026)
 
 At candidate `bb30fa4a19d22a2c6d37ef9c93953f2e8490d1e0` with unchanged SoC/executor lock `4c50d2236e4a38057d9145457f3bb2c1a81ee1d5`, the actual four targeted controller controls and complete five-group controller qualification passed with qualifier/outer exits 0. One assertion-only diagnostic passed one legal and eleven expected negative controls at seed `682016495`, within the unchanged 120-second vsim cap. The instrumented enclosing-log close was accepted; its historical failure was not reproduced and no root-cause fix is claimed. The only production change records the journal group as attempted before launch and retains/classifies its actual receipt.
