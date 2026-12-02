@@ -1,5 +1,9 @@
 # RV32I run intent and progress records
 
+## Current controller acceptance status — BLOCKED (2 December 2026)
+
+The outer-report ACK fault is now scoped to the `outer.json` save, and the qualifier records process completion separately from enclosing log finalization. The latest actual four-control run at AMBA candidate `37ac62839f9899953137d08b4a34f0c088421855` stopped with **1 PASS / 0 FAIL / 1 INCOMPLETE / 2 NOT RUN**, exit 1, before the parent marker validator. `FINALIZATION_UNCONFIRMED` remains a blocking failure; no corrected complete controller qualifier, assertion diagnostic, or 25-entry inventory was run. Details and the correct external-bundle sequence are in [the closeout report](../reports/rv32i-controller-ack-closeout-2026-12-02/SUMMARY.md) and [reproduction guide](../reports/rv32i-controller-ack-closeout-2026-12-02/REPRODUCTION.md). The prior 32-case SoC, 5/5 controller, and isolated ISA results remain historical and separate.
+
 `scripts/run_rv32_soc.py` writes two bounded records before launching its worker.
 `run-intent.json` contains the exact runner and worker arguments, working
 folders, global inventory, requested selection, actual selected inventory in
