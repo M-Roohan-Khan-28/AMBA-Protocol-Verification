@@ -93,8 +93,13 @@ def main():
         journal_log = args.output / "existing-journal-controls.outer.log"
         journal_cmd = [python, "-B", str(JOURNAL_QUALIFIER), "--output", str(journal_out),
                        "--soc-root", str(args.soc_root)]
+        mode = "existing_journal_controls"
+        records[mode].update({"status": "INCOMPLETE", "command": journal_cmd,
+                              "controller_log": str(journal_log)})
         journal_receipt = run_owned(journal_cmd, ROOT, journal_log, 90)
         report["existing_journal_controls_receipt"] = journal_receipt
+        records[mode].update({"controller_receipt": journal_receipt,
+                              "status": classify_controller_attempt(journal_receipt)})
         journal_text = read_log(journal_log).decode("utf-8", errors="replace")
         journal_result = json.loads((journal_out / "qualification.json").read_text(encoding="utf-8"))
         require(journal_receipt.get("status") == "COMPLETE" and
@@ -103,9 +108,9 @@ def main():
                 journal_result.get("counts") == {"PASS": 4, "FAIL": 0, "NOT RUN": 0} and
                 journal_text.count("JOURNAL_QUALIFICATION_PASS") == 1,
                 "EXISTING_JOURNAL_CONTROLS_FAILED")
-        records["existing_journal_controls"] = {"status": "PASS", "counts": journal_result["counts"],
-                                                 "receipt": journal_receipt,
-                                                 "qualification_sha256": sha(journal_out / "qualification.json")}
+        records[mode].update({"status": "PASS", "counts": journal_result["counts"],
+                              "receipt": journal_receipt,
+                              "qualification_sha256": sha(journal_out / "qualification.json")})
 
         for mode in MODES:
             out = args.output / mode
