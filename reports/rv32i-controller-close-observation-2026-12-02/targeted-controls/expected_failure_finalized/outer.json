@@ -1,0 +1,130 @@
+{
+  "status": "FAIL",
+  "outer_exit": 1,
+  "worker_exit": 23,
+  "error": "SOC_REQUIRED_FAILED",
+  "controller_run_id": "7eeb0dc62b0e4fceae28539bfd48ab24",
+  "controller_phase": "FINALIZATION",
+  "worker_launch": {
+    "requested": true,
+    "observed": true,
+    "requested_monotonic": 3537745.2891089,
+    "observed_monotonic": 3537745.6937432,
+    "argv_sha256": "122bac6d58b974cd0785b11c0b37d4152bdb847a8cb6493004ca3a9e30932930"
+  },
+  "primary_controller_error": {
+    "phase": "WORKER_EXECUTION",
+    "type": "RuntimeError",
+    "message": "SOC_REQUIRED_FAILED",
+    "repr": "RuntimeError('SOC_REQUIRED_FAILED')",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\amba\\scripts\\run_rv32_soc.py\", line 495, in main\n    require(receipt.get('status')=='COMPLETE' and receipt.get('process_complete') is True and\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            receipt.get('exit_code')==0 and not receipt.get('unresolved_owned') and data.get('status')=='PASS',\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            'SOC_REQUIRED_FAILED')\n            ^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\amba\\scripts\\run_rv32_soc.py\", line 28, in require\n    if not ok: raise RuntimeError(why)\n               ^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: SOC_REQUIRED_FAILED\n",
+    "cause_chain": [],
+    "operation_context": null,
+    "structured_observations": null
+  },
+  "primary_worker_error": "CONTROLLED_WORKER_FAILURE",
+  "secondary_reporting_error": null,
+  "finalization_error": null,
+  "worker": {
+    "argv": [
+      "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "-B",
+      "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\amba\\scripts\\controller_fixture_worker.py",
+      "--mode",
+      "failure",
+      "--output",
+      "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\targeted-controls\\expected_failure_finalized"
+    ],
+    "cwd": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\amba",
+    "log": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\targeted-controls\\expected_failure_finalized\\worker.log",
+    "started_at": 3537745.2892816,
+    "deadline": 3545530.2892816,
+    "status": "COMPLETE",
+    "exit_code": 23,
+    "process_complete": true,
+    "events": [
+      {
+        "event": "created_suspended",
+        "at": 3537745.3148061,
+        "pid": 46568,
+        "creation_filetime": 134406746415201284,
+        "handle": 536
+      },
+      {
+        "event": "contained_before_resume",
+        "at": 3537745.3149082
+      },
+      {
+        "event": "resumed",
+        "at": 3537745.3149317
+      },
+      {
+        "event": "member_retained",
+        "at": 3537745.3355798,
+        "pid": 6484,
+        "creation_filetime": 134406746415438956,
+        "handle": 552
+      },
+      {
+        "event": "completion_confirmed",
+        "at": 3537745.6877672
+      },
+      {
+        "event": "job_closed",
+        "at": 3537745.6878028,
+        "api_success": true,
+        "error": 0
+      }
+    ],
+    "owned": [
+      {
+        "pid": 46568,
+        "creation_filetime": 134406746415201284,
+        "handle": 536,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 23,
+        "at": 3537745.6877037
+      },
+      {
+        "pid": 6484,
+        "creation_filetime": 134406746415438956,
+        "handle": 552,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 3537745.6877546
+      }
+    ],
+    "error": null,
+    "job_active_observed": 0,
+    "observation_at": 3537745.6877596,
+    "finished_at": 3537745.6937177,
+    "unresolved_owned": []
+  },
+  "worker_receipt_persisted": true,
+  "progress_reconciliation": {
+    "schema": "rv32i-run-journal-v1",
+    "authority": "NON_AUTHORITATIVE_PROGRESS_ONLY",
+    "selected_inventory": [
+      "controller_fixture_case"
+    ],
+    "cases": [
+      {
+        "case": "controller_fixture_case",
+        "planned": true,
+        "execution_observed": true,
+        "terminal": "FAIL",
+        "accepted_completed_result": false,
+        "reconciliation": "TERMINAL_FAIL_NOT_ACCEPTED"
+      }
+    ],
+    "pass_authorized_by_journal": false
+  },
+  "progress_sha256": "66fd7bd0bfdacb846a8eac7167e60a8ed5e3aa83810c015d21b886fc8dfac193",
+  "intent_sha256": "fa7fdc55c4ad9494bbb2131a74ce0188fbff68972e8bbc786d0c3014b64a2c9b",
+  "acceptance": "CANDIDATE_ONLY",
+  "candidate_sha256": "6beea6c7a0d5c0b475425e63c1abd1916678bc438a6b02198e16016d1f429ae5"
+}

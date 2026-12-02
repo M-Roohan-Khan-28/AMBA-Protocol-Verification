@@ -1,0 +1,1880 @@
+{
+  "schema": "rv32-assertion-diagnostic-v1",
+  "status": "PASS",
+  "python": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+  "seed": 682016495,
+  "environment": {
+    "TEMP": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\temp",
+    "TMP": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\temp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONOPTIMIZE": "0",
+    "MODELSIM": null
+  },
+  "selected": [
+    "assertion_qualification"
+  ],
+  "global_inventory": [
+    "assertion_qualification",
+    "smoke",
+    "isa_aw_first",
+    "isa_w_first",
+    "isa_simultaneous",
+    "isa_varying_stalls",
+    "reset_aw_only",
+    "reset_w_only",
+    "reset_ar_pending",
+    "reset_b_held",
+    "reset_r_held",
+    "reset_before_cpu_completion",
+    "depth_one_smoke",
+    "depth_three_smoke",
+    "illegal_instruction",
+    "misaligned_store",
+    "out_of_range_store",
+    "fault_data",
+    "fault_address",
+    "fault_control",
+    "fault_duplicate_write",
+    "fault_duplicate_read",
+    "fault_fetch",
+    "fault_progress",
+    "portable_baseline"
+  ],
+  "stage_seconds": 330,
+  "simulation_seconds": 120,
+  "input_hashes_before": {
+    "soc": {
+      "rtl/axi/axi_lite_master.sv": "1cb04af6f7c1fa33299bb4f7a60d19f32a6e8ff52cbc45bcf6c7eac04047ae5c",
+      "rtl/axi/axi_lite_slave.sv": "1ce68f13ff57c35b5c76e0668608b4d3dfabb0c2e7137ea1fce87293a3dc4c01",
+      "rtl/cpu/alu.sv": "03819a3750f22963c7374c91c547f4d93c9534bad9f743a78ad0931c585e06d2",
+      "rtl/cpu/branch_unit.sv": "700dfd8d7c020b8962df2d7ee97c8511d483139329c47fb4ffc77246c51df366",
+      "rtl/cpu/control_unit.sv": "e4fd9c12a65b249574855563ac4b82329fa8abc3bf6013a2c0f2ca59bb4556ef",
+      "rtl/cpu/immediate_generator.sv": "b4831f159ebf6c0c86044d01c3ce67a15479c480ce921c9fb242a6eb99258c5c",
+      "rtl/cpu/instruction_decoder.sv": "799e44ce3a83812f00ca79da3c3b4d448eb60bca43aed6fdea626e443037f637",
+      "rtl/cpu/load_store_unit.sv": "1adc3c9d5e94702dd5af864948da5f7a0a85611d75f7f5c4958c7307e770b556",
+      "rtl/cpu/pc.sv": "f24e75a31bdf59caa93a754405bc639ca0fc33fbaacae31d41d85f833e0235e9",
+      "rtl/cpu/register_file.sv": "193dc986f42cff33d27ff30e5573da7ceb20cedcd7c7fee390027d7b05f1b981",
+      "rtl/cpu/riscv_core.sv": "8b809ce48c13f358ca88e844b5d2440cdb28f0acdc6f464404afc0531eb732d0",
+      "rtl/cpu/rv32_pkg.sv": "71e73a3ab3d1f343a121cb6991d0d2c663f3caab556486744606c11e6ee8406d",
+      "rtl/memory/instruction_memory.sv": "f1fadb4741e2b11e614c6c664191ef1cfdce12e57d2eb4c2e7e95d75c4cbeb98",
+      "rtl/memory/sram.sv": "f0f39462ac5091626d137a198bf0af5a278d6a797d8fb1287638e3673ae1b93b",
+      "rtl/riscv_soc_top.sv": "4fe1242f6ed2a8f2c62d59db0cf6e2d70f3e1113731ea207059d662330bf2283",
+      "tb/axi_delay.sv": "e28a07ab7466d8cafed2c8e41c0cb6bedeca012231014039c0de1067b086fe22",
+      "tb/axi_lite_if.sv": "7e8d906167077405525085b29e4f7fdd8aee5b18007102b1d982fb65dec43466",
+      "tb/axi_protocol_checker.sv": "ee3b33c9c4d0e345b0b9b4b0e8466e156318885935e76861c90ce71e74141d58",
+      "tb/axi_varying_delay.sv": "cb8a237365f56747de7489ebb27fd4371c78c94ffb05a6db9918be13eaf0c31f",
+      "tb/checker_response_order_test.sv": "d6b0c83b758cee4d564d07a627f279e533f59f511da2ca36de9d1c7f59be50ca",
+      "tb/coverage.sv": "9010ae81b26da7a04d0599ce9837ac7ea2029d51526222e17b8392599b9ac383",
+      "tb/cpu_reference.sv": "75f5a9c47297176472cd2eea68addcadf410acf4c766f91a0a2a161bf1a959d6",
+      "tb/cpu_tb_pkg.sv": "4fb2ddc91c96fa5e498d99427a026069366193c8b90f64700652f0f58c0a9c23",
+      "tb/driver.sv": "d200e686f16a374db49b45de40941ee90c35bf39783178d336e97cdb479f1e51",
+      "tb/environment.sv": "9ddc5b411e74c3f4cf811ff0ce34be73ff80d426e7e087a225d9a6846f3a06cd",
+      "tb/generator.sv": "db86e8bebeae6242980342e6f8b72ead95fe3e909055e436cf87db81693a6b12",
+      "tb/monitor.sv": "be4f3219601627a76233404636e9e20533faead439b2f282e44248bcfd53862d",
+      "tb/scoreboard.sv": "026fab64d6604f58edc884cc1385dbebb2edd3fe7d881f5efa52c911a131ae5b",
+      "tb/tb_pkg.sv": "d245a0cc186ef737300496ff7565314fc6e9d300c06cd712930061e45d270f35",
+      "tb/tb_top.sv": "8f151af296ea4a6bc4b41717581e0e66e8e7e18128b16fd1c2fe451001fde9ed",
+      "tb/tests/axi_master_test.sv": "d7fd0fb0312f69841de1cac71bacb6c9d9e1d615ac91e6cb05c1042983e29839",
+      "tb/tests/axi_reset_test.sv": "d9b11ce17a86e82218fe089ec784fa3e31bd75654abdcbcc45392b34542d53ff",
+      "tb/tests/axi_slave_test.sv": "b307f4d175981112377a13fb8b10c07022dea7edc906c07417805086abd600de",
+      "tb/tests/axi_test.sv": "971c6ee1688010c39d47ea12a64bea07b938324c55e5e92094f931a1db60cd41",
+      "tb/tests/base_test.sv": "cfa3b9b0f1bfa96e3c264276d6c135d7c75ce87d04a0ee046c549df0f7b8117e",
+      "tb/tests/control_test.sv": "127b765d6bb703c91d5592e34727ffb440c91c13e54ede53d32a428b769562a6",
+      "tb/tests/cpu_isa_test.sv": "8d9443de05a02d2e659d8a4692e9d7eb1a5fa7dc6ae16d759a9f705e04c25a30",
+      "tb/tests/cpu_test.sv": "9111f401146a87db8facf057fa3db78be82f02ea9921ddb26d62b682101bf791",
+      "tb/tests/decode_test.sv": "b42d07cf7c366bf28d9eeb68d7fd814341efd9979011a988e468b2b2da2828d4",
+      "tb/tests/delayed_core_test.sv": "a7a61ecd4b26cf46a9df0b993ed3ed15628f65009099208d88b062596b2bfa48",
+      "tb/tests/fault_test.sv": "7ffb36f655eba6bcf5b93d988cb79472f0b2ef7d232331cf5b8b04cb2bd067f2",
+      "tb/tests/register_file_test.sv": "e887c4dd3a4ea0e70d40536721c269c3795d93ec00d43738253a7775bdbd0531",
+      "tb/tests/soc_integration_test.sv": "b9cd8c8e4873185538f16959091848b134d489f7b81d5cfa6f9fe2a8ab4e2e81",
+      "tb/tests/sram_test.sv": "0a78b4149013670a69aefe6982bc16dce30e9ec2c317ef62ecbbd35dff9a692d",
+      "tb/tests/unit_test.sv": "43511f04a788ab8ab00ad989a0f109a62ed5e08aba65cd42e26b53759fd0a6b3",
+      "tb/tests/varying_latency_core_test.sv": "4d9eab4ff692d002dcbee51f746b090aaf2e6e41621fb0589326ce4aba7a2825",
+      "tb/transaction.sv": "806ec8210e77008b96f51277211ec4add649a2b864bac25515d6be8538e825ac",
+      "programs/arithmetic.hex": "a311dad1171b3183f88abe48a3dc83a992620e07d7a75dbd79fde181d48346b9",
+      "programs/arithmetic.lst": "28f2c6819efb9ac4b4419ccc8a49cc5caf9985996388220f41553d29bb7714fe",
+      "programs/branch.hex": "8b7bd66ec9128ffc778cc177cf061b34565bd3a9128a8f35b459d834991f846f",
+      "programs/branch.lst": "10a556be96cafe8f0b84bbab1bb7aa1fe8d47a1cf2934225eb48821110224448",
+      "programs/integration.hex": "67666b7b9799a2c7b9d29049872b6d2507d9160934cfe963a054abba815617d1",
+      "programs/integration.S": "a4c0387d020b1b30722d9cb9206243f467a87ff15b85575e34b3385edc309873",
+      "programs/isa.hex": "24242cff0eef5c47728064a2d35b6c7024417d56c32086b89c6916803aafa06a",
+      "programs/isa.lst": "9f8f0c6d2ea2b880ebdf5d07eed1f022cb88562b8c411423cd2311fd88cebef4",
+      "programs/load_store.hex": "cddf3c60278ebc82aed79ccca3609a4eeaadc312dda1c30ecd4a2e0c90e7b139",
+      "programs/load_store.lst": "83662e4de33b2bc50a1a549834d7e876e9eef192b2c5c74f6960c5d9e065f5dc",
+      "scripts/acceptance_controls.py": "463b47111b4ed4ff827fd0ebe9de9429973b29c0146d206b2c1e2fd0a3599b9a",
+      "scripts/batch.do": "4a97dff8c9e255f91cdc43ff5d22648b86c7cf6e55bcef6cc9d1ffdbbaab3101",
+      "scripts/cpu.f": "82fb0d2886670166fab5ab22462b4828f122ffd6de35a1c8f69cd284df57b300",
+      "scripts/execution_evidence.py": "2b5ba19e925f8cee2ce6925a94a981115f74c30fc9b0fbc2d075ab964869b2b1",
+      "scripts/filelist.f": "cac1415a054151e519fae02900a0949577da2f919da07632e473d62464643b60",
+      "scripts/generate_programs.js": "08af0b6733242b24bc42870c04f402216db7177aa011fef4f363e8667565394d",
+      "scripts/observe_execution.py": "c238ded377b796dfe6d72b221cd16ef0f2e276de7708256790fd04099c53020f",
+      "scripts/oop.f": "80b8f946e820eebed5c836cbca4ef7fa666297017ce319bb697b062af6598d4e",
+      "scripts/qualification_inventory.json": "b5db3fd7bea79d1a8291db5e9ba277bfe699e987d003cd35dd4f66752e1df322",
+      "scripts/qualify_soc_exec.py": "b5117ed04a8696fd49f8206ae6f06160018847d66b4827f14bc65d234eff6b5e",
+      "scripts/rtl.f": "d804d57eb3057eb4af7a4df569f8955bcd8656d295a03ec1e50a9551d1b63c57",
+      "scripts/run_checker_response_order.py": "9e0252517d8b1feabceafd8584a63a82f6378aeaec1453a4bf3a482fa6d45c10",
+      "scripts/run_questa.do": "5a463f327bc7c8998237ee125a7c039d6b48cc2f9dce90cb330e1f23d6654dca",
+      "scripts/run_regression.ps1": "38c02ad1b3947978b92723cf77149f6c392bac54c85f1084777db1eb86744d59",
+      "scripts/run_sim.sh": "4c46a42eee058590e224986d14e503391b2b24fe6e72336af16d2826024ed1d0",
+      "scripts/run_stage.ps1": "6375acd7a3591ca974c8a0d26aaa6ceafdd79bce9e170caee6073d1a86646833",
+      "scripts/run_xrun.sh": "275e212760513f9c214164752c2684e758ee16ca424a0c6f1230023e033e5cdd",
+      "scripts/soc_exec.py": "fbcb3c75cad6ec520952093de37ce17217f57fcc0c6a320cb777c134bb5b33b1",
+      "scripts/soc_runner.py": "35692fe663fedc8bd707a9f7f8f1cc7eec74c590439746d262b5823d982904f4"
+    },
+    "amba": {
+      "verification/rv32_uvm/cpu_reference.sv": "75f5a9c47297176472cd2eea68addcadf410acf4c766f91a0a2a161bf1a959d6",
+      "verification/rv32_uvm/inventory.json": "74746b5e7ac80387f348d95202dec4fa9faee0385724cf1953ac9ac4c75301d8",
+      "verification/rv32_uvm/programs/alignment.hex": "2b9cb4dd068d5af23bddc88d2450b660069e5144c973fedd918e6bfa8a826dc2",
+      "verification/rv32_uvm/programs/bus_error.hex": "49c5c6c749740782dd676177a2236e57f403d54f0b06a18f9dad402b8893d094",
+      "verification/rv32_uvm/programs/illegal.hex": "6ff294c7bd600cfc56e4fe806facf4337f4cd360dc3bb56f873552e340eafb7a",
+      "verification/rv32_uvm/rv32_capability.sv": "2ab1b9ebc7eab4174c7cdff478c0364c7f288371de03b00ce1c2fa5cba82484d",
+      "verification/rv32_uvm/rv32_soc_assertions.sv": "5e54e89bf74ddaae03c3157afa0dda362b10ddf530646f6820e01195a686ff96",
+      "verification/rv32_uvm/rv32_soc_uvm.sv": "047265c8ef372ffb1804cda9bf6554d9a0acfb50d1cb8ee44fd9b8e1494ffe44",
+      "verification/rv32_uvm/SOURCE_PROVENANCE.json": "0612e2e83f178096d53771419b10232b85a2fead8874c676cf54d8096580f49e"
+    },
+    "runner": "fe76fb00371e8918c1d96fcff464de3656352c16b277c69a5c296c34b20d599d"
+  },
+  "tools_before": {
+    "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe": "f32b69f6a944f605ddba774c496a92ca13a3b1c86d7f984f9b6a0167a14e2bc8",
+    "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vopt.exe": "7b0c16e8dd03f1c24e5fc838866ce1c620982d2013d3ecb2dd6ef19ad78acd01",
+    "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vlog.exe": "f3419a63d42323f11a61627a690dfc4f4877f7fa892a13cedffb4ddff83bc5d5",
+    "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vlib.exe": "cdf08c2c3665d020ac32a1a56da88687cc7b03e6d8ca32149243f6d07b707350",
+    "C:\\MXR\\Quartus\\25.1\\questa_fse\\modelsim.ini": "6ea1cb99b3396685b126b3353b35cdcafcc026ee97e5cb415a0585a9c5972b6f"
+  },
+  "uvm_library_hashes": {
+    "_dpi\\dpi.tfdb": "39f27a5a16218e61942c90dbe5414f9f3af05586cae026182b6016cf846f1c0b",
+    "_info": "33673e8c3fc8032ddf627a07c0bb3114df7692d641bd3e1b2ea319a6f1a3ff51",
+    "_lib.qdb": "f65c899e9632f3f9d919342e8d94cbab3f0eaf9d7aac97691fcc5fd039b0d697",
+    "_lib1_0.qdb": "e1794c39c1980ec8c8e6e36dc24e54857ad5ad5facaead64b186cdd248c66202",
+    "_lib1_0.qpg": "97ba0b620726a70a4b653d03ae1c70c30d4f4cbabb9668d3c34cc0c062647689",
+    "_lib1_0.qtl": "9cc26d250b3cb76696ca007d2e5be633d4bd37a33d40b0b00474aaa38025c3cb",
+    "_vmake": "d287f8a335408d3f94fea840ad628f2cbed3775952c49131049ef8f60fd337c9",
+    "win64\\dpiexportobj.obj": "1e194600f509390bda0b23858332ad889c28797df83158e0d2a183446c585d1f",
+    "win64\\uvm_dpi.dll": "2d0f022c74520f3c2b138a71d5403a63a8f78c5b12bdaea74380d19abd9f3de7"
+  },
+  "diagnostic_source_sha256": "0591321517e7c47b7997215290b0dffd0eea7a12b1fdf50bc88b797e9c1e0157",
+  "executor_revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+  "inventory_sha256": "74746b5e7ac80387f348d95202dec4fa9faee0385724cf1953ac9ac4c75301d8",
+  "coverage": "NOT RUN",
+  "randomization": "NOT RUN",
+  "original_advanced_ALU_APB": "NOT RUN",
+  "source_provenance": {
+    "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+    "inputs": {
+      "scripts/soc_exec.py": "fbcb3c75cad6ec520952093de37ce17217f57fcc0c6a320cb777c134bb5b33b1",
+      "scripts/soc_runner.py": "35692fe663fedc8bd707a9f7f8f1cc7eec74c590439746d262b5823d982904f4",
+      "scripts/qualify_soc_exec.py": "b5117ed04a8696fd49f8206ae6f06160018847d66b4827f14bc65d234eff6b5e",
+      "scripts/execution_evidence.py": "2b5ba19e925f8cee2ce6925a94a981115f74c30fc9b0fbc2d075ab964869b2b1",
+      "scripts/acceptance_controls.py": "463b47111b4ed4ff827fd0ebe9de9429973b29c0146d206b2c1e2fd0a3599b9a",
+      "scripts/qualification_inventory.json": "b5db3fd7bea79d1a8291db5e9ba277bfe699e987d003cd35dd4f66752e1df322",
+      "scripts/observe_execution.py": "c238ded377b796dfe6d72b221cd16ef0f2e276de7708256790fd04099c53020f",
+      "scripts/run_checker_response_order.py": "9e0252517d8b1feabceafd8584a63a82f6378aeaec1453a4bf3a482fa6d45c10"
+    },
+    "python": {
+      "version": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+      "sha256": "cce21c0e8710e304273e98ac4b2b0f5aceb639acbcd2343cbaa5c4e81619c45b"
+    }
+  },
+  "reused_qualification": {
+    "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+    "cases": 32,
+    "candidate_sha256": "9d33d2ed90a56a0984084ee12f90858be71f7cdabfffbdc465c6070efc2841c8",
+    "controller_sha256": "3ed05ebaec3fc561ba0da05d8731c544c4275a1057cb68b2d16f358b53baf726",
+    "observed_controller_exit": 0
+  },
+  "amba_revision": "bb30fa4a19d22a2c6d37ef9c93953f2e8490d1e0",
+  "simulator_version": "Questa Altera Starter FPGA Edition-64 vsim 2025.2 Simulator 2025.05 May 31 2025",
+  "result": {
+    "legal": 1,
+    "expected_negative": 11,
+    "cases": [
+      [
+        "0",
+        "0",
+        ""
+      ],
+      [
+        "1",
+        "1",
+        "B_ELIGIBILITY"
+      ],
+      [
+        "2",
+        "1",
+        "R_ELIGIBILITY"
+      ],
+      [
+        "3",
+        "1",
+        "B_ELIGIBILITY"
+      ],
+      [
+        "4",
+        "1",
+        "R_ELIGIBILITY"
+      ],
+      [
+        "5",
+        "1",
+        "AW_HOLD"
+      ],
+      [
+        "6",
+        "1",
+        "W_HOLD"
+      ],
+      [
+        "7",
+        "1",
+        "AR_HOLD"
+      ],
+      [
+        "8",
+        "1",
+        "B_HOLD"
+      ],
+      [
+        "9",
+        "1",
+        "R_HOLD"
+      ],
+      [
+        "10",
+        "1",
+        "CPU_HOLD"
+      ],
+      [
+        "11",
+        "1",
+        "CPU_EARLY"
+      ]
+    ]
+  },
+  "input_hashes_after": {
+    "soc": {
+      "rtl/axi/axi_lite_master.sv": "1cb04af6f7c1fa33299bb4f7a60d19f32a6e8ff52cbc45bcf6c7eac04047ae5c",
+      "rtl/axi/axi_lite_slave.sv": "1ce68f13ff57c35b5c76e0668608b4d3dfabb0c2e7137ea1fce87293a3dc4c01",
+      "rtl/cpu/alu.sv": "03819a3750f22963c7374c91c547f4d93c9534bad9f743a78ad0931c585e06d2",
+      "rtl/cpu/branch_unit.sv": "700dfd8d7c020b8962df2d7ee97c8511d483139329c47fb4ffc77246c51df366",
+      "rtl/cpu/control_unit.sv": "e4fd9c12a65b249574855563ac4b82329fa8abc3bf6013a2c0f2ca59bb4556ef",
+      "rtl/cpu/immediate_generator.sv": "b4831f159ebf6c0c86044d01c3ce67a15479c480ce921c9fb242a6eb99258c5c",
+      "rtl/cpu/instruction_decoder.sv": "799e44ce3a83812f00ca79da3c3b4d448eb60bca43aed6fdea626e443037f637",
+      "rtl/cpu/load_store_unit.sv": "1adc3c9d5e94702dd5af864948da5f7a0a85611d75f7f5c4958c7307e770b556",
+      "rtl/cpu/pc.sv": "f24e75a31bdf59caa93a754405bc639ca0fc33fbaacae31d41d85f833e0235e9",
+      "rtl/cpu/register_file.sv": "193dc986f42cff33d27ff30e5573da7ceb20cedcd7c7fee390027d7b05f1b981",
+      "rtl/cpu/riscv_core.sv": "8b809ce48c13f358ca88e844b5d2440cdb28f0acdc6f464404afc0531eb732d0",
+      "rtl/cpu/rv32_pkg.sv": "71e73a3ab3d1f343a121cb6991d0d2c663f3caab556486744606c11e6ee8406d",
+      "rtl/memory/instruction_memory.sv": "f1fadb4741e2b11e614c6c664191ef1cfdce12e57d2eb4c2e7e95d75c4cbeb98",
+      "rtl/memory/sram.sv": "f0f39462ac5091626d137a198bf0af5a278d6a797d8fb1287638e3673ae1b93b",
+      "rtl/riscv_soc_top.sv": "4fe1242f6ed2a8f2c62d59db0cf6e2d70f3e1113731ea207059d662330bf2283",
+      "tb/axi_delay.sv": "e28a07ab7466d8cafed2c8e41c0cb6bedeca012231014039c0de1067b086fe22",
+      "tb/axi_lite_if.sv": "7e8d906167077405525085b29e4f7fdd8aee5b18007102b1d982fb65dec43466",
+      "tb/axi_protocol_checker.sv": "ee3b33c9c4d0e345b0b9b4b0e8466e156318885935e76861c90ce71e74141d58",
+      "tb/axi_varying_delay.sv": "cb8a237365f56747de7489ebb27fd4371c78c94ffb05a6db9918be13eaf0c31f",
+      "tb/checker_response_order_test.sv": "d6b0c83b758cee4d564d07a627f279e533f59f511da2ca36de9d1c7f59be50ca",
+      "tb/coverage.sv": "9010ae81b26da7a04d0599ce9837ac7ea2029d51526222e17b8392599b9ac383",
+      "tb/cpu_reference.sv": "75f5a9c47297176472cd2eea68addcadf410acf4c766f91a0a2a161bf1a959d6",
+      "tb/cpu_tb_pkg.sv": "4fb2ddc91c96fa5e498d99427a026069366193c8b90f64700652f0f58c0a9c23",
+      "tb/driver.sv": "d200e686f16a374db49b45de40941ee90c35bf39783178d336e97cdb479f1e51",
+      "tb/environment.sv": "9ddc5b411e74c3f4cf811ff0ce34be73ff80d426e7e087a225d9a6846f3a06cd",
+      "tb/generator.sv": "db86e8bebeae6242980342e6f8b72ead95fe3e909055e436cf87db81693a6b12",
+      "tb/monitor.sv": "be4f3219601627a76233404636e9e20533faead439b2f282e44248bcfd53862d",
+      "tb/scoreboard.sv": "026fab64d6604f58edc884cc1385dbebb2edd3fe7d881f5efa52c911a131ae5b",
+      "tb/tb_pkg.sv": "d245a0cc186ef737300496ff7565314fc6e9d300c06cd712930061e45d270f35",
+      "tb/tb_top.sv": "8f151af296ea4a6bc4b41717581e0e66e8e7e18128b16fd1c2fe451001fde9ed",
+      "tb/tests/axi_master_test.sv": "d7fd0fb0312f69841de1cac71bacb6c9d9e1d615ac91e6cb05c1042983e29839",
+      "tb/tests/axi_reset_test.sv": "d9b11ce17a86e82218fe089ec784fa3e31bd75654abdcbcc45392b34542d53ff",
+      "tb/tests/axi_slave_test.sv": "b307f4d175981112377a13fb8b10c07022dea7edc906c07417805086abd600de",
+      "tb/tests/axi_test.sv": "971c6ee1688010c39d47ea12a64bea07b938324c55e5e92094f931a1db60cd41",
+      "tb/tests/base_test.sv": "cfa3b9b0f1bfa96e3c264276d6c135d7c75ce87d04a0ee046c549df0f7b8117e",
+      "tb/tests/control_test.sv": "127b765d6bb703c91d5592e34727ffb440c91c13e54ede53d32a428b769562a6",
+      "tb/tests/cpu_isa_test.sv": "8d9443de05a02d2e659d8a4692e9d7eb1a5fa7dc6ae16d759a9f705e04c25a30",
+      "tb/tests/cpu_test.sv": "9111f401146a87db8facf057fa3db78be82f02ea9921ddb26d62b682101bf791",
+      "tb/tests/decode_test.sv": "b42d07cf7c366bf28d9eeb68d7fd814341efd9979011a988e468b2b2da2828d4",
+      "tb/tests/delayed_core_test.sv": "a7a61ecd4b26cf46a9df0b993ed3ed15628f65009099208d88b062596b2bfa48",
+      "tb/tests/fault_test.sv": "7ffb36f655eba6bcf5b93d988cb79472f0b2ef7d232331cf5b8b04cb2bd067f2",
+      "tb/tests/register_file_test.sv": "e887c4dd3a4ea0e70d40536721c269c3795d93ec00d43738253a7775bdbd0531",
+      "tb/tests/soc_integration_test.sv": "b9cd8c8e4873185538f16959091848b134d489f7b81d5cfa6f9fe2a8ab4e2e81",
+      "tb/tests/sram_test.sv": "0a78b4149013670a69aefe6982bc16dce30e9ec2c317ef62ecbbd35dff9a692d",
+      "tb/tests/unit_test.sv": "43511f04a788ab8ab00ad989a0f109a62ed5e08aba65cd42e26b53759fd0a6b3",
+      "tb/tests/varying_latency_core_test.sv": "4d9eab4ff692d002dcbee51f746b090aaf2e6e41621fb0589326ce4aba7a2825",
+      "tb/transaction.sv": "806ec8210e77008b96f51277211ec4add649a2b864bac25515d6be8538e825ac",
+      "programs/arithmetic.hex": "a311dad1171b3183f88abe48a3dc83a992620e07d7a75dbd79fde181d48346b9",
+      "programs/arithmetic.lst": "28f2c6819efb9ac4b4419ccc8a49cc5caf9985996388220f41553d29bb7714fe",
+      "programs/branch.hex": "8b7bd66ec9128ffc778cc177cf061b34565bd3a9128a8f35b459d834991f846f",
+      "programs/branch.lst": "10a556be96cafe8f0b84bbab1bb7aa1fe8d47a1cf2934225eb48821110224448",
+      "programs/integration.hex": "67666b7b9799a2c7b9d29049872b6d2507d9160934cfe963a054abba815617d1",
+      "programs/integration.S": "a4c0387d020b1b30722d9cb9206243f467a87ff15b85575e34b3385edc309873",
+      "programs/isa.hex": "24242cff0eef5c47728064a2d35b6c7024417d56c32086b89c6916803aafa06a",
+      "programs/isa.lst": "9f8f0c6d2ea2b880ebdf5d07eed1f022cb88562b8c411423cd2311fd88cebef4",
+      "programs/load_store.hex": "cddf3c60278ebc82aed79ccca3609a4eeaadc312dda1c30ecd4a2e0c90e7b139",
+      "programs/load_store.lst": "83662e4de33b2bc50a1a549834d7e876e9eef192b2c5c74f6960c5d9e065f5dc",
+      "scripts/acceptance_controls.py": "463b47111b4ed4ff827fd0ebe9de9429973b29c0146d206b2c1e2fd0a3599b9a",
+      "scripts/batch.do": "4a97dff8c9e255f91cdc43ff5d22648b86c7cf6e55bcef6cc9d1ffdbbaab3101",
+      "scripts/cpu.f": "82fb0d2886670166fab5ab22462b4828f122ffd6de35a1c8f69cd284df57b300",
+      "scripts/execution_evidence.py": "2b5ba19e925f8cee2ce6925a94a981115f74c30fc9b0fbc2d075ab964869b2b1",
+      "scripts/filelist.f": "cac1415a054151e519fae02900a0949577da2f919da07632e473d62464643b60",
+      "scripts/generate_programs.js": "08af0b6733242b24bc42870c04f402216db7177aa011fef4f363e8667565394d",
+      "scripts/observe_execution.py": "c238ded377b796dfe6d72b221cd16ef0f2e276de7708256790fd04099c53020f",
+      "scripts/oop.f": "80b8f946e820eebed5c836cbca4ef7fa666297017ce319bb697b062af6598d4e",
+      "scripts/qualification_inventory.json": "b5db3fd7bea79d1a8291db5e9ba277bfe699e987d003cd35dd4f66752e1df322",
+      "scripts/qualify_soc_exec.py": "b5117ed04a8696fd49f8206ae6f06160018847d66b4827f14bc65d234eff6b5e",
+      "scripts/rtl.f": "d804d57eb3057eb4af7a4df569f8955bcd8656d295a03ec1e50a9551d1b63c57",
+      "scripts/run_checker_response_order.py": "9e0252517d8b1feabceafd8584a63a82f6378aeaec1453a4bf3a482fa6d45c10",
+      "scripts/run_questa.do": "5a463f327bc7c8998237ee125a7c039d6b48cc2f9dce90cb330e1f23d6654dca",
+      "scripts/run_regression.ps1": "38c02ad1b3947978b92723cf77149f6c392bac54c85f1084777db1eb86744d59",
+      "scripts/run_sim.sh": "4c46a42eee058590e224986d14e503391b2b24fe6e72336af16d2826024ed1d0",
+      "scripts/run_stage.ps1": "6375acd7a3591ca974c8a0d26aaa6ceafdd79bce9e170caee6073d1a86646833",
+      "scripts/run_xrun.sh": "275e212760513f9c214164752c2684e758ee16ca424a0c6f1230023e033e5cdd",
+      "scripts/soc_exec.py": "fbcb3c75cad6ec520952093de37ce17217f57fcc0c6a320cb777c134bb5b33b1",
+      "scripts/soc_runner.py": "35692fe663fedc8bd707a9f7f8f1cc7eec74c590439746d262b5823d982904f4"
+    },
+    "amba": {
+      "verification/rv32_uvm/cpu_reference.sv": "75f5a9c47297176472cd2eea68addcadf410acf4c766f91a0a2a161bf1a959d6",
+      "verification/rv32_uvm/inventory.json": "74746b5e7ac80387f348d95202dec4fa9faee0385724cf1953ac9ac4c75301d8",
+      "verification/rv32_uvm/programs/alignment.hex": "2b9cb4dd068d5af23bddc88d2450b660069e5144c973fedd918e6bfa8a826dc2",
+      "verification/rv32_uvm/programs/bus_error.hex": "49c5c6c749740782dd676177a2236e57f403d54f0b06a18f9dad402b8893d094",
+      "verification/rv32_uvm/programs/illegal.hex": "6ff294c7bd600cfc56e4fe806facf4337f4cd360dc3bb56f873552e340eafb7a",
+      "verification/rv32_uvm/rv32_capability.sv": "2ab1b9ebc7eab4174c7cdff478c0364c7f288371de03b00ce1c2fa5cba82484d",
+      "verification/rv32_uvm/rv32_soc_assertions.sv": "5e54e89bf74ddaae03c3157afa0dda362b10ddf530646f6820e01195a686ff96",
+      "verification/rv32_uvm/rv32_soc_uvm.sv": "047265c8ef372ffb1804cda9bf6554d9a0acfb50d1cb8ee44fd9b8e1494ffe44",
+      "verification/rv32_uvm/SOURCE_PROVENANCE.json": "0612e2e83f178096d53771419b10232b85a2fead8874c676cf54d8096580f49e"
+    },
+    "runner": "fe76fb00371e8918c1d96fcff464de3656352c16b277c69a5c296c34b20d599d"
+  },
+  "input_hashes_unchanged": true,
+  "commands": [
+    {
+      "label": "evidence-head",
+      "status": "PASS",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\assertion-01",
+      "log": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\assertion-01\\evidence-head.log",
+      "started_at": 3545574.4844157,
+      "deadline": 3545589.4844157,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3545574.4960535,
+          "pid": 49880,
+          "creation_filetime": 134406824656370107,
+          "handle": 480
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3545574.4961056
+        },
+        {
+          "event": "resumed",
+          "at": 3545574.4961129
+        },
+        {
+          "event": "member_retained",
+          "at": 3545574.5167629,
+          "pid": 48724,
+          "creation_filetime": 134406824656488931,
+          "handle": 504
+        },
+        {
+          "event": "member_retained",
+          "at": 3545574.5370964,
+          "pid": 51040,
+          "creation_filetime": 134406824656686786,
+          "handle": 520
+        },
+        {
+          "event": "root_signalled_observed",
+          "at": 3545574.5576037,
+          "job_count_from_prior_snapshot": 1
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3545574.5779763
+        },
+        {
+          "event": "job_closed",
+          "at": 3545574.5780491,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 49880,
+          "creation_filetime": 134406824656370107,
+          "handle": 480,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545574.5778997
+        },
+        {
+          "pid": 48724,
+          "creation_filetime": 134406824656488931,
+          "handle": 504,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545574.5779293
+        },
+        {
+          "pid": 51040,
+          "creation_filetime": 134406824656686786,
+          "handle": 520,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545574.5779536
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3545574.5779599,
+      "finished_at": 3545574.5869316,
+      "unresolved_owned": [],
+      "log_sha256": "bc59cdca3193b42542c03a0db8d980d447f9478d01e84162718721f4046af949"
+    },
+    {
+      "label": "evidence-clean",
+      "status": "PASS",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\assertion-01",
+      "log": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\assertion-01\\evidence-clean.log",
+      "started_at": 3545574.592041,
+      "deadline": 3545589.592041,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3545574.6020143,
+          "pid": 48988,
+          "creation_filetime": 134406824657438705,
+          "handle": 520
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3545574.6020547
+        },
+        {
+          "event": "resumed",
+          "at": 3545574.6020618
+        },
+        {
+          "event": "member_retained",
+          "at": 3545574.6230569,
+          "pid": 46832,
+          "creation_filetime": 134406824657495866,
+          "handle": 480
+        },
+        {
+          "event": "member_retained",
+          "at": 3545574.6231693,
+          "pid": 44636,
+          "creation_filetime": 134406824657680185,
+          "handle": 524
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3545574.7056309
+        },
+        {
+          "event": "job_closed",
+          "at": 3545574.7056869,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 48988,
+          "creation_filetime": 134406824657438705,
+          "handle": 520,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545574.7055566
+        },
+        {
+          "pid": 46832,
+          "creation_filetime": 134406824657495866,
+          "handle": 480,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545574.7055885
+        },
+        {
+          "pid": 44636,
+          "creation_filetime": 134406824657680185,
+          "handle": 524,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545574.7056114
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3545574.7056172,
+      "finished_at": 3545574.7125419,
+      "unresolved_owned": [],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "amba-head",
+      "status": "PASS",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\amba",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\assertion-01",
+      "log": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\assertion-01\\amba-head.log",
+      "started_at": 3545574.7546625,
+      "deadline": 3545589.7546625,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3545574.7633868,
+          "pid": 39612,
+          "creation_filetime": 134406824659056818,
+          "handle": 524
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3545574.7634221
+        },
+        {
+          "event": "resumed",
+          "at": 3545574.7634291
+        },
+        {
+          "event": "member_retained",
+          "at": 3545574.7842495,
+          "pid": 42108,
+          "creation_filetime": 134406824659112570,
+          "handle": 520
+        },
+        {
+          "event": "member_retained",
+          "at": 3545574.8048287,
+          "pid": 28868,
+          "creation_filetime": 134406824659307842,
+          "handle": 536
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3545574.8256539
+        },
+        {
+          "event": "job_closed",
+          "at": 3545574.8257181,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 39612,
+          "creation_filetime": 134406824659056818,
+          "handle": 524,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545574.8255628
+        },
+        {
+          "pid": 42108,
+          "creation_filetime": 134406824659112570,
+          "handle": 520,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545574.8256082
+        },
+        {
+          "pid": 28868,
+          "creation_filetime": 134406824659307842,
+          "handle": 536,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545574.8256345
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3545574.8256425,
+      "finished_at": 3545574.8329969,
+      "unresolved_owned": [],
+      "log_sha256": "4df0cc624304d57263cf0f553d5e294ce910ea8c86bcc8d0e905f82142d6ff95"
+    },
+    {
+      "label": "amba-clean",
+      "status": "PASS",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\amba",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\assertion-01",
+      "log": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\assertion-01\\amba-clean.log",
+      "started_at": 3545574.8386567,
+      "deadline": 3545589.8386567,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3545574.848702,
+          "pid": 45256,
+          "creation_filetime": 134406824659900622,
+          "handle": 556
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3545574.8487518
+        },
+        {
+          "event": "resumed",
+          "at": 3545574.848759
+        },
+        {
+          "event": "member_retained",
+          "at": 3545574.8692742,
+          "pid": 39932,
+          "creation_filetime": 134406824659972616,
+          "handle": 564
+        },
+        {
+          "event": "member_retained",
+          "at": 3545574.8898479,
+          "pid": 48036,
+          "creation_filetime": 134406824660195119,
+          "handle": 572
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3545575.033837
+        },
+        {
+          "event": "job_closed",
+          "at": 3545575.0338727,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 45256,
+          "creation_filetime": 134406824659900622,
+          "handle": 556,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545575.0337446
+        },
+        {
+          "pid": 39932,
+          "creation_filetime": 134406824659972616,
+          "handle": 564,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545575.0337813
+        },
+        {
+          "pid": 48036,
+          "creation_filetime": 134406824660195119,
+          "handle": 572,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545575.0338087
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3545575.0338163,
+      "finished_at": 3545575.0412277,
+      "unresolved_owned": [],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "version",
+      "status": "PASS",
+      "argv": [
+        "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe",
+        "-version"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\assertion-01",
+      "log": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\assertion-01\\version.log",
+      "started_at": 3545575.0464643,
+      "deadline": 3545590.0464643,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3545575.0544459,
+          "pid": 47172,
+          "creation_filetime": 134406824661946587,
+          "handle": 588
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3545575.054501
+        },
+        {
+          "event": "resumed",
+          "at": 3545575.0545085
+        },
+        {
+          "event": "member_retained",
+          "at": 3545575.075243,
+          "pid": 6108,
+          "creation_filetime": 134406824662025669,
+          "handle": 596
+        },
+        {
+          "event": "member_retained",
+          "at": 3545575.1982992,
+          "pid": 50324,
+          "creation_filetime": 134406824663398239,
+          "handle": 544
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3545575.4249967
+        },
+        {
+          "event": "job_closed",
+          "at": 3545575.4250256,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 47172,
+          "creation_filetime": 134406824661946587,
+          "handle": 588,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545575.4249665
+        },
+        {
+          "pid": 6108,
+          "creation_filetime": 134406824662025669,
+          "handle": 596,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545575.4249791
+        },
+        {
+          "pid": 50324,
+          "creation_filetime": 134406824663398239,
+          "handle": 544,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545575.424989
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3545575.424992,
+      "finished_at": 3545575.4305603,
+      "unresolved_owned": [],
+      "log_sha256": "a71963f93ee03a54d74604e817138348f3e2b38e53b985413fe97aa62e2e077f"
+    },
+    {
+      "label": "vlib",
+      "status": "PASS",
+      "argv": [
+        "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vlib.exe",
+        "work"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\assertion-01\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\assertion-01\\vlib.log",
+      "started_at": 3545575.4537196,
+      "deadline": 3545605.4537196,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3545575.5667245,
+          "pid": 48312,
+          "creation_filetime": 134406824667032057,
+          "handle": 592
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3545575.5667669
+        },
+        {
+          "event": "resumed",
+          "at": 3545575.5667721
+        },
+        {
+          "event": "member_retained",
+          "at": 3545575.5871165,
+          "pid": 51712,
+          "creation_filetime": 134406824667225316,
+          "handle": 616
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3545575.7928831
+        },
+        {
+          "event": "job_closed",
+          "at": 3545575.7929113,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 48312,
+          "creation_filetime": 134406824667032057,
+          "handle": 592,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545575.7928603
+        },
+        {
+          "pid": 51712,
+          "creation_filetime": 134406824667225316,
+          "handle": 616,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545575.7928746
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3545575.7928776,
+      "finished_at": 3545575.7960522,
+      "unresolved_owned": [],
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "compile",
+      "status": "PASS",
+      "argv": [
+        "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vlog.exe",
+        "-sv",
+        "-L",
+        "C:\\MXR\\Quartus\\25.1\\questa_fse\\uvm-1.2",
+        "+incdir+C:\\MXR\\Quartus\\25.1\\questa_fse\\verilog_src\\uvm-1.2\\src",
+        "+incdir+D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\amba\\verification\\rv32_uvm",
+        "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\axi_lite_if.sv",
+        "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\cpu\\rv32_pkg.sv",
+        "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\cpu\\alu.sv",
+        "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\cpu\\register_file.sv",
+        "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\cpu\\instruction_decoder.sv",
+        "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\cpu\\immediate_generator.sv",
+        "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\cpu\\control_unit.sv",
+        "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\cpu\\branch_unit.sv",
+        "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\cpu\\pc.sv",
+        "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\cpu\\load_store_unit.sv",
+        "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\cpu\\riscv_core.sv",
+        "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\memory\\instruction_memory.sv",
+        "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\memory\\sram.sv",
+        "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\axi\\axi_lite_master.sv",
+        "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\axi\\axi_lite_slave.sv",
+        "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\amba\\verification\\rv32_uvm\\rv32_soc_uvm.sv",
+        "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\amba\\verification\\rv32_uvm\\rv32_soc_assertions.sv"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\assertion-01\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\assertion-01\\compile.log",
+      "started_at": 3545575.8003717,
+      "deadline": 3545695.8003717,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3545576.3974925,
+          "pid": 37968,
+          "creation_filetime": 134406824675308850,
+          "handle": 632
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3545576.3975277
+        },
+        {
+          "event": "resumed",
+          "at": 3545576.3975345
+        },
+        {
+          "event": "member_retained",
+          "at": 3545576.4386405,
+          "pid": 36112,
+          "creation_filetime": 134406824675739079,
+          "handle": 640
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3545584.6171718
+        },
+        {
+          "event": "job_closed",
+          "at": 3545584.6171973,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 37968,
+          "creation_filetime": 134406824675308850,
+          "handle": 632,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545584.6171534
+        },
+        {
+          "pid": 36112,
+          "creation_filetime": 134406824675739079,
+          "handle": 640,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545584.6171645
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3545584.6171676,
+      "finished_at": 3545584.6232063,
+      "unresolved_owned": [],
+      "log_sha256": "a92ac74cd6a849f071c7854866e631edc856d632257f8240b957f76613b93504"
+    },
+    {
+      "label": "assertion_qualification",
+      "status": "PASS",
+      "argv": [
+        "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe",
+        "-stats",
+        "-c",
+        "-onfinish",
+        "stop",
+        "-sv_seed",
+        "682016495",
+        "-L",
+        "C:\\MXR\\Quartus\\25.1\\questa_fse\\uvm-1.2",
+        "work.rv32_sva_controls",
+        "-do",
+        "onerror {quit -force -code 1}; puts SOC_ASSERT_DIAGNOSTIC_LOAD_COMPLETE; puts SOC_ASSERT_DIAGNOSTIC_RUN_BEGIN; run -all; puts SOC_ASSERT_DIAGNOSTIC_RUN_RETURN; quit -force -code 0"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\assertion-01\\build",
+      "log": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\assertion-01\\assertion_qualification.log",
+      "started_at": 3545584.6413179,
+      "deadline": 3545704.6413179,
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3545584.6481488,
+          "pid": 47264,
+          "creation_filetime": 134406824757882951,
+          "handle": 608
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3545584.6481857
+        },
+        {
+          "event": "resumed",
+          "at": 3545584.6481916
+        },
+        {
+          "event": "member_retained",
+          "at": 3545584.6687777,
+          "pid": 48664,
+          "creation_filetime": 134406824757958987,
+          "handle": 604
+        },
+        {
+          "event": "member_retained",
+          "at": 3545584.7508386,
+          "pid": 19552,
+          "creation_filetime": 134406824758959609,
+          "handle": 536
+        },
+        {
+          "event": "member_retained",
+          "at": 3545584.7916138,
+          "pid": 51236,
+          "creation_filetime": 134406824759185787,
+          "handle": 632
+        },
+        {
+          "event": "member_retained",
+          "at": 3545585.039795,
+          "pid": 47580,
+          "creation_filetime": 134406824761831612,
+          "handle": 516
+        },
+        {
+          "event": "member_retained",
+          "at": 3545586.3810814,
+          "pid": 1544,
+          "creation_filetime": 134406824775240284,
+          "handle": 568
+        },
+        {
+          "event": "member_retained",
+          "at": 3545586.9389289,
+          "pid": 49552,
+          "creation_filetime": 134406824780736182,
+          "handle": 628
+        },
+        {
+          "event": "member_retained",
+          "at": 3545587.1043174,
+          "pid": 17312,
+          "creation_filetime": 134406824782448316,
+          "handle": 580
+        },
+        {
+          "event": "member_retained",
+          "at": 3545587.1872322,
+          "pid": 10648,
+          "creation_filetime": 134406824783195415,
+          "handle": 592
+        },
+        {
+          "event": "member_retained",
+          "at": 3545588.1606372,
+          "pid": 30040,
+          "creation_filetime": 134406824792921627,
+          "handle": 624
+        },
+        {
+          "event": "member_retained",
+          "at": 3545588.4094625,
+          "pid": 30584,
+          "creation_filetime": 134406824795487356,
+          "handle": 520
+        },
+        {
+          "event": "member_retained",
+          "at": 3545588.803158,
+          "pid": 48284,
+          "creation_filetime": 134406824799303111,
+          "handle": 612
+        },
+        {
+          "event": "member_retained",
+          "at": 3545589.2602797,
+          "pid": 47544,
+          "creation_filetime": 134406824803910888,
+          "handle": 460
+        },
+        {
+          "event": "member_retained",
+          "at": 3545589.2812046,
+          "pid": 50592,
+          "creation_filetime": 134406824804189274,
+          "handle": 616
+        },
+        {
+          "event": "member_retained",
+          "at": 3545589.3021498,
+          "pid": 51172,
+          "creation_filetime": 134406824804343252,
+          "handle": 600
+        },
+        {
+          "event": "member_retained",
+          "at": 3545589.3642477,
+          "pid": 32384,
+          "creation_filetime": 134406824804977536,
+          "handle": 636
+        },
+        {
+          "event": "member_retained",
+          "at": 3545589.4474762,
+          "pid": 41560,
+          "creation_filetime": 134406824805850834,
+          "handle": 644
+        },
+        {
+          "event": "member_retained",
+          "at": 3545590.0919646,
+          "pid": 39788,
+          "creation_filetime": 134406824812354131,
+          "handle": 648
+        },
+        {
+          "event": "member_retained",
+          "at": 3545590.6778045,
+          "pid": 26200,
+          "creation_filetime": 134406824818161038,
+          "handle": 660
+        },
+        {
+          "event": "member_retained",
+          "at": 3545590.9289927,
+          "pid": 39288,
+          "creation_filetime": 134406824820549150,
+          "handle": 656
+        },
+        {
+          "event": "member_retained",
+          "at": 3545591.7578982,
+          "pid": 29588,
+          "creation_filetime": 134406824828965100,
+          "handle": 560
+        },
+        {
+          "event": "member_retained",
+          "at": 3545592.1132545,
+          "pid": 13728,
+          "creation_filetime": 134406824832457373,
+          "handle": 452
+        },
+        {
+          "event": "member_retained",
+          "at": 3545592.3858454,
+          "pid": 38200,
+          "creation_filetime": 134406824835268030,
+          "handle": 668
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3545596.6965973
+        },
+        {
+          "event": "job_closed",
+          "at": 3545596.6971228,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 47264,
+          "creation_filetime": 134406824757882951,
+          "handle": 608,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545596.6961332
+        },
+        {
+          "pid": 48664,
+          "creation_filetime": 134406824757958987,
+          "handle": 604,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545596.696165
+        },
+        {
+          "pid": 19552,
+          "creation_filetime": 134406824758959609,
+          "handle": 536,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545596.6961879
+        },
+        {
+          "pid": 51236,
+          "creation_filetime": 134406824759185787,
+          "handle": 632,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545596.6962092
+        },
+        {
+          "pid": 47580,
+          "creation_filetime": 134406824761831612,
+          "handle": 516,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545596.6962313
+        },
+        {
+          "pid": 1544,
+          "creation_filetime": 134406824775240284,
+          "handle": 568,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545596.6962527
+        },
+        {
+          "pid": 49552,
+          "creation_filetime": 134406824780736182,
+          "handle": 628,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545596.6962739
+        },
+        {
+          "pid": 17312,
+          "creation_filetime": 134406824782448316,
+          "handle": 580,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545596.6962953
+        },
+        {
+          "pid": 10648,
+          "creation_filetime": 134406824783195415,
+          "handle": 592,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545596.6963167
+        },
+        {
+          "pid": 30040,
+          "creation_filetime": 134406824792921627,
+          "handle": 624,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545596.6963486
+        },
+        {
+          "pid": 30584,
+          "creation_filetime": 134406824795487356,
+          "handle": 520,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545596.6963925
+        },
+        {
+          "pid": 48284,
+          "creation_filetime": 134406824799303111,
+          "handle": 612,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545596.6964183
+        },
+        {
+          "pid": 47544,
+          "creation_filetime": 134406824803910888,
+          "handle": 460,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545596.6964337
+        },
+        {
+          "pid": 50592,
+          "creation_filetime": 134406824804189274,
+          "handle": 616,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545596.6964485
+        },
+        {
+          "pid": 51172,
+          "creation_filetime": 134406824804343252,
+          "handle": 600,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545596.6964631
+        },
+        {
+          "pid": 32384,
+          "creation_filetime": 134406824804977536,
+          "handle": 636,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545596.6964778
+        },
+        {
+          "pid": 41560,
+          "creation_filetime": 134406824805850834,
+          "handle": 644,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545596.6964927
+        },
+        {
+          "pid": 39788,
+          "creation_filetime": 134406824812354131,
+          "handle": 648,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545596.6965076
+        },
+        {
+          "pid": 26200,
+          "creation_filetime": 134406824818161038,
+          "handle": 660,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545596.6965224
+        },
+        {
+          "pid": 39288,
+          "creation_filetime": 134406824820549150,
+          "handle": 656,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545596.6965371
+        },
+        {
+          "pid": 29588,
+          "creation_filetime": 134406824828965100,
+          "handle": 560,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545596.696552
+        },
+        {
+          "pid": 13728,
+          "creation_filetime": 134406824832457373,
+          "handle": 452,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545596.6965668
+        },
+        {
+          "pid": 38200,
+          "creation_filetime": 134406824835268030,
+          "handle": 668,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3545596.6965816
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3545596.6965882,
+      "finished_at": 3545596.7000226,
+      "unresolved_owned": [],
+      "log_sha256": "70ec75f27e8eb092d9e4de3ddd1bf79918c0c3a066663bc40cbe808805cd06eb"
+    }
+  ],
+  "process_identities": [
+    {
+      "pid": 49880,
+      "creation_filetime": 134406824656370107,
+      "handle": 480,
+      "image_query_entered": 3545574.4959772,
+      "image_query_returned": 3545574.4960456,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe"
+    },
+    {
+      "pid": 48724,
+      "creation_filetime": 134406824656488931,
+      "handle": 504,
+      "image_query_entered": 3545574.5166583,
+      "image_query_returned": 3545574.5167541,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\Windows\\System32\\conhost.exe"
+    },
+    {
+      "pid": 51040,
+      "creation_filetime": 134406824656686786,
+      "handle": 520,
+      "image_query_entered": 3545574.5370058,
+      "image_query_returned": 3545574.5370866,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\Program Files\\Git\\mingw64\\bin\\git.exe"
+    },
+    {
+      "pid": 48988,
+      "creation_filetime": 134406824657438705,
+      "handle": 520,
+      "image_query_entered": 3545574.6019581,
+      "image_query_returned": 3545574.6020075,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe"
+    },
+    {
+      "pid": 46832,
+      "creation_filetime": 134406824657495866,
+      "handle": 480,
+      "image_query_entered": 3545574.6229073,
+      "image_query_returned": 3545574.6230359,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\Windows\\System32\\conhost.exe"
+    },
+    {
+      "pid": 44636,
+      "creation_filetime": 134406824657680185,
+      "handle": 524,
+      "image_query_entered": 3545574.6231219,
+      "image_query_returned": 3545574.6231655,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\Program Files\\Git\\mingw64\\bin\\git.exe"
+    },
+    {
+      "pid": 39612,
+      "creation_filetime": 134406824659056818,
+      "handle": 524,
+      "image_query_entered": 3545574.7633421,
+      "image_query_returned": 3545574.7633797,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe"
+    },
+    {
+      "pid": 42108,
+      "creation_filetime": 134406824659112570,
+      "handle": 520,
+      "image_query_entered": 3545574.784153,
+      "image_query_returned": 3545574.7842372,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\Windows\\System32\\conhost.exe"
+    },
+    {
+      "pid": 28868,
+      "creation_filetime": 134406824659307842,
+      "handle": 536,
+      "image_query_entered": 3545574.8047354,
+      "image_query_returned": 3545574.8048182,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\Program Files\\Git\\mingw64\\bin\\git.exe"
+    },
+    {
+      "pid": 45256,
+      "creation_filetime": 134406824659900622,
+      "handle": 556,
+      "image_query_entered": 3545574.8486382,
+      "image_query_returned": 3545574.8486921,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\Program Files\\Git\\cmd\\git.exe"
+    },
+    {
+      "pid": 39932,
+      "creation_filetime": 134406824659972616,
+      "handle": 564,
+      "image_query_entered": 3545574.869159,
+      "image_query_returned": 3545574.869244,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\Windows\\System32\\conhost.exe"
+    },
+    {
+      "pid": 48036,
+      "creation_filetime": 134406824660195119,
+      "handle": 572,
+      "image_query_entered": 3545574.8897847,
+      "image_query_returned": 3545574.8898359,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\Program Files\\Git\\mingw64\\bin\\git.exe"
+    },
+    {
+      "pid": 47172,
+      "creation_filetime": 134406824661946587,
+      "handle": 588,
+      "image_query_entered": 3545575.0543826,
+      "image_query_returned": 3545575.0544352,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe"
+    },
+    {
+      "pid": 6108,
+      "creation_filetime": 134406824662025669,
+      "handle": 596,
+      "image_query_entered": 3545575.075148,
+      "image_query_returned": 3545575.0752294,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\Windows\\System32\\conhost.exe"
+    },
+    {
+      "pid": 50324,
+      "creation_filetime": 134406824663398239,
+      "handle": 544,
+      "image_query_entered": 3545575.1982198,
+      "image_query_returned": 3545575.1982888,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vish.exe"
+    },
+    {
+      "pid": 48312,
+      "creation_filetime": 134406824667032057,
+      "handle": 592,
+      "image_query_entered": 3545575.566669,
+      "image_query_returned": 3545575.5667172,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vlib.exe"
+    },
+    {
+      "pid": 51712,
+      "creation_filetime": 134406824667225316,
+      "handle": 616,
+      "image_query_entered": 3545575.5870406,
+      "image_query_returned": 3545575.5871034,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\Windows\\System32\\conhost.exe"
+    },
+    {
+      "pid": 37968,
+      "creation_filetime": 134406824675308850,
+      "handle": 632,
+      "image_query_entered": 3545576.3974565,
+      "image_query_returned": 3545576.3974855,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vlog.exe"
+    },
+    {
+      "pid": 36112,
+      "creation_filetime": 134406824675739079,
+      "handle": 640,
+      "image_query_entered": 3545576.438555,
+      "image_query_returned": 3545576.4386283,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\Windows\\System32\\conhost.exe"
+    },
+    {
+      "pid": 47264,
+      "creation_filetime": 134406824757882951,
+      "handle": 608,
+      "image_query_entered": 3545584.6481087,
+      "image_query_returned": 3545584.6481415,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsim.exe"
+    },
+    {
+      "pid": 48664,
+      "creation_filetime": 134406824757958987,
+      "handle": 604,
+      "image_query_entered": 3545584.6686922,
+      "image_query_returned": 3545584.6687658,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\Windows\\System32\\conhost.exe"
+    },
+    {
+      "pid": 19552,
+      "creation_filetime": 134406824758959609,
+      "handle": 536,
+      "image_query_entered": 3545584.7507664,
+      "image_query_returned": 3545584.7508295,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\MXR\\Quartus\\25.1\\questa_fse\\gcc-7.4.0-mingw64vc16\\bin\\g++.exe"
+    },
+    {
+      "pid": 51236,
+      "creation_filetime": 134406824759185787,
+      "handle": 632,
+      "image_query_entered": 3545584.7915399,
+      "image_query_returned": 3545584.7916049,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vish.exe"
+    },
+    {
+      "pid": 47580,
+      "creation_filetime": 134406824761831612,
+      "handle": 516,
+      "image_query_entered": 3545585.0397119,
+      "image_query_returned": 3545585.0397849,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vlm.exe"
+    },
+    {
+      "pid": 1544,
+      "creation_filetime": 134406824775240284,
+      "handle": 568,
+      "image_query_entered": 3545586.3810048,
+      "image_query_returned": 3545586.3810702,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vsimk.exe"
+    },
+    {
+      "pid": 49552,
+      "creation_filetime": 134406824780736182,
+      "handle": 628,
+      "image_query_entered": 3545586.9388339,
+      "image_query_returned": 3545586.9389164,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\MXR\\Quartus\\25.1\\questa_fse\\gcc-7.4.0-mingw64vc16\\bin\\g++.exe"
+    },
+    {
+      "pid": 17312,
+      "creation_filetime": 134406824782448316,
+      "handle": 580,
+      "image_query_entered": 3545587.1041067,
+      "image_query_returned": 3545587.1042865,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\MXR\\Quartus\\25.1\\questa_fse\\gcc-7.4.0-mingw64vc16\\bin\\gcc.exe"
+    },
+    {
+      "pid": 10648,
+      "creation_filetime": 134406824783195415,
+      "handle": 592,
+      "image_query_entered": 3545587.1871081,
+      "image_query_returned": 3545587.1872152,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\MXR\\Quartus\\25.1\\questa_fse\\gcc-7.4.0-mingw64vc16\\bin\\gcc.exe"
+    },
+    {
+      "pid": 30040,
+      "creation_filetime": 134406824792921627,
+      "handle": 624,
+      "image_query_entered": 3545588.160515,
+      "image_query_returned": 3545588.160627,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\MXR\\Quartus\\25.1\\questa_fse\\gcc-7.4.0-mingw64vc16\\libexec\\gcc\\x86_64-w64-mingw32\\7.4.0\\as.exe"
+    },
+    {
+      "pid": 30584,
+      "creation_filetime": 134406824795487356,
+      "handle": 520,
+      "image_query_entered": 3545588.409317,
+      "image_query_returned": 3545588.4094509,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\MXR\\Quartus\\25.1\\questa_fse\\gcc-7.4.0-mingw64vc16\\libexec\\gcc\\x86_64-w64-mingw32\\7.4.0\\collect2.exe"
+    },
+    {
+      "pid": 48284,
+      "creation_filetime": 134406824799303111,
+      "handle": 612,
+      "image_query_entered": 3545588.8030615,
+      "image_query_returned": 3545588.8031499,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\MXR\\Quartus\\25.1\\questa_fse\\gcc-7.4.0-mingw64vc16\\libexec\\gcc\\x86_64-w64-mingw32\\7.4.0\\ld.exe"
+    },
+    {
+      "pid": 47544,
+      "creation_filetime": 134406824803910888,
+      "handle": 460,
+      "image_query_entered": 3545589.2601101,
+      "image_query_returned": 3545589.2602623,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\MXR\\Quartus\\25.1\\questa_fse\\gcc-7.4.0-mingw64vc16\\libexec\\gcc\\x86_64-w64-mingw32\\7.4.0\\nm.exe"
+    },
+    {
+      "pid": 50592,
+      "creation_filetime": 134406824804189274,
+      "handle": 616,
+      "image_query_entered": 3545589.2810868,
+      "image_query_returned": 3545589.2811804,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\MXR\\Quartus\\25.1\\questa_fse\\gcc-7.4.0-mingw64vc16\\libexec\\gcc\\x86_64-w64-mingw32\\7.4.0\\nm.exe"
+    },
+    {
+      "pid": 51172,
+      "creation_filetime": 134406824804343252,
+      "handle": 600,
+      "image_query_entered": 3545589.3021315,
+      "image_query_returned": 3545589.3021392,
+      "image_api_success": false,
+      "image_error": 5,
+      "image": null
+    },
+    {
+      "pid": 32384,
+      "creation_filetime": 134406824804977536,
+      "handle": 636,
+      "image_query_entered": 3545589.3641597,
+      "image_query_returned": 3545589.3642375,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\lmutil.exe"
+    },
+    {
+      "pid": 41560,
+      "creation_filetime": 134406824805850834,
+      "handle": 644,
+      "image_query_entered": 3545589.4473455,
+      "image_query_returned": 3545589.4474493,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\vopt.exe"
+    },
+    {
+      "pid": 39788,
+      "creation_filetime": 134406824812354131,
+      "handle": 648,
+      "image_query_entered": 3545590.0919009,
+      "image_query_returned": 3545590.091956,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\voptk2.exe"
+    },
+    {
+      "pid": 26200,
+      "creation_filetime": 134406824818161038,
+      "handle": 660,
+      "image_query_entered": 3545590.6777337,
+      "image_query_returned": 3545590.677797,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\mti_copy.exe"
+    },
+    {
+      "pid": 39288,
+      "creation_filetime": 134406824820549150,
+      "handle": 656,
+      "image_query_entered": 3545590.9288952,
+      "image_query_returned": 3545590.9289712,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\mti_copy.exe"
+    },
+    {
+      "pid": 29588,
+      "creation_filetime": 134406824828965100,
+      "handle": 560,
+      "image_query_entered": 3545591.7577357,
+      "image_query_returned": 3545591.7578734,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\voptk2.exe"
+    },
+    {
+      "pid": 13728,
+      "creation_filetime": 134406824832457373,
+      "handle": 452,
+      "image_query_entered": 3545592.1131227,
+      "image_query_returned": 3545592.1132357,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\MXR\\Quartus\\25.1\\questa_fse\\win64\\voptk2.exe"
+    },
+    {
+      "pid": 38200,
+      "creation_filetime": 134406824835268030,
+      "handle": 668,
+      "image_query_entered": 3545592.3856561,
+      "image_query_returned": 3545592.3858205,
+      "image_api_success": true,
+      "image_error": 0,
+      "image": "C:\\MXR\\Quartus\\25.1\\questa_fse\\gcc-7.4.0-mingw64vc16\\bin\\g++.exe"
+    }
+  ],
+  "stage_finished_at": 3545596.7402177,
+  "counts": {
+    "PASS": 1,
+    "FAIL": 0,
+    "INCOMPLETE": 0,
+    "NOT RUN": 0
+  },
+  "wrapper_exit": 0
+}

@@ -1,0 +1,85 @@
+{
+  "schema": "rv32-journal-accounting-controls-v1",
+  "authority": "SYNTHETIC_REPORTING_ONLY",
+  "cases": [
+    {
+      "name": "journal_native_nonzero",
+      "status": "PASS",
+      "synthetic_receipt": {
+        "status": "COMPLETE",
+        "process_complete": true,
+        "exit_code": 7,
+        "unresolved_owned": [],
+        "error": null
+      },
+      "observed_counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "INCOMPLETE": 0,
+        "NOT RUN": 4
+      },
+      "subject_exit": 1,
+      "native_child_launches": 0,
+      "required_diagnostic": "EXISTING_JOURNAL_CONTROLS_FAILED",
+      "failures": [
+        {
+          "diagnostic": "EXISTING_JOURNAL_CONTROLS_FAILED",
+          "type": "RuntimeError"
+        }
+      ]
+    },
+    {
+      "name": "journal_log_finalization_incomplete",
+      "status": "PASS",
+      "synthetic_receipt": {
+        "status": "FAIL",
+        "process_complete": true,
+        "exit_code": 0,
+        "unresolved_owned": [],
+        "error": "FINALIZATION_UNCONFIRMED"
+      },
+      "observed_counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "INCOMPLETE": 1,
+        "NOT RUN": 4
+      },
+      "subject_exit": 1,
+      "native_child_launches": 0,
+      "required_diagnostic": "EXISTING_JOURNAL_CONTROLS_FAILED",
+      "failures": [
+        {
+          "diagnostic": "EXISTING_JOURNAL_CONTROLS_FAILED",
+          "type": "RuntimeError"
+        }
+      ]
+    },
+    {
+      "name": "journal_missing_marker",
+      "status": "PASS",
+      "synthetic_receipt": {
+        "status": "COMPLETE",
+        "process_complete": true,
+        "exit_code": 0,
+        "unresolved_owned": [],
+        "error": null
+      },
+      "observed_counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "INCOMPLETE": 0,
+        "NOT RUN": 4
+      },
+      "subject_exit": 1,
+      "native_child_launches": 0,
+      "required_diagnostic": "EXISTING_JOURNAL_CONTROLS_FAILED",
+      "failures": [
+        {
+          "diagnostic": "EXISTING_JOURNAL_CONTROLS_FAILED",
+          "type": "RuntimeError"
+        }
+      ]
+    }
+  ],
+  "exit": 0
+}

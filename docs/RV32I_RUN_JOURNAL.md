@@ -1,6 +1,12 @@
 # RV32I run intent and progress records
 
-## Current controller acceptance status — BLOCKED (2 December 2026)
+## Current status — controller acceptance passed; full inventory BLOCKED (2 December 2026)
+
+At candidate `bb30fa4a19d22a2c6d37ef9c93953f2e8490d1e0`, the four actual targeted controller controls passed 4/4 and complete controller qualification passed 5/5, each with qualifier and enclosing exits 0. The journal-group accounting now records the attempt before launch and retains its receipt even on failure; three separately labelled synthetic reporting checks passed. The executor and its five-second finalization predicate were unchanged. A one-off observer retained close-thread/ACK observations without writing inside the timed close path; the historical close failure was not reproduced.
+
+The conditional assertion diagnostic passed one legal and eleven negative controls. The subsequent single 25-entry run is BLOCKED with candidate counts 3 PASS / 1 FAIL / 0 INCOMPLETE / 21 NOT RUN. The W-first command deadline, unconfirmed cleanup, journal append ACK and candidate persistence ACK failures are preserved. The neutral AMBA finalization marker exists; the separate locked-executor success marker is absent for the failed run. No unchanged retry was made. See the [new report](../reports/rv32i-controller-close-observation-2026-12-02/SUMMARY.md) and [reproduction scopes](../reports/rv32i-controller-close-observation-2026-12-02/REPRODUCTION.md).
+
+### Historical ACK-scope status (earlier on 2 December 2026)
 
 The outer-report ACK fault is now scoped to the `outer.json` save, and the qualifier records process completion separately from enclosing log finalization. The latest actual four-control run at AMBA candidate `37ac62839f9899953137d08b4a34f0c088421855` stopped with **1 PASS / 0 FAIL / 1 INCOMPLETE / 2 NOT RUN**, exit 1, before the parent marker validator. `FINALIZATION_UNCONFIRMED` remains a blocking failure; no corrected complete controller qualifier, assertion diagnostic, or 25-entry inventory was run. Details and the correct external-bundle sequence are in [the closeout report](../reports/rv32i-controller-ack-closeout-2026-12-02/SUMMARY.md) and [reproduction guide](../reports/rv32i-controller-ack-closeout-2026-12-02/REPRODUCTION.md). The prior 32-case SoC, 5/5 controller, and isolated ISA results remain historical and separate.
 

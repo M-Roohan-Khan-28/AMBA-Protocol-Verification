@@ -1,0 +1,166 @@
+{
+  "status": "FAIL",
+  "outer_exit": 1,
+  "worker_exit": 124,
+  "error": "WORKER_COMPLETION_NOT_CONFIRMED",
+  "controller_run_id": "976901bbb9374299a22858624723642a",
+  "controller_phase": "FINALIZATION",
+  "worker_launch": {
+    "requested": true,
+    "observed": true,
+    "requested_monotonic": 3537809.6844816,
+    "observed_monotonic": 3537810.2152017,
+    "argv_sha256": "880fa275b9a0e6220bd8759beebe2b58b5074fdcc02372e495dd43a7f222ab62"
+  },
+  "primary_controller_error": {
+    "phase": "WORKER_EXECUTION",
+    "type": "RuntimeError",
+    "message": "WORKER_COMPLETION_NOT_CONFIRMED",
+    "repr": "RuntimeError('WORKER_COMPLETION_NOT_CONFIRMED')",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\amba\\scripts\\run_rv32_soc.py\", line 486, in main\n    raise RuntimeError('WORKER_COMPLETION_NOT_CONFIRMED')\nRuntimeError: WORKER_COMPLETION_NOT_CONFIRMED\n",
+    "cause_chain": [],
+    "operation_context": null,
+    "structured_observations": null
+  },
+  "primary_worker_error": "COMMAND_DEADLINE",
+  "secondary_reporting_error": "WORKER_COMPLETION_NOT_CONFIRMED",
+  "finalization_error": null,
+  "worker": {
+    "argv": [
+      "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "-B",
+      "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\amba\\scripts\\controller_fixture_worker.py",
+      "--mode",
+      "unconfirmed",
+      "--output",
+      "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\controller-qualification\\unconfirmed"
+    ],
+    "cwd": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\amba",
+    "log": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\controller-qualification\\unconfirmed\\worker.log",
+    "started_at": 3537809.6845576,
+    "deadline": 3537810.1845576,
+    "status": "FAIL",
+    "exit_code": 124,
+    "process_complete": true,
+    "events": [
+      {
+        "event": "created_suspended",
+        "at": 3537809.7025666,
+        "pid": 30980,
+        "creation_filetime": 134406747059132655,
+        "handle": 508
+      },
+      {
+        "event": "contained_before_resume",
+        "at": 3537809.702671
+      },
+      {
+        "event": "resumed",
+        "at": 3537809.7026798
+      },
+      {
+        "event": "member_retained",
+        "at": 3537809.7232406,
+        "pid": 26016,
+        "creation_filetime": 134406747059340055,
+        "handle": 564
+      },
+      {
+        "event": "cleanup_enter",
+        "at": 3537810.186307
+      },
+      {
+        "event": "termination_requested",
+        "at": 3537810.1864326,
+        "api_success": true,
+        "error": 0
+      },
+      {
+        "event": "cleanup_completion_confirmed",
+        "at": 3537810.2071155
+      },
+      {
+        "event": "job_closed",
+        "at": 3537810.207154,
+        "api_success": true,
+        "error": 0
+      }
+    ],
+    "owned": [
+      {
+        "pid": 30980,
+        "creation_filetime": 134406747059132655,
+        "handle": 508,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 124,
+        "at": 3537810.2070886
+      },
+      {
+        "pid": 26016,
+        "creation_filetime": 134406747059340055,
+        "handle": 564,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 124,
+        "at": 3537810.207104
+      }
+    ],
+    "error": "COMMAND_DEADLINE",
+    "job_active_observed": 0,
+    "observation_at": 3537810.2071077,
+    "before_cleanup": {
+      "owned": [
+        {
+          "pid": 30980,
+          "creation_filetime": 134406747059132655,
+          "handle": 508,
+          "wait": 258,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 259,
+          "at": 3537810.1764039
+        },
+        {
+          "pid": 26016,
+          "creation_filetime": 134406747059340055,
+          "handle": 564,
+          "wait": 258,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 259,
+          "at": 3537810.1771114
+        }
+      ],
+      "job_count": 2,
+      "at": 3537810.1771149
+    },
+    "finished_at": 3537810.2151784,
+    "unresolved_owned": []
+  },
+  "worker_receipt_persisted": true,
+  "progress_reconciliation": {
+    "schema": "rv32i-run-journal-v1",
+    "authority": "NON_AUTHORITATIVE_PROGRESS_ONLY",
+    "selected_inventory": [
+      "controller_fixture_case"
+    ],
+    "cases": [
+      {
+        "case": "controller_fixture_case",
+        "planned": true,
+        "execution_observed": true,
+        "terminal": null,
+        "accepted_completed_result": false,
+        "reconciliation": "INCOMPLETE_NO_TERMINAL"
+      }
+    ],
+    "pass_authorized_by_journal": false
+  },
+  "progress_sha256": "0bed1fb77fd7da9ff414167724c1c9a5de6986e3adb0317c034681e8a8248c4b",
+  "intent_sha256": "8665e8a3b13af874028292fcfd911d203511fb9aae8283e128c095e23f0f35df",
+  "acceptance": "CANDIDATE_ONLY",
+  "candidate_sha256": null
+}
