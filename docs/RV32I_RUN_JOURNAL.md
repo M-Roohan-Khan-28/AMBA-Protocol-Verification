@@ -1,3 +1,13 @@
+## Latest controller close observation - complete gate BLOCKED (3 December 2026)
+
+The observed full five-group qualifier used AMBA `446d531c0dcfc541bd8172aff830f9a7a79b05bd`, SoC `4c50d2236e4a38057d9145457f3bb2c1a81ee1d5`, and inventory `e848f1109b332e7fe7e3a2f26813bc71ac06877f`. It returned **4 PASS / 1 FAIL / 0 INCOMPLETE / 0 NOT RUN**, qualifier and outer exits 1. All five qualifier-side controller-log closes were accepted under the unchanged five-second bound; specifically `failure.controller.log` completed and acknowledged with 4,991.823 ms remaining and all four rejection terms false. The prior close rejection was not reproduced in this one instrumented attempt; no fix or repeatability is established.
+
+The gate stopped in `unconfirmed` before worker launch. The controller recorded `PRELAUNCH_GIT_OBSERVATION_FAILED:prelaunch-soc-head`; the qualifier then reported `unconfirmed:WORKER_RECEIPT_NOT_PERSISTED`. The prelaunch stdout contained the expected SoC revision, but the nested command receipt's component fields were not persisted, so the failed component cannot be isolated. This is not a passed gate. W-first and the new 25-entry inventory remain NOT RUN; no simulator was launched. The earlier 2 PASS / 1 INCOMPLETE / 2 NOT RUN record is preserved as a separate attempt.
+
+The observer self-check accepted a normal close and rejected a controlled missing-ACK close, with qualifier/outer exit 0. All **87/87** execution input hashes matched before and after. Full observations, raw logs, receipts and reproduction command are in [the separate report](../reports/rv32i-controller-enclosing-close-2026-12-03/SUMMARY.md). No production source, executor, deadlines or inventory changed.
+
+### Historical status (prior continuation)
+
 # RV32I run intent and progress records
 
 ## Current RV32I journal observation ? controller gate BLOCKED (3 December 2026)

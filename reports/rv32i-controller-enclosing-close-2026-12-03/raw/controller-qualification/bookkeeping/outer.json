@@ -1,0 +1,116 @@
+{
+  "status": "FAIL",
+  "outer_exit": 1,
+  "worker_exit": 0,
+  "error": "JOURNAL_SEQUENCE_INVALID",
+  "controller_run_id": "4e24edee3f5f4e018a1969b48664fb1e",
+  "controller_phase": "FINALIZATION",
+  "worker_launch": {
+    "requested": true,
+    "observed": true,
+    "requested_monotonic": 3616944.1394053,
+    "observed_monotonic": 3616945.0654003,
+    "argv_sha256": "1ef09a2ca3d36e22a8074734c9ec82d692001f9bc52ac14420edba4f121577f2"
+  },
+  "primary_controller_error": {
+    "phase": "WORKER_EXECUTION",
+    "type": "JournalError",
+    "message": "JOURNAL_SEQUENCE_INVALID",
+    "repr": "JournalError('JOURNAL_SEQUENCE_INVALID')",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\amba\\scripts\\run_rv32_soc.py\", line 546, in main\n    journal=RunJournal(args.output,bounded_io)\n  File \"D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\amba\\scripts\\run_journal.py\", line 83, in __init__\n    raise JournalError(\"JOURNAL_SEQUENCE_INVALID\")\nrun_journal.JournalError: JOURNAL_SEQUENCE_INVALID\n",
+    "cause_chain": [],
+    "operation_context": null,
+    "structured_observations": null
+  },
+  "primary_worker_error": null,
+  "secondary_reporting_error": "JOURNAL_SEQUENCE_INVALID",
+  "finalization_error": null,
+  "worker": {
+    "argv": [
+      "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "-B",
+      "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\amba\\scripts\\controller_fixture_worker.py",
+      "--mode",
+      "bookkeeping",
+      "--output",
+      "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\bookkeeping"
+    ],
+    "cwd": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\amba",
+    "log": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\bookkeeping\\worker.log",
+    "started_at": 3616944.1395978,
+    "deadline": 3624729.1395978,
+    "status": "COMPLETE",
+    "exit_code": 0,
+    "process_complete": true,
+    "events": [
+      {
+        "event": "created_suspended",
+        "at": 3616944.1592982,
+        "pid": 37120,
+        "creation_filetime": 134407538284294966,
+        "handle": 564
+      },
+      {
+        "event": "contained_before_resume",
+        "at": 3616944.1594406
+      },
+      {
+        "event": "resumed",
+        "at": 3616944.1594669
+      },
+      {
+        "event": "member_retained",
+        "at": 3616944.1803577,
+        "pid": 46176,
+        "creation_filetime": 134407538284528779,
+        "handle": 504
+      },
+      {
+        "event": "root_signalled_observed",
+        "at": 3616945.0372999,
+        "job_count_from_prior_snapshot": 1
+      },
+      {
+        "event": "completion_confirmed",
+        "at": 3616945.0581748
+      },
+      {
+        "event": "job_closed",
+        "at": 3616945.0582551,
+        "api_success": true,
+        "error": 0
+      }
+    ],
+    "owned": [
+      {
+        "pid": 37120,
+        "creation_filetime": 134407538284294966,
+        "handle": 564,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 3616945.0581125
+      },
+      {
+        "pid": 46176,
+        "creation_filetime": 134407538284528779,
+        "handle": 504,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 3616945.0581498
+      }
+    ],
+    "error": null,
+    "job_active_observed": 0,
+    "observation_at": 3616945.0581585,
+    "finished_at": 3616945.0653596,
+    "unresolved_owned": []
+  },
+  "worker_receipt_persisted": true,
+  "progress_reconciliation_error": "JOURNAL_SEQUENCE_INVALID",
+  "acceptance": "CANDIDATE_ONLY",
+  "candidate_sha256": "f5b2ef93d8e028b68482bf2b3e518bf293dbdb0066a6c27b6e6fc0bbb2a788dc"
+}
