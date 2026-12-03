@@ -223,6 +223,12 @@ accepted outcome for this run; its first observed functional case is incomplete.
 Cause is unresolved. Stage 4 is **BLOCKED**; no unchanged retry was made. See
 [partial-run status and byte manifest](reports/rv32i-advanced-continuation-2026-11-30/advanced-faults-01/PARTIAL_RUN_STATE.json).
 
+## Current RV32I journal observation ? controller gate BLOCKED (3 December 2026)
+
+Unchanged tested candidate 446d531c0dcfc541bd8172aff830f9a7a79b05bd: one instrumented incomplete fixture passed with actual native exit 75 and all six operations accepted; historical append rejection NOT REPRODUCED. The production journal group passed 4/4, but the complete controller qualifier stopped at the intended-failure controller's enclosing log finalization: **2 PASS / 0 FAIL / 1 INCOMPLETE / 2 NOT RUN**, qualifier and outer exits 1. Worker exit 23, controller exit 1 and neutral marker were observed; enclosing log receipt remained FINALIZATION_UNCONFIRMED. No root cause established. W-first and full inventory NOT RUN. The earlier 3/3 synthetic controls use in-process worker return codes, with zero native child launches; 4/4 targeted and 32/32 executor qualification remain separate provenance-matched evidence. See [raw observations and reproduction](reports/rv32i-journal-append-observation-2026-12-03/SUMMARY.md). No production change or retry.
+
+### Historical status (prior continuation)
+
 ## Current RV32I reporting correction ? controller gate BLOCKED (2 December 2026)
 
 Candidate 446d531c0dcfc541bd8172aff830f9a7a79b05bd retains command errors and receipts across reporting failures; three synthetic reporting controls and four actual targeted controller controls passed, each parent exit 0. The affected complete controller qualification failed its existing journal group (0 PASS / 1 FAIL / 4 NOT RUN, exit 1): the incomplete fixture failed a run_planned append acknowledgement before the intended abrupt-stop marker. The W-first diagnostic and fresh 25-entry inventory are NOT RUN. The earlier full attempt remains failed, executor/source lock unchanged. See [new evidence and reproduction](reports/rv32i-wfirst-reporting-2026-12-02/SUMMARY.md). No root-cause fix or repeatability is claimed.
