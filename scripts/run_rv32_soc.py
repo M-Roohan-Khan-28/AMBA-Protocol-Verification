@@ -79,26 +79,182 @@ def process_command_line():
     return fn()
 
 def prelaunch_journal(args, budget, worker_argv_override=None, selected_override=None,
-                      controller_run_id=None, fixture_fault=None):
+                      controller_run_id=None, fixture_fault=None,
+                      prelaunch_observations=None, source_validation_sink=None,
+                      run_owned_fn=None, read_log_fn=None):
     from soc_exec import run_owned, read_log, bounded_io, CLEANUP_SECONDS, FINALIZE_SECONDS
     from run_journal import RunJournal
+    run_owned_call = run_owned_fn or run_owned
+    read_log_call = read_log_fn or read_log
+    observations = prelaunch_observations if prelaunch_observations is not None else []
     selected_names = (list(selected_override) if selected_override is not None else
                       [r['name'] for r in SPEC['cases'] if not args.select or r['name'] in args.select])
     worker_argv = (list(map(str, worker_argv_override)) if worker_argv_override is not None else
                    [sys.executable, '-B', str(Path(__file__).resolve()), *sys.argv[1:], '--worker'])
+
+    def attach_prelaunch_context(exc, entry, phase, failed_conditions=None):
+        entry['phase'] = phase
+        if phase not in entry['phase_history']:
+            entry['phase_history'].append(phase)
+        original_context = getattr(exc, 'operation_context', None)
+        context = {
+            'phase': 'prelaunch_journal', 'operation': entry['operation'],
+            'operation_phase': phase, 'repository': entry['repository'],
+            'argv': entry['argv'], 'cwd': entry['cwd'],
+            'log_path': entry['expected_log_path'],
+            'original_bound_seconds': entry['original_bound_seconds'],
+            'failed_conditions': list(failed_conditions or []),
+            'original_operation_context': original_context
+        }
+        try:
+            exc.operation_context = context
+            exc.prelaunch_git_observations = {
+                'count': len(observations),
+                'operations': [{'sequence': item['sequence'], 'operation': item['operation'],
+                                'phase': item['phase'], 'receipt_returned': item['receipt_returned'],
+                                'failed_conditions': item['failed_conditions']}
+                               for item in observations]
+            }
+        except Exception:
+            # The original exception remains authoritative if its type cannot
+            # carry diagnostic attributes; the shared report list is retained.
+            entry['exception_context_attachment_error'] = type(exc).__name__
+
+    def acceptance_conditions(receipt):
+        unresolved = receipt.get('unresolved_owned')
+        return {
+            'status_complete': {'actual': receipt.get('status'), 'expected': 'COMPLETE',
+                                'passed': receipt.get('status') == 'COMPLETE'},
+            'process_complete': {'actual': receipt.get('process_complete'), 'expected': True,
+                                 'passed': receipt.get('process_complete') is True},
+            'zero_exit': {'actual': receipt.get('exit_code'), 'expected': 0,
+                          'passed': receipt.get('exit_code') == 0},
+            'owned_processes_resolved': {'actual': unresolved, 'expected': [],
+                                         'passed': not unresolved}
+        }
+
+    def record_operation_exception(exc, entry, phase):
+        entry['original_exception_operation_context'] = getattr(exc, 'operation_context', None)
+        attach_prelaunch_context(exc, entry, phase)
+        entry['exception'] = exception_record(exc, phase)
+        entry['original_exception_observations'] = getattr(exc, 'observations', None)
+        raise exc
+
     def git_observe(label, repo, tail):
         argv = ['git', '--no-optional-locks', '-C', str(repo), *tail]
-        receipt = run_owned(argv, ROOT, args.output / (label + '.log'), 15)
-        require(receipt.get('status') == 'COMPLETE' and receipt.get('process_complete') is True and
-                receipt.get('exit_code') == 0 and not receipt.get('unresolved_owned'), 'PRELAUNCH_GIT_OBSERVATION_FAILED:'+label)
-        text = read_log(receipt['log']).decode('utf-8', errors='strict').strip()
-        return {'argv':argv, 'receipt':receipt, 'stdout':text}
+        expected_log = args.output / (label + '.log')
+        entry = {
+            'sequence': len(observations) + 1, 'operation': label,
+            'command_identity': hashlib.sha256(json.dumps(argv, separators=(',', ':')).encode()).hexdigest(),
+            'repository': str(repo), 'argv': argv,
+            'cwd': str(ROOT), 'expected_log_path': str(expected_log),
+            'original_bound_seconds': 15, 'phase': 'command_receipt',
+            'phase_history': ['command_receipt'], 'receipt_returned': False,
+            'receipt': None, 'acceptance_conditions': None,
+            'failed_conditions': [], 'log_read': None, 'utf8_decode': None,
+            'source_cleanliness_validation': None
+        }
+        observations.append(entry)
+        try:
+            receipt = run_owned_call(argv, ROOT, expected_log, 15)
+        except BaseException as exc:
+            entry['receipt_returned'] = False
+            entry['receipt_availability'] = 'NOT_RETURNED'
+            record_operation_exception(exc, entry, 'command_receipt')
+        entry['receipt_returned'] = True
+        entry['receipt_availability'] = 'RETURNED'
+        entry['receipt'] = receipt
+        entry['receipt_log_path'] = receipt.get('log') if isinstance(receipt, dict) else None
+        if not isinstance(receipt, dict):
+            entry['acceptance_conditions'] = {'receipt_is_mapping': {
+                'actual_type': type(receipt).__name__, 'expected': 'dict', 'passed': False}}
+            entry['failed_conditions'] = ['receipt_is_mapping']
+            exc = RuntimeError('PRELAUNCH_GIT_OBSERVATION_FAILED:' + label)
+            attach_prelaunch_context(exc, entry, 'command_receipt', entry['failed_conditions'])
+            entry['exception'] = exception_record(exc, 'command_receipt')
+            raise exc
+        conditions = acceptance_conditions(receipt)
+        entry['acceptance_conditions'] = conditions
+        entry['failed_conditions'] = [name for name, item in conditions.items() if not item['passed']]
+        entry['receipt_accepted'] = not entry['failed_conditions']
+        if entry['failed_conditions']:
+            exc = RuntimeError('PRELAUNCH_GIT_OBSERVATION_FAILED:' + label)
+            attach_prelaunch_context(exc, entry, 'command_receipt', entry['failed_conditions'])
+            entry['exception'] = exception_record(exc, 'command_receipt')
+            raise exc
+
+        try:
+            entry['phase'] = 'log_read'
+            entry['phase_history'].append('log_read')
+            log_path = Path(receipt['log'])
+            raw = read_log_call(log_path)
+            entry['log_read'] = {'path': str(log_path), 'returned': True,
+                                 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+        except BaseException as exc:
+            entry['log_read'] = {'path': str(receipt.get('log')), 'returned': False}
+            record_operation_exception(exc, entry, 'log_read')
+        try:
+            entry['phase'] = 'utf8_decode'
+            entry['phase_history'].append('utf8_decode')
+            text = raw.decode('utf-8', errors='strict').strip()
+            entry['utf8_decode'] = {'returned': True, 'text': text}
+        except BaseException as exc:
+            entry['utf8_decode'] = {'returned': False, 'bytes_sha256': hashlib.sha256(raw).hexdigest()}
+            record_operation_exception(exc, entry, 'utf8_decode')
+        return {'argv': argv, 'receipt': receipt, 'stdout': text}
+
     soc_head = git_observe('prelaunch-soc-head', args.soc_root, ['rev-parse', 'HEAD'])
     soc_clean = git_observe('prelaunch-soc-clean', args.soc_root, ['status', '--porcelain'])
     amba_head = git_observe('prelaunch-amba-head', ROOT, ['rev-parse', 'HEAD'])
     amba_clean = git_observe('prelaunch-amba-clean', ROOT, ['status', '--porcelain'])
-    require(soc_head['stdout'] == SPEC['soc_revision'] and not soc_clean['stdout'] and not amba_clean['stdout'],
-            'PRELAUNCH_SOURCE_LOCK_OR_CLEAN_TREE_MISMATCH')
+    source_conditions = {
+        'soc_head_matches_required_revision': {
+            'actual': soc_head['stdout'], 'expected': SPEC['soc_revision'],
+            'passed': soc_head['stdout'] == SPEC['soc_revision']},
+        'soc_worktree_clean': {
+            'actual_porcelain': soc_clean['stdout'], 'expected_porcelain': '',
+            'passed': not soc_clean['stdout']},
+        'amba_worktree_clean': {
+            'actual_porcelain': amba_clean['stdout'], 'expected_porcelain': '',
+            'passed': not amba_clean['stdout']}
+    }
+    source_failed = [name for name, item in source_conditions.items() if not item['passed']]
+    if source_validation_sink is not None:
+        source_validation_sink['prelaunch_source_validation'] = {
+            'phase': 'source_cleanliness_validation', 'conditions': source_conditions,
+            'failed_conditions': source_failed, 'passed': not source_failed
+        }
+    for item in observations:
+        item['source_cleanliness_validation'] = {
+            name: detail for name, detail in source_conditions.items()
+            if (name.startswith('soc_') and 'soc-' in item['operation']) or
+               (name.startswith('amba_') and 'amba-' in item['operation'])
+        }
+        if item['operation'] == 'prelaunch-amba-head':
+            item['source_revision_output'] = {
+                'actual': amba_head['stdout'], 'validated_by_existing_predicate': False,
+                'meaning': 'record current AMBA revision only; not a rejection condition'}
+        item['source_validation_failed_conditions'] = source_failed
+        item['phase'] = 'source_cleanliness_validation'
+        if item['phase_history'][-1] != 'source_cleanliness_validation':
+            item['phase_history'].append('source_cleanliness_validation')
+    if source_failed:
+        exc = RuntimeError('PRELAUNCH_SOURCE_LOCK_OR_CLEAN_TREE_MISMATCH')
+        exc.operation_context = {
+            'phase': 'prelaunch_journal', 'operation': 'source_cleanliness_validation',
+            'operation_phase': 'source_cleanliness_validation',
+            'conditions': source_conditions, 'failed_conditions': source_failed
+        }
+        exc.prelaunch_git_observations = {
+            'count': len(observations),
+            'operations': [{'sequence': item['sequence'], 'operation': item['operation'],
+                            'phase': item['phase'], 'receipt_returned': item['receipt_returned'],
+                            'failed_conditions': item['failed_conditions']}
+                           for item in observations]
+        }
+        for item in observations:
+            item['source_validation_exception'] = exception_record(exc, 'source_cleanliness_validation')
+        raise exc
     qualification_files = {}
     for name in ('results.json', 'outer.json', 'observation.json', 'controller.log'):
         path = args.qualification_json.parent / name
@@ -154,7 +310,8 @@ def exception_record(exc, phase):
     return {'phase':phase,'type':type(exc).__name__,'message':str(exc),'repr':repr(exc),
             'traceback':''.join(traceback.format_exception(type(exc),exc,exc.__traceback__))[-8192:],
             'cause_chain':chain,'operation_context':getattr(exc,'operation_context',None),
-            'structured_observations':getattr(exc,'observations',None)}
+            'structured_observations':getattr(exc,'observations',None),
+            'prelaunch_git_observations':getattr(exc,'prelaunch_git_observations',None)}
 
 
 def persist_worker_result(record, journal, save_json, path):
@@ -489,7 +646,8 @@ def main():
             'worker_launch':{'requested':False,'observed':False,'requested_monotonic':None,
                              'observed_monotonic':None,'argv_sha256':None},
             'primary_controller_error':None,'primary_worker_error':None,
-            'secondary_reporting_error':None,'finalization_error':None}
+            'secondary_reporting_error':None,'finalization_error':None,
+            'prelaunch_git_observations':[], 'prelaunch_source_validation':None}
     journal=None;intent=None;data=None
     phase='OUTPUT_PREPARATION'
     try:
@@ -506,7 +664,9 @@ def main():
         phase='PRELAUNCH_JOURNAL'
         report['controller_phase']=phase
         journal,intent=prelaunch_journal(args,budget,worker_argv_override,selected_override,
-                                         controller_run_id,args.controller_fixture_fault)
+                                         controller_run_id,args.controller_fixture_fault,
+                                         prelaunch_observations=report['prelaunch_git_observations'],
+                                         source_validation_sink=report)
         worker_argv=intent['worker_argv']
         phase='WORKER_LAUNCH_REQUESTED';report['controller_phase']=phase
         journal.emit('worker_launch_requested',argv=worker_argv,cwd=str(ROOT),budget_seconds=worker_seconds)
