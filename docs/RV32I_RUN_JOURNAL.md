@@ -1,3 +1,11 @@
+## Prelaunch Git receipt retention — Stage 2 BLOCKED (4 December 2026)
+
+The focused AMBA correction is tested at implementation commit `8666cff8a5edac1380ff9a615b2e4564d6ec89f7`. Sixteen no-HDL controls pass, including an old/new control proving that the earlier outer report dropped a rejected receipt even though the run was already rejected. The existing actual controller acceptance controls also pass 4/4. The unchanged SoC executor qualification is separately reused at 32/32 after all eight provenance input hashes matched.
+
+Stage 2 remains **BLOCKED**: the existing worker failure-reporting control timed out while appending a progress event before its intended `isa_w_first` condition; its later result save also missed the existing five-second acknowledgement bound. The control process exited 1 with an `IndexError`, and its selected cases remained NOT RUN. The available records do not establish the underlying I/O cause. Therefore the complete five-group controller gate, W-first diagnostic, and 25-entry SoC inventory are **NOT RUN**. This evidence-retention change does not fix the historical controller runtime, optimizer, cleanup, or finalization failures.
+
+Raw controls, receipts, source hashes and the reused bundle are in [the separate Stage 2 report](../reports/rv32i-prelaunch-receipt-retention-2026-12-04/SUMMARY.md), with [the reproduction command for the highest accepted scope](../reports/rv32i-prelaunch-receipt-retention-2026-12-04/REPRODUCTION.md). Historical controller reports below remain unchanged.
+
 ## Latest controller close observation - complete gate BLOCKED (3 December 2026)
 
 The observed full five-group qualifier used AMBA `446d531c0dcfc541bd8172aff830f9a7a79b05bd`, SoC `4c50d2236e4a38057d9145457f3bb2c1a81ee1d5`, and inventory `e848f1109b332e7fe7e3a2f26813bc71ac06877f`. It returned **4 PASS / 1 FAIL / 0 INCOMPLETE / 0 NOT RUN**, qualifier and outer exits 1. All five qualifier-side controller-log closes were accepted under the unchanged five-second bound; specifically `failure.controller.log` completed and acknowledged with 4,991.823 ms remaining and all four rejection terms false. The prior close rejection was not reproduced in this one instrumented attempt; no fix or repeatability is established.

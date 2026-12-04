@@ -1,0 +1,30 @@
+{
+  "status": "FAIL",
+  "outer_exit": 1,
+  "worker_exit": null,
+  "error": "PRELAUNCH_GIT_OBSERVATION_FAILED:prelaunch-soc-head",
+  "controller_run_id": "641db0ae47d24b07bbf79cb853af34d5",
+  "controller_phase": "FINALIZATION",
+  "worker_launch": {
+    "requested": false,
+    "observed": false,
+    "requested_monotonic": null,
+    "observed_monotonic": null,
+    "argv_sha256": null
+  },
+  "primary_controller_error": {
+    "phase": "PRELAUNCH_JOURNAL",
+    "type": "RuntimeError",
+    "message": "PRELAUNCH_GIT_OBSERVATION_FAILED:prelaunch-soc-head",
+    "repr": "RuntimeError('PRELAUNCH_GIT_OBSERVATION_FAILED:prelaunch-soc-head')",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba\\scripts\\run_rv32_soc.py\", line 508, in main\n    record['qualification']=accept_qualification(args.qualification_json.parent,expected)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    record['amba_revision']=journal_command(session,journal,'amba-head',\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba\\scripts\\run_rv32_soc.py\", line 96, in prelaunch_journal\n    entry['phase'] = phase\n           ^^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba\\scripts\\run_rv32_soc.py\", line 92, in git_observe\n    worker_argv = (list(map(str, worker_argv_override)) if worker_argv_override is not None else\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                   [sys.executable, '-B', str(Path(__file__).resolve()), *sys.argv[1:], '--worker'])\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba\\scripts\\run_rv32_soc.py\", line 28, in require\n    if not ok: raise RuntimeError(why)\n               ^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: PRELAUNCH_GIT_OBSERVATION_FAILED:prelaunch-soc-head\n",
+    "cause_chain": [],
+    "operation_context": null,
+    "structured_observations": null
+  },
+  "primary_worker_error": null,
+  "secondary_reporting_error": null,
+  "finalization_error": null,
+  "acceptance": "CANDIDATE_ONLY",
+  "candidate_sha256": null
+}
