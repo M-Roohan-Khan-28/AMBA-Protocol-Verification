@@ -1,3 +1,10 @@
+## Current: failure-reporting qualifier correction, focused qualification BLOCKED
+
+The reporting qualifier now preserves unexpected primary/persistence failures and accounts for all three controls without indexing an absent secondary error. Candidate `2df17d09159f200d77bec4f80b1d1f2ef038d4e7` has twelve candidate passing focused results, but their report-save ACK failed; qualifier and outer exits are 1. An earlier eleven-control development run passed with accepted finalization. The current candidate is not qualified. The fresh three-control run, complete controller gate, W-first and full SoC inventory remain NOT RUN. No runtime-I/O fix is claimed. [Raw records, exact source bytes and limitations](../reports/rv32i-failure-qualifier-2026-12-04/SUMMARY.md).
+
+Earlier records follow unchanged.
+
+---
 ## Prelaunch Git receipt retention — Stage 2 BLOCKED (4 December 2026)
 
 The focused AMBA correction is tested at implementation commit `8666cff8a5edac1380ff9a615b2e4564d6ec89f7`. Sixteen no-HDL controls pass, including an old/new control proving that the earlier outer report dropped a rejected receipt even though the run was already rejected. The existing actual controller acceptance controls also pass 4/4. The unchanged SoC executor qualification is separately reused at 32/32 after all eight provenance input hashes matched.
