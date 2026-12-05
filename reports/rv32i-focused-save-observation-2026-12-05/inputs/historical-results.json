@@ -1,0 +1,138 @@
+{
+  "status": "FAIL",
+  "acceptance": "CANDIDATE_ONLY",
+  "source_lock": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+  "seed": 682016495,
+  "suites": [
+    {
+      "name": "isa_w_first",
+      "kind": "functional",
+      "scenario": 2,
+      "program": "isa",
+      "depth": 1024,
+      "status": "NOT RUN"
+    },
+    {
+      "name": "isa_varying_stalls",
+      "kind": "functional",
+      "scenario": 4,
+      "program": "isa",
+      "depth": 1024,
+      "status": "NOT RUN"
+    }
+  ],
+  "inventory": [
+    "assertion_qualification",
+    "smoke",
+    "isa_aw_first",
+    "isa_w_first",
+    "isa_simultaneous",
+    "isa_varying_stalls",
+    "reset_aw_only",
+    "reset_w_only",
+    "reset_ar_pending",
+    "reset_b_held",
+    "reset_r_held",
+    "reset_before_cpu_completion",
+    "depth_one_smoke",
+    "depth_three_smoke",
+    "illegal_instruction",
+    "misaligned_store",
+    "out_of_range_store",
+    "fault_data",
+    "fault_address",
+    "fault_control",
+    "fault_duplicate_write",
+    "fault_duplicate_read",
+    "fault_fetch",
+    "fault_progress",
+    "portable_baseline"
+  ],
+  "requested_selection": [
+    "isa_w_first",
+    "isa_varying_stalls"
+  ],
+  "selected_inventory": [
+    "isa_w_first",
+    "isa_varying_stalls"
+  ],
+  "complete_inventory": false,
+  "coverage": "NOT RUN",
+  "randomization": "NOT RUN",
+  "original_advanced_ALU_APB": "NOT RUN",
+  "error": "JOURNAL_OPERATION_FAILED:append_event:D:\\rk-soc-261130-9d6c42\\prelaunch-receipt-20261204-2014\\stage2-existing-failure-reporting-01\\command_failure_and_journal_ack\\progress.jsonl:FinalizationError:FINALIZATION_UNCONFIRMED",
+  "execution_provenance": {
+    "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+    "inputs": {}
+  },
+  "qualification": {
+    "synthetic": true
+  },
+  "primary_failure": {
+    "phase": "worker",
+    "type": "JournalOperationFailure",
+    "message": "JOURNAL_OPERATION_FAILED:append_event:D:\\rk-soc-261130-9d6c42\\prelaunch-receipt-20261204-2014\\stage2-existing-failure-reporting-01\\command_failure_and_journal_ack\\progress.jsonl:FinalizationError:FINALIZATION_UNCONFIRMED",
+    "repr": "JournalOperationFailure('JOURNAL_OPERATION_FAILED:append_event:D:\\\\rk-soc-261130-9d6c42\\\\prelaunch-receipt-20261204-2014\\\\stage2-existing-failure-reporting-01\\\\command_failure_and_journal_ack\\\\progress.jsonl:FinalizationError:FINALIZATION_UNCONFIRMED')",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba\\scripts\\run_journal.py\", line 105, in _bounded\n    value = self.bounded_io(fn, seconds)\n  File \"D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\soc_exec.py\", line 62, in bounded_io\n    raise FinalizationError('FINALIZATION_UNCONFIRMED', observations)\nsoc_exec.FinalizationError: FINALIZATION_UNCONFIRMED\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba\\scripts\\run_rv32_soc.py\", line 509, in worker\n    record['amba_revision']=journal_command(session,journal,'amba-head',\n                            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        ['git','--no-optional-locks','-C',str(ROOT),'rev-parse','HEAD'],args.output,15).strip()\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba\\scripts\\run_rv32_soc.py\", line 51, in journal_command\n    journal.emit('command_launch_requested', label=label, argv=list(map(str, argv)), cwd=str(cwd),\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                 budget_seconds=seconds, allowed_exit_codes=list(allowed),\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                 required_markers=list(required), forbidden_patterns=list(forbidden))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba\\scripts\\qualify_rv32_failure_reporting.py\", line 87, in emit\n    return super().emit(event,**fields)\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba\\scripts\\run_journal.py\", line 160, in emit\n    self._bounded(\"progress_journal\", \"append_event\", self.progress_path,\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                  append, WRITE_SECONDS)\n                  ^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba\\scripts\\run_journal.py\", line 116, in _bounded\n    raise JournalOperationFailure(context) from exc\nrun_journal.JournalOperationFailure: JOURNAL_OPERATION_FAILED:append_event:D:\\rk-soc-261130-9d6c42\\prelaunch-receipt-20261204-2014\\stage2-existing-failure-reporting-01\\command_failure_and_journal_ack\\progress.jsonl:FinalizationError:FINALIZATION_UNCONFIRMED\n",
+    "cause_chain": [
+      {
+        "type": "FinalizationError",
+        "message": "FINALIZATION_UNCONFIRMED",
+        "repr": "FinalizationError('FINALIZATION_UNCONFIRMED')"
+      }
+    ],
+    "operation_context": {
+      "phase": "progress_journal",
+      "operation": "append_event",
+      "path": "D:\\rk-soc-261130-9d6c42\\prelaunch-receipt-20261204-2014\\stage2-existing-failure-reporting-01\\command_failure_and_journal_ack\\progress.jsonl",
+      "timeout_seconds": 5.0,
+      "started_monotonic": 3735659.2800967,
+      "completed_monotonic": 3735664.2861996,
+      "elapsed_seconds": 5.006102900020778,
+      "status": "FAILED",
+      "exception": {
+        "type": "FinalizationError",
+        "message": "FINALIZATION_UNCONFIRMED",
+        "repr": "FinalizationError('FINALIZATION_UNCONFIRMED')",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba\\scripts\\run_journal.py\", line 105, in _bounded\n    value = self.bounded_io(fn, seconds)\n  File \"D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\soc_exec.py\", line 62, in bounded_io\n    raise FinalizationError('FINALIZATION_UNCONFIRMED', observations)\nsoc_exec.FinalizationError: FINALIZATION_UNCONFIRMED\n",
+        "cause_chain": [],
+        "structured_observations": [
+          {
+            "phase": "caller_start",
+            "at": 3735659.2801143,
+            "deadline": 3735664.2801111
+          },
+          {
+            "phase": "operation_start",
+            "at": 3735659.2808721
+          },
+          {
+            "phase": "wait_enter",
+            "at": 3735659.28099
+          },
+          {
+            "phase": "ack_received",
+            "at": 3735664.2861357,
+            "received": false,
+            "thread_alive": true
+          },
+          {
+            "phase": "caller_decision",
+            "at": 3735664.2861462,
+            "accepted": false
+          }
+        ]
+      }
+    },
+    "structured_observations": null,
+    "prelaunch_git_observations": null
+  },
+  "secondary_reporting_errors": [],
+  "commands": [],
+  "counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "INCOMPLETE": 0,
+    "NOT RUN": 2
+  }
+}

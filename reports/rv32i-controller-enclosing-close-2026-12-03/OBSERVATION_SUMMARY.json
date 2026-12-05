@@ -1,0 +1,163 @@
+{
+  "schema": "rv32i-enclosing-close-summary-v1",
+  "status": "BLOCKED",
+  "checked_at": "2026-12-03T12:13:17+05:00",
+  "tested_amba": "446d531c0dcfc541bd8172aff830f9a7a79b05bd",
+  "soc_lock": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+  "inventory": "e848f1109b332e7fe7e3a2f26813bc71ac06877f",
+  "qualifier_counts": {
+    "PASS": 4,
+    "FAIL": 1,
+    "INCOMPLETE": 0,
+    "NOT RUN": 0
+  },
+  "qualifier_exit": 1,
+  "qualifier_failures": [
+    {
+      "diagnostic": "unconfirmed:WORKER_RECEIPT_NOT_PERSISTED",
+      "type": "RuntimeError"
+    }
+  ],
+  "close_count": 5,
+  "close_decisions": [
+    {
+      "path": "existing-journal-controls.outer.log",
+      "outcome": "ACCEPTED",
+      "entered_at": 3616936.3787014,
+      "native_close_enter": 3616936.3818339,
+      "native_close_return": 3616936.3890662,
+      "deadline": 3616941.3808479,
+      "completed_at": 3616936.389084,
+      "ack_at": 3616936.3890987,
+      "ack_received": true,
+      "thread_alive_at_ack": false,
+      "decision_at": 3616936.3894292,
+      "caller_return": 3616936.390405,
+      "remaining_ms_at_decision": 4991.419,
+      "predicates": {
+        "not_received": false,
+        "completion_missing_or_late": false,
+        "ack_missing_or_late": false,
+        "caller_decision_late": false
+      },
+      "dropped": 0,
+      "instrumentation_errors": []
+    },
+    {
+      "path": "normal.controller.log",
+      "outcome": "ACCEPTED",
+      "entered_at": 3616939.3665263,
+      "native_close_enter": 3616939.368553,
+      "native_close_return": 3616939.3746264,
+      "deadline": 3616944.3672327,
+      "completed_at": 3616939.3746529,
+      "ack_at": 3616939.3746783,
+      "ack_received": true,
+      "thread_alive_at_ack": false,
+      "decision_at": 3616939.3749187,
+      "caller_return": 3616939.3757838,
+      "remaining_ms_at_decision": 4992.314,
+      "predicates": {
+        "not_received": false,
+        "completion_missing_or_late": false,
+        "ack_missing_or_late": false,
+        "caller_decision_late": false
+      },
+      "dropped": 0,
+      "instrumentation_errors": []
+    },
+    {
+      "path": "failure.controller.log",
+      "outcome": "ACCEPTED",
+      "entered_at": 3616942.1828633,
+      "native_close_enter": 3616942.1843793,
+      "native_close_return": 3616942.1913376,
+      "deadline": 3616947.1834537,
+      "completed_at": 3616942.1913506,
+      "ack_at": 3616942.1913616,
+      "ack_received": true,
+      "thread_alive_at_ack": false,
+      "decision_at": 3616942.1916312,
+      "caller_return": 3616942.1924418,
+      "remaining_ms_at_decision": 4991.823,
+      "predicates": {
+        "not_received": false,
+        "completion_missing_or_late": false,
+        "ack_missing_or_late": false,
+        "caller_decision_late": false
+      },
+      "dropped": 0,
+      "instrumentation_errors": []
+    },
+    {
+      "path": "bookkeeping.controller.log",
+      "outcome": "ACCEPTED",
+      "entered_at": 3616945.4170012,
+      "native_close_enter": 3616945.4252674,
+      "native_close_return": 3616945.4309323,
+      "deadline": 3616950.4186321,
+      "completed_at": 3616945.4309516,
+      "ack_at": 3616945.4309692,
+      "ack_received": true,
+      "thread_alive_at_ack": false,
+      "decision_at": 3616945.4312611,
+      "caller_return": 3616945.4323672,
+      "remaining_ms_at_decision": 4987.371,
+      "predicates": {
+        "not_received": false,
+        "completion_missing_or_late": false,
+        "ack_missing_or_late": false,
+        "caller_decision_late": false
+      },
+      "dropped": 0,
+      "instrumentation_errors": []
+    },
+    {
+      "path": "unconfirmed.controller.log",
+      "outcome": "ACCEPTED",
+      "entered_at": 3616953.1671632,
+      "native_close_enter": 3616953.1686529,
+      "native_close_return": 3616953.173464,
+      "deadline": 3616958.1677961,
+      "completed_at": 3616953.1734754,
+      "ack_at": 3616953.1734944,
+      "ack_received": true,
+      "thread_alive_at_ack": false,
+      "decision_at": 3616953.1738,
+      "caller_return": 3616953.1746036,
+      "remaining_ms_at_decision": 4993.996,
+      "predicates": {
+        "not_received": false,
+        "completion_missing_or_late": false,
+        "ack_missing_or_late": false,
+        "caller_decision_late": false
+      },
+      "dropped": 0,
+      "instrumentation_errors": []
+    }
+  ],
+  "command_receipt_count": 5,
+  "outer_wrapper_exit": 1,
+  "simulator_launches": 0,
+  "source_inputs": {
+    "expected": 87,
+    "matched": 87,
+    "mismatches": 0
+  },
+  "observer_self_check": {
+    "qualifier_exit": 0,
+    "self_check": true,
+    "decision_outcomes": [
+      "ACCEPTED",
+      "REJECTED"
+    ],
+    "rejection": "FINALIZATION_UNCONFIRMED",
+    "dropped": 0
+  },
+  "hashes": {
+    "observer": "6e28b3041138fccaadff37081dd3455254e4273c526bf3b643625ec13516046f",
+    "executor": "fbcb3c75cad6ec520952093de37ce17217f57fcc0c6a320cb777c134bb5b33b1",
+    "qualifier": "9e7ea7d7033e20850ac79cc9d2b09c7fad201228f657ee4a851d31c7b28b90fd",
+    "guard": "ad40d9c3cc48568a9d712801fdd9f5b6eba618f81b320db6cb96949b3355f8a7"
+  }
+}

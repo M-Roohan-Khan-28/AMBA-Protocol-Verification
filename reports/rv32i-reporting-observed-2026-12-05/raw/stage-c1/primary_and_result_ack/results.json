@@ -1,0 +1,308 @@
+{
+  "status": "FAIL",
+  "acceptance": "CANDIDATE_ONLY",
+  "source_lock": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+  "seed": 682016495,
+  "suites": [
+    {
+      "name": "isa_w_first",
+      "kind": "functional",
+      "scenario": 2,
+      "program": "isa",
+      "depth": 1024,
+      "status": "FAIL",
+      "error": "COMMAND_DEADLINE"
+    },
+    {
+      "name": "isa_varying_stalls",
+      "kind": "functional",
+      "scenario": 4,
+      "program": "isa",
+      "depth": 1024,
+      "status": "NOT RUN"
+    }
+  ],
+  "inventory": [
+    "assertion_qualification",
+    "smoke",
+    "isa_aw_first",
+    "isa_w_first",
+    "isa_simultaneous",
+    "isa_varying_stalls",
+    "reset_aw_only",
+    "reset_w_only",
+    "reset_ar_pending",
+    "reset_b_held",
+    "reset_r_held",
+    "reset_before_cpu_completion",
+    "depth_one_smoke",
+    "depth_three_smoke",
+    "illegal_instruction",
+    "misaligned_store",
+    "out_of_range_store",
+    "fault_data",
+    "fault_address",
+    "fault_control",
+    "fault_duplicate_write",
+    "fault_duplicate_read",
+    "fault_fetch",
+    "fault_progress",
+    "portable_baseline"
+  ],
+  "requested_selection": [
+    "isa_w_first",
+    "isa_varying_stalls"
+  ],
+  "selected_inventory": [
+    "isa_w_first",
+    "isa_varying_stalls"
+  ],
+  "complete_inventory": false,
+  "coverage": "NOT RUN",
+  "randomization": "NOT RUN",
+  "original_advanced_ALU_APB": "NOT RUN",
+  "error": "COMMAND_DEADLINE",
+  "execution_provenance": {
+    "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+    "inputs": {}
+  },
+  "qualification": {
+    "synthetic": true
+  },
+  "amba_revision": "synthetic-amba-identity",
+  "soc_inputs_before": {
+    "rtl/axi/axi_lite_master.sv": "1cb04af6f7c1fa33299bb4f7a60d19f32a6e8ff52cbc45bcf6c7eac04047ae5c",
+    "rtl/axi/axi_lite_slave.sv": "1ce68f13ff57c35b5c76e0668608b4d3dfabb0c2e7137ea1fce87293a3dc4c01",
+    "rtl/cpu/alu.sv": "03819a3750f22963c7374c91c547f4d93c9534bad9f743a78ad0931c585e06d2",
+    "rtl/cpu/branch_unit.sv": "700dfd8d7c020b8962df2d7ee97c8511d483139329c47fb4ffc77246c51df366",
+    "rtl/cpu/control_unit.sv": "e4fd9c12a65b249574855563ac4b82329fa8abc3bf6013a2c0f2ca59bb4556ef",
+    "rtl/cpu/immediate_generator.sv": "b4831f159ebf6c0c86044d01c3ce67a15479c480ce921c9fb242a6eb99258c5c",
+    "rtl/cpu/instruction_decoder.sv": "799e44ce3a83812f00ca79da3c3b4d448eb60bca43aed6fdea626e443037f637",
+    "rtl/cpu/load_store_unit.sv": "1adc3c9d5e94702dd5af864948da5f7a0a85611d75f7f5c4958c7307e770b556",
+    "rtl/cpu/pc.sv": "f24e75a31bdf59caa93a754405bc639ca0fc33fbaacae31d41d85f833e0235e9",
+    "rtl/cpu/register_file.sv": "193dc986f42cff33d27ff30e5573da7ceb20cedcd7c7fee390027d7b05f1b981",
+    "rtl/cpu/riscv_core.sv": "8b809ce48c13f358ca88e844b5d2440cdb28f0acdc6f464404afc0531eb732d0",
+    "rtl/cpu/rv32_pkg.sv": "71e73a3ab3d1f343a121cb6991d0d2c663f3caab556486744606c11e6ee8406d",
+    "rtl/memory/instruction_memory.sv": "f1fadb4741e2b11e614c6c664191ef1cfdce12e57d2eb4c2e7e95d75c4cbeb98",
+    "rtl/memory/sram.sv": "f0f39462ac5091626d137a198bf0af5a278d6a797d8fb1287638e3673ae1b93b",
+    "rtl/riscv_soc_top.sv": "4fe1242f6ed2a8f2c62d59db0cf6e2d70f3e1113731ea207059d662330bf2283",
+    "tb/axi_delay.sv": "e28a07ab7466d8cafed2c8e41c0cb6bedeca012231014039c0de1067b086fe22",
+    "tb/axi_lite_if.sv": "7e8d906167077405525085b29e4f7fdd8aee5b18007102b1d982fb65dec43466",
+    "tb/axi_protocol_checker.sv": "ee3b33c9c4d0e345b0b9b4b0e8466e156318885935e76861c90ce71e74141d58",
+    "tb/axi_varying_delay.sv": "cb8a237365f56747de7489ebb27fd4371c78c94ffb05a6db9918be13eaf0c31f",
+    "tb/checker_response_order_test.sv": "d6b0c83b758cee4d564d07a627f279e533f59f511da2ca36de9d1c7f59be50ca",
+    "tb/coverage.sv": "9010ae81b26da7a04d0599ce9837ac7ea2029d51526222e17b8392599b9ac383",
+    "tb/cpu_reference.sv": "75f5a9c47297176472cd2eea68addcadf410acf4c766f91a0a2a161bf1a959d6",
+    "tb/cpu_tb_pkg.sv": "4fb2ddc91c96fa5e498d99427a026069366193c8b90f64700652f0f58c0a9c23",
+    "tb/driver.sv": "d200e686f16a374db49b45de40941ee90c35bf39783178d336e97cdb479f1e51",
+    "tb/environment.sv": "9ddc5b411e74c3f4cf811ff0ce34be73ff80d426e7e087a225d9a6846f3a06cd",
+    "tb/generator.sv": "db86e8bebeae6242980342e6f8b72ead95fe3e909055e436cf87db81693a6b12",
+    "tb/monitor.sv": "be4f3219601627a76233404636e9e20533faead439b2f282e44248bcfd53862d",
+    "tb/scoreboard.sv": "026fab64d6604f58edc884cc1385dbebb2edd3fe7d881f5efa52c911a131ae5b",
+    "tb/tb_pkg.sv": "d245a0cc186ef737300496ff7565314fc6e9d300c06cd712930061e45d270f35",
+    "tb/tb_top.sv": "8f151af296ea4a6bc4b41717581e0e66e8e7e18128b16fd1c2fe451001fde9ed",
+    "tb/tests/axi_master_test.sv": "d7fd0fb0312f69841de1cac71bacb6c9d9e1d615ac91e6cb05c1042983e29839",
+    "tb/tests/axi_reset_test.sv": "d9b11ce17a86e82218fe089ec784fa3e31bd75654abdcbcc45392b34542d53ff",
+    "tb/tests/axi_slave_test.sv": "b307f4d175981112377a13fb8b10c07022dea7edc906c07417805086abd600de",
+    "tb/tests/axi_test.sv": "971c6ee1688010c39d47ea12a64bea07b938324c55e5e92094f931a1db60cd41",
+    "tb/tests/base_test.sv": "cfa3b9b0f1bfa96e3c264276d6c135d7c75ce87d04a0ee046c549df0f7b8117e",
+    "tb/tests/control_test.sv": "127b765d6bb703c91d5592e34727ffb440c91c13e54ede53d32a428b769562a6",
+    "tb/tests/cpu_isa_test.sv": "8d9443de05a02d2e659d8a4692e9d7eb1a5fa7dc6ae16d759a9f705e04c25a30",
+    "tb/tests/cpu_test.sv": "9111f401146a87db8facf057fa3db78be82f02ea9921ddb26d62b682101bf791",
+    "tb/tests/decode_test.sv": "b42d07cf7c366bf28d9eeb68d7fd814341efd9979011a988e468b2b2da2828d4",
+    "tb/tests/delayed_core_test.sv": "a7a61ecd4b26cf46a9df0b993ed3ed15628f65009099208d88b062596b2bfa48",
+    "tb/tests/fault_test.sv": "7ffb36f655eba6bcf5b93d988cb79472f0b2ef7d232331cf5b8b04cb2bd067f2",
+    "tb/tests/register_file_test.sv": "e887c4dd3a4ea0e70d40536721c269c3795d93ec00d43738253a7775bdbd0531",
+    "tb/tests/soc_integration_test.sv": "b9cd8c8e4873185538f16959091848b134d489f7b81d5cfa6f9fe2a8ab4e2e81",
+    "tb/tests/sram_test.sv": "0a78b4149013670a69aefe6982bc16dce30e9ec2c317ef62ecbbd35dff9a692d",
+    "tb/tests/unit_test.sv": "43511f04a788ab8ab00ad989a0f109a62ed5e08aba65cd42e26b53759fd0a6b3",
+    "tb/tests/varying_latency_core_test.sv": "4d9eab4ff692d002dcbee51f746b090aaf2e6e41621fb0589326ce4aba7a2825",
+    "tb/transaction.sv": "806ec8210e77008b96f51277211ec4add649a2b864bac25515d6be8538e825ac",
+    "programs/arithmetic.hex": "a311dad1171b3183f88abe48a3dc83a992620e07d7a75dbd79fde181d48346b9",
+    "programs/arithmetic.lst": "28f2c6819efb9ac4b4419ccc8a49cc5caf9985996388220f41553d29bb7714fe",
+    "programs/branch.hex": "8b7bd66ec9128ffc778cc177cf061b34565bd3a9128a8f35b459d834991f846f",
+    "programs/branch.lst": "10a556be96cafe8f0b84bbab1bb7aa1fe8d47a1cf2934225eb48821110224448",
+    "programs/integration.hex": "67666b7b9799a2c7b9d29049872b6d2507d9160934cfe963a054abba815617d1",
+    "programs/integration.S": "a4c0387d020b1b30722d9cb9206243f467a87ff15b85575e34b3385edc309873",
+    "programs/isa.hex": "24242cff0eef5c47728064a2d35b6c7024417d56c32086b89c6916803aafa06a",
+    "programs/isa.lst": "9f8f0c6d2ea2b880ebdf5d07eed1f022cb88562b8c411423cd2311fd88cebef4",
+    "programs/load_store.hex": "cddf3c60278ebc82aed79ccca3609a4eeaadc312dda1c30ecd4a2e0c90e7b139",
+    "programs/load_store.lst": "83662e4de33b2bc50a1a549834d7e876e9eef192b2c5c74f6960c5d9e065f5dc",
+    "scripts/acceptance_controls.py": "463b47111b4ed4ff827fd0ebe9de9429973b29c0146d206b2c1e2fd0a3599b9a",
+    "scripts/batch.do": "4a97dff8c9e255f91cdc43ff5d22648b86c7cf6e55bcef6cc9d1ffdbbaab3101",
+    "scripts/cpu.f": "82fb0d2886670166fab5ab22462b4828f122ffd6de35a1c8f69cd284df57b300",
+    "scripts/execution_evidence.py": "2b5ba19e925f8cee2ce6925a94a981115f74c30fc9b0fbc2d075ab964869b2b1",
+    "scripts/filelist.f": "cac1415a054151e519fae02900a0949577da2f919da07632e473d62464643b60",
+    "scripts/generate_programs.js": "08af0b6733242b24bc42870c04f402216db7177aa011fef4f363e8667565394d",
+    "scripts/observe_execution.py": "c238ded377b796dfe6d72b221cd16ef0f2e276de7708256790fd04099c53020f",
+    "scripts/oop.f": "80b8f946e820eebed5c836cbca4ef7fa666297017ce319bb697b062af6598d4e",
+    "scripts/qualification_inventory.json": "b5db3fd7bea79d1a8291db5e9ba277bfe699e987d003cd35dd4f66752e1df322",
+    "scripts/qualify_soc_exec.py": "b5117ed04a8696fd49f8206ae6f06160018847d66b4827f14bc65d234eff6b5e",
+    "scripts/rtl.f": "d804d57eb3057eb4af7a4df569f8955bcd8656d295a03ec1e50a9551d1b63c57",
+    "scripts/run_checker_response_order.py": "9e0252517d8b1feabceafd8584a63a82f6378aeaec1453a4bf3a482fa6d45c10",
+    "scripts/run_questa.do": "5a463f327bc7c8998237ee125a7c039d6b48cc2f9dce90cb330e1f23d6654dca",
+    "scripts/run_regression.ps1": "38c02ad1b3947978b92723cf77149f6c392bac54c85f1084777db1eb86744d59",
+    "scripts/run_sim.sh": "4c46a42eee058590e224986d14e503391b2b24fe6e72336af16d2826024ed1d0",
+    "scripts/run_stage.ps1": "6375acd7a3591ca974c8a0d26aaa6ceafdd79bce9e170caee6073d1a86646833",
+    "scripts/run_xrun.sh": "275e212760513f9c214164752c2684e758ee16ca424a0c6f1230023e033e5cdd",
+    "scripts/soc_exec.py": "fbcb3c75cad6ec520952093de37ce17217f57fcc0c6a320cb777c134bb5b33b1",
+    "scripts/soc_runner.py": "35692fe663fedc8bd707a9f7f8f1cc7eec74c590439746d262b5823d982904f4"
+  },
+  "amba_inputs_before": {
+    "verification/rv32_uvm/cpu_reference.sv": "75f5a9c47297176472cd2eea68addcadf410acf4c766f91a0a2a161bf1a959d6",
+    "verification/rv32_uvm/inventory.json": "74746b5e7ac80387f348d95202dec4fa9faee0385724cf1953ac9ac4c75301d8",
+    "verification/rv32_uvm/programs/alignment.hex": "2b9cb4dd068d5af23bddc88d2450b660069e5144c973fedd918e6bfa8a826dc2",
+    "verification/rv32_uvm/programs/bus_error.hex": "49c5c6c749740782dd676177a2236e57f403d54f0b06a18f9dad402b8893d094",
+    "verification/rv32_uvm/programs/illegal.hex": "6ff294c7bd600cfc56e4fe806facf4337f4cd360dc3bb56f873552e340eafb7a",
+    "verification/rv32_uvm/rv32_capability.sv": "2ab1b9ebc7eab4174c7cdff478c0364c7f288371de03b00ce1c2fa5cba82484d",
+    "verification/rv32_uvm/rv32_soc_assertions.sv": "5e54e89bf74ddaae03c3157afa0dda362b10ddf530646f6820e01195a686ff96",
+    "verification/rv32_uvm/rv32_soc_uvm.sv": "047265c8ef372ffb1804cda9bf6554d9a0acfb50d1cb8ee44fd9b8e1494ffe44",
+    "verification/rv32_uvm/SOURCE_PROVENANCE.json": "0612e2e83f178096d53771419b10232b85a2fead8874c676cf54d8096580f49e",
+    "scripts/run_rv32_soc.py": "d993c8c177e5fc82eff08efa13044a34acf9184aed1dad12c32534353e7c053e",
+    "scripts/run_journal.py": "baceb6b25b3e43885967941bda362f711516b388c0d33a113fdc7e26b22c8ccc"
+  },
+  "simulator_version": "synthetic version",
+  "failed_case": "isa_w_first",
+  "primary_failure": {
+    "phase": "worker",
+    "type": "RuntimeError",
+    "message": "COMMAND_DEADLINE",
+    "repr": "RuntimeError('COMMAND_DEADLINE')",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\run_rv32_soc.py\", line 544, in worker\n    row['result']=simulation(session,args.soc_root,args.output,build,row,journal=journal)\n                  ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\qualify_rv32_failure_reporting.py\", line 156, in simulation\n    return runner.journal_command(session,journal,case['name'],['synthetic'],output,120)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\run_rv32_soc.py\", line 56, in journal_command\n    result = session.command(label, argv, cwd, seconds, allowed=allowed, required=required, forbidden=forbidden)\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\qualify_rv32_failure_reporting.py\", line 124, in command\n    raise RuntimeError('COMMAND_DEADLINE')\nRuntimeError: COMMAND_DEADLINE\n",
+    "cause_chain": [],
+    "operation_context": null,
+    "structured_observations": null,
+    "prelaunch_git_observations": null
+  },
+  "secondary_reporting_errors": [
+    {
+      "phase": "command_receipt_observed",
+      "type": "JournalOperationFailure",
+      "message": "JOURNAL_OPERATION_FAILED:append_event:D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c1\\primary_and_result_ack\\progress.jsonl:FinalizationError:FINALIZATION_UNCONFIRMED",
+      "repr": "JournalOperationFailure('JOURNAL_OPERATION_FAILED:append_event:D:\\\\rk-soc-261130-9d6c42\\\\observed-three-20261205-6d82ac\\\\stage-c1\\\\primary_and_result_ack\\\\progress.jsonl:FinalizationError:FINALIZATION_UNCONFIRMED')",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\run_rv32_soc.py\", line 56, in journal_command\n    result = session.command(label, argv, cwd, seconds, allowed=allowed, required=required, forbidden=forbidden)\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\qualify_rv32_failure_reporting.py\", line 124, in command\n    raise RuntimeError('COMMAND_DEADLINE')\nRuntimeError: COMMAND_DEADLINE\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\run_journal.py\", line 105, in _bounded\n    value = self.bounded_io(fn, seconds)\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\qualify_rv32_failure_reporting.py\", line 135, in <lambda>\n    self.bounded_io=lambda fn,seconds: original_io(fn,seconds,_control='missing_ack')\n                                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\observe_rv32_reporting_io.py\", line 86, in measured\n    value=self.original(fn,seconds,original_obs,_control)\n  File \"D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\soc_exec.py\", line 62, in bounded_io\n    raise FinalizationError('FINALIZATION_UNCONFIRMED', observations)\nsoc_exec.FinalizationError: FINALIZATION_UNCONFIRMED\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\run_rv32_soc.py\", line 41, in emit_during_failure\n    journal.emit(event, **fields)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\qualify_rv32_failure_reporting.py\", line 136, in emit\n    try:return super().emit(event,**fields)\n               ~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\run_journal.py\", line 160, in emit\n    self._bounded(\"progress_journal\", \"append_event\", self.progress_path,\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                  append, WRITE_SECONDS)\n                  ^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\run_journal.py\", line 116, in _bounded\n    raise JournalOperationFailure(context) from exc\nrun_journal.JournalOperationFailure: JOURNAL_OPERATION_FAILED:append_event:D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c1\\primary_and_result_ack\\progress.jsonl:FinalizationError:FINALIZATION_UNCONFIRMED\n",
+      "cause_chain": [
+        {
+          "type": "FinalizationError",
+          "message": "FINALIZATION_UNCONFIRMED",
+          "repr": "FinalizationError('FINALIZATION_UNCONFIRMED')"
+        },
+        {
+          "type": "RuntimeError",
+          "message": "COMMAND_DEADLINE",
+          "repr": "RuntimeError('COMMAND_DEADLINE')"
+        }
+      ],
+      "operation_context": {
+        "phase": "progress_journal",
+        "operation": "append_event",
+        "path": "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c1\\primary_and_result_ack\\progress.jsonl",
+        "timeout_seconds": 5.0,
+        "started_monotonic": 20635.8389933,
+        "completed_monotonic": 20640.8433232,
+        "elapsed_seconds": 5.004329899998993,
+        "status": "FAILED",
+        "exception": {
+          "type": "FinalizationError",
+          "message": "FINALIZATION_UNCONFIRMED",
+          "repr": "FinalizationError('FINALIZATION_UNCONFIRMED')",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\run_rv32_soc.py\", line 56, in journal_command\n    result = session.command(label, argv, cwd, seconds, allowed=allowed, required=required, forbidden=forbidden)\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\qualify_rv32_failure_reporting.py\", line 124, in command\n    raise RuntimeError('COMMAND_DEADLINE')\nRuntimeError: COMMAND_DEADLINE\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\run_journal.py\", line 105, in _bounded\n    value = self.bounded_io(fn, seconds)\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\qualify_rv32_failure_reporting.py\", line 135, in <lambda>\n    self.bounded_io=lambda fn,seconds: original_io(fn,seconds,_control='missing_ack')\n                                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\observe_rv32_reporting_io.py\", line 86, in measured\n    value=self.original(fn,seconds,original_obs,_control)\n  File \"D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\soc_exec.py\", line 62, in bounded_io\n    raise FinalizationError('FINALIZATION_UNCONFIRMED', observations)\nsoc_exec.FinalizationError: FINALIZATION_UNCONFIRMED\n",
+          "cause_chain": [
+            {
+              "type": "RuntimeError",
+              "message": "COMMAND_DEADLINE",
+              "repr": "RuntimeError('COMMAND_DEADLINE')"
+            }
+          ],
+          "structured_observations": [
+            {
+              "phase": "caller_start",
+              "at": 20635.8395195,
+              "deadline": 20640.839515
+            },
+            {
+              "phase": "operation_start",
+              "at": 20635.8397298
+            },
+            {
+              "phase": "wait_enter",
+              "at": 20635.8398375
+            },
+            {
+              "phase": "operation_completed",
+              "at": 20635.8505871,
+              "error": null
+            },
+            {
+              "phase": "injected_missing_ack",
+              "at": 20635.8505932
+            },
+            {
+              "phase": "ack_received",
+              "at": 20640.8419118,
+              "received": false,
+              "thread_alive": false
+            },
+            {
+              "phase": "caller_decision",
+              "at": 20640.8419567,
+              "accepted": false
+            }
+          ]
+        }
+      },
+      "structured_observations": null,
+      "prelaunch_git_observations": null
+    }
+  ],
+  "commands": [
+    {
+      "label": "amba-head",
+      "status": "PASS",
+      "process_complete": true,
+      "exit_code": 0,
+      "finished_at": 1.0,
+      "synthetic": true
+    },
+    {
+      "label": "amba-clean",
+      "status": "PASS",
+      "process_complete": true,
+      "exit_code": 0,
+      "finished_at": 1.0,
+      "synthetic": true
+    },
+    {
+      "label": "version",
+      "status": "PASS",
+      "process_complete": true,
+      "exit_code": 0,
+      "finished_at": 1.0,
+      "synthetic": true
+    },
+    {
+      "label": "isa_w_first",
+      "status": "FAIL",
+      "error": "COMMAND_DEADLINE",
+      "exit_code": 124,
+      "process_complete": false,
+      "unresolved_owned": [
+        {
+          "pid": 999,
+          "creation_filetime": 42,
+          "wait": 258,
+          "exit_value": 124
+        }
+      ],
+      "cleanup_error": "OWNED_COMPLETION_UNCONFIRMED",
+      "finished_at": 1.0,
+      "synthetic": true
+    }
+  ],
+  "counts": {
+    "PASS": 0,
+    "FAIL": 1,
+    "INCOMPLETE": 0,
+    "NOT RUN": 1
+  }
+}

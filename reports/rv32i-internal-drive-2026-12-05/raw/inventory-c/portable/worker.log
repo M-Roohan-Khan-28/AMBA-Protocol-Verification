@@ -1,0 +1,41 @@
+STAGE_PASS top=unit_test log=unit_test
+STAGE_PASS top=register_file_test log=register_file_test
+STAGE_PASS top=decode_test log=decode_test
+STAGE_PASS top=control_test log=control_test
+STAGE_PASS top=cpu_test log=cpu_test
+STAGE_PASS top=sram_test log=sram_test
+STAGE_PASS top=axi_slave_test log=axi_slave_test
+STAGE_PASS top=axi_master_test log=axi_master_test
+STAGE_PASS top=axi_reset_test log=axi_reset_test
+STAGE_PASS top=soc_integration_test log=soc_integration_test
+STAGE_PASS top=cpu_isa_test log=cpu_isa_test
+STAGE_PASS top=delayed_core_test log=delayed_core_test
+STAGE_PASS top=fault_test log=fault_test
+STAGE_PASS top=tb_top log=tb_top
+STAGE_PASS top=cpu_isa_test log=cpu_arithmetic
+STAGE_PASS top=cpu_isa_test log=cpu_branch
+STAGE_PASS top=cpu_isa_test log=cpu_load_store
+STAGE_PASS top=axi_master_test log=master_address_first
+STAGE_PASS top=axi_master_test log=master_together
+STAGE_PASS top=tb_top log=oop_seed_17
+STAGE_PASS top=tb_top log=oop_seed_2026
+STAGE_PASS top=varying_latency_core_test log=varying_latency_1
+STAGE_PASS top=varying_latency_core_test log=varying_latency_17
+STAGE_PASS top=varying_latency_core_test log=varying_latency_2026
+FINALIZATION_OBSERVATION {"path": "C:\\rk-soc-261205-f9ff5b\\inventory-c\\portable\\checker-response-order\\RESULTS.json", "events": [{"phase": "caller_start", "at": 32480.4156635, "deadline": 32485.4156589}, {"phase": "operation_start", "at": 32480.4160602}, {"phase": "open_start", "at": 32480.4160646}, {"phase": "wait_enter", "at": 32480.4162003}, {"phase": "open_complete", "at": 32480.4169498}, {"phase": "write_complete", "at": 32480.4170079}, {"phase": "flush_complete", "at": 32480.4171898}, {"phase": "fsync_complete", "at": 32480.4178727}, {"phase": "close_complete", "at": 32480.4179863}, {"phase": "operation_completed", "at": 32480.4179985, "error": null}, {"phase": "ack_emission_enter", "at": 32480.4180022}, {"phase": "ack_emission_return", "at": 32480.4180219}, {"phase": "ack_received", "at": 32480.4181975, "received": true, "thread_alive": false}, {"phase": "caller_decision", "at": 32480.418206, "accepted": true}], "dropped": 0}
+QUALIFICATION_PASS
+Repository: RV32I-AXI4-Lite-SoC
+Reviewed baseline: f39edbe0d23e28dafced897a7792bfd5be140b0a
+Observed HEAD: 4c50d2236e4a38057d9145457f3bb2c1a81ee1d5
+No random seed: directed monitor qualification.
+case 0: legal_aw_first_w_first_together_and_read_backpressure: LEGAL_TRAFFIC_ACCEPTED (exit 0)
+case 1: b_without_aw_or_w_held: EXPECTED_VIOLATION_DETECTED (exit 0)
+case 2: b_after_only_aw_held: EXPECTED_VIOLATION_DETECTED (exit 0)
+case 3: b_after_only_w_held: EXPECTED_VIOLATION_DETECTED (exit 0)
+case 4: r_without_ar_held: EXPECTED_VIOLATION_DETECTED (exit 0)
+case 5: same_edge_aw_w_b: EXPECTED_VIOLATION_DETECTED (exit 0)
+case 6: same_edge_ar_r: EXPECTED_VIOLATION_DETECTED (exit 0)
+case 7: older_aw_same_edge_w_b: EXPECTED_VIOLATION_DETECTED (exit 0)
+case 8: older_w_same_edge_aw_b: EXPECTED_VIOLATION_DETECTED (exit 0)
+FINALIZATION_OBSERVATION {"path": "C:\\rk-soc-261205-f9ff5b\\inventory-c\\portable\\results.json", "events": [{"phase": "caller_start", "at": 32480.4480885, "deadline": 32485.4480841}, {"phase": "operation_start", "at": 32480.4484857}, {"phase": "open_start", "at": 32480.4484882}, {"phase": "wait_enter", "at": 32480.4485826}, {"phase": "open_complete", "at": 32480.4492125}, {"phase": "write_complete", "at": 32480.4494332}, {"phase": "flush_complete", "at": 32480.4494367}, {"phase": "fsync_complete", "at": 32480.4504752}, {"phase": "close_complete", "at": 32480.4506055}, {"phase": "operation_completed", "at": 32480.4506191, "error": null}, {"phase": "ack_emission_enter", "at": 32480.4506229}, {"phase": "ack_emission_return", "at": 32480.4506413}, {"phase": "ack_received", "at": 32480.450829, "received": true, "thread_alive": false}, {"phase": "caller_decision", "at": 32480.4508386, "accepted": true}], "dropped": 0}
+PASS REGRESSION 24/24

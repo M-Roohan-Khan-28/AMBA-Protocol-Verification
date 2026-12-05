@@ -1,0 +1,53 @@
+{
+  "status": "FAIL",
+  "outer_exit": 1,
+  "worker_exit": null,
+  "error": "JOURNAL_OPERATION_FAILED:create_progress:D:\\rk-soc-261130-9d6c42\\controller-ack-correction-20261202-c3ad11\\outputs\\targeted-nohdl-01\\prelaunch_journal_failure\\progress.jsonl:OSError:[Errno 5] CONTROLLED_PRELAUNCH_JOURNAL_FAILURE",
+  "controller_run_id": "64b9e93303634b6cbf21894ea9ac9e5b",
+  "controller_phase": "FINALIZATION",
+  "worker_launch": {
+    "requested": false,
+    "observed": false,
+    "requested_monotonic": null,
+    "observed_monotonic": null,
+    "argv_sha256": null
+  },
+  "primary_controller_error": {
+    "phase": "PRELAUNCH_JOURNAL",
+    "type": "JournalOperationFailure",
+    "message": "JOURNAL_OPERATION_FAILED:create_progress:D:\\rk-soc-261130-9d6c42\\controller-ack-correction-20261202-c3ad11\\outputs\\targeted-nohdl-01\\prelaunch_journal_failure\\progress.jsonl:OSError:[Errno 5] CONTROLLED_PRELAUNCH_JOURNAL_FAILURE",
+    "repr": "JournalOperationFailure('JOURNAL_OPERATION_FAILED:create_progress:D:\\\\rk-soc-261130-9d6c42\\\\controller-ack-correction-20261202-c3ad11\\\\outputs\\\\targeted-nohdl-01\\\\prelaunch_journal_failure\\\\progress.jsonl:OSError:[Errno 5] CONTROLLED_PRELAUNCH_JOURNAL_FAILURE')",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\rk-soc-261130-9d6c42\\controller-ack-correction-20261202-c3ad11\\amba\\scripts\\run_journal.py\", line 100, in _bounded\n    raise OSError(5, \"CONTROLLED_PRELAUNCH_JOURNAL_FAILURE\")\nOSError: [Errno 5] CONTROLLED_PRELAUNCH_JOURNAL_FAILURE\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"D:\\rk-soc-261130-9d6c42\\controller-ack-correction-20261202-c3ad11\\amba\\scripts\\run_rv32_soc.py\", line 461, in main\n    journal,intent=prelaunch_journal(args,budget,worker_argv_override,selected_override,\n                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                     controller_run_id,args.controller_fixture_fault)\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\controller-ack-correction-20261202-c3ad11\\amba\\scripts\\run_rv32_soc.py\", line 128, in prelaunch_journal\n    journal = RunJournal(args.output, bounded_io, create=True,\n                         test_fault='create_progress' if fixture_fault == 'prelaunch-journal' else None)\n  File \"D:\\rk-soc-261130-9d6c42\\controller-ack-correction-20261202-c3ad11\\amba\\scripts\\run_journal.py\", line 68, in __init__\n    self._bounded(\"prelaunch_journal\", \"create_progress\", self.progress_path,\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                  create_progress, WRITE_SECONDS)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\controller-ack-correction-20261202-c3ad11\\amba\\scripts\\run_journal.py\", line 112, in _bounded\n    raise JournalOperationFailure(context) from exc\nrun_journal.JournalOperationFailure: JOURNAL_OPERATION_FAILED:create_progress:D:\\rk-soc-261130-9d6c42\\controller-ack-correction-20261202-c3ad11\\outputs\\targeted-nohdl-01\\prelaunch_journal_failure\\progress.jsonl:OSError:[Errno 5] CONTROLLED_PRELAUNCH_JOURNAL_FAILURE\n",
+    "cause_chain": [
+      {
+        "type": "OSError",
+        "message": "[Errno 5] CONTROLLED_PRELAUNCH_JOURNAL_FAILURE",
+        "repr": "OSError(5, 'CONTROLLED_PRELAUNCH_JOURNAL_FAILURE')"
+      }
+    ],
+    "operation_context": {
+      "phase": "prelaunch_journal",
+      "operation": "create_progress",
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-ack-correction-20261202-c3ad11\\outputs\\targeted-nohdl-01\\prelaunch_journal_failure\\progress.jsonl",
+      "timeout_seconds": 5.0,
+      "started_monotonic": 3525698.8946297,
+      "completed_monotonic": 3525698.8946339,
+      "elapsed_seconds": 4.1997991502285e-06,
+      "status": "FAILED",
+      "exception": {
+        "type": "OSError",
+        "message": "[Errno 5] CONTROLLED_PRELAUNCH_JOURNAL_FAILURE",
+        "repr": "OSError(5, 'CONTROLLED_PRELAUNCH_JOURNAL_FAILURE')",
+        "traceback": "Traceback (most recent call last):\n  File \"D:\\rk-soc-261130-9d6c42\\controller-ack-correction-20261202-c3ad11\\amba\\scripts\\run_journal.py\", line 100, in _bounded\n    raise OSError(5, \"CONTROLLED_PRELAUNCH_JOURNAL_FAILURE\")\nOSError: [Errno 5] CONTROLLED_PRELAUNCH_JOURNAL_FAILURE\n",
+        "cause_chain": [],
+        "structured_observations": null
+      }
+    },
+    "structured_observations": null
+  },
+  "primary_worker_error": null,
+  "secondary_reporting_error": null,
+  "finalization_error": null,
+  "acceptance": "CANDIDATE_ONLY",
+  "candidate_sha256": null
+}

@@ -1,0 +1,260 @@
+{
+  "status": "BLOCKED_AT_FRESH_THREE_CONTROL_GATE",
+  "date_pakistan": "2026-12-05",
+  "production_edit": false,
+  "amba_execution_checkout": "aaabefadc2c902c80238227abdf12c75f8455fd4",
+  "tested_observer_implementation": "8becb65f9944ae459c2024f9ead5927a58534d0a",
+  "soc_executor_lock": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+  "inventory_revision": "e848f1109b332e7fe7e3a2f26813bc71ac06877f",
+  "owner_verified": {
+    "login": "M-Roohan-Khan-28",
+    "id": 270144410
+  },
+  "capture": {
+    "controller_native_exit": 0,
+    "worker_native_exit": 0,
+    "worker_exit_source": "Completed existing tool execution session 26042; worker-result also records CAPTURE_AND_DECODE_COMPLETE",
+    "decoder_native_exit": 0,
+    "qualifier_invocations": 1,
+    "new_recording_or_decoder_on_resumption": false
+  },
+  "focused": {
+    "counts": {
+      "PASS": 12,
+      "FAIL": 0
+    },
+    "accepted": true,
+    "native_qualifier_exit": 0,
+    "actual_outer_exit": 0,
+    "process_complete": true,
+    "unresolved_owned": [],
+    "inventory": [
+      {
+        "name": "intended-command-and-secondary",
+        "status": "PASS"
+      },
+      {
+        "name": "intended-result-save-ack-loss",
+        "status": "PASS"
+      },
+      {
+        "name": "early-journal-before-intended-command",
+        "status": "PASS"
+      },
+      {
+        "name": "empty-secondary",
+        "status": "PASS"
+      },
+      {
+        "name": "absent-secondary",
+        "status": "PASS"
+      },
+      {
+        "name": "unexpected-result-save-rejection",
+        "status": "PASS"
+      },
+      {
+        "name": "missing-candidate-snapshot",
+        "status": "PASS"
+      },
+      {
+        "name": "malformed-nested-evidence",
+        "status": "PASS"
+      },
+      {
+        "name": "suppression-complete-three-control-accounting",
+        "status": "PASS"
+      },
+      {
+        "name": "three-intended-controls-accepted",
+        "status": "PASS"
+      },
+      {
+        "name": "old-indexerror-new-retained-failure",
+        "status": "PASS"
+      },
+      {
+        "name": "qualification-report-rejection-enclosing-evidence",
+        "status": "PASS"
+      }
+    ]
+  },
+  "three_controls": {
+    "counts": {
+      "PASS": 0,
+      "FAIL": 1,
+      "INCOMPLETE": 0,
+      "NOT RUN": 2
+    },
+    "native_qualifier_exit": 1,
+    "actual_outer_exit": 1,
+    "outer_exit_source": "Completed tool execution session 49159 and saved supervision wrapper_exit",
+    "report_accepted": true,
+    "process_complete": true,
+    "unresolved_owned": [],
+    "failed_case": "command_failure_and_journal_ack",
+    "primary_failure": {
+      "phase": "worker",
+      "type": "JournalOperationFailure",
+      "message": "JOURNAL_OPERATION_FAILED:append_event:D:\\rk-soc-261130-9d6c42\\capture-repair-20261205-d14fed\\capture-01\\dependent-gates-01\\stage-c1-three-controls\\command_failure_and_journal_ack\\progress.jsonl:FinalizationError:FINALIZATION_UNCONFIRMED",
+      "repr": "JournalOperationFailure('JOURNAL_OPERATION_FAILED:append_event:D:\\\\rk-soc-261130-9d6c42\\\\capture-repair-20261205-d14fed\\\\capture-01\\\\dependent-gates-01\\\\stage-c1-three-controls\\\\command_failure_and_journal_ack\\\\progress.jsonl:FinalizationError:FINALIZATION_UNCONFIRMED')",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\run_journal.py\", line 105, in _bounded\n    value = self.bounded_io(fn, seconds)\n  File \"D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\soc_exec.py\", line 62, in bounded_io\n    raise FinalizationError('FINALIZATION_UNCONFIRMED', observations)\nsoc_exec.FinalizationError: FINALIZATION_UNCONFIRMED\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\run_rv32_soc.py\", line 509, in worker\n    record['amba_revision']=journal_command(session,journal,'amba-head',\n                            ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        ['git','--no-optional-locks','-C',str(ROOT),'rev-parse','HEAD'],args.output,15).strip()\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\run_rv32_soc.py\", line 67, in journal_command\n    journal.emit('command_receipt_observed', label=label, status=rec.get('status'),\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                 exit_code=rec.get('exit_code'), process_complete=rec.get('process_complete'),\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                 finished_at=rec.get('finished_at'), log_sha256=rec.get('log_sha256'))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\qualify_rv32_failure_reporting.py\", line 138, in emit\n    return super().emit(event,**fields)\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\run_journal.py\", line 160, in emit\n    self._bounded(\"progress_journal\", \"append_event\", self.progress_path,\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                  append, WRITE_SECONDS)\n                  ^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\run_journal.py\", line 116, in _bounded\n    raise JournalOperationFailure(context) from exc\nrun_journal.JournalOperationFailure: JOURNAL_OPERATION_FAILED:append_event:D:\\rk-soc-261130-9d6c42\\capture-repair-20261205-d14fed\\capture-01\\dependent-gates-01\\stage-c1-three-controls\\command_failure_and_journal_ack\\progress.jsonl:FinalizationError:FINALIZATION_UNCONFIRMED\n",
+      "cause_chain": [
+        {
+          "type": "FinalizationError",
+          "message": "FINALIZATION_UNCONFIRMED",
+          "repr": "FinalizationError('FINALIZATION_UNCONFIRMED')"
+        }
+      ],
+      "operation_context": {
+        "phase": "progress_journal",
+        "operation": "append_event",
+        "path": "D:\\rk-soc-261130-9d6c42\\capture-repair-20261205-d14fed\\capture-01\\dependent-gates-01\\stage-c1-three-controls\\command_failure_and_journal_ack\\progress.jsonl",
+        "timeout_seconds": 5.0,
+        "started_monotonic": 18714.0360699,
+        "completed_monotonic": 18719.0453691,
+        "elapsed_seconds": 5.009299199999077,
+        "status": "FAILED",
+        "exception": {
+          "type": "FinalizationError",
+          "message": "FINALIZATION_UNCONFIRMED",
+          "repr": "FinalizationError('FINALIZATION_UNCONFIRMED')",
+          "traceback": "Traceback (most recent call last):\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\run_journal.py\", line 105, in _bounded\n    value = self.bounded_io(fn, seconds)\n  File \"D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\soc_exec.py\", line 62, in bounded_io\n    raise FinalizationError('FINALIZATION_UNCONFIRMED', observations)\nsoc_exec.FinalizationError: FINALIZATION_UNCONFIRMED\n",
+          "cause_chain": [],
+          "structured_observations": [
+            {
+              "phase": "caller_start",
+              "at": 18714.0360816,
+              "deadline": 18719.0360798
+            },
+            {
+              "phase": "operation_start",
+              "at": 18714.0363636
+            },
+            {
+              "phase": "wait_enter",
+              "at": 18714.0364194
+            },
+            {
+              "phase": "ack_received",
+              "at": 18719.0453434,
+              "received": false,
+              "thread_alive": true
+            },
+            {
+              "phase": "caller_decision",
+              "at": 18719.0453474,
+              "accepted": false
+            }
+          ]
+        }
+      },
+      "structured_observations": null,
+      "prelaunch_git_observations": null
+    },
+    "result_persistence_error": {
+      "phase": "candidate_result_save",
+      "type": "FinalizationError",
+      "message": "FINALIZATION_UNCONFIRMED",
+      "repr": "FinalizationError('FINALIZATION_UNCONFIRMED')",
+      "traceback": "Traceback (most recent call last):\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\run_rv32_soc.py\", line 327, in persist_worker_result\n    save_json(path, record)\n    ~~~~~~~~~^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\qualify_rv32_failure_reporting.py\", line 144, in controlled_save\n    value=original_save(path,record)\n  File \"D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\soc_exec.py\", line 87, in save_json\n    return bounded_io(write, observations=observations)\n  File \"D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\soc_exec.py\", line 62, in bounded_io\n    raise FinalizationError('FINALIZATION_UNCONFIRMED', observations)\nsoc_exec.FinalizationError: FINALIZATION_UNCONFIRMED\n",
+      "cause_chain": [],
+      "operation_context": null,
+      "structured_observations": [
+        {
+          "phase": "caller_start",
+          "at": 18719.0493289,
+          "deadline": 18724.0493273
+        },
+        {
+          "phase": "operation_start",
+          "at": 18719.0496838
+        },
+        {
+          "phase": "open_start",
+          "at": 18719.0496865
+        },
+        {
+          "phase": "wait_enter",
+          "at": 18719.0497511
+        },
+        {
+          "phase": "ack_received",
+          "at": 18724.0616766,
+          "received": false,
+          "thread_alive": true
+        },
+        {
+          "phase": "caller_decision",
+          "at": 18724.0616883,
+          "accepted": false
+        }
+      ],
+      "prelaunch_git_observations": null,
+      "path": "D:\\rk-soc-261130-9d6c42\\capture-repair-20261205-d14fed\\capture-01\\dependent-gates-01\\stage-c1-three-controls\\command_failure_and_journal_ack\\results.json"
+    },
+    "diagnostics": [
+      "INTENDED_COMMAND_NOT_REACHED",
+      "INTENDED_JOURNAL_INJECTION_NOT_ARMED",
+      "UNEXPECTED_PRIMARY_FAILURE",
+      "WORKER_CASE_ACCOUNTING",
+      "PRIMARY_RECEIPT_MISSING_OR_UNEXPECTED",
+      "EXPECTED_SECONDARY_ERROR_MISSING_OR_INVALID",
+      "EXPECTED_JOURNAL_ACK_LOSS_NOT_CONFIRMED",
+      "UNEXPECTED_RESULT_SAVE_REJECTION"
+    ],
+    "remaining_cases": [
+      {
+        "name": "unconfirmed_cleanup_and_journal_ack",
+        "status": "NOT RUN",
+        "reason": "SUPPRESSED_AFTER_UNEXPECTED_FAILURE:command_failure_and_journal_ack"
+      },
+      {
+        "name": "primary_and_result_ack",
+        "status": "NOT RUN",
+        "reason": "SUPPRESSED_AFTER_UNEXPECTED_FAILURE:command_failure_and_journal_ack"
+      }
+    ]
+  },
+  "markers": {
+    "focused_completion": 1,
+    "qualification_report_accepted": 1,
+    "qualification_report_failure_evidence": 0
+  },
+  "withheld": [
+    {
+      "stage": "five-group controller qualification",
+      "NOT RUN": 5
+    },
+    {
+      "stage": "isolated W-first diagnostic",
+      "status": "NOT RUN"
+    },
+    {
+      "stage": "complete SoC inventory",
+      "NOT RUN": 25
+    }
+  ],
+  "historical_focused_save_failure": "NOT REPRODUCED in this capture; unchanged older failure remains valid",
+  "trace_limitations": {
+    "events_lost": 2,
+    "metadata_schema_errors": 7,
+    "buffers_lost": 0,
+    "later_gate_not_in_capture": true
+  },
+  "root_completion_record_updates": "NOT ATTEMPTED; prior policy denial respected",
+  "unchanged_NOT_RUN": [
+    "functional coverage",
+    "constrained randomization",
+    "original advanced ALU environment",
+    "original advanced APB environment"
+  ],
+  "not_established": [
+    "lifecycle repeatability",
+    "full RV32I ISA or AXI compliance",
+    "synthesis",
+    "timing",
+    "FPGA",
+    "hardware"
+  ]
+}

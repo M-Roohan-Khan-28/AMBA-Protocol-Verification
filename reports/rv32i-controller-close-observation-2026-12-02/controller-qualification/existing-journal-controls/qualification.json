@@ -1,0 +1,428 @@
+{
+  "schema": "rv32i-run-journal-qualification-v1",
+  "status": "PASS",
+  "fixture_sha256": "dc460caad7c49d508a7d55acd94fd1ae0147c913188e7fb06b030f2982f4dbef",
+  "journal_sha256": "4a78629b3a53be764722078364e856d12132c8484f7ce36e5de42deea7b82c9c",
+  "fixtures": {
+    "normal": {
+      "status": "PASS",
+      "receipt": {
+        "argv": [
+          "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "-B",
+          "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\amba\\scripts\\journal_fixture.py",
+          "--mode",
+          "normal",
+          "--output",
+          "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\controller-qualification\\existing-journal-controls\\normal",
+          "--soc-root",
+          "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked"
+        ],
+        "cwd": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\amba",
+        "log": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\controller-qualification\\existing-journal-controls\\normal.log",
+        "started_at": 3537797.1595428,
+        "deadline": 3537805.1595428,
+        "status": "COMPLETE",
+        "exit_code": 0,
+        "process_complete": true,
+        "events": [
+          {
+            "event": "created_suspended",
+            "at": 3537797.1800304,
+            "pid": 50236,
+            "creation_filetime": 134406746933883462,
+            "handle": 176
+          },
+          {
+            "event": "contained_before_resume",
+            "at": 3537797.1801109
+          },
+          {
+            "event": "resumed",
+            "at": 3537797.1801232
+          },
+          {
+            "event": "member_retained",
+            "at": 3537797.2009276,
+            "pid": 36208,
+            "creation_filetime": 134406746934095824,
+            "handle": 204
+          },
+          {
+            "event": "completion_confirmed",
+            "at": 3537797.6555341
+          },
+          {
+            "event": "job_closed",
+            "at": 3537797.6556318,
+            "api_success": true,
+            "error": 0
+          }
+        ],
+        "owned": [
+          {
+            "pid": 50236,
+            "creation_filetime": 134406746933883462,
+            "handle": 176,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 3537797.6554897
+          },
+          {
+            "pid": 36208,
+            "creation_filetime": 134406746934095824,
+            "handle": 204,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 3537797.6555135
+          }
+        ],
+        "error": null,
+        "job_active_observed": 0,
+        "observation_at": 3537797.6555186,
+        "finished_at": 3537797.6642356,
+        "unresolved_owned": []
+      },
+      "log_sha256": "28ed3958d80e2598f1023a0c242b65531fde4e81f6e47f29eef09b2360d653cb",
+      "reconciliation": {
+        "schema": "rv32i-run-journal-v1",
+        "authority": "NON_AUTHORITATIVE_PROGRESS_ONLY",
+        "selected_inventory": [
+          "fixture_case"
+        ],
+        "cases": [
+          {
+            "case": "fixture_case",
+            "planned": true,
+            "execution_observed": true,
+            "terminal": "PASS_CANDIDATE",
+            "accepted_completed_result": true,
+            "reconciliation": "ACCEPTED_COMPLETED_RESULT"
+          }
+        ],
+        "pass_authorized_by_journal": false
+      }
+    },
+    "failure": {
+      "status": "PASS",
+      "receipt": {
+        "argv": [
+          "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "-B",
+          "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\amba\\scripts\\journal_fixture.py",
+          "--mode",
+          "failure",
+          "--output",
+          "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\controller-qualification\\existing-journal-controls\\failure",
+          "--soc-root",
+          "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked"
+        ],
+        "cwd": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\amba",
+        "log": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\controller-qualification\\existing-journal-controls\\failure.log",
+        "started_at": 3537797.8085945,
+        "deadline": 3537805.8085945,
+        "status": "COMPLETE",
+        "exit_code": 23,
+        "process_complete": true,
+        "events": [
+          {
+            "event": "created_suspended",
+            "at": 3537797.8343912,
+            "pid": 51792,
+            "creation_filetime": 134406746940382433,
+            "handle": 204
+          },
+          {
+            "event": "contained_before_resume",
+            "at": 3537797.8344763
+          },
+          {
+            "event": "resumed",
+            "at": 3537797.8344853
+          },
+          {
+            "event": "member_retained",
+            "at": 3537797.8550074,
+            "pid": 24372,
+            "creation_filetime": 134406746940645672,
+            "handle": 476
+          },
+          {
+            "event": "completion_confirmed",
+            "at": 3537798.268569
+          },
+          {
+            "event": "job_closed",
+            "at": 3537798.2686144,
+            "api_success": true,
+            "error": 0
+          }
+        ],
+        "owned": [
+          {
+            "pid": 51792,
+            "creation_filetime": 134406746940382433,
+            "handle": 204,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 23,
+            "at": 3537798.2685314
+          },
+          {
+            "pid": 24372,
+            "creation_filetime": 134406746940645672,
+            "handle": 476,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 3537798.2685509
+          }
+        ],
+        "error": null,
+        "job_active_observed": 0,
+        "observation_at": 3537798.2685559,
+        "finished_at": 3537798.2774429,
+        "unresolved_owned": []
+      },
+      "log_sha256": "897d5a86a23259acd0ed91ad39a263c9e3acf3ea576dfa5524105a6fb5da761d",
+      "reconciliation": {
+        "schema": "rv32i-run-journal-v1",
+        "authority": "NON_AUTHORITATIVE_PROGRESS_ONLY",
+        "selected_inventory": [
+          "fixture_case"
+        ],
+        "cases": [
+          {
+            "case": "fixture_case",
+            "planned": true,
+            "execution_observed": true,
+            "terminal": "FAIL",
+            "accepted_completed_result": false,
+            "reconciliation": "TERMINAL_FAIL_NOT_ACCEPTED"
+          }
+        ],
+        "pass_authorized_by_journal": false
+      }
+    },
+    "interrupt": {
+      "status": "PASS",
+      "receipt": {
+        "argv": [
+          "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "-B",
+          "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\amba\\scripts\\journal_fixture.py",
+          "--mode",
+          "interrupt",
+          "--output",
+          "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\controller-qualification\\existing-journal-controls\\interrupt",
+          "--soc-root",
+          "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked"
+        ],
+        "cwd": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\amba",
+        "log": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\controller-qualification\\existing-journal-controls\\interrupt.log",
+        "started_at": 3537798.3894662,
+        "deadline": 3537806.3894662,
+        "status": "COMPLETE",
+        "exit_code": 130,
+        "process_complete": true,
+        "events": [
+          {
+            "event": "created_suspended",
+            "at": 3537798.4098963,
+            "pid": 52092,
+            "creation_filetime": 134406746946170935,
+            "handle": 520
+          },
+          {
+            "event": "contained_before_resume",
+            "at": 3537798.4099556
+          },
+          {
+            "event": "resumed",
+            "at": 3537798.4099633
+          },
+          {
+            "event": "member_retained",
+            "at": 3537798.4306556,
+            "pid": 23816,
+            "creation_filetime": 134406746946400477,
+            "handle": 532
+          },
+          {
+            "event": "completion_confirmed",
+            "at": 3537802.4421621
+          },
+          {
+            "event": "job_closed",
+            "at": 3537802.4421951,
+            "api_success": true,
+            "error": 0
+          }
+        ],
+        "owned": [
+          {
+            "pid": 52092,
+            "creation_filetime": 134406746946170935,
+            "handle": 520,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 130,
+            "at": 3537802.4421387
+          },
+          {
+            "pid": 23816,
+            "creation_filetime": 134406746946400477,
+            "handle": 532,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 3537802.4421521
+          }
+        ],
+        "error": null,
+        "job_active_observed": 0,
+        "observation_at": 3537802.4421556,
+        "finished_at": 3537802.4522319,
+        "unresolved_owned": []
+      },
+      "log_sha256": "1041dbffd3dd5b9e4e6c073988e8d6dcbe6662750523dd92d198825ca8b867f6",
+      "reconciliation": {
+        "schema": "rv32i-run-journal-v1",
+        "authority": "NON_AUTHORITATIVE_PROGRESS_ONLY",
+        "selected_inventory": [
+          "fixture_case"
+        ],
+        "cases": [
+          {
+            "case": "fixture_case",
+            "planned": true,
+            "execution_observed": true,
+            "terminal": "INCOMPLETE",
+            "accepted_completed_result": false,
+            "reconciliation": "TERMINAL_INCOMPLETE_NOT_ACCEPTED"
+          }
+        ],
+        "pass_authorized_by_journal": false
+      }
+    },
+    "incomplete": {
+      "status": "PASS",
+      "receipt": {
+        "argv": [
+          "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "-B",
+          "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\amba\\scripts\\journal_fixture.py",
+          "--mode",
+          "incomplete",
+          "--output",
+          "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\controller-qualification\\existing-journal-controls\\incomplete",
+          "--soc-root",
+          "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked"
+        ],
+        "cwd": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\amba",
+        "log": "D:\\rk-soc-261130-9d6c42\\log-close-20261202-58ea9a\\controller-qualification\\existing-journal-controls\\incomplete.log",
+        "started_at": 3537802.565524,
+        "deadline": 3537810.565524,
+        "status": "COMPLETE",
+        "exit_code": 75,
+        "process_complete": true,
+        "events": [
+          {
+            "event": "created_suspended",
+            "at": 3537802.5972522,
+            "pid": 31612,
+            "creation_filetime": 134406746987988563,
+            "handle": 588
+          },
+          {
+            "event": "contained_before_resume",
+            "at": 3537802.5973584
+          },
+          {
+            "event": "resumed",
+            "at": 3537802.5975924
+          },
+          {
+            "event": "member_retained",
+            "at": 3537802.6182107,
+            "pid": 34196,
+            "creation_filetime": 134406746988266431,
+            "handle": 300
+          },
+          {
+            "event": "completion_confirmed",
+            "at": 3537803.0365579
+          },
+          {
+            "event": "job_closed",
+            "at": 3537803.0366648,
+            "api_success": true,
+            "error": 0
+          }
+        ],
+        "owned": [
+          {
+            "pid": 31612,
+            "creation_filetime": 134406746987988563,
+            "handle": 588,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 75,
+            "at": 3537803.0363868
+          },
+          {
+            "pid": 34196,
+            "creation_filetime": 134406746988266431,
+            "handle": 300,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 3537803.0364436
+          }
+        ],
+        "error": null,
+        "job_active_observed": 0,
+        "observation_at": 3537803.0364535,
+        "finished_at": 3537803.0427338,
+        "unresolved_owned": []
+      },
+      "log_sha256": "f9c8df89ebf2a7553b467ea84a6c304d6a8c277d4f19c28f87123c8187dfe13b",
+      "reconciliation": {
+        "schema": "rv32i-run-journal-v1",
+        "authority": "NON_AUTHORITATIVE_PROGRESS_ONLY",
+        "selected_inventory": [
+          "fixture_case"
+        ],
+        "cases": [
+          {
+            "case": "fixture_case",
+            "planned": true,
+            "execution_observed": true,
+            "terminal": null,
+            "accepted_completed_result": false,
+            "reconciliation": "INCOMPLETE_NO_TERMINAL"
+          }
+        ],
+        "pass_authorized_by_journal": false
+      }
+    }
+  },
+  "failures": [],
+  "simulator_launches": 0,
+  "counts": {
+    "PASS": 4,
+    "FAIL": 0,
+    "NOT RUN": 0
+  },
+  "qualifier_exit": 0
+}

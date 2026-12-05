@@ -1,0 +1,13 @@
+FINALIZATION_OBSERVATION {"path": "D:\\rk-soc-261130-9d6c42\\failure-qualifier-20261204-edc6df\\focused-02\\controls.json", "events": [{"phase": "caller_start", "at": 3740512.668149, "deadline": 3740517.6681415}, {"phase": "operation_start", "at": 3740512.6688539}, {"phase": "open_start", "at": 3740512.668863}, {"phase": "wait_enter", "at": 3740512.6691276}, {"phase": "open_complete", "at": 3740512.669708}, {"phase": "write_complete", "at": 3740516.1655938}, {"phase": "flush_complete", "at": 3740516.1656119}, {"phase": "ack_received", "at": 3740517.6824393, "received": false, "thread_alive": true}, {"phase": "caller_decision", "at": 3740517.6824483, "accepted": false}], "dropped": 0}
+Traceback (most recent call last):
+  File "D:\rk-soc-261130-9d6c42\failure-qualifier-20261204-edc6df\amba\scripts\qualify_rv32_failure_controls.py", line 123, in <module>
+    if __name__=='__main__':raise SystemExit(main())
+                                             ~~~~^^
+  File "D:\rk-soc-261130-9d6c42\failure-qualifier-20261204-edc6df\amba\scripts\qualify_rv32_failure_controls.py", line 118, in main
+    soc_exec.save_json(a.output/'controls.json',report)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\rk-soc-261130-9d6c42\controller-acceptance-20261130-6e9c76\soc-locked\scripts\soc_exec.py", line 87, in save_json
+    return bounded_io(write, observations=observations)
+  File "D:\rk-soc-261130-9d6c42\controller-acceptance-20261130-6e9c76\soc-locked\scripts\soc_exec.py", line 62, in bounded_io
+    raise FinalizationError('FINALIZATION_UNCONFIRMED', observations)
+soc_exec.FinalizationError: FINALIZATION_UNCONFIRMED

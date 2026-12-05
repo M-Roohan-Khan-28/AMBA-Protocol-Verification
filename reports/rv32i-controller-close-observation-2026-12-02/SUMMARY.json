@@ -1,0 +1,144 @@
+{
+  "schema": "rv32-close-followup-summary-v1",
+  "status": "BLOCKED",
+  "amba_candidate": "bb30fa4a19d22a2c6d37ef9c93953f2e8490d1e0",
+  "soc_lock": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+  "inventory_revision": "e848f1109b332e7fe7e3a2f26813bc71ac06877f",
+  "seed": 682016495,
+  "close_diagnostic": {
+    "result": "PASS; historical failure NOT REPRODUCED",
+    "qualifier_exit": 0,
+    "outer_exit": 0,
+    "root_cause_fix_claimed": false
+  },
+  "synthetic_journal_reporting": {
+    "PASS": 3,
+    "FAIL": 0,
+    "child_launches": 0
+  },
+  "targeted": {
+    "status": "PASS",
+    "counts": {
+      "PASS": 4,
+      "FAIL": 0,
+      "INCOMPLETE": 0,
+      "NOT RUN": 0
+    },
+    "qualifier_exit": 0,
+    "outer": 0
+  },
+  "controller": {
+    "status": "PASS",
+    "counts": {
+      "PASS": 5,
+      "FAIL": 0,
+      "INCOMPLETE": 0,
+      "NOT RUN": 0
+    },
+    "qualifier_exit": 0,
+    "outer": 0
+  },
+  "assertion": {
+    "status": "PASS",
+    "result": {
+      "legal": 1,
+      "expected_negative": 11,
+      "cases": [
+        [
+          "0",
+          "0",
+          ""
+        ],
+        [
+          "1",
+          "1",
+          "B_ELIGIBILITY"
+        ],
+        [
+          "2",
+          "1",
+          "R_ELIGIBILITY"
+        ],
+        [
+          "3",
+          "1",
+          "B_ELIGIBILITY"
+        ],
+        [
+          "4",
+          "1",
+          "R_ELIGIBILITY"
+        ],
+        [
+          "5",
+          "1",
+          "AW_HOLD"
+        ],
+        [
+          "6",
+          "1",
+          "W_HOLD"
+        ],
+        [
+          "7",
+          "1",
+          "AR_HOLD"
+        ],
+        [
+          "8",
+          "1",
+          "B_HOLD"
+        ],
+        [
+          "9",
+          "1",
+          "R_HOLD"
+        ],
+        [
+          "10",
+          "1",
+          "CPU_HOLD"
+        ],
+        [
+          "11",
+          "1",
+          "CPU_EARLY"
+        ]
+      ]
+    },
+    "diagnostic_exit": 0,
+    "outer": 0
+  },
+  "full_attempt": {
+    "acceptance": "CANDIDATE_ONLY; NOT_AGGREGATE_PASS",
+    "counts": {
+      "PASS": 3,
+      "FAIL": 1,
+      "INCOMPLETE": 0,
+      "NOT RUN": 21
+    },
+    "failed_case": "isa_w_first",
+    "command_error": "COMMAND_DEADLINE",
+    "command_timeout_code": 124,
+    "command_process_complete_at_deadline": false,
+    "native_natural_simulator_exit": "NOT OBSERVED",
+    "worker_exit": 1,
+    "controller_exit": 1,
+    "observer_exit": 1,
+    "neutral_amba_marker_present": true,
+    "success_marker_absent": true,
+    "journal_and_result_ack_failures_preserved": true,
+    "retry": false
+  },
+  "coverage": "NOT RUN",
+  "randomization": "NOT RUN",
+  "original_advanced_ALU_APB": "NOT RUN",
+  "scope_limits": [
+    "full RV32I and AXI compliance",
+    "synthesis",
+    "timing",
+    "FPGA",
+    "hardware"
+  ],
+  "next": "Inspect preserved W-first optimization timeout, unconfirmed cleanup and accompanying persistence failures before further execution"
+}

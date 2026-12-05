@@ -1,0 +1,91 @@
+{
+  "schema": "rv32-guarded-command-v1",
+  "receipt": {
+    "argv": [
+      "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "-B",
+      "D:\\rk-soc-261130-9d6c42\\failure-qualifier-20261204-edc6df\\amba\\scripts\\qualify_rv32_failure_controls.py",
+      "--soc-root",
+      "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "--output",
+      "D:\\rk-soc-261130-9d6c42\\failure-qualifier-20261204-edc6df\\focused-02",
+      "--old-qualifier",
+      "D:\\rk-soc-261130-9d6c42\\failure-qualifier-20261204-edc6df\\old_qualifier.py",
+      "--historical-results",
+      "D:\\rk-soc-261130-9d6c42\\prelaunch-receipt-20261204-2014\\stage2-existing-failure-reporting-01\\command_failure_and_journal_ack\\results.json",
+      "--historical-log",
+      "D:\\rk-soc-261130-9d6c42\\prelaunch-receipt-20261204-2014\\stage2-existing-failure-reporting-01\\command_failure_and_journal_ack\\worker.log"
+    ],
+    "cwd": "D:\\rk-soc-261130-9d6c42\\failure-qualifier-20261204-edc6df\\amba",
+    "log": "D:\\rk-soc-261130-9d6c42\\failure-qualifier-20261204-edc6df\\focused-outer-02\\command.log",
+    "started_at": 3740511.6762911,
+    "deadline": 3740691.6762911,
+    "status": "COMPLETE",
+    "exit_code": 1,
+    "process_complete": true,
+    "events": [
+      {
+        "event": "created_suspended",
+        "at": 3740511.7033908,
+        "pid": 1904,
+        "creation_filetime": 134408773840270769,
+        "handle": 452
+      },
+      {
+        "event": "contained_before_resume",
+        "at": 3740511.7035168
+      },
+      {
+        "event": "resumed",
+        "at": 3740511.7035436
+      },
+      {
+        "event": "member_retained",
+        "at": 3740511.7241305,
+        "pid": 44648,
+        "creation_filetime": 134408773840532468,
+        "handle": 460
+      },
+      {
+        "event": "completion_confirmed",
+        "at": 3740519.4092186
+      },
+      {
+        "event": "job_closed",
+        "at": 3740519.4096923,
+        "api_success": true,
+        "error": 0
+      }
+    ],
+    "owned": [
+      {
+        "pid": 1904,
+        "creation_filetime": 134408773840270769,
+        "handle": 452,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 1,
+        "at": 3740519.4091486
+      },
+      {
+        "pid": 44648,
+        "creation_filetime": 134408773840532468,
+        "handle": 460,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 3740519.4091857
+      }
+    ],
+    "error": null,
+    "job_active_observed": 0,
+    "observation_at": 3740519.4091938,
+    "finished_at": 3740519.4163178,
+    "unresolved_owned": []
+  },
+  "wrapper_exit": 1,
+  "executor_sha256": "fbcb3c75cad6ec520952093de37ce17217f57fcc0c6a320cb777c134bb5b33b1",
+  "wrapper_sha256": "ad40d9c3cc48568a9d712801fdd9f5b6eba618f81b320db6cb96949b3355f8a7"
+}

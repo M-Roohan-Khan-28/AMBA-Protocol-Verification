@@ -1,0 +1,1069 @@
+{
+  "utc": "2026-12-05T06:58:57.989703+00:00",
+  "kind": "One observed complete three-control qualification; no focused/capture/decoder retry",
+  "command": [
+    "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-B",
+    "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\run_bounded_command.py",
+    "--soc",
+    "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+    "--cwd",
+    "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+    "--output",
+    "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c1-outer",
+    "--seconds",
+    "180",
+    "--",
+    "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+    "-B",
+    "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\qualify_rv32_failure_reporting.py",
+    "--soc-root",
+    "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+    "--output",
+    "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c1",
+    "--observe-io"
+  ],
+  "cwd": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+  "normal_context": true,
+  "preflight_pid": 23376,
+  "environment": {
+    "TEMP": "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\tmp",
+    "TMP": "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\tmp",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONOPTIMIZE": "0",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_NO_LAZY_FETCH": "1"
+  },
+  "head": "76be845c294008dd816e0ad546f6b7e59fde4cf0",
+  "implementation": "8becb65f9944ae459c2024f9ead5927a58534d0a",
+  "soc_lock": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+  "bound_seconds": 180,
+  "persistence_seconds": 5,
+  "inventory": [
+    "command_failure_and_journal_ack",
+    "unconfirmed_cleanup_and_journal_ack",
+    "primary_and_result_ack"
+  ],
+  "expected_counts": {
+    "PASS": 3,
+    "FAIL": 0,
+    "INCOMPLETE": 0,
+    "NOT RUN": 0
+  },
+  "required_marker": "RV32_FAILURE_REPORTING_QUALIFICATION_PASS cases=3",
+  "required_observer_marker": "REPORTING_IO_OBSERVATION",
+  "accepted_focused_reused": {
+    "counts": {
+      "PASS": 12,
+      "FAIL": 0
+    },
+    "qualifier_exit": 0,
+    "outer_exit": 0,
+    "path": "D:\\rk-soc-261130-9d6c42\\capture-repair-20261205-d14fed\\capture-01"
+  },
+  "reused_precheck_path": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\reports\\rv32i-focused-save-observation-2026-12-05\\INPUT_PRECHECK.json",
+  "reused_precheck_sha256": "9dc4955ee236af1156e2a8bdd105b67be5b3845394eee9d6749f0736a24449c7",
+  "input_checks": [
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\controller_fixture_worker.py",
+      "sha256": "68150d83e42995624d0eae18d0e917feea605ed53c2654c0075a9a12bdbb0c1b"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\run_journal.py",
+      "sha256": "baceb6b25b3e43885967941bda362f711516b388c0d33a113fdc7e26b22c8ccc"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\run_rv32_soc.py",
+      "sha256": "d993c8c177e5fc82eff08efa13044a34acf9184aed1dad12c32534353e7c053e"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\verification\\rv32_uvm\\SOURCE_PROVENANCE.json",
+      "sha256": "0612e2e83f178096d53771419b10232b85a2fead8874c676cf54d8096580f49e"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\verification\\rv32_uvm\\cpu_reference.sv",
+      "sha256": "75f5a9c47297176472cd2eea68addcadf410acf4c766f91a0a2a161bf1a959d6"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\verification\\rv32_uvm\\inventory.json",
+      "sha256": "74746b5e7ac80387f348d95202dec4fa9faee0385724cf1953ac9ac4c75301d8"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\verification\\rv32_uvm\\programs\\alignment.hex",
+      "sha256": "2b9cb4dd068d5af23bddc88d2450b660069e5144c973fedd918e6bfa8a826dc2"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\verification\\rv32_uvm\\programs\\bus_error.hex",
+      "sha256": "49c5c6c749740782dd676177a2236e57f403d54f0b06a18f9dad402b8893d094"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\verification\\rv32_uvm\\programs\\illegal.hex",
+      "sha256": "6ff294c7bd600cfc56e4fe806facf4337f4cd360dc3bb56f873552e340eafb7a"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\verification\\rv32_uvm\\rv32_capability.sv",
+      "sha256": "2ab1b9ebc7eab4174c7cdff478c0364c7f288371de03b00ce1c2fa5cba82484d"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\verification\\rv32_uvm\\rv32_soc_assertions.sv",
+      "sha256": "5e54e89bf74ddaae03c3157afa0dda362b10ddf530646f6820e01195a686ff96"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\verification\\rv32_uvm\\rv32_soc_uvm.sv",
+      "sha256": "047265c8ef372ffb1804cda9bf6554d9a0acfb50d1cb8ee44fd9b8e1494ffe44"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\qualify_rv32_failure_reporting.py",
+      "sha256": "adcbe106729b3abe9617ad11863b17b0698afdfc6287b0e1662f6e7e39e6e354"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\qualify_rv32_failure_controls.py",
+      "sha256": "85e59bbf02aad72beb2e9cd0fb90e628a42a1062816fbdf6eff86899d76bf39e"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\observe_rv32_reporting_io.py",
+      "sha256": "8b85edf5dc749ec5d41537ca61e5572c2a209d8b12a33de5f4cead2d1e17cc38"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\observe_rv32_focused_controls.py",
+      "sha256": "5112ddccd855a2969fec24a9a73b8c2b44895635fdcb7b68652dbfdcafc9ddc5"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\qualify_rv32_controller.py",
+      "sha256": "9e7ea7d7033e20850ac79cc9d2b09c7fad201228f657ee4a851d31c7b28b90fd"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\qualify_rv32_controller_controls.py",
+      "sha256": "3dc54a87be9773ad6a82e6c3e9b80efacfd32dfea2123f50d6a1c76b031079c5"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\qualify_prelaunch_git_reporting.py",
+      "sha256": "834a1607e87210847ede82ff13e98d81dcc4af68c68bffbb9665bea127aebe6d"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\programs\\arithmetic.hex",
+      "sha256": "a311dad1171b3183f88abe48a3dc83a992620e07d7a75dbd79fde181d48346b9"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\programs\\arithmetic.lst",
+      "sha256": "28f2c6819efb9ac4b4419ccc8a49cc5caf9985996388220f41553d29bb7714fe"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\programs\\branch.hex",
+      "sha256": "8b7bd66ec9128ffc778cc177cf061b34565bd3a9128a8f35b459d834991f846f"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\programs\\branch.lst",
+      "sha256": "10a556be96cafe8f0b84bbab1bb7aa1fe8d47a1cf2934225eb48821110224448"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\programs\\integration.S",
+      "sha256": "a4c0387d020b1b30722d9cb9206243f467a87ff15b85575e34b3385edc309873"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\programs\\integration.hex",
+      "sha256": "67666b7b9799a2c7b9d29049872b6d2507d9160934cfe963a054abba815617d1"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\programs\\isa.hex",
+      "sha256": "24242cff0eef5c47728064a2d35b6c7024417d56c32086b89c6916803aafa06a"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\programs\\isa.lst",
+      "sha256": "9f8f0c6d2ea2b880ebdf5d07eed1f022cb88562b8c411423cd2311fd88cebef4"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\programs\\load_store.hex",
+      "sha256": "cddf3c60278ebc82aed79ccca3609a4eeaadc312dda1c30ecd4a2e0c90e7b139"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\programs\\load_store.lst",
+      "sha256": "83662e4de33b2bc50a1a549834d7e876e9eef192b2c5c74f6960c5d9e065f5dc"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\axi\\axi_lite_master.sv",
+      "sha256": "1cb04af6f7c1fa33299bb4f7a60d19f32a6e8ff52cbc45bcf6c7eac04047ae5c"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\axi\\axi_lite_slave.sv",
+      "sha256": "1ce68f13ff57c35b5c76e0668608b4d3dfabb0c2e7137ea1fce87293a3dc4c01"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\cpu\\alu.sv",
+      "sha256": "03819a3750f22963c7374c91c547f4d93c9534bad9f743a78ad0931c585e06d2"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\cpu\\branch_unit.sv",
+      "sha256": "700dfd8d7c020b8962df2d7ee97c8511d483139329c47fb4ffc77246c51df366"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\cpu\\control_unit.sv",
+      "sha256": "e4fd9c12a65b249574855563ac4b82329fa8abc3bf6013a2c0f2ca59bb4556ef"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\cpu\\immediate_generator.sv",
+      "sha256": "b4831f159ebf6c0c86044d01c3ce67a15479c480ce921c9fb242a6eb99258c5c"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\cpu\\instruction_decoder.sv",
+      "sha256": "799e44ce3a83812f00ca79da3c3b4d448eb60bca43aed6fdea626e443037f637"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\cpu\\load_store_unit.sv",
+      "sha256": "1adc3c9d5e94702dd5af864948da5f7a0a85611d75f7f5c4958c7307e770b556"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\cpu\\pc.sv",
+      "sha256": "f24e75a31bdf59caa93a754405bc639ca0fc33fbaacae31d41d85f833e0235e9"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\cpu\\register_file.sv",
+      "sha256": "193dc986f42cff33d27ff30e5573da7ceb20cedcd7c7fee390027d7b05f1b981"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\cpu\\riscv_core.sv",
+      "sha256": "8b809ce48c13f358ca88e844b5d2440cdb28f0acdc6f464404afc0531eb732d0"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\cpu\\rv32_pkg.sv",
+      "sha256": "71e73a3ab3d1f343a121cb6991d0d2c663f3caab556486744606c11e6ee8406d"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\memory\\instruction_memory.sv",
+      "sha256": "f1fadb4741e2b11e614c6c664191ef1cfdce12e57d2eb4c2e7e95d75c4cbeb98"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\memory\\sram.sv",
+      "sha256": "f0f39462ac5091626d137a198bf0af5a278d6a797d8fb1287638e3673ae1b93b"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\rtl\\riscv_soc_top.sv",
+      "sha256": "4fe1242f6ed2a8f2c62d59db0cf6e2d70f3e1113731ea207059d662330bf2283"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\acceptance_controls.py",
+      "sha256": "463b47111b4ed4ff827fd0ebe9de9429973b29c0146d206b2c1e2fd0a3599b9a"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\batch.do",
+      "sha256": "4a97dff8c9e255f91cdc43ff5d22648b86c7cf6e55bcef6cc9d1ffdbbaab3101"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\cpu.f",
+      "sha256": "82fb0d2886670166fab5ab22462b4828f122ffd6de35a1c8f69cd284df57b300"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\execution_evidence.py",
+      "sha256": "2b5ba19e925f8cee2ce6925a94a981115f74c30fc9b0fbc2d075ab964869b2b1"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\filelist.f",
+      "sha256": "cac1415a054151e519fae02900a0949577da2f919da07632e473d62464643b60"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\generate_programs.js",
+      "sha256": "08af0b6733242b24bc42870c04f402216db7177aa011fef4f363e8667565394d"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\observe_execution.py",
+      "sha256": "c238ded377b796dfe6d72b221cd16ef0f2e276de7708256790fd04099c53020f"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\oop.f",
+      "sha256": "80b8f946e820eebed5c836cbca4ef7fa666297017ce319bb697b062af6598d4e"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\qualification_inventory.json",
+      "sha256": "b5db3fd7bea79d1a8291db5e9ba277bfe699e987d003cd35dd4f66752e1df322"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\qualify_soc_exec.py",
+      "sha256": "b5117ed04a8696fd49f8206ae6f06160018847d66b4827f14bc65d234eff6b5e"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\rtl.f",
+      "sha256": "d804d57eb3057eb4af7a4df569f8955bcd8656d295a03ec1e50a9551d1b63c57"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\run_checker_response_order.py",
+      "sha256": "9e0252517d8b1feabceafd8584a63a82f6378aeaec1453a4bf3a482fa6d45c10"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\run_questa.do",
+      "sha256": "5a463f327bc7c8998237ee125a7c039d6b48cc2f9dce90cb330e1f23d6654dca"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\run_regression.ps1",
+      "sha256": "38c02ad1b3947978b92723cf77149f6c392bac54c85f1084777db1eb86744d59"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\run_sim.sh",
+      "sha256": "4c46a42eee058590e224986d14e503391b2b24fe6e72336af16d2826024ed1d0"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\run_stage.ps1",
+      "sha256": "6375acd7a3591ca974c8a0d26aaa6ceafdd79bce9e170caee6073d1a86646833"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\run_xrun.sh",
+      "sha256": "275e212760513f9c214164752c2684e758ee16ca424a0c6f1230023e033e5cdd"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\soc_exec.py",
+      "sha256": "fbcb3c75cad6ec520952093de37ce17217f57fcc0c6a320cb777c134bb5b33b1"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\soc_runner.py",
+      "sha256": "35692fe663fedc8bd707a9f7f8f1cc7eec74c590439746d262b5823d982904f4"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\axi_delay.sv",
+      "sha256": "e28a07ab7466d8cafed2c8e41c0cb6bedeca012231014039c0de1067b086fe22"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\axi_lite_if.sv",
+      "sha256": "7e8d906167077405525085b29e4f7fdd8aee5b18007102b1d982fb65dec43466"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\axi_protocol_checker.sv",
+      "sha256": "ee3b33c9c4d0e345b0b9b4b0e8466e156318885935e76861c90ce71e74141d58"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\axi_varying_delay.sv",
+      "sha256": "cb8a237365f56747de7489ebb27fd4371c78c94ffb05a6db9918be13eaf0c31f"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\checker_response_order_test.sv",
+      "sha256": "d6b0c83b758cee4d564d07a627f279e533f59f511da2ca36de9d1c7f59be50ca"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\coverage.sv",
+      "sha256": "9010ae81b26da7a04d0599ce9837ac7ea2029d51526222e17b8392599b9ac383"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\cpu_reference.sv",
+      "sha256": "75f5a9c47297176472cd2eea68addcadf410acf4c766f91a0a2a161bf1a959d6"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\cpu_tb_pkg.sv",
+      "sha256": "4fb2ddc91c96fa5e498d99427a026069366193c8b90f64700652f0f58c0a9c23"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\driver.sv",
+      "sha256": "d200e686f16a374db49b45de40941ee90c35bf39783178d336e97cdb479f1e51"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\environment.sv",
+      "sha256": "9ddc5b411e74c3f4cf811ff0ce34be73ff80d426e7e087a225d9a6846f3a06cd"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\generator.sv",
+      "sha256": "db86e8bebeae6242980342e6f8b72ead95fe3e909055e436cf87db81693a6b12"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\monitor.sv",
+      "sha256": "be4f3219601627a76233404636e9e20533faead439b2f282e44248bcfd53862d"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\scoreboard.sv",
+      "sha256": "026fab64d6604f58edc884cc1385dbebb2edd3fe7d881f5efa52c911a131ae5b"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\tb_pkg.sv",
+      "sha256": "d245a0cc186ef737300496ff7565314fc6e9d300c06cd712930061e45d270f35"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\tb_top.sv",
+      "sha256": "8f151af296ea4a6bc4b41717581e0e66e8e7e18128b16fd1c2fe451001fde9ed"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\tests\\axi_master_test.sv",
+      "sha256": "d7fd0fb0312f69841de1cac71bacb6c9d9e1d615ac91e6cb05c1042983e29839"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\tests\\axi_reset_test.sv",
+      "sha256": "d9b11ce17a86e82218fe089ec784fa3e31bd75654abdcbcc45392b34542d53ff"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\tests\\axi_slave_test.sv",
+      "sha256": "b307f4d175981112377a13fb8b10c07022dea7edc906c07417805086abd600de"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\tests\\axi_test.sv",
+      "sha256": "971c6ee1688010c39d47ea12a64bea07b938324c55e5e92094f931a1db60cd41"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\tests\\base_test.sv",
+      "sha256": "cfa3b9b0f1bfa96e3c264276d6c135d7c75ce87d04a0ee046c549df0f7b8117e"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\tests\\control_test.sv",
+      "sha256": "127b765d6bb703c91d5592e34727ffb440c91c13e54ede53d32a428b769562a6"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\tests\\cpu_isa_test.sv",
+      "sha256": "8d9443de05a02d2e659d8a4692e9d7eb1a5fa7dc6ae16d759a9f705e04c25a30"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\tests\\cpu_test.sv",
+      "sha256": "9111f401146a87db8facf057fa3db78be82f02ea9921ddb26d62b682101bf791"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\tests\\decode_test.sv",
+      "sha256": "b42d07cf7c366bf28d9eeb68d7fd814341efd9979011a988e468b2b2da2828d4"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\tests\\delayed_core_test.sv",
+      "sha256": "a7a61ecd4b26cf46a9df0b993ed3ed15628f65009099208d88b062596b2bfa48"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\tests\\fault_test.sv",
+      "sha256": "7ffb36f655eba6bcf5b93d988cb79472f0b2ef7d232331cf5b8b04cb2bd067f2"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\tests\\register_file_test.sv",
+      "sha256": "e887c4dd3a4ea0e70d40536721c269c3795d93ec00d43738253a7775bdbd0531"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\tests\\soc_integration_test.sv",
+      "sha256": "b9cd8c8e4873185538f16959091848b134d489f7b81d5cfa6f9fe2a8ab4e2e81"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\tests\\sram_test.sv",
+      "sha256": "0a78b4149013670a69aefe6982bc16dce30e9ec2c317ef62ecbbd35dff9a692d"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\tests\\unit_test.sv",
+      "sha256": "43511f04a788ab8ab00ad989a0f109a62ed5e08aba65cd42e26b53759fd0a6b3"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\tests\\varying_latency_core_test.sv",
+      "sha256": "4d9eab4ff692d002dcbee51f746b090aaf2e6e41621fb0589326ce4aba7a2825"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\tb\\transaction.sv",
+      "sha256": "806ec8210e77008b96f51277211ec4add649a2b864bac25515d6be8538e825ac"
+    },
+    {
+      "path": "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "sha256": "cce21c0e8710e304273e98ac4b2b0f5aceb639acbcd2343cbaa5c4e81619c45b"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\run_bounded_command.py",
+      "sha256": "ad40d9c3cc48568a9d712801fdd9f5b6eba618f81b320db6cb96949b3355f8a7"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\failure-qualifier-20261204-edc6df\\old_qualifier.py",
+      "sha256": "afa2264bb3db2f6e1a6db30c02b8251a1e64716f398b64c5def71b5e669a7a04"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\prelaunch-receipt-20261204-2014\\stage2-existing-failure-reporting-01\\command_failure_and_journal_ack\\results.json",
+      "sha256": "b56186af0e0ce3a016124528332a37ac73ea03f16095d3aec43a75144bcea7d6"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\prelaunch-receipt-20261204-2014\\stage2-existing-failure-reporting-01\\command_failure_and_journal_ack\\worker.log",
+      "sha256": "d5edada2be5fef1a98032198029805c9ac7b41f7f091af8f4073645d05e75983"
+    },
+    {
+      "path": "C:\\Windows\\System32\\wpr.exe",
+      "sha256": "a0d0139d85577e51a5afc3b4c4c99e00ebc53c5972917aa81a4be133c7c1f8a8"
+    },
+    {
+      "path": "C:\\Windows\\System32\\tracerpt.exe",
+      "sha256": "aee3a047976f60e69357eb415d0d69b7b38325a55de67afa77d5b3fd5c28777b"
+    },
+    {
+      "path": "C:\\Windows\\System32\\logman.exe",
+      "sha256": "5376695e8ecdeb536b7cede4ba7d10ce6dfe07a51aa7c9651911d2c3cb66840d"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\capture-repair-20261205-d14fed\\records\\admin-inspection.json",
+      "sha256": "727b60e87020de81782e21368638db3e6a9df45b068f898aa0f9fa015a7e3c1c"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\capture-repair-20261205-d14fed\\records\\admin-inspection-exit.json",
+      "sha256": "90b096ff6ed7aa694dc0cbb8bc8b73fe2110b733096eab82e57ed0a287c06746"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\native-save-20261205-85f8e0\\capture-result.json",
+      "sha256": "2cc10e31bf32b29d36b27485b0e66df6024e7a6e74a6af9e4c145dd5171cf212"
+    },
+    {
+      "path": "D:\\rk-soc-261130-9d6c42\\native-save-20261205-85f8e0\\trace\\SoCFocused.wprp",
+      "sha256": "fd009b23e3be2a78025f231230ef37531917a9f8546821d6f1ff97b3e2e784a8"
+    }
+  ],
+  "production_git_comparisons": [
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+      "revision": "8becb65f9944ae459c2024f9ead5927a58534d0a",
+      "path": "scripts/controller_fixture_worker.py",
+      "sha256": "68150d83e42995624d0eae18d0e917feea605ed53c2654c0075a9a12bdbb0c1b"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+      "revision": "8becb65f9944ae459c2024f9ead5927a58534d0a",
+      "path": "scripts/run_journal.py",
+      "sha256": "baceb6b25b3e43885967941bda362f711516b388c0d33a113fdc7e26b22c8ccc"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+      "revision": "8becb65f9944ae459c2024f9ead5927a58534d0a",
+      "path": "scripts/run_rv32_soc.py",
+      "sha256": "d993c8c177e5fc82eff08efa13044a34acf9184aed1dad12c32534353e7c053e"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+      "revision": "8becb65f9944ae459c2024f9ead5927a58534d0a",
+      "path": "verification/rv32_uvm/SOURCE_PROVENANCE.json",
+      "sha256": "0612e2e83f178096d53771419b10232b85a2fead8874c676cf54d8096580f49e"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+      "revision": "8becb65f9944ae459c2024f9ead5927a58534d0a",
+      "path": "verification/rv32_uvm/cpu_reference.sv",
+      "sha256": "75f5a9c47297176472cd2eea68addcadf410acf4c766f91a0a2a161bf1a959d6"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+      "revision": "8becb65f9944ae459c2024f9ead5927a58534d0a",
+      "path": "verification/rv32_uvm/inventory.json",
+      "sha256": "74746b5e7ac80387f348d95202dec4fa9faee0385724cf1953ac9ac4c75301d8"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+      "revision": "8becb65f9944ae459c2024f9ead5927a58534d0a",
+      "path": "verification/rv32_uvm/programs/alignment.hex",
+      "sha256": "2b9cb4dd068d5af23bddc88d2450b660069e5144c973fedd918e6bfa8a826dc2"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+      "revision": "8becb65f9944ae459c2024f9ead5927a58534d0a",
+      "path": "verification/rv32_uvm/programs/bus_error.hex",
+      "sha256": "49c5c6c749740782dd676177a2236e57f403d54f0b06a18f9dad402b8893d094"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+      "revision": "8becb65f9944ae459c2024f9ead5927a58534d0a",
+      "path": "verification/rv32_uvm/programs/illegal.hex",
+      "sha256": "6ff294c7bd600cfc56e4fe806facf4337f4cd360dc3bb56f873552e340eafb7a"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+      "revision": "8becb65f9944ae459c2024f9ead5927a58534d0a",
+      "path": "verification/rv32_uvm/rv32_capability.sv",
+      "sha256": "2ab1b9ebc7eab4174c7cdff478c0364c7f288371de03b00ce1c2fa5cba82484d"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+      "revision": "8becb65f9944ae459c2024f9ead5927a58534d0a",
+      "path": "verification/rv32_uvm/rv32_soc_assertions.sv",
+      "sha256": "5e54e89bf74ddaae03c3157afa0dda362b10ddf530646f6820e01195a686ff96"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+      "revision": "8becb65f9944ae459c2024f9ead5927a58534d0a",
+      "path": "verification/rv32_uvm/rv32_soc_uvm.sv",
+      "sha256": "047265c8ef372ffb1804cda9bf6554d9a0acfb50d1cb8ee44fd9b8e1494ffe44"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+      "revision": "8becb65f9944ae459c2024f9ead5927a58534d0a",
+      "path": "scripts/qualify_rv32_failure_reporting.py",
+      "sha256": "adcbe106729b3abe9617ad11863b17b0698afdfc6287b0e1662f6e7e39e6e354"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+      "revision": "8becb65f9944ae459c2024f9ead5927a58534d0a",
+      "path": "scripts/qualify_rv32_failure_controls.py",
+      "sha256": "85e59bbf02aad72beb2e9cd0fb90e628a42a1062816fbdf6eff86899d76bf39e"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+      "revision": "8becb65f9944ae459c2024f9ead5927a58534d0a",
+      "path": "scripts/observe_rv32_reporting_io.py",
+      "sha256": "8b85edf5dc749ec5d41537ca61e5572c2a209d8b12a33de5f4cead2d1e17cc38"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+      "revision": "8becb65f9944ae459c2024f9ead5927a58534d0a",
+      "path": "scripts/observe_rv32_focused_controls.py",
+      "sha256": "5112ddccd855a2969fec24a9a73b8c2b44895635fdcb7b68652dbfdcafc9ddc5"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+      "revision": "8becb65f9944ae459c2024f9ead5927a58534d0a",
+      "path": "scripts/qualify_rv32_controller.py",
+      "sha256": "9e7ea7d7033e20850ac79cc9d2b09c7fad201228f657ee4a851d31c7b28b90fd"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+      "revision": "8becb65f9944ae459c2024f9ead5927a58534d0a",
+      "path": "scripts/qualify_rv32_controller_controls.py",
+      "sha256": "3dc54a87be9773ad6a82e6c3e9b80efacfd32dfea2123f50d6a1c76b031079c5"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+      "revision": "8becb65f9944ae459c2024f9ead5927a58534d0a",
+      "path": "scripts/qualify_prelaunch_git_reporting.py",
+      "sha256": "834a1607e87210847ede82ff13e98d81dcc4af68c68bffbb9665bea127aebe6d"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "programs/arithmetic.hex",
+      "sha256": "a311dad1171b3183f88abe48a3dc83a992620e07d7a75dbd79fde181d48346b9"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "programs/arithmetic.lst",
+      "sha256": "28f2c6819efb9ac4b4419ccc8a49cc5caf9985996388220f41553d29bb7714fe"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "programs/branch.hex",
+      "sha256": "8b7bd66ec9128ffc778cc177cf061b34565bd3a9128a8f35b459d834991f846f"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "programs/branch.lst",
+      "sha256": "10a556be96cafe8f0b84bbab1bb7aa1fe8d47a1cf2934225eb48821110224448"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "programs/integration.S",
+      "sha256": "a4c0387d020b1b30722d9cb9206243f467a87ff15b85575e34b3385edc309873"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "programs/integration.hex",
+      "sha256": "67666b7b9799a2c7b9d29049872b6d2507d9160934cfe963a054abba815617d1"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "programs/isa.hex",
+      "sha256": "24242cff0eef5c47728064a2d35b6c7024417d56c32086b89c6916803aafa06a"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "programs/isa.lst",
+      "sha256": "9f8f0c6d2ea2b880ebdf5d07eed1f022cb88562b8c411423cd2311fd88cebef4"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "programs/load_store.hex",
+      "sha256": "cddf3c60278ebc82aed79ccca3609a4eeaadc312dda1c30ecd4a2e0c90e7b139"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "programs/load_store.lst",
+      "sha256": "83662e4de33b2bc50a1a549834d7e876e9eef192b2c5c74f6960c5d9e065f5dc"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "rtl/axi/axi_lite_master.sv",
+      "sha256": "1cb04af6f7c1fa33299bb4f7a60d19f32a6e8ff52cbc45bcf6c7eac04047ae5c"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "rtl/axi/axi_lite_slave.sv",
+      "sha256": "1ce68f13ff57c35b5c76e0668608b4d3dfabb0c2e7137ea1fce87293a3dc4c01"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "rtl/cpu/alu.sv",
+      "sha256": "03819a3750f22963c7374c91c547f4d93c9534bad9f743a78ad0931c585e06d2"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "rtl/cpu/branch_unit.sv",
+      "sha256": "700dfd8d7c020b8962df2d7ee97c8511d483139329c47fb4ffc77246c51df366"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "rtl/cpu/control_unit.sv",
+      "sha256": "e4fd9c12a65b249574855563ac4b82329fa8abc3bf6013a2c0f2ca59bb4556ef"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "rtl/cpu/immediate_generator.sv",
+      "sha256": "b4831f159ebf6c0c86044d01c3ce67a15479c480ce921c9fb242a6eb99258c5c"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "rtl/cpu/instruction_decoder.sv",
+      "sha256": "799e44ce3a83812f00ca79da3c3b4d448eb60bca43aed6fdea626e443037f637"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "rtl/cpu/load_store_unit.sv",
+      "sha256": "1adc3c9d5e94702dd5af864948da5f7a0a85611d75f7f5c4958c7307e770b556"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "rtl/cpu/pc.sv",
+      "sha256": "f24e75a31bdf59caa93a754405bc639ca0fc33fbaacae31d41d85f833e0235e9"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "rtl/cpu/register_file.sv",
+      "sha256": "193dc986f42cff33d27ff30e5573da7ceb20cedcd7c7fee390027d7b05f1b981"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "rtl/cpu/riscv_core.sv",
+      "sha256": "8b809ce48c13f358ca88e844b5d2440cdb28f0acdc6f464404afc0531eb732d0"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "rtl/cpu/rv32_pkg.sv",
+      "sha256": "71e73a3ab3d1f343a121cb6991d0d2c663f3caab556486744606c11e6ee8406d"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "rtl/memory/instruction_memory.sv",
+      "sha256": "f1fadb4741e2b11e614c6c664191ef1cfdce12e57d2eb4c2e7e95d75c4cbeb98"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "rtl/memory/sram.sv",
+      "sha256": "f0f39462ac5091626d137a198bf0af5a278d6a797d8fb1287638e3673ae1b93b"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "rtl/riscv_soc_top.sv",
+      "sha256": "4fe1242f6ed2a8f2c62d59db0cf6e2d70f3e1113731ea207059d662330bf2283"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "scripts/acceptance_controls.py",
+      "sha256": "463b47111b4ed4ff827fd0ebe9de9429973b29c0146d206b2c1e2fd0a3599b9a"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "scripts/batch.do",
+      "sha256": "4a97dff8c9e255f91cdc43ff5d22648b86c7cf6e55bcef6cc9d1ffdbbaab3101"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "scripts/cpu.f",
+      "sha256": "82fb0d2886670166fab5ab22462b4828f122ffd6de35a1c8f69cd284df57b300"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "scripts/execution_evidence.py",
+      "sha256": "2b5ba19e925f8cee2ce6925a94a981115f74c30fc9b0fbc2d075ab964869b2b1"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "scripts/filelist.f",
+      "sha256": "cac1415a054151e519fae02900a0949577da2f919da07632e473d62464643b60"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "scripts/generate_programs.js",
+      "sha256": "08af0b6733242b24bc42870c04f402216db7177aa011fef4f363e8667565394d"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "scripts/observe_execution.py",
+      "sha256": "c238ded377b796dfe6d72b221cd16ef0f2e276de7708256790fd04099c53020f"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "scripts/oop.f",
+      "sha256": "80b8f946e820eebed5c836cbca4ef7fa666297017ce319bb697b062af6598d4e"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "scripts/qualification_inventory.json",
+      "sha256": "b5db3fd7bea79d1a8291db5e9ba277bfe699e987d003cd35dd4f66752e1df322"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "scripts/qualify_soc_exec.py",
+      "sha256": "b5117ed04a8696fd49f8206ae6f06160018847d66b4827f14bc65d234eff6b5e"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "scripts/rtl.f",
+      "sha256": "d804d57eb3057eb4af7a4df569f8955bcd8656d295a03ec1e50a9551d1b63c57"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "scripts/run_checker_response_order.py",
+      "sha256": "9e0252517d8b1feabceafd8584a63a82f6378aeaec1453a4bf3a482fa6d45c10"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "scripts/run_questa.do",
+      "sha256": "5a463f327bc7c8998237ee125a7c039d6b48cc2f9dce90cb330e1f23d6654dca"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "scripts/run_regression.ps1",
+      "sha256": "38c02ad1b3947978b92723cf77149f6c392bac54c85f1084777db1eb86744d59"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "scripts/run_sim.sh",
+      "sha256": "4c46a42eee058590e224986d14e503391b2b24fe6e72336af16d2826024ed1d0"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "scripts/run_stage.ps1",
+      "sha256": "6375acd7a3591ca974c8a0d26aaa6ceafdd79bce9e170caee6073d1a86646833"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "scripts/run_xrun.sh",
+      "sha256": "275e212760513f9c214164752c2684e758ee16ca424a0c6f1230023e033e5cdd"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "scripts/soc_exec.py",
+      "sha256": "fbcb3c75cad6ec520952093de37ce17217f57fcc0c6a320cb777c134bb5b33b1"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "scripts/soc_runner.py",
+      "sha256": "35692fe663fedc8bd707a9f7f8f1cc7eec74c590439746d262b5823d982904f4"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/axi_delay.sv",
+      "sha256": "e28a07ab7466d8cafed2c8e41c0cb6bedeca012231014039c0de1067b086fe22"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/axi_lite_if.sv",
+      "sha256": "7e8d906167077405525085b29e4f7fdd8aee5b18007102b1d982fb65dec43466"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/axi_protocol_checker.sv",
+      "sha256": "ee3b33c9c4d0e345b0b9b4b0e8466e156318885935e76861c90ce71e74141d58"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/axi_varying_delay.sv",
+      "sha256": "cb8a237365f56747de7489ebb27fd4371c78c94ffb05a6db9918be13eaf0c31f"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/checker_response_order_test.sv",
+      "sha256": "d6b0c83b758cee4d564d07a627f279e533f59f511da2ca36de9d1c7f59be50ca"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/coverage.sv",
+      "sha256": "9010ae81b26da7a04d0599ce9837ac7ea2029d51526222e17b8392599b9ac383"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/cpu_reference.sv",
+      "sha256": "75f5a9c47297176472cd2eea68addcadf410acf4c766f91a0a2a161bf1a959d6"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/cpu_tb_pkg.sv",
+      "sha256": "4fb2ddc91c96fa5e498d99427a026069366193c8b90f64700652f0f58c0a9c23"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/driver.sv",
+      "sha256": "d200e686f16a374db49b45de40941ee90c35bf39783178d336e97cdb479f1e51"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/environment.sv",
+      "sha256": "9ddc5b411e74c3f4cf811ff0ce34be73ff80d426e7e087a225d9a6846f3a06cd"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/generator.sv",
+      "sha256": "db86e8bebeae6242980342e6f8b72ead95fe3e909055e436cf87db81693a6b12"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/monitor.sv",
+      "sha256": "be4f3219601627a76233404636e9e20533faead439b2f282e44248bcfd53862d"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/scoreboard.sv",
+      "sha256": "026fab64d6604f58edc884cc1385dbebb2edd3fe7d881f5efa52c911a131ae5b"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/tb_pkg.sv",
+      "sha256": "d245a0cc186ef737300496ff7565314fc6e9d300c06cd712930061e45d270f35"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/tb_top.sv",
+      "sha256": "8f151af296ea4a6bc4b41717581e0e66e8e7e18128b16fd1c2fe451001fde9ed"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/tests/axi_master_test.sv",
+      "sha256": "d7fd0fb0312f69841de1cac71bacb6c9d9e1d615ac91e6cb05c1042983e29839"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/tests/axi_reset_test.sv",
+      "sha256": "d9b11ce17a86e82218fe089ec784fa3e31bd75654abdcbcc45392b34542d53ff"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/tests/axi_slave_test.sv",
+      "sha256": "b307f4d175981112377a13fb8b10c07022dea7edc906c07417805086abd600de"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/tests/axi_test.sv",
+      "sha256": "971c6ee1688010c39d47ea12a64bea07b938324c55e5e92094f931a1db60cd41"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/tests/base_test.sv",
+      "sha256": "cfa3b9b0f1bfa96e3c264276d6c135d7c75ce87d04a0ee046c549df0f7b8117e"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/tests/control_test.sv",
+      "sha256": "127b765d6bb703c91d5592e34727ffb440c91c13e54ede53d32a428b769562a6"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/tests/cpu_isa_test.sv",
+      "sha256": "8d9443de05a02d2e659d8a4692e9d7eb1a5fa7dc6ae16d759a9f705e04c25a30"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/tests/cpu_test.sv",
+      "sha256": "9111f401146a87db8facf057fa3db78be82f02ea9921ddb26d62b682101bf791"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/tests/decode_test.sv",
+      "sha256": "b42d07cf7c366bf28d9eeb68d7fd814341efd9979011a988e468b2b2da2828d4"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/tests/delayed_core_test.sv",
+      "sha256": "a7a61ecd4b26cf46a9df0b993ed3ed15628f65009099208d88b062596b2bfa48"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/tests/fault_test.sv",
+      "sha256": "7ffb36f655eba6bcf5b93d988cb79472f0b2ef7d232331cf5b8b04cb2bd067f2"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/tests/register_file_test.sv",
+      "sha256": "e887c4dd3a4ea0e70d40536721c269c3795d93ec00d43738253a7775bdbd0531"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/tests/soc_integration_test.sv",
+      "sha256": "b9cd8c8e4873185538f16959091848b134d489f7b81d5cfa6f9fe2a8ab4e2e81"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/tests/sram_test.sv",
+      "sha256": "0a78b4149013670a69aefe6982bc16dce30e9ec2c317ef62ecbbd35dff9a692d"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/tests/unit_test.sv",
+      "sha256": "43511f04a788ab8ab00ad989a0f109a62ed5e08aba65cd42e26b53759fd0a6b3"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/tests/varying_latency_core_test.sv",
+      "sha256": "4d9eab4ff692d002dcbee51f746b090aaf2e6e41621fb0589326ce4aba7a2825"
+    },
+    {
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+      "path": "tb/transaction.sv",
+      "sha256": "806ec8210e77008b96f51277211ec4add649a2b864bac25515d6be8538e825ac"
+    }
+  ],
+  "free_bytes": 11515412480
+}

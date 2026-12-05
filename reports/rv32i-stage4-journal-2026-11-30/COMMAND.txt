@@ -1,0 +1,10 @@
+$env:TEMP='D:\rk-soc-261130-9d6c42\journal-261130-887b8f06\tmp'
+$env:TMP=$env:TEMP
+$env:PYTHONDONTWRITEBYTECODE='1'
+$env:PYTHONOPTIMIZE='0'
+$env:RV32_EXTERNAL_OBSERVER_SECONDS='3600'
+& 'C:\Users\CG\AppData\Local\Python\pythoncore-3.14-64\python.exe' -B 'D:\rk-soc-261130-9d6c42\journal-261130-887b8f06\clones\soc\scripts\observe_execution.py' --output 'D:\rk-soc-261130-9d6c42\journal-261130-887b8f06\isolated-isa-v1' --cwd 'D:\rk-soc-261130-9d6c42\journal-261130-887b8f06\clones\amba' --budget 3600 -- 'C:\Users\CG\AppData\Local\Python\pythoncore-3.14-64\python.exe' -B 'D:\rk-soc-261130-9d6c42\journal-261130-887b8f06\clones\amba\scripts\run_rv32_soc.py' --soc-root 'D:\rk-soc-261130-9d6c42\journal-261130-887b8f06\clones\soc' --output 'D:\rk-soc-261130-9d6c42\journal-261130-887b8f06\isolated-isa-v1' --qualification-json 'D:\rk-soc-261130-9d6c42\diagnostic-261130-4f72ab\qualification-01\results.json' --existing-output --select isa_varying_stalls
+$rc=$LASTEXITCODE
+'OBSERVE_EXECUTION_EXIT='+$rc
+# Actual output also included FINALIZATION_OBSERVATION and OBSERVED_EXECUTION_FAIL EXECUTION_FINALIZATION_MARKER_MISSING.
+# The tested output directory is consumed; do not rerun this exact command.

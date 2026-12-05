@@ -1,0 +1,867 @@
+{
+  "status": "FAIL",
+  "outer_exit": 1,
+  "worker_exit": 124,
+  "error": "WORKER_COMPLETION_NOT_CONFIRMED",
+  "controller_run_id": "bbb7e041f2f0485a8b69fe305cdea47e",
+  "controller_phase": "FINALIZATION",
+  "worker_launch": {
+    "requested": true,
+    "observed": true,
+    "requested_monotonic": 31996.8900021,
+    "observed_monotonic": 31997.4129303,
+    "argv_sha256": "ada0f44685d6c3c3a530ae54f2f3d8b2135580a624624f79110eb28cd739a5ef"
+  },
+  "primary_controller_error": {
+    "phase": "WORKER_EXECUTION",
+    "type": "RuntimeError",
+    "message": "WORKER_COMPLETION_NOT_CONFIRMED",
+    "repr": "RuntimeError('WORKER_COMPLETION_NOT_CONFIRMED')",
+    "traceback": "Traceback (most recent call last):\n  File \"C:\\rk-soc-261205-f9ff5b\\amba\\scripts\\run_rv32_soc.py\", line 693, in main\n    raise RuntimeError('WORKER_COMPLETION_NOT_CONFIRMED')\nRuntimeError: WORKER_COMPLETION_NOT_CONFIRMED\n",
+    "cause_chain": [],
+    "operation_context": null,
+    "structured_observations": null,
+    "prelaunch_git_observations": null
+  },
+  "primary_worker_error": "COMMAND_DEADLINE",
+  "secondary_reporting_error": "WORKER_COMPLETION_NOT_CONFIRMED",
+  "finalization_error": null,
+  "prelaunch_git_observations": [
+    {
+      "sequence": 1,
+      "operation": "prelaunch-soc-head",
+      "command_identity": "110883d0c8fa91e7a230d5ae9a418a9941e2a530c16f3b572169eef5b7e1685e",
+      "repository": "C:\\rk-soc-261205-f9ff5b\\soc",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "C:\\rk-soc-261205-f9ff5b\\soc",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "C:\\rk-soc-261205-f9ff5b\\amba",
+      "expected_log_path": "C:\\rk-soc-261205-f9ff5b\\controller-c\\unconfirmed\\prelaunch-soc-head.log",
+      "original_bound_seconds": 15,
+      "phase": "source_cleanliness_validation",
+      "phase_history": [
+        "command_receipt",
+        "log_read",
+        "utf8_decode",
+        "source_cleanliness_validation"
+      ],
+      "receipt_returned": true,
+      "receipt": {
+        "argv": [
+          "git",
+          "--no-optional-locks",
+          "-C",
+          "C:\\rk-soc-261205-f9ff5b\\soc",
+          "rev-parse",
+          "HEAD"
+        ],
+        "cwd": "C:\\rk-soc-261205-f9ff5b\\amba",
+        "log": "C:\\rk-soc-261205-f9ff5b\\controller-c\\unconfirmed\\prelaunch-soc-head.log",
+        "started_at": 31996.5346527,
+        "deadline": 32011.5346527,
+        "status": "COMPLETE",
+        "exit_code": 0,
+        "process_complete": true,
+        "events": [
+          {
+            "event": "created_suspended",
+            "at": 31996.5429551,
+            "pid": 22940,
+            "creation_filetime": 134409389402753381,
+            "handle": 496
+          },
+          {
+            "event": "contained_before_resume",
+            "at": 31996.5429969
+          },
+          {
+            "event": "resumed",
+            "at": 31996.5430049
+          },
+          {
+            "event": "member_retained",
+            "at": 31996.5634541,
+            "pid": 18664,
+            "creation_filetime": 134409389402811114,
+            "handle": 504
+          },
+          {
+            "event": "member_retained",
+            "at": 31996.5838578,
+            "pid": 10116,
+            "creation_filetime": 134409389403019543,
+            "handle": 364
+          },
+          {
+            "event": "completion_confirmed",
+            "at": 31996.6044962
+          },
+          {
+            "event": "job_closed",
+            "at": 31996.6045371,
+            "api_success": true,
+            "error": 0
+          }
+        ],
+        "owned": [
+          {
+            "pid": 22940,
+            "creation_filetime": 134409389402753381,
+            "handle": 496,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 31996.6044589
+          },
+          {
+            "pid": 18664,
+            "creation_filetime": 134409389402811114,
+            "handle": 504,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 31996.6044709
+          },
+          {
+            "pid": 10116,
+            "creation_filetime": 134409389403019543,
+            "handle": 364,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 31996.6044823
+          }
+        ],
+        "error": null,
+        "job_active_observed": 0,
+        "observation_at": 31996.6044857,
+        "finished_at": 31996.6051818,
+        "unresolved_owned": []
+      },
+      "acceptance_conditions": {
+        "status_complete": {
+          "actual": "COMPLETE",
+          "expected": "COMPLETE",
+          "passed": true
+        },
+        "process_complete": {
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        "zero_exit": {
+          "actual": 0,
+          "expected": 0,
+          "passed": true
+        },
+        "owned_processes_resolved": {
+          "actual": [],
+          "expected": [],
+          "passed": true
+        }
+      },
+      "failed_conditions": [],
+      "log_read": {
+        "path": "C:\\rk-soc-261205-f9ff5b\\controller-c\\unconfirmed\\prelaunch-soc-head.log",
+        "returned": true,
+        "bytes": 41,
+        "sha256": "bc59cdca3193b42542c03a0db8d980d447f9478d01e84162718721f4046af949"
+      },
+      "utf8_decode": {
+        "returned": true,
+        "text": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5"
+      },
+      "source_cleanliness_validation": {
+        "soc_head_matches_required_revision": {
+          "actual": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+          "expected": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+          "passed": true
+        },
+        "soc_worktree_clean": {
+          "actual_porcelain": "",
+          "expected_porcelain": "",
+          "passed": true
+        }
+      },
+      "receipt_availability": "RETURNED",
+      "receipt_log_path": "C:\\rk-soc-261205-f9ff5b\\controller-c\\unconfirmed\\prelaunch-soc-head.log",
+      "receipt_accepted": true,
+      "source_validation_failed_conditions": []
+    },
+    {
+      "sequence": 2,
+      "operation": "prelaunch-soc-clean",
+      "command_identity": "8a7fba356119f58feef754fe0a315e624d9bf7dd3c52d178ec439cb9135db55e",
+      "repository": "C:\\rk-soc-261205-f9ff5b\\soc",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "C:\\rk-soc-261205-f9ff5b\\soc",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "C:\\rk-soc-261205-f9ff5b\\amba",
+      "expected_log_path": "C:\\rk-soc-261205-f9ff5b\\controller-c\\unconfirmed\\prelaunch-soc-clean.log",
+      "original_bound_seconds": 15,
+      "phase": "source_cleanliness_validation",
+      "phase_history": [
+        "command_receipt",
+        "log_read",
+        "utf8_decode",
+        "source_cleanliness_validation"
+      ],
+      "receipt_returned": true,
+      "receipt": {
+        "argv": [
+          "git",
+          "--no-optional-locks",
+          "-C",
+          "C:\\rk-soc-261205-f9ff5b\\soc",
+          "status",
+          "--porcelain"
+        ],
+        "cwd": "C:\\rk-soc-261205-f9ff5b\\amba",
+        "log": "C:\\rk-soc-261205-f9ff5b\\controller-c\\unconfirmed\\prelaunch-soc-clean.log",
+        "started_at": 31996.6120445,
+        "deadline": 32011.6120445,
+        "status": "COMPLETE",
+        "exit_code": 0,
+        "process_complete": true,
+        "events": [
+          {
+            "event": "created_suspended",
+            "at": 31996.6201452,
+            "pid": 21472,
+            "creation_filetime": 134409389403531331,
+            "handle": 364
+          },
+          {
+            "event": "contained_before_resume",
+            "at": 31996.6201821
+          },
+          {
+            "event": "resumed",
+            "at": 31996.6201888
+          },
+          {
+            "event": "member_retained",
+            "at": 31996.6403711,
+            "pid": 19840,
+            "creation_filetime": 134409389403583966,
+            "handle": 496
+          },
+          {
+            "event": "member_retained",
+            "at": 31996.6609788,
+            "pid": 13484,
+            "creation_filetime": 134409389403793793,
+            "handle": 504
+          },
+          {
+            "event": "completion_confirmed",
+            "at": 31996.6817051
+          },
+          {
+            "event": "job_closed",
+            "at": 31996.6817796,
+            "api_success": true,
+            "error": 0
+          }
+        ],
+        "owned": [
+          {
+            "pid": 21472,
+            "creation_filetime": 134409389403531331,
+            "handle": 364,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 31996.6816189
+          },
+          {
+            "pid": 19840,
+            "creation_filetime": 134409389403583966,
+            "handle": 496,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 31996.6816505
+          },
+          {
+            "pid": 13484,
+            "creation_filetime": 134409389403793793,
+            "handle": 504,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 31996.6816796
+          }
+        ],
+        "error": null,
+        "job_active_observed": 0,
+        "observation_at": 31996.6816859,
+        "finished_at": 31996.682582,
+        "unresolved_owned": []
+      },
+      "acceptance_conditions": {
+        "status_complete": {
+          "actual": "COMPLETE",
+          "expected": "COMPLETE",
+          "passed": true
+        },
+        "process_complete": {
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        "zero_exit": {
+          "actual": 0,
+          "expected": 0,
+          "passed": true
+        },
+        "owned_processes_resolved": {
+          "actual": [],
+          "expected": [],
+          "passed": true
+        }
+      },
+      "failed_conditions": [],
+      "log_read": {
+        "path": "C:\\rk-soc-261205-f9ff5b\\controller-c\\unconfirmed\\prelaunch-soc-clean.log",
+        "returned": true,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "utf8_decode": {
+        "returned": true,
+        "text": ""
+      },
+      "source_cleanliness_validation": {
+        "soc_head_matches_required_revision": {
+          "actual": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+          "expected": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+          "passed": true
+        },
+        "soc_worktree_clean": {
+          "actual_porcelain": "",
+          "expected_porcelain": "",
+          "passed": true
+        }
+      },
+      "receipt_availability": "RETURNED",
+      "receipt_log_path": "C:\\rk-soc-261205-f9ff5b\\controller-c\\unconfirmed\\prelaunch-soc-clean.log",
+      "receipt_accepted": true,
+      "source_validation_failed_conditions": []
+    },
+    {
+      "sequence": 3,
+      "operation": "prelaunch-amba-head",
+      "command_identity": "89c41005f9bea4ca1cd0c95f02c5f9712b339e5ddf510fa688409b1d949dc43f",
+      "repository": "C:\\rk-soc-261205-f9ff5b\\amba",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "C:\\rk-soc-261205-f9ff5b\\amba",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "C:\\rk-soc-261205-f9ff5b\\amba",
+      "expected_log_path": "C:\\rk-soc-261205-f9ff5b\\controller-c\\unconfirmed\\prelaunch-amba-head.log",
+      "original_bound_seconds": 15,
+      "phase": "source_cleanliness_validation",
+      "phase_history": [
+        "command_receipt",
+        "log_read",
+        "utf8_decode",
+        "source_cleanliness_validation"
+      ],
+      "receipt_returned": true,
+      "receipt": {
+        "argv": [
+          "git",
+          "--no-optional-locks",
+          "-C",
+          "C:\\rk-soc-261205-f9ff5b\\amba",
+          "rev-parse",
+          "HEAD"
+        ],
+        "cwd": "C:\\rk-soc-261205-f9ff5b\\amba",
+        "log": "C:\\rk-soc-261205-f9ff5b\\controller-c\\unconfirmed\\prelaunch-amba-head.log",
+        "started_at": 31996.6858248,
+        "deadline": 32011.6858248,
+        "status": "COMPLETE",
+        "exit_code": 0,
+        "process_complete": true,
+        "events": [
+          {
+            "event": "created_suspended",
+            "at": 31996.6949984,
+            "pid": 17588,
+            "creation_filetime": 134409389404267266,
+            "handle": 516
+          },
+          {
+            "event": "contained_before_resume",
+            "at": 31996.695032
+          },
+          {
+            "event": "resumed",
+            "at": 31996.6950385
+          },
+          {
+            "event": "member_retained",
+            "at": 31996.7156482,
+            "pid": 12204,
+            "creation_filetime": 134409389404328508,
+            "handle": 524
+          },
+          {
+            "event": "member_retained",
+            "at": 31996.7358866,
+            "pid": 1764,
+            "creation_filetime": 134409389404521501,
+            "handle": 364
+          },
+          {
+            "event": "completion_confirmed",
+            "at": 31996.756327
+          },
+          {
+            "event": "job_closed",
+            "at": 31996.7563553,
+            "api_success": true,
+            "error": 0
+          }
+        ],
+        "owned": [
+          {
+            "pid": 17588,
+            "creation_filetime": 134409389404267266,
+            "handle": 516,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 31996.7562911
+          },
+          {
+            "pid": 12204,
+            "creation_filetime": 134409389404328508,
+            "handle": 524,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 31996.7563058
+          },
+          {
+            "pid": 1764,
+            "creation_filetime": 134409389404521501,
+            "handle": 364,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 31996.7563179
+          }
+        ],
+        "error": null,
+        "job_active_observed": 0,
+        "observation_at": 31996.7563214,
+        "finished_at": 31996.756929,
+        "unresolved_owned": []
+      },
+      "acceptance_conditions": {
+        "status_complete": {
+          "actual": "COMPLETE",
+          "expected": "COMPLETE",
+          "passed": true
+        },
+        "process_complete": {
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        "zero_exit": {
+          "actual": 0,
+          "expected": 0,
+          "passed": true
+        },
+        "owned_processes_resolved": {
+          "actual": [],
+          "expected": [],
+          "passed": true
+        }
+      },
+      "failed_conditions": [],
+      "log_read": {
+        "path": "C:\\rk-soc-261205-f9ff5b\\controller-c\\unconfirmed\\prelaunch-amba-head.log",
+        "returned": true,
+        "bytes": 41,
+        "sha256": "0b9781a94f8f6eeb393031383fceabbb07b49bc7065c54369499c18f0ee42e63"
+      },
+      "utf8_decode": {
+        "returned": true,
+        "text": "5a226771de9e489e3aa7585dc505b28074a2ead1"
+      },
+      "source_cleanliness_validation": {
+        "amba_worktree_clean": {
+          "actual_porcelain": "",
+          "expected_porcelain": "",
+          "passed": true
+        }
+      },
+      "receipt_availability": "RETURNED",
+      "receipt_log_path": "C:\\rk-soc-261205-f9ff5b\\controller-c\\unconfirmed\\prelaunch-amba-head.log",
+      "receipt_accepted": true,
+      "source_revision_output": {
+        "actual": "5a226771de9e489e3aa7585dc505b28074a2ead1",
+        "validated_by_existing_predicate": false,
+        "meaning": "record current AMBA revision only; not a rejection condition"
+      },
+      "source_validation_failed_conditions": []
+    },
+    {
+      "sequence": 4,
+      "operation": "prelaunch-amba-clean",
+      "command_identity": "f5c378c906e313160cf693599d818f4d2cef7194c9d7a3ba1ab576ee3cf85fcb",
+      "repository": "C:\\rk-soc-261205-f9ff5b\\amba",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "C:\\rk-soc-261205-f9ff5b\\amba",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "C:\\rk-soc-261205-f9ff5b\\amba",
+      "expected_log_path": "C:\\rk-soc-261205-f9ff5b\\controller-c\\unconfirmed\\prelaunch-amba-clean.log",
+      "original_bound_seconds": 15,
+      "phase": "source_cleanliness_validation",
+      "phase_history": [
+        "command_receipt",
+        "log_read",
+        "utf8_decode",
+        "source_cleanliness_validation"
+      ],
+      "receipt_returned": true,
+      "receipt": {
+        "argv": [
+          "git",
+          "--no-optional-locks",
+          "-C",
+          "C:\\rk-soc-261205-f9ff5b\\amba",
+          "status",
+          "--porcelain"
+        ],
+        "cwd": "C:\\rk-soc-261205-f9ff5b\\amba",
+        "log": "C:\\rk-soc-261205-f9ff5b\\controller-c\\unconfirmed\\prelaunch-amba-clean.log",
+        "started_at": 31996.7645633,
+        "deadline": 32011.7645633,
+        "status": "COMPLETE",
+        "exit_code": 0,
+        "process_complete": true,
+        "events": [
+          {
+            "event": "created_suspended",
+            "at": 31996.7779779,
+            "pid": 14868,
+            "creation_filetime": 134409389405082859,
+            "handle": 504
+          },
+          {
+            "event": "contained_before_resume",
+            "at": 31996.7780353
+          },
+          {
+            "event": "resumed",
+            "at": 31996.7780497
+          },
+          {
+            "event": "member_retained",
+            "at": 31996.7984007,
+            "pid": 22620,
+            "creation_filetime": 134409389405179418,
+            "handle": 260
+          },
+          {
+            "event": "member_retained",
+            "at": 31996.8191339,
+            "pid": 19428,
+            "creation_filetime": 134409389405426303,
+            "handle": 524
+          },
+          {
+            "event": "root_signalled_observed",
+            "at": 31996.83983,
+            "job_count_from_prior_snapshot": 1
+          },
+          {
+            "event": "completion_confirmed",
+            "at": 31996.8600353
+          },
+          {
+            "event": "job_closed",
+            "at": 31996.8600756,
+            "api_success": true,
+            "error": 0
+          }
+        ],
+        "owned": [
+          {
+            "pid": 14868,
+            "creation_filetime": 134409389405082859,
+            "handle": 504,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 31996.8599867
+          },
+          {
+            "pid": 22620,
+            "creation_filetime": 134409389405179418,
+            "handle": 260,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 31996.8600074
+          },
+          {
+            "pid": 19428,
+            "creation_filetime": 134409389405426303,
+            "handle": 524,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 31996.8600229
+          }
+        ],
+        "error": null,
+        "job_active_observed": 0,
+        "observation_at": 31996.8600275,
+        "finished_at": 31996.8607438,
+        "unresolved_owned": []
+      },
+      "acceptance_conditions": {
+        "status_complete": {
+          "actual": "COMPLETE",
+          "expected": "COMPLETE",
+          "passed": true
+        },
+        "process_complete": {
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        "zero_exit": {
+          "actual": 0,
+          "expected": 0,
+          "passed": true
+        },
+        "owned_processes_resolved": {
+          "actual": [],
+          "expected": [],
+          "passed": true
+        }
+      },
+      "failed_conditions": [],
+      "log_read": {
+        "path": "C:\\rk-soc-261205-f9ff5b\\controller-c\\unconfirmed\\prelaunch-amba-clean.log",
+        "returned": true,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "utf8_decode": {
+        "returned": true,
+        "text": ""
+      },
+      "source_cleanliness_validation": {
+        "amba_worktree_clean": {
+          "actual_porcelain": "",
+          "expected_porcelain": "",
+          "passed": true
+        }
+      },
+      "receipt_availability": "RETURNED",
+      "receipt_log_path": "C:\\rk-soc-261205-f9ff5b\\controller-c\\unconfirmed\\prelaunch-amba-clean.log",
+      "receipt_accepted": true,
+      "source_validation_failed_conditions": []
+    }
+  ],
+  "prelaunch_source_validation": {
+    "phase": "source_cleanliness_validation",
+    "conditions": {
+      "soc_head_matches_required_revision": {
+        "actual": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+        "expected": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+        "passed": true
+      },
+      "soc_worktree_clean": {
+        "actual_porcelain": "",
+        "expected_porcelain": "",
+        "passed": true
+      },
+      "amba_worktree_clean": {
+        "actual_porcelain": "",
+        "expected_porcelain": "",
+        "passed": true
+      }
+    },
+    "failed_conditions": [],
+    "passed": true
+  },
+  "worker": {
+    "argv": [
+      "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "-B",
+      "C:\\rk-soc-261205-f9ff5b\\amba\\scripts\\controller_fixture_worker.py",
+      "--mode",
+      "unconfirmed",
+      "--output",
+      "C:\\rk-soc-261205-f9ff5b\\controller-c\\unconfirmed"
+    ],
+    "cwd": "C:\\rk-soc-261205-f9ff5b\\amba",
+    "log": "C:\\rk-soc-261205-f9ff5b\\controller-c\\unconfirmed\\worker.log",
+    "started_at": 31996.8900441,
+    "deadline": 31997.3900441,
+    "status": "FAIL",
+    "exit_code": 124,
+    "process_complete": true,
+    "events": [
+      {
+        "event": "created_suspended",
+        "at": 31996.8971856,
+        "pid": 10952,
+        "creation_filetime": 134409389406275935,
+        "handle": 324
+      },
+      {
+        "event": "contained_before_resume",
+        "at": 31996.897223
+      },
+      {
+        "event": "resumed",
+        "at": 31996.8972289
+      },
+      {
+        "event": "member_retained",
+        "at": 31996.9176287,
+        "pid": 22344,
+        "creation_filetime": 134409389406350828,
+        "handle": 372
+      },
+      {
+        "event": "cleanup_enter",
+        "at": 31997.3905332
+      },
+      {
+        "event": "termination_requested",
+        "at": 31997.3906027,
+        "api_success": true,
+        "error": 0
+      },
+      {
+        "event": "cleanup_completion_confirmed",
+        "at": 31997.4117627
+      },
+      {
+        "event": "job_closed",
+        "at": 31997.4118219,
+        "api_success": true,
+        "error": 0
+      }
+    ],
+    "owned": [
+      {
+        "pid": 10952,
+        "creation_filetime": 134409389406275935,
+        "handle": 324,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 124,
+        "at": 31997.4117127
+      },
+      {
+        "pid": 22344,
+        "creation_filetime": 134409389406350828,
+        "handle": 372,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 124,
+        "at": 31997.4117428
+      }
+    ],
+    "error": "COMMAND_DEADLINE",
+    "job_active_observed": 0,
+    "observation_at": 31997.4117495,
+    "before_cleanup": {
+      "owned": [
+        {
+          "pid": 10952,
+          "creation_filetime": 134409389406275935,
+          "handle": 324,
+          "wait": 258,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 259,
+          "at": 31997.3710578
+        },
+        {
+          "pid": 22344,
+          "creation_filetime": 134409389406350828,
+          "handle": 372,
+          "wait": 258,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 259,
+          "at": 31997.371085
+        }
+      ],
+      "job_count": 2,
+      "at": 31997.3710912
+    },
+    "finished_at": 31997.4129009,
+    "unresolved_owned": []
+  },
+  "worker_receipt_persisted": true,
+  "progress_reconciliation": {
+    "schema": "rv32i-run-journal-v1",
+    "authority": "NON_AUTHORITATIVE_PROGRESS_ONLY",
+    "selected_inventory": [
+      "controller_fixture_case"
+    ],
+    "cases": [
+      {
+        "case": "controller_fixture_case",
+        "planned": true,
+        "execution_observed": true,
+        "terminal": null,
+        "accepted_completed_result": false,
+        "reconciliation": "INCOMPLETE_NO_TERMINAL"
+      }
+    ],
+    "pass_authorized_by_journal": false
+  },
+  "progress_sha256": "05a5df9357f1d44e29c4ff70abd02df8ef8a9b3e44b7c3116874a76fa5c18e28",
+  "intent_sha256": "f376a646e46d38491fb75ffd1da513c0e5dbc144592467acd6e58530a39e642c",
+  "acceptance": "CANDIDATE_ONLY",
+  "candidate_sha256": null
+}

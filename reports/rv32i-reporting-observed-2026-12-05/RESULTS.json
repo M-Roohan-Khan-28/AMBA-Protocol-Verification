@@ -1,0 +1,164 @@
+{
+  "status": "BLOCKED_AT_FIVE_GROUP_UNCONFIRMED_RECEIPT_SAVE",
+  "source_head": "76be845c294008dd816e0ad546f6b7e59fde4cf0",
+  "implementation": "8becb65f9944ae459c2024f9ead5927a58534d0a",
+  "soc_executor_lock": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+  "inventory_revision": "e848f1109b332e7fe7e3a2f26813bc71ac06877f",
+  "production_changes": false,
+  "reused_focused": {
+    "PASS": 12,
+    "FAIL": 0,
+    "accepted": true,
+    "rerun": false,
+    "evidence_commit": "76be845c294008dd816e0ad546f6b7e59fde4cf0"
+  },
+  "reused_prerequisites": {
+    "prelaunch": 16,
+    "controller_controls": 4,
+    "executor": 32,
+    "new_execution": false
+  },
+  "observed_three_control": {
+    "counts": {
+      "PASS": 3,
+      "FAIL": 0,
+      "INCOMPLETE": 0,
+      "NOT RUN": 0
+    },
+    "qualifier_native_exit": 0,
+    "actual_outer_exit": 0,
+    "report_accepted": true,
+    "expected_completion_marker_count": 1,
+    "observer_marker_count": 1,
+    "cases": [
+      {
+        "name": "command_failure_and_journal_ack",
+        "status": "PASS",
+        "launched": [
+          "isa_w_first"
+        ],
+        "journal_injection_armed": true,
+        "journal_injection_reached": true,
+        "result_injection_reached": false,
+        "diagnostics": []
+      },
+      {
+        "name": "unconfirmed_cleanup_and_journal_ack",
+        "status": "PASS",
+        "launched": [
+          "isa_w_first"
+        ],
+        "journal_injection_armed": true,
+        "journal_injection_reached": true,
+        "result_injection_reached": false,
+        "diagnostics": []
+      },
+      {
+        "name": "primary_and_result_ack",
+        "status": "PASS",
+        "launched": [
+          "isa_w_first"
+        ],
+        "journal_injection_armed": true,
+        "journal_injection_reached": true,
+        "result_injection_reached": true,
+        "diagnostics": []
+      }
+    ],
+    "observer_calls": 52,
+    "dropped_calls": 0,
+    "dropped_events": 0,
+    "instrumentation_errors": [],
+    "uncontrolled_rejections": 0,
+    "expected_control_rejections": 4
+  },
+  "five_group_controller": {
+    "counts": {
+      "PASS": 4,
+      "FAIL": 1,
+      "INCOMPLETE": 0,
+      "NOT RUN": 0
+    },
+    "qualifier_native_exit": 1,
+    "actual_outer_exit": 1,
+    "failures": [
+      {
+        "diagnostic": "unconfirmed:WORKER_RECEIPT_NOT_PERSISTED",
+        "type": "RuntimeError"
+      }
+    ],
+    "groups": {
+      "existing_journal_controls": {
+        "status": "PASS",
+        "controller_native_exit": 0,
+        "process_complete": true
+      },
+      "normal": {
+        "status": "PASS",
+        "controller_native_exit": 0,
+        "process_complete": true
+      },
+      "failure": {
+        "status": "PASS",
+        "controller_native_exit": 1,
+        "process_complete": true
+      },
+      "bookkeeping": {
+        "status": "PASS",
+        "controller_native_exit": 1,
+        "process_complete": true
+      },
+      "unconfirmed": {
+        "status": "FAIL",
+        "controller_native_exit": 1,
+        "process_complete": true
+      }
+    },
+    "journal_subcontrols": {
+      "PASS": 4,
+      "FAIL": 0,
+      "NOT RUN": 0
+    }
+  },
+  "gate_completion": {
+    "stage-c1": {
+      "qualifier_native_exit": 0,
+      "wrapper_exit": 0,
+      "process_complete": true,
+      "owned_count": 2,
+      "started_at": 20617.1905771,
+      "finished_at": 20645.9655882
+    },
+    "stage-c2": {
+      "qualifier_native_exit": 1,
+      "wrapper_exit": 1,
+      "process_complete": true,
+      "owned_count": 80,
+      "started_at": 20742.5610339,
+      "finished_at": 20758.7012738
+    }
+  },
+  "withheld": {
+    "isolated_w_first": "NOT RUN",
+    "full_soc_inventory": {
+      "NOT RUN": 25
+    }
+  },
+  "history": "Earlier failed journal and result-save invocations remain valid; not reproduced in observed three-control run; no source fix or repeatability established",
+  "no_new_capture_decoder_or_hdl": true,
+  "limits": "Original persistence 5s; existing outer 180s, journal group 90s and controller-mode 120s unchanged",
+  "root_denied_records": "NOT ATTEMPTED",
+  "NOT_RUN": [
+    "functional coverage",
+    "constrained randomization",
+    "original advanced ALU",
+    "original advanced APB"
+  ],
+  "unverified": [
+    "complete RV32I ISA/AXI compliance",
+    "synthesis",
+    "timing",
+    "FPGA",
+    "hardware"
+  ]
+}

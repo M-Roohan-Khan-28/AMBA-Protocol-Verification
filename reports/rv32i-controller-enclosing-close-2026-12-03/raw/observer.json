@@ -1,0 +1,1968 @@
+{
+  "close_calls": [
+    {
+      "operation": "run_owned.output.close",
+      "path": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\existing-journal-controls.outer.log",
+      "command": {
+        "argv": [
+          "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "-B",
+          "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\amba\\scripts\\qualify_run_journal.py",
+          "--output",
+          "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\existing-journal-controls",
+          "--soc-root",
+          "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked"
+        ],
+        "cwd": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\amba",
+        "log": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\existing-journal-controls.outer.log",
+        "seconds": 90,
+        "absolute_deadline": null
+      },
+      "bound_seconds": 5.0,
+      "control": null,
+      "entered_at": 3616936.3787014,
+      "events": [
+        {
+          "phase": "original_executor_before_statement",
+          "at": 3616936.3810209,
+          "line": 54,
+          "source": "thread.start()"
+        },
+        {
+          "phase": "native_bound_close_enter",
+          "at": 3616936.3818339
+        },
+        {
+          "phase": "original_executor_before_statement",
+          "at": 3616936.3818755,
+          "line": 55,
+          "source": "note('wait_enter')"
+        },
+        {
+          "phase": "original_executor_before_statement",
+          "at": 3616936.3818813,
+          "line": 56,
+          "source": "received = event.wait(max(0, deadline - time.monotonic()))"
+        },
+        {
+          "phase": "native_bound_close_return",
+          "at": 3616936.3890662
+        },
+        {
+          "phase": "original_executor_before_statement",
+          "at": 3616936.3894204,
+          "line": 57,
+          "source": "decision_at = time.monotonic()"
+        },
+        {
+          "phase": "original_executor_before_statement",
+          "at": 3616936.3894342,
+          "line": 58,
+          "source": "note('ack_received', received=received, thread_alive=thread.is_alive())"
+        }
+      ],
+      "decision_inputs": [
+        {
+          "observed_at": 3616936.3896508,
+          "deadline": 3616941.3808479,
+          "received": true,
+          "decision_at": 3616936.3894292,
+          "completed_at": 3616936.389084,
+          "ack_at": 3616936.3890987,
+          "operation_error": null,
+          "predicate_snapshot": {
+            "not_received": false,
+            "completion_missing_or_late": false,
+            "ack_missing_or_late": false,
+            "caller_decision_late": false
+          }
+        }
+      ],
+      "dropped": 0,
+      "instrumentation_errors": [],
+      "outcome": "ACCEPTED",
+      "original_observations": [
+        {
+          "phase": "caller_start",
+          "at": 3616936.3808608,
+          "deadline": 3616941.3808479
+        },
+        {
+          "phase": "operation_start",
+          "at": 3616936.381813
+        },
+        {
+          "phase": "wait_enter",
+          "at": 3616936.3818787
+        },
+        {
+          "phase": "operation_completed",
+          "at": 3616936.3890933,
+          "error": null
+        },
+        {
+          "phase": "ack_emission_enter",
+          "at": 3616936.3891007
+        },
+        {
+          "phase": "ack_emission_return",
+          "at": 3616936.3891841
+        },
+        {
+          "phase": "ack_received",
+          "at": 3616936.3896295,
+          "received": true,
+          "thread_alive": false
+        },
+        {
+          "phase": "caller_decision",
+          "at": 3616936.3896951,
+          "accepted": true
+        }
+      ],
+      "original_observation_limit_reached": false,
+      "caller_return_boundary": 3616936.390405
+    },
+    {
+      "operation": "run_owned.output.close",
+      "path": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\normal.controller.log",
+      "command": {
+        "argv": [
+          "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "-B",
+          "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\amba\\scripts\\run_rv32_soc.py",
+          "--soc-root",
+          "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+          "--output",
+          "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\normal",
+          "--qualification-json",
+          "D:\\rk-soc-261130-9d6c42\\controller-ack-correction-20261202-c3ad11\\reproduction-inputs\\b196176ed49272a8207cc4045aef95d666bbc147\\qualification-bundle\\results.json",
+          "--controller-fixture-mode",
+          "normal"
+        ],
+        "cwd": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\amba",
+        "log": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\normal.controller.log",
+        "seconds": 120,
+        "absolute_deadline": null
+      },
+      "bound_seconds": 5.0,
+      "control": null,
+      "entered_at": 3616939.3665263,
+      "events": [
+        {
+          "phase": "original_executor_before_statement",
+          "at": 3616939.3674452,
+          "line": 54,
+          "source": "thread.start()"
+        },
+        {
+          "phase": "native_bound_close_enter",
+          "at": 3616939.368553
+        },
+        {
+          "phase": "original_executor_before_statement",
+          "at": 3616939.3686486,
+          "line": 55,
+          "source": "note('wait_enter')"
+        },
+        {
+          "phase": "original_executor_before_statement",
+          "at": 3616939.368667,
+          "line": 56,
+          "source": "received = event.wait(max(0, deadline - time.monotonic()))"
+        },
+        {
+          "phase": "native_bound_close_return",
+          "at": 3616939.3746264
+        },
+        {
+          "phase": "original_executor_before_statement",
+          "at": 3616939.3749151,
+          "line": 57,
+          "source": "decision_at = time.monotonic()"
+        },
+        {
+          "phase": "original_executor_before_statement",
+          "at": 3616939.3749208,
+          "line": 58,
+          "source": "note('ack_received', received=received, thread_alive=thread.is_alive())"
+        }
+      ],
+      "decision_inputs": [
+        {
+          "observed_at": 3616939.3750811,
+          "deadline": 3616944.3672327,
+          "received": true,
+          "decision_at": 3616939.3749187,
+          "completed_at": 3616939.3746529,
+          "ack_at": 3616939.3746783,
+          "operation_error": null,
+          "predicate_snapshot": {
+            "not_received": false,
+            "completion_missing_or_late": false,
+            "ack_missing_or_late": false,
+            "caller_decision_late": false
+          }
+        }
+      ],
+      "dropped": 0,
+      "instrumentation_errors": [],
+      "outcome": "ACCEPTED",
+      "original_observations": [
+        {
+          "phase": "caller_start",
+          "at": 3616939.3672512,
+          "deadline": 3616944.3672327
+        },
+        {
+          "phase": "operation_start",
+          "at": 3616939.3685428
+        },
+        {
+          "phase": "wait_enter",
+          "at": 3616939.3686599
+        },
+        {
+          "phase": "operation_completed",
+          "at": 3616939.3746661,
+          "error": null
+        },
+        {
+          "phase": "ack_emission_enter",
+          "at": 3616939.3746805
+        },
+        {
+          "phase": "ack_emission_return",
+          "at": 3616939.374741
+        },
+        {
+          "phase": "ack_received",
+          "at": 3616939.3750542,
+          "received": true,
+          "thread_alive": false
+        },
+        {
+          "phase": "caller_decision",
+          "at": 3616939.3751203,
+          "accepted": true
+        }
+      ],
+      "original_observation_limit_reached": false,
+      "caller_return_boundary": 3616939.3757838
+    },
+    {
+      "operation": "run_owned.output.close",
+      "path": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\failure.controller.log",
+      "command": {
+        "argv": [
+          "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "-B",
+          "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\amba\\scripts\\run_rv32_soc.py",
+          "--soc-root",
+          "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+          "--output",
+          "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\failure",
+          "--qualification-json",
+          "D:\\rk-soc-261130-9d6c42\\controller-ack-correction-20261202-c3ad11\\reproduction-inputs\\b196176ed49272a8207cc4045aef95d666bbc147\\qualification-bundle\\results.json",
+          "--controller-fixture-mode",
+          "failure"
+        ],
+        "cwd": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\amba",
+        "log": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\failure.controller.log",
+        "seconds": 120,
+        "absolute_deadline": null
+      },
+      "bound_seconds": 5.0,
+      "control": null,
+      "entered_at": 3616942.1828633,
+      "events": [
+        {
+          "phase": "original_executor_before_statement",
+          "at": 3616942.1835757,
+          "line": 54,
+          "source": "thread.start()"
+        },
+        {
+          "phase": "native_bound_close_enter",
+          "at": 3616942.1843793
+        },
+        {
+          "phase": "original_executor_before_statement",
+          "at": 3616942.1844248,
+          "line": 55,
+          "source": "note('wait_enter')"
+        },
+        {
+          "phase": "original_executor_before_statement",
+          "at": 3616942.1844312,
+          "line": 56,
+          "source": "received = event.wait(max(0, deadline - time.monotonic()))"
+        },
+        {
+          "phase": "native_bound_close_return",
+          "at": 3616942.1913376
+        },
+        {
+          "phase": "original_executor_before_statement",
+          "at": 3616942.1916254,
+          "line": 57,
+          "source": "decision_at = time.monotonic()"
+        },
+        {
+          "phase": "original_executor_before_statement",
+          "at": 3616942.1916355,
+          "line": 58,
+          "source": "note('ack_received', received=received, thread_alive=thread.is_alive())"
+        }
+      ],
+      "decision_inputs": [
+        {
+          "observed_at": 3616942.191848,
+          "deadline": 3616947.1834537,
+          "received": true,
+          "decision_at": 3616942.1916312,
+          "completed_at": 3616942.1913506,
+          "ack_at": 3616942.1913616,
+          "operation_error": null,
+          "predicate_snapshot": {
+            "not_received": false,
+            "completion_missing_or_late": false,
+            "ack_missing_or_late": false,
+            "caller_decision_late": false
+          }
+        }
+      ],
+      "dropped": 0,
+      "instrumentation_errors": [],
+      "outcome": "ACCEPTED",
+      "original_observations": [
+        {
+          "phase": "caller_start",
+          "at": 3616942.1834641,
+          "deadline": 3616947.1834537
+        },
+        {
+          "phase": "operation_start",
+          "at": 3616942.1843728
+        },
+        {
+          "phase": "wait_enter",
+          "at": 3616942.1844287
+        },
+        {
+          "phase": "operation_completed",
+          "at": 3616942.1913574,
+          "error": null
+        },
+        {
+          "phase": "ack_emission_enter",
+          "at": 3616942.1913632
+        },
+        {
+          "phase": "ack_emission_return",
+          "at": 3616942.1914152
+        },
+        {
+          "phase": "ack_received",
+          "at": 3616942.1918355,
+          "received": true,
+          "thread_alive": false
+        },
+        {
+          "phase": "caller_decision",
+          "at": 3616942.1918719,
+          "accepted": true
+        }
+      ],
+      "original_observation_limit_reached": false,
+      "caller_return_boundary": 3616942.1924418
+    },
+    {
+      "operation": "run_owned.output.close",
+      "path": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\bookkeeping.controller.log",
+      "command": {
+        "argv": [
+          "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "-B",
+          "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\amba\\scripts\\run_rv32_soc.py",
+          "--soc-root",
+          "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+          "--output",
+          "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\bookkeeping",
+          "--qualification-json",
+          "D:\\rk-soc-261130-9d6c42\\controller-ack-correction-20261202-c3ad11\\reproduction-inputs\\b196176ed49272a8207cc4045aef95d666bbc147\\qualification-bundle\\results.json",
+          "--controller-fixture-mode",
+          "bookkeeping"
+        ],
+        "cwd": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\amba",
+        "log": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\bookkeeping.controller.log",
+        "seconds": 120,
+        "absolute_deadline": null
+      },
+      "bound_seconds": 5.0,
+      "control": null,
+      "entered_at": 3616945.4170012,
+      "events": [
+        {
+          "phase": "original_executor_before_statement",
+          "at": 3616945.4191548,
+          "line": 54,
+          "source": "thread.start()"
+        },
+        {
+          "phase": "native_bound_close_enter",
+          "at": 3616945.4252674
+        },
+        {
+          "phase": "original_executor_before_statement",
+          "at": 3616945.4253648,
+          "line": 55,
+          "source": "note('wait_enter')"
+        },
+        {
+          "phase": "original_executor_before_statement",
+          "at": 3616945.4253792,
+          "line": 56,
+          "source": "received = event.wait(max(0, deadline - time.monotonic()))"
+        },
+        {
+          "phase": "native_bound_close_return",
+          "at": 3616945.4309323
+        },
+        {
+          "phase": "original_executor_before_statement",
+          "at": 3616945.4312535,
+          "line": 57,
+          "source": "decision_at = time.monotonic()"
+        },
+        {
+          "phase": "original_executor_before_statement",
+          "at": 3616945.4312665,
+          "line": 58,
+          "source": "note('ack_received', received=received, thread_alive=thread.is_alive())"
+        }
+      ],
+      "decision_inputs": [
+        {
+          "observed_at": 3616945.4314764,
+          "deadline": 3616950.4186321,
+          "received": true,
+          "decision_at": 3616945.4312611,
+          "completed_at": 3616945.4309516,
+          "ack_at": 3616945.4309692,
+          "operation_error": null,
+          "predicate_snapshot": {
+            "not_received": false,
+            "completion_missing_or_late": false,
+            "ack_missing_or_late": false,
+            "caller_decision_late": false
+          }
+        }
+      ],
+      "dropped": 0,
+      "instrumentation_errors": [],
+      "outcome": "ACCEPTED",
+      "original_observations": [
+        {
+          "phase": "caller_start",
+          "at": 3616945.4186519,
+          "deadline": 3616950.4186321
+        },
+        {
+          "phase": "operation_start",
+          "at": 3616945.4252542
+        },
+        {
+          "phase": "wait_enter",
+          "at": 3616945.4253736
+        },
+        {
+          "phase": "operation_completed",
+          "at": 3616945.4309626,
+          "error": null
+        },
+        {
+          "phase": "ack_emission_enter",
+          "at": 3616945.4309718
+        },
+        {
+          "phase": "ack_emission_return",
+          "at": 3616945.4310393
+        },
+        {
+          "phase": "ack_received",
+          "at": 3616945.4314606,
+          "received": true,
+          "thread_alive": false
+        },
+        {
+          "phase": "caller_decision",
+          "at": 3616945.4315118,
+          "accepted": true
+        }
+      ],
+      "original_observation_limit_reached": false,
+      "caller_return_boundary": 3616945.4323672
+    },
+    {
+      "operation": "run_owned.output.close",
+      "path": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\unconfirmed.controller.log",
+      "command": {
+        "argv": [
+          "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "-B",
+          "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\amba\\scripts\\run_rv32_soc.py",
+          "--soc-root",
+          "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+          "--output",
+          "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\unconfirmed",
+          "--qualification-json",
+          "D:\\rk-soc-261130-9d6c42\\controller-ack-correction-20261202-c3ad11\\reproduction-inputs\\b196176ed49272a8207cc4045aef95d666bbc147\\qualification-bundle\\results.json",
+          "--controller-fixture-mode",
+          "unconfirmed"
+        ],
+        "cwd": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\amba",
+        "log": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\unconfirmed.controller.log",
+        "seconds": 120,
+        "absolute_deadline": null
+      },
+      "bound_seconds": 5.0,
+      "control": null,
+      "entered_at": 3616953.1671632,
+      "events": [
+        {
+          "phase": "original_executor_before_statement",
+          "at": 3616953.1679176,
+          "line": 54,
+          "source": "thread.start()"
+        },
+        {
+          "phase": "native_bound_close_enter",
+          "at": 3616953.1686529
+        },
+        {
+          "phase": "original_executor_before_statement",
+          "at": 3616953.1687516,
+          "line": 55,
+          "source": "note('wait_enter')"
+        },
+        {
+          "phase": "original_executor_before_statement",
+          "at": 3616953.1687671,
+          "line": 56,
+          "source": "received = event.wait(max(0, deadline - time.monotonic()))"
+        },
+        {
+          "phase": "native_bound_close_return",
+          "at": 3616953.173464
+        },
+        {
+          "phase": "original_executor_before_statement",
+          "at": 3616953.1737941,
+          "line": 57,
+          "source": "decision_at = time.monotonic()"
+        },
+        {
+          "phase": "original_executor_before_statement",
+          "at": 3616953.1738045,
+          "line": 58,
+          "source": "note('ack_received', received=received, thread_alive=thread.is_alive())"
+        }
+      ],
+      "decision_inputs": [
+        {
+          "observed_at": 3616953.1740237,
+          "deadline": 3616958.1677961,
+          "received": true,
+          "decision_at": 3616953.1738,
+          "completed_at": 3616953.1734754,
+          "ack_at": 3616953.1734944,
+          "operation_error": null,
+          "predicate_snapshot": {
+            "not_received": false,
+            "completion_missing_or_late": false,
+            "ack_missing_or_late": false,
+            "caller_decision_late": false
+          }
+        }
+      ],
+      "dropped": 0,
+      "instrumentation_errors": [],
+      "outcome": "ACCEPTED",
+      "original_observations": [
+        {
+          "phase": "caller_start",
+          "at": 3616953.1678102,
+          "deadline": 3616958.1677961
+        },
+        {
+          "phase": "operation_start",
+          "at": 3616953.1686395
+        },
+        {
+          "phase": "wait_enter",
+          "at": 3616953.1687608
+        },
+        {
+          "phase": "operation_completed",
+          "at": 3616953.1734904,
+          "error": null
+        },
+        {
+          "phase": "ack_emission_enter",
+          "at": 3616953.1734962
+        },
+        {
+          "phase": "ack_emission_return",
+          "at": 3616953.1735638
+        },
+        {
+          "phase": "ack_received",
+          "at": 3616953.1740104,
+          "received": true,
+          "thread_alive": false
+        },
+        {
+          "phase": "caller_decision",
+          "at": 3616953.1740476,
+          "accepted": true
+        }
+      ],
+      "original_observation_limit_reached": false,
+      "caller_return_boundary": 3616953.1746036
+    }
+  ],
+  "command_receipts": [
+    {
+      "argv": [
+        "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-B",
+        "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\amba\\scripts\\qualify_run_journal.py",
+        "--output",
+        "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\existing-journal-controls",
+        "--soc-root",
+        "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\amba",
+      "log": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\existing-journal-controls.outer.log",
+      "started_at": 3616928.1154631,
+      "deadline": 3617018.1154631,
+      "status": "COMPLETE",
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3616928.1473471,
+          "pid": 24224,
+          "creation_filetime": 134407538124084201,
+          "handle": 448
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3616928.1475444
+        },
+        {
+          "event": "resumed",
+          "at": 3616928.1475691
+        },
+        {
+          "event": "member_retained",
+          "at": 3616928.1685232,
+          "pid": 18740,
+          "creation_filetime": 134407538124410940,
+          "handle": 456
+        },
+        {
+          "event": "member_retained",
+          "at": 3616928.8534687,
+          "pid": 50460,
+          "creation_filetime": 134407538131278535,
+          "handle": 480
+        },
+        {
+          "event": "member_retained",
+          "at": 3616928.8742225,
+          "pid": 21528,
+          "creation_filetime": 134407538131567061,
+          "handle": 484
+        },
+        {
+          "event": "member_retained",
+          "at": 3616929.8098029,
+          "pid": 51804,
+          "creation_filetime": 134407538140749212,
+          "handle": 504
+        },
+        {
+          "event": "member_retained",
+          "at": 3616929.8309359,
+          "pid": 14512,
+          "creation_filetime": 134407538141008910,
+          "handle": 496
+        },
+        {
+          "event": "member_retained",
+          "at": 3616930.7088141,
+          "pid": 28404,
+          "creation_filetime": 134407538149873324,
+          "handle": 472
+        },
+        {
+          "event": "member_retained",
+          "at": 3616930.751088,
+          "pid": 28684,
+          "creation_filetime": 134407538150153139,
+          "handle": 492
+        },
+        {
+          "event": "member_retained",
+          "at": 3616931.6546084,
+          "pid": 5508,
+          "creation_filetime": 134407538159197490,
+          "handle": 512
+        },
+        {
+          "event": "member_retained",
+          "at": 3616931.6755595,
+          "pid": 47344,
+          "creation_filetime": 134407538159484330,
+          "handle": 520
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3616936.3782384
+        },
+        {
+          "event": "job_closed",
+          "at": 3616936.3784107,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 24224,
+          "creation_filetime": 134407538124084201,
+          "handle": 448,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616936.3776332
+        },
+        {
+          "pid": 18740,
+          "creation_filetime": 134407538124410940,
+          "handle": 456,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616936.3776792
+        },
+        {
+          "pid": 50460,
+          "creation_filetime": 134407538131278535,
+          "handle": 480,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616936.3777194
+        },
+        {
+          "pid": 21528,
+          "creation_filetime": 134407538131567061,
+          "handle": 484,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616936.3777593
+        },
+        {
+          "pid": 51804,
+          "creation_filetime": 134407538140749212,
+          "handle": 504,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 23,
+          "at": 3616936.3777987
+        },
+        {
+          "pid": 14512,
+          "creation_filetime": 134407538141008910,
+          "handle": 496,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616936.3778373
+        },
+        {
+          "pid": 28404,
+          "creation_filetime": 134407538149873324,
+          "handle": 472,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 130,
+          "at": 3616936.3778765
+        },
+        {
+          "pid": 28684,
+          "creation_filetime": 134407538150153139,
+          "handle": 492,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616936.378133
+        },
+        {
+          "pid": 5508,
+          "creation_filetime": 134407538159197490,
+          "handle": 512,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 75,
+          "at": 3616936.3781689
+        },
+        {
+          "pid": 47344,
+          "creation_filetime": 134407538159484330,
+          "handle": 520,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616936.378198
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3616936.3782092,
+      "finished_at": 3616936.3904118,
+      "unresolved_owned": []
+    },
+    {
+      "argv": [
+        "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-B",
+        "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\amba\\scripts\\run_rv32_soc.py",
+        "--soc-root",
+        "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+        "--output",
+        "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\normal",
+        "--qualification-json",
+        "D:\\rk-soc-261130-9d6c42\\controller-ack-correction-20261202-c3ad11\\reproduction-inputs\\b196176ed49272a8207cc4045aef95d666bbc147\\qualification-bundle\\results.json",
+        "--controller-fixture-mode",
+        "normal"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\amba",
+      "log": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\normal.controller.log",
+      "started_at": 3616936.45349,
+      "deadline": 3617056.45349,
+      "status": "COMPLETE",
+      "exit_code": 0,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3616936.4803731,
+          "pid": 37740,
+          "creation_filetime": 134407538207432937,
+          "handle": 536
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3616936.4805256
+        },
+        {
+          "event": "resumed",
+          "at": 3616936.4806118
+        },
+        {
+          "event": "member_retained",
+          "at": 3616936.5013515,
+          "pid": 47720,
+          "creation_filetime": 134407538207720245,
+          "handle": 528
+        },
+        {
+          "event": "member_retained",
+          "at": 3616937.1699473,
+          "pid": 16828,
+          "creation_filetime": 134407538214480381,
+          "handle": 436
+        },
+        {
+          "event": "member_retained",
+          "at": 3616937.1907206,
+          "pid": 24380,
+          "creation_filetime": 134407538214667335,
+          "handle": 504
+        },
+        {
+          "event": "member_retained",
+          "at": 3616937.2535258,
+          "pid": 28084,
+          "creation_filetime": 134407538215360688,
+          "handle": 508
+        },
+        {
+          "event": "member_retained",
+          "at": 3616937.4195413,
+          "pid": 27488,
+          "creation_filetime": 134407538216982150,
+          "handle": 544
+        },
+        {
+          "event": "member_retained",
+          "at": 3616937.4405926,
+          "pid": 25880,
+          "creation_filetime": 134407538217150162,
+          "handle": 460
+        },
+        {
+          "event": "member_retained",
+          "at": 3616937.5034627,
+          "pid": 33764,
+          "creation_filetime": 134407538217806512,
+          "handle": 496
+        },
+        {
+          "event": "member_retained",
+          "at": 3616937.6524378,
+          "pid": 30888,
+          "creation_filetime": 134407538219319279,
+          "handle": 520
+        },
+        {
+          "event": "member_retained",
+          "at": 3616937.6749153,
+          "pid": 50584,
+          "creation_filetime": 134407538219513172,
+          "handle": 492
+        },
+        {
+          "event": "member_retained",
+          "at": 3616937.7378247,
+          "pid": 4952,
+          "creation_filetime": 134407538220151677,
+          "handle": 456
+        },
+        {
+          "event": "member_retained",
+          "at": 3616937.9087225,
+          "pid": 40308,
+          "creation_filetime": 134407538221758106,
+          "handle": 512
+        },
+        {
+          "event": "member_retained",
+          "at": 3616937.9087539,
+          "pid": 1912,
+          "creation_filetime": 134407538221915491,
+          "handle": 472
+        },
+        {
+          "event": "member_retained",
+          "at": 3616937.9937526,
+          "pid": 52036,
+          "creation_filetime": 134407538222654425,
+          "handle": 480
+        },
+        {
+          "event": "member_retained",
+          "at": 3616938.2725982,
+          "pid": 27144,
+          "creation_filetime": 134407538225562644,
+          "handle": 424
+        },
+        {
+          "event": "member_retained",
+          "at": 3616938.3152561,
+          "pid": 20312,
+          "creation_filetime": 134407538225864171,
+          "handle": 444
+        },
+        {
+          "event": "root_signalled_observed",
+          "at": 3616939.344914,
+          "job_count_from_prior_snapshot": 1
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3616939.3660439
+        },
+        {
+          "event": "job_closed",
+          "at": 3616939.3662845,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 37740,
+          "creation_filetime": 134407538207432937,
+          "handle": 536,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616939.3654031
+        },
+        {
+          "pid": 47720,
+          "creation_filetime": 134407538207720245,
+          "handle": 528,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616939.3654467
+        },
+        {
+          "pid": 16828,
+          "creation_filetime": 134407538214480381,
+          "handle": 436,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616939.3654763
+        },
+        {
+          "pid": 24380,
+          "creation_filetime": 134407538214667335,
+          "handle": 504,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616939.3655081
+        },
+        {
+          "pid": 28084,
+          "creation_filetime": 134407538215360688,
+          "handle": 508,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616939.365535
+        },
+        {
+          "pid": 27488,
+          "creation_filetime": 134407538216982150,
+          "handle": 544,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616939.3655618
+        },
+        {
+          "pid": 25880,
+          "creation_filetime": 134407538217150162,
+          "handle": 460,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616939.3655884
+        },
+        {
+          "pid": 33764,
+          "creation_filetime": 134407538217806512,
+          "handle": 496,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616939.3656149
+        },
+        {
+          "pid": 30888,
+          "creation_filetime": 134407538219319279,
+          "handle": 520,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616939.3656416
+        },
+        {
+          "pid": 50584,
+          "creation_filetime": 134407538219513172,
+          "handle": 492,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616939.3656748
+        },
+        {
+          "pid": 4952,
+          "creation_filetime": 134407538220151677,
+          "handle": 456,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616939.3657232
+        },
+        {
+          "pid": 40308,
+          "creation_filetime": 134407538221758106,
+          "handle": 512,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616939.3657817
+        },
+        {
+          "pid": 1912,
+          "creation_filetime": 134407538221915491,
+          "handle": 472,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616939.3658285
+        },
+        {
+          "pid": 52036,
+          "creation_filetime": 134407538222654425,
+          "handle": 480,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616939.3658889
+        },
+        {
+          "pid": 27144,
+          "creation_filetime": 134407538225562644,
+          "handle": 424,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616939.3659395
+        },
+        {
+          "pid": 20312,
+          "creation_filetime": 134407538225864171,
+          "handle": 444,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616939.3659855
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3616939.3660013,
+      "finished_at": 3616939.3757903,
+      "unresolved_owned": []
+    },
+    {
+      "argv": [
+        "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-B",
+        "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\amba\\scripts\\run_rv32_soc.py",
+        "--soc-root",
+        "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+        "--output",
+        "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\failure",
+        "--qualification-json",
+        "D:\\rk-soc-261130-9d6c42\\controller-ack-correction-20261202-c3ad11\\reproduction-inputs\\b196176ed49272a8207cc4045aef95d666bbc147\\qualification-bundle\\results.json",
+        "--controller-fixture-mode",
+        "failure"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\amba",
+      "log": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\failure.controller.log",
+      "started_at": 3616939.4860106,
+      "deadline": 3617059.4860106,
+      "status": "COMPLETE",
+      "exit_code": 1,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3616939.5132614,
+          "pid": 40896,
+          "creation_filetime": 134407538237770547,
+          "handle": 576
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3616939.5134674
+        },
+        {
+          "event": "resumed",
+          "at": 3616939.5134884
+        },
+        {
+          "event": "member_retained",
+          "at": 3616939.5341468,
+          "pid": 35916,
+          "creation_filetime": 134407538238067489,
+          "handle": 584
+        },
+        {
+          "event": "member_retained",
+          "at": 3616940.1954028,
+          "pid": 11316,
+          "creation_filetime": 134407538244745389,
+          "handle": 588
+        },
+        {
+          "event": "member_retained",
+          "at": 3616940.2165208,
+          "pid": 48716,
+          "creation_filetime": 134407538244928110,
+          "handle": 580
+        },
+        {
+          "event": "member_retained",
+          "at": 3616940.2789413,
+          "pid": 51060,
+          "creation_filetime": 134407538245549190,
+          "handle": 540
+        },
+        {
+          "event": "member_retained",
+          "at": 3616940.4039795,
+          "pid": 50764,
+          "creation_filetime": 134407538246760863,
+          "handle": 592
+        },
+        {
+          "event": "member_retained",
+          "at": 3616940.4246022,
+          "pid": 4248,
+          "creation_filetime": 134407538246914404,
+          "handle": 596
+        },
+        {
+          "event": "member_retained",
+          "at": 3616940.4885586,
+          "pid": 1600,
+          "creation_filetime": 134407538247595950,
+          "handle": 552
+        },
+        {
+          "event": "member_retained",
+          "at": 3616940.6568878,
+          "pid": 33232,
+          "creation_filetime": 134407538249276876,
+          "handle": 548
+        },
+        {
+          "event": "member_retained",
+          "at": 3616940.677884,
+          "pid": 34264,
+          "creation_filetime": 134407538249477135,
+          "handle": 532
+        },
+        {
+          "event": "member_retained",
+          "at": 3616940.7409632,
+          "pid": 4308,
+          "creation_filetime": 134407538250131616,
+          "handle": 440
+        },
+        {
+          "event": "member_retained",
+          "at": 3616940.8883962,
+          "pid": 4700,
+          "creation_filetime": 134407538251526025,
+          "handle": 452
+        },
+        {
+          "event": "member_retained",
+          "at": 3616940.8884447,
+          "pid": 49440,
+          "creation_filetime": 134407538251720906,
+          "handle": 604
+        },
+        {
+          "event": "member_retained",
+          "at": 3616940.9722148,
+          "pid": 48932,
+          "creation_filetime": 134407538252366111,
+          "handle": 444
+        },
+        {
+          "event": "member_retained",
+          "at": 3616941.2263616,
+          "pid": 14704,
+          "creation_filetime": 134407538254966939,
+          "handle": 536
+        },
+        {
+          "event": "member_retained",
+          "at": 3616941.2472682,
+          "pid": 34116,
+          "creation_filetime": 134407538255233106,
+          "handle": 508
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3616942.1823907
+        },
+        {
+          "event": "job_closed",
+          "at": 3616942.182596,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 40896,
+          "creation_filetime": 134407538237770547,
+          "handle": 576,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 1,
+          "at": 3616942.1818426
+        },
+        {
+          "pid": 35916,
+          "creation_filetime": 134407538238067489,
+          "handle": 584,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616942.1818784
+        },
+        {
+          "pid": 11316,
+          "creation_filetime": 134407538244745389,
+          "handle": 588,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616942.1819201
+        },
+        {
+          "pid": 48716,
+          "creation_filetime": 134407538244928110,
+          "handle": 580,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616942.1819707
+        },
+        {
+          "pid": 51060,
+          "creation_filetime": 134407538245549190,
+          "handle": 540,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616942.1820207
+        },
+        {
+          "pid": 50764,
+          "creation_filetime": 134407538246760863,
+          "handle": 592,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616942.1820576
+        },
+        {
+          "pid": 4248,
+          "creation_filetime": 134407538246914404,
+          "handle": 596,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616942.182084
+        },
+        {
+          "pid": 1600,
+          "creation_filetime": 134407538247595950,
+          "handle": 552,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616942.1821106
+        },
+        {
+          "pid": 33232,
+          "creation_filetime": 134407538249276876,
+          "handle": 548,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616942.1821367
+        },
+        {
+          "pid": 34264,
+          "creation_filetime": 134407538249477135,
+          "handle": 532,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616942.1821627
+        },
+        {
+          "pid": 4308,
+          "creation_filetime": 134407538250131616,
+          "handle": 440,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616942.1821888
+        },
+        {
+          "pid": 4700,
+          "creation_filetime": 134407538251526025,
+          "handle": 452,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616942.182215
+        },
+        {
+          "pid": 49440,
+          "creation_filetime": 134407538251720906,
+          "handle": 604,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616942.182241
+        },
+        {
+          "pid": 48932,
+          "creation_filetime": 134407538252366111,
+          "handle": 444,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616942.1822674
+        },
+        {
+          "pid": 14704,
+          "creation_filetime": 134407538254966939,
+          "handle": 536,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 23,
+          "at": 3616942.1823096
+        },
+        {
+          "pid": 34116,
+          "creation_filetime": 134407538255233106,
+          "handle": 508,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616942.1823543
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3616942.1823661,
+      "finished_at": 3616942.1924456,
+      "unresolved_owned": []
+    },
+    {
+      "argv": [
+        "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-B",
+        "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\amba\\scripts\\run_rv32_soc.py",
+        "--soc-root",
+        "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+        "--output",
+        "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\bookkeeping",
+        "--qualification-json",
+        "D:\\rk-soc-261130-9d6c42\\controller-ack-correction-20261202-c3ad11\\reproduction-inputs\\b196176ed49272a8207cc4045aef95d666bbc147\\qualification-bundle\\results.json",
+        "--controller-fixture-mode",
+        "bookkeeping"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\amba",
+      "log": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\bookkeeping.controller.log",
+      "started_at": 3616942.2936048,
+      "deadline": 3617062.2936048,
+      "status": "COMPLETE",
+      "exit_code": 1,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3616942.3195913,
+          "pid": 50220,
+          "creation_filetime": 134407538265827940,
+          "handle": 600
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3616942.3197161
+        },
+        {
+          "event": "resumed",
+          "at": 3616942.319743
+        },
+        {
+          "event": "member_retained",
+          "at": 3616942.340259,
+          "pid": 47856,
+          "creation_filetime": 134407538266110503,
+          "handle": 612
+        },
+        {
+          "event": "member_retained",
+          "at": 3616943.004626,
+          "pid": 3144,
+          "creation_filetime": 134407538272878183,
+          "handle": 616
+        },
+        {
+          "event": "member_retained",
+          "at": 3616943.0483413,
+          "pid": 21220,
+          "creation_filetime": 134407538273111637,
+          "handle": 620
+        },
+        {
+          "event": "member_retained",
+          "at": 3616943.1314406,
+          "pid": 40456,
+          "creation_filetime": 134407538273968606,
+          "handle": 624
+        },
+        {
+          "event": "member_retained",
+          "at": 3616943.2562261,
+          "pid": 46456,
+          "creation_filetime": 134407538275363091,
+          "handle": 604
+        },
+        {
+          "event": "member_retained",
+          "at": 3616943.2770102,
+          "pid": 31276,
+          "creation_filetime": 134407538275566288,
+          "handle": 540
+        },
+        {
+          "event": "member_retained",
+          "at": 3616943.3420056,
+          "pid": 49448,
+          "creation_filetime": 134407538276238944,
+          "handle": 628
+        },
+        {
+          "event": "member_retained",
+          "at": 3616943.5311398,
+          "pid": 25836,
+          "creation_filetime": 134407538278032716,
+          "handle": 632
+        },
+        {
+          "event": "member_retained",
+          "at": 3616943.5522534,
+          "pid": 11048,
+          "creation_filetime": 134407538278231806,
+          "handle": 564
+        },
+        {
+          "event": "member_retained",
+          "at": 3616943.6376625,
+          "pid": 13804,
+          "creation_filetime": 134407538279004975,
+          "handle": 636
+        },
+        {
+          "event": "member_retained",
+          "at": 3616943.7860506,
+          "pid": 604,
+          "creation_filetime": 134407538280591171,
+          "handle": 608
+        },
+        {
+          "event": "member_retained",
+          "at": 3616943.8075562,
+          "pid": 49612,
+          "creation_filetime": 134407538280777209,
+          "handle": 444
+        },
+        {
+          "event": "member_retained",
+          "at": 3616943.8716711,
+          "pid": 28236,
+          "creation_filetime": 134407538281554782,
+          "handle": 568
+        },
+        {
+          "event": "member_retained",
+          "at": 3616944.1494503,
+          "pid": 37120,
+          "creation_filetime": 134407538284294966,
+          "handle": 448
+        },
+        {
+          "event": "member_retained",
+          "at": 3616944.1703716,
+          "pid": 46176,
+          "creation_filetime": 134407538284528779,
+          "handle": 484
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3616945.4167085
+        },
+        {
+          "event": "job_closed",
+          "at": 3616945.4169292,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 50220,
+          "creation_filetime": 134407538265827940,
+          "handle": 600,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 1,
+          "at": 3616945.4158463
+        },
+        {
+          "pid": 47856,
+          "creation_filetime": 134407538266110503,
+          "handle": 612,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616945.4160314
+        },
+        {
+          "pid": 3144,
+          "creation_filetime": 134407538272878183,
+          "handle": 616,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616945.4160785
+        },
+        {
+          "pid": 21220,
+          "creation_filetime": 134407538273111637,
+          "handle": 620,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616945.4161233
+        },
+        {
+          "pid": 40456,
+          "creation_filetime": 134407538273968606,
+          "handle": 624,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616945.4161696
+        },
+        {
+          "pid": 46456,
+          "creation_filetime": 134407538275363091,
+          "handle": 604,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616945.416215
+        },
+        {
+          "pid": 31276,
+          "creation_filetime": 134407538275566288,
+          "handle": 540,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616945.4162607
+        },
+        {
+          "pid": 49448,
+          "creation_filetime": 134407538276238944,
+          "handle": 628,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616945.4163027
+        },
+        {
+          "pid": 25836,
+          "creation_filetime": 134407538278032716,
+          "handle": 632,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616945.4163458
+        },
+        {
+          "pid": 11048,
+          "creation_filetime": 134407538278231806,
+          "handle": 564,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616945.4163904
+        },
+        {
+          "pid": 13804,
+          "creation_filetime": 134407538279004975,
+          "handle": 636,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616945.4164329
+        },
+        {
+          "pid": 604,
+          "creation_filetime": 134407538280591171,
+          "handle": 608,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616945.4164718
+        },
+        {
+          "pid": 49612,
+          "creation_filetime": 134407538280777209,
+          "handle": 444,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616945.416511
+        },
+        {
+          "pid": 28236,
+          "creation_filetime": 134407538281554782,
+          "handle": 568,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616945.4165687
+        },
+        {
+          "pid": 37120,
+          "creation_filetime": 134407538284294966,
+          "handle": 448,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616945.416615
+        },
+        {
+          "pid": 46176,
+          "creation_filetime": 134407538284528779,
+          "handle": 484,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616945.4166584
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3616945.4166774,
+      "finished_at": 3616945.4323732,
+      "unresolved_owned": []
+    },
+    {
+      "argv": [
+        "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+        "-B",
+        "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\amba\\scripts\\run_rv32_soc.py",
+        "--soc-root",
+        "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+        "--output",
+        "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\unconfirmed",
+        "--qualification-json",
+        "D:\\rk-soc-261130-9d6c42\\controller-ack-correction-20261202-c3ad11\\reproduction-inputs\\b196176ed49272a8207cc4045aef95d666bbc147\\qualification-bundle\\results.json",
+        "--controller-fixture-mode",
+        "unconfirmed"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\amba",
+      "log": "D:\\rk-soc-261130-9d6c42\\enclosing-close-20261203-7812a7\\controller-qualification\\unconfirmed.controller.log",
+      "started_at": 3616945.5327298,
+      "deadline": 3617065.5327298,
+      "status": "COMPLETE",
+      "exit_code": 1,
+      "process_complete": true,
+      "events": [
+        {
+          "event": "created_suspended",
+          "at": 3616945.5590801,
+          "pid": 51276,
+          "creation_filetime": 134407538298222974,
+          "handle": 664
+        },
+        {
+          "event": "contained_before_resume",
+          "at": 3616945.559204
+        },
+        {
+          "event": "resumed",
+          "at": 3616945.5592321
+        },
+        {
+          "event": "member_retained",
+          "at": 3616945.5800271,
+          "pid": 50152,
+          "creation_filetime": 134407538298504482,
+          "handle": 604
+        },
+        {
+          "event": "member_retained",
+          "at": 3616946.6820967,
+          "pid": 15356,
+          "creation_filetime": 134407538309630617,
+          "handle": 648
+        },
+        {
+          "event": "member_retained",
+          "at": 3616946.7028901,
+          "pid": 50104,
+          "creation_filetime": 134407538309863642,
+          "handle": 600
+        },
+        {
+          "event": "member_retained",
+          "at": 3616946.7652052,
+          "pid": 9116,
+          "creation_filetime": 134407538310471506,
+          "handle": 628
+        },
+        {
+          "event": "root_signalled_observed",
+          "at": 3616953.1464026,
+          "job_count_from_prior_snapshot": 2
+        },
+        {
+          "event": "completion_confirmed",
+          "at": 3616953.1670165
+        },
+        {
+          "event": "job_closed",
+          "at": 3616953.167108,
+          "api_success": true,
+          "error": 0
+        }
+      ],
+      "owned": [
+        {
+          "pid": 51276,
+          "creation_filetime": 134407538298222974,
+          "handle": 664,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 1,
+          "at": 3616953.1668669
+        },
+        {
+          "pid": 50152,
+          "creation_filetime": 134407538298504482,
+          "handle": 604,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616953.166906
+        },
+        {
+          "pid": 15356,
+          "creation_filetime": 134407538309630617,
+          "handle": 648,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616953.1669356
+        },
+        {
+          "pid": 50104,
+          "creation_filetime": 134407538309863642,
+          "handle": 600,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616953.1669629
+        },
+        {
+          "pid": 9116,
+          "creation_filetime": 134407538310471506,
+          "handle": 628,
+          "wait": 0,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 0,
+          "at": 3616953.1669902
+        }
+      ],
+      "error": null,
+      "job_active_observed": 0,
+      "observation_at": 3616953.1669992,
+      "finished_at": 3616953.1746085,
+      "unresolved_owned": []
+    }
+  ],
+  "dropped_calls": 0,
+  "authority": "original bounded_io decision; decision snapshot at original predicate line entry; later events do not change it",
+  "schema": "rv32-enclosing-close-observation-v1",
+  "qualifier_exit": 1,
+  "exception": null,
+  "self_check": false,
+  "observer_sha256": "6e28b3041138fccaadff37081dd3455254e4273c526bf3b643625ec13516046f",
+  "executor_sha256": "fbcb3c75cad6ec520952093de37ce17217f57fcc0c6a320cb777c134bb5b33b1",
+  "qualifier_sha256": "9e7ea7d7033e20850ac79cc9d2b09c7fad201228f657ee4a851d31c7b28b90fd"
+}

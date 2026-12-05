@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "kind": "real production loader and AMBA entry point",
+  "error": null,
+  "simulator_launches": 0,
+  "parent_exit": 0,
+  "valid_bundle": {
+    "revision": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+    "cases": 32,
+    "candidate_sha256": "9d33d2ed90a56a0984084ee12f90858be71f7cdabfffbdc465c6070efc2841c8",
+    "controller_sha256": "3ed05ebaec3fc561ba0da05d8731c544c4275a1057cb68b2d16f358b53baf726",
+    "observed_controller_exit": 0
+  },
+  "amba_revision": "77d4e44a00bd17b00fb047b6ac755dcaa0dc1822",
+  "input_hashes": {
+    "qualify_rv32_prerequisite.py": "cc7e3b08693cf86e1b84df6bc798ed900275e899dad726d6fa0c8b656a2dc546",
+    "run_rv32_uvm.py": "d4f519d1c70cbcef2c0293d0a7566d84ce9823197b132d30dbcbfc31d3afe3c3"
+  },
+  "observed_wrapper_exit": 1,
+  "worker_exit": 1,
+  "controller_exit": 1,
+  "diagnostic": {
+    "code": "BUNDLE_READ_FAILED",
+    "member": "observation.json",
+    "operation": "read",
+    "cause": {
+      "type": "soc_exec.FinalizationError",
+      "message": "FINALIZATION_ERROR: FileNotFoundError(2, 'No such file or directory')",
+      "repr": "FinalizationError(\"FINALIZATION_ERROR: FileNotFoundError(2, 'No such file or directory')\")"
+    },
+    "observations": [
+      {
+        "phase": "caller_start",
+        "at": 3376864.9987074,
+        "deadline": 3376869.998706
+      },
+      {
+        "phase": "operation_start",
+        "at": 3376864.9989123
+      },
+      {
+        "phase": "wait_enter",
+        "at": 3376864.9989723
+      },
+      {
+        "phase": "operation_completed",
+        "at": 3376864.9990447,
+        "error": "FileNotFoundError(2, 'No such file or directory')"
+      },
+      {
+        "phase": "ack_emission_enter",
+        "at": 3376864.999046
+      },
+      {
+        "phase": "ack_emission_return",
+        "at": 3376864.9990531
+      },
+      {
+        "phase": "ack_received",
+        "at": 3376864.9991457,
+        "received": true,
+        "thread_alive": false
+      },
+      {
+        "phase": "caller_decision",
+        "at": 3376864.9991486,
+        "accepted": false
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "uvm_sva_legal",
+      "status": "NOT RUN"
+    },
+    {
+      "name": "uvm_sva_expected_negative",
+      "status": "NOT RUN"
+    }
+  ],
+  "commands": [
+    "evidence-head",
+    "evidence-clean"
+  ],
+  "process_complete": true
+}

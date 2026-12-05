@@ -1,0 +1,497 @@
+{
+  "status": "FAIL",
+  "outer_exit": 1,
+  "worker_exit": null,
+  "error": "PRELAUNCH_GIT_OBSERVATION_FAILED:prelaunch-amba-clean",
+  "controller_run_id": "ec2a4ecffa8e44b6ba10c296b6dd0055",
+  "controller_phase": "FINALIZATION",
+  "worker_launch": {
+    "requested": false,
+    "observed": false,
+    "requested_monotonic": null,
+    "observed_monotonic": null,
+    "argv_sha256": null
+  },
+  "primary_controller_error": {
+    "phase": "PRELAUNCH_JOURNAL",
+    "type": "RuntimeError",
+    "message": "PRELAUNCH_GIT_OBSERVATION_FAILED:prelaunch-amba-clean",
+    "repr": "RuntimeError('PRELAUNCH_GIT_OBSERVATION_FAILED:prelaunch-amba-clean')",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba\\scripts\\run_rv32_soc.py\", line 666, in main\n    journal,intent=prelaunch_journal(args,budget,worker_argv_override,selected_override,\n                   ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                     controller_run_id,args.controller_fixture_fault,\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                     prelaunch_observations=report['prelaunch_git_observations'],\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                     source_validation_sink=report)\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba\\scripts\\run_rv32_soc.py\", line 209, in prelaunch_journal\n    amba_clean = git_observe('prelaunch-amba-clean', ROOT, ['status', '--porcelain'])\n  File \"D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba\\scripts\\run_rv32_soc.py\", line 184, in git_observe\n    raise exc\nRuntimeError: PRELAUNCH_GIT_OBSERVATION_FAILED:prelaunch-amba-clean\n",
+    "cause_chain": [],
+    "operation_context": {
+      "phase": "prelaunch_journal",
+      "operation": "prelaunch-amba-clean",
+      "operation_phase": "command_receipt",
+      "repository": "D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba",
+      "log_path": "D:\\rk-soc-261130-9d6c42\\prelaunch-receipt-20261204-2014\\stage2-controls-03\\parent-failure-position-4\\prelaunch-amba-clean.log",
+      "original_bound_seconds": 15,
+      "failed_conditions": [
+        "zero_exit"
+      ],
+      "original_operation_context": null
+    },
+    "structured_observations": null,
+    "prelaunch_git_observations": {
+      "count": 4,
+      "operations": [
+        {
+          "sequence": 1,
+          "operation": "prelaunch-soc-head",
+          "phase": "utf8_decode",
+          "receipt_returned": true,
+          "failed_conditions": []
+        },
+        {
+          "sequence": 2,
+          "operation": "prelaunch-soc-clean",
+          "phase": "utf8_decode",
+          "receipt_returned": true,
+          "failed_conditions": []
+        },
+        {
+          "sequence": 3,
+          "operation": "prelaunch-amba-head",
+          "phase": "utf8_decode",
+          "receipt_returned": true,
+          "failed_conditions": []
+        },
+        {
+          "sequence": 4,
+          "operation": "prelaunch-amba-clean",
+          "phase": "command_receipt",
+          "receipt_returned": true,
+          "failed_conditions": [
+            "zero_exit"
+          ]
+        }
+      ]
+    }
+  },
+  "primary_worker_error": null,
+  "secondary_reporting_error": null,
+  "finalization_error": null,
+  "prelaunch_git_observations": [
+    {
+      "sequence": 1,
+      "operation": "prelaunch-soc-head",
+      "command_identity": "f893c63d9ce81e713047126b352f2d8be27cc6fae13489e9254e474cbfd1a37f",
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba",
+      "expected_log_path": "D:\\rk-soc-261130-9d6c42\\prelaunch-receipt-20261204-2014\\stage2-controls-03\\parent-failure-position-4\\prelaunch-soc-head.log",
+      "original_bound_seconds": 15,
+      "phase": "utf8_decode",
+      "phase_history": [
+        "command_receipt",
+        "log_read",
+        "utf8_decode"
+      ],
+      "receipt_returned": true,
+      "receipt": {
+        "status": "COMPLETE",
+        "process_complete": true,
+        "exit_code": 0,
+        "unresolved_owned": [],
+        "log": "D:\\rk-soc-261130-9d6c42\\prelaunch-receipt-20261204-2014\\stage2-controls-03\\parent-failure-position-4\\prelaunch-soc-head.log",
+        "error": null,
+        "cleanup": {
+          "attempted": false,
+          "result": "not-needed"
+        },
+        "owned": [
+          {
+            "pid": 424242,
+            "creation_filetime": 0,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0
+          }
+        ],
+        "events": [
+          {
+            "event": "controlled-receipt"
+          }
+        ]
+      },
+      "acceptance_conditions": {
+        "status_complete": {
+          "actual": "COMPLETE",
+          "expected": "COMPLETE",
+          "passed": true
+        },
+        "process_complete": {
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        "zero_exit": {
+          "actual": 0,
+          "expected": 0,
+          "passed": true
+        },
+        "owned_processes_resolved": {
+          "actual": [],
+          "expected": [],
+          "passed": true
+        }
+      },
+      "failed_conditions": [],
+      "log_read": {
+        "path": "D:\\rk-soc-261130-9d6c42\\prelaunch-receipt-20261204-2014\\stage2-controls-03\\parent-failure-position-4\\prelaunch-soc-head.log",
+        "returned": true,
+        "bytes": 42,
+        "sha256": "15565a475dd6072933d3d4a7754bc2c63a34ecd929445f6a0b42308232e961a2"
+      },
+      "utf8_decode": {
+        "returned": true,
+        "text": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5"
+      },
+      "source_cleanliness_validation": null,
+      "receipt_availability": "RETURNED",
+      "receipt_log_path": "D:\\rk-soc-261130-9d6c42\\prelaunch-receipt-20261204-2014\\stage2-controls-03\\parent-failure-position-4\\prelaunch-soc-head.log",
+      "receipt_accepted": true
+    },
+    {
+      "sequence": 2,
+      "operation": "prelaunch-soc-clean",
+      "command_identity": "a4b2895efdd18c66ac89ddfd6d41ea364bd968588853b9bba8cbe7d757c73618",
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba",
+      "expected_log_path": "D:\\rk-soc-261130-9d6c42\\prelaunch-receipt-20261204-2014\\stage2-controls-03\\parent-failure-position-4\\prelaunch-soc-clean.log",
+      "original_bound_seconds": 15,
+      "phase": "utf8_decode",
+      "phase_history": [
+        "command_receipt",
+        "log_read",
+        "utf8_decode"
+      ],
+      "receipt_returned": true,
+      "receipt": {
+        "status": "COMPLETE",
+        "process_complete": true,
+        "exit_code": 0,
+        "unresolved_owned": [],
+        "log": "D:\\rk-soc-261130-9d6c42\\prelaunch-receipt-20261204-2014\\stage2-controls-03\\parent-failure-position-4\\prelaunch-soc-clean.log",
+        "error": null,
+        "cleanup": {
+          "attempted": false,
+          "result": "not-needed"
+        },
+        "owned": [
+          {
+            "pid": 424242,
+            "creation_filetime": 0,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0
+          }
+        ],
+        "events": [
+          {
+            "event": "controlled-receipt"
+          }
+        ]
+      },
+      "acceptance_conditions": {
+        "status_complete": {
+          "actual": "COMPLETE",
+          "expected": "COMPLETE",
+          "passed": true
+        },
+        "process_complete": {
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        "zero_exit": {
+          "actual": 0,
+          "expected": 0,
+          "passed": true
+        },
+        "owned_processes_resolved": {
+          "actual": [],
+          "expected": [],
+          "passed": true
+        }
+      },
+      "failed_conditions": [],
+      "log_read": {
+        "path": "D:\\rk-soc-261130-9d6c42\\prelaunch-receipt-20261204-2014\\stage2-controls-03\\parent-failure-position-4\\prelaunch-soc-clean.log",
+        "returned": true,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "utf8_decode": {
+        "returned": true,
+        "text": ""
+      },
+      "source_cleanliness_validation": null,
+      "receipt_availability": "RETURNED",
+      "receipt_log_path": "D:\\rk-soc-261130-9d6c42\\prelaunch-receipt-20261204-2014\\stage2-controls-03\\parent-failure-position-4\\prelaunch-soc-clean.log",
+      "receipt_accepted": true
+    },
+    {
+      "sequence": 3,
+      "operation": "prelaunch-amba-head",
+      "command_identity": "c54757b73d4c75a3a952e2476e39b4a8053b6428dc3bb0804cba0bf7e27d2ef6",
+      "repository": "D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba",
+      "expected_log_path": "D:\\rk-soc-261130-9d6c42\\prelaunch-receipt-20261204-2014\\stage2-controls-03\\parent-failure-position-4\\prelaunch-amba-head.log",
+      "original_bound_seconds": 15,
+      "phase": "utf8_decode",
+      "phase_history": [
+        "command_receipt",
+        "log_read",
+        "utf8_decode"
+      ],
+      "receipt_returned": true,
+      "receipt": {
+        "status": "COMPLETE",
+        "process_complete": true,
+        "exit_code": 0,
+        "unresolved_owned": [],
+        "log": "D:\\rk-soc-261130-9d6c42\\prelaunch-receipt-20261204-2014\\stage2-controls-03\\parent-failure-position-4\\prelaunch-amba-head.log",
+        "error": null,
+        "cleanup": {
+          "attempted": false,
+          "result": "not-needed"
+        },
+        "owned": [
+          {
+            "pid": 424242,
+            "creation_filetime": 0,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0
+          }
+        ],
+        "events": [
+          {
+            "event": "controlled-receipt"
+          }
+        ]
+      },
+      "acceptance_conditions": {
+        "status_complete": {
+          "actual": "COMPLETE",
+          "expected": "COMPLETE",
+          "passed": true
+        },
+        "process_complete": {
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        "zero_exit": {
+          "actual": 0,
+          "expected": 0,
+          "passed": true
+        },
+        "owned_processes_resolved": {
+          "actual": [],
+          "expected": [],
+          "passed": true
+        }
+      },
+      "failed_conditions": [],
+      "log_read": {
+        "path": "D:\\rk-soc-261130-9d6c42\\prelaunch-receipt-20261204-2014\\stage2-controls-03\\parent-failure-position-4\\prelaunch-amba-head.log",
+        "returned": true,
+        "bytes": 25,
+        "sha256": "5fc5a76916a99d191e85952873ac6dcb254cee65d06e81e718839e4699644324"
+      },
+      "utf8_decode": {
+        "returned": true,
+        "text": "synthetic-amba-revision"
+      },
+      "source_cleanliness_validation": null,
+      "receipt_availability": "RETURNED",
+      "receipt_log_path": "D:\\rk-soc-261130-9d6c42\\prelaunch-receipt-20261204-2014\\stage2-controls-03\\parent-failure-position-4\\prelaunch-amba-head.log",
+      "receipt_accepted": true
+    },
+    {
+      "sequence": 4,
+      "operation": "prelaunch-amba-clean",
+      "command_identity": "ec88fa6c0ac9f06e8e194bbde873e33c4a348cdd135dd5663eae78e3c32f9d8e",
+      "repository": "D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba",
+      "expected_log_path": "D:\\rk-soc-261130-9d6c42\\prelaunch-receipt-20261204-2014\\stage2-controls-03\\parent-failure-position-4\\prelaunch-amba-clean.log",
+      "original_bound_seconds": 15,
+      "phase": "command_receipt",
+      "phase_history": [
+        "command_receipt"
+      ],
+      "receipt_returned": true,
+      "receipt": {
+        "status": "COMPLETE",
+        "process_complete": true,
+        "exit_code": 23,
+        "unresolved_owned": [],
+        "log": "D:\\rk-soc-261130-9d6c42\\prelaunch-receipt-20261204-2014\\stage2-controls-03\\parent-failure-position-4\\prelaunch-amba-clean.log",
+        "error": "CONTROLLED_GIT_NONZERO_EXIT",
+        "cleanup": {
+          "attempted": false,
+          "result": "not-needed"
+        },
+        "owned": [
+          {
+            "pid": 424242,
+            "creation_filetime": 0,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0
+          }
+        ],
+        "events": [
+          {
+            "event": "controlled-receipt"
+          }
+        ]
+      },
+      "acceptance_conditions": {
+        "status_complete": {
+          "actual": "COMPLETE",
+          "expected": "COMPLETE",
+          "passed": true
+        },
+        "process_complete": {
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        "zero_exit": {
+          "actual": 23,
+          "expected": 0,
+          "passed": false
+        },
+        "owned_processes_resolved": {
+          "actual": [],
+          "expected": [],
+          "passed": true
+        }
+      },
+      "failed_conditions": [
+        "zero_exit"
+      ],
+      "log_read": null,
+      "utf8_decode": null,
+      "source_cleanliness_validation": null,
+      "receipt_availability": "RETURNED",
+      "receipt_log_path": "D:\\rk-soc-261130-9d6c42\\prelaunch-receipt-20261204-2014\\stage2-controls-03\\parent-failure-position-4\\prelaunch-amba-clean.log",
+      "receipt_accepted": false,
+      "exception": {
+        "phase": "command_receipt",
+        "type": "RuntimeError",
+        "message": "PRELAUNCH_GIT_OBSERVATION_FAILED:prelaunch-amba-clean",
+        "repr": "RuntimeError('PRELAUNCH_GIT_OBSERVATION_FAILED:prelaunch-amba-clean')",
+        "traceback": "RuntimeError: PRELAUNCH_GIT_OBSERVATION_FAILED:prelaunch-amba-clean\n",
+        "cause_chain": [],
+        "operation_context": {
+          "phase": "prelaunch_journal",
+          "operation": "prelaunch-amba-clean",
+          "operation_phase": "command_receipt",
+          "repository": "D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba",
+          "argv": [
+            "git",
+            "--no-optional-locks",
+            "-C",
+            "D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba",
+            "status",
+            "--porcelain"
+          ],
+          "cwd": "D:\\rk-soc-261130-9d6c42\\journal-20261203-d0b7e6\\amba",
+          "log_path": "D:\\rk-soc-261130-9d6c42\\prelaunch-receipt-20261204-2014\\stage2-controls-03\\parent-failure-position-4\\prelaunch-amba-clean.log",
+          "original_bound_seconds": 15,
+          "failed_conditions": [
+            "zero_exit"
+          ],
+          "original_operation_context": null
+        },
+        "structured_observations": null,
+        "prelaunch_git_observations": {
+          "count": 4,
+          "operations": [
+            {
+              "sequence": 1,
+              "operation": "prelaunch-soc-head",
+              "phase": "utf8_decode",
+              "receipt_returned": true,
+              "failed_conditions": []
+            },
+            {
+              "sequence": 2,
+              "operation": "prelaunch-soc-clean",
+              "phase": "utf8_decode",
+              "receipt_returned": true,
+              "failed_conditions": []
+            },
+            {
+              "sequence": 3,
+              "operation": "prelaunch-amba-head",
+              "phase": "utf8_decode",
+              "receipt_returned": true,
+              "failed_conditions": []
+            },
+            {
+              "sequence": 4,
+              "operation": "prelaunch-amba-clean",
+              "phase": "command_receipt",
+              "receipt_returned": true,
+              "failed_conditions": [
+                "zero_exit"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "prelaunch_source_validation": null,
+  "acceptance": "CANDIDATE_ONLY",
+  "candidate_sha256": null
+}

@@ -1,0 +1,130 @@
+{
+  "status": "FAIL",
+  "outer_exit": 1,
+  "worker_exit": 23,
+  "error": "SOC_REQUIRED_FAILED",
+  "controller_run_id": "4381a5c620fd46a98d958966e43c3344",
+  "controller_phase": "FINALIZATION",
+  "worker_launch": {
+    "requested": true,
+    "observed": true,
+    "requested_monotonic": 3396397.7734726,
+    "observed_monotonic": 3396398.5525052,
+    "argv_sha256": "b079a790956055092ef7dbb84d4f425f9d420d46683a02fe9d113e3b01bbd38f"
+  },
+  "primary_controller_error": {
+    "phase": "WORKER_EXECUTION",
+    "type": "RuntimeError",
+    "message": "SOC_REQUIRED_FAILED",
+    "repr": "RuntimeError('SOC_REQUIRED_FAILED')",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\amba\\scripts\\run_rv32_soc.py\", line 495, in main\n    require(receipt.get('status')=='COMPLETE' and receipt.get('process_complete') is True and\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            receipt.get('exit_code')==0 and not receipt.get('unresolved_owned') and data.get('status')=='PASS',\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n            'SOC_REQUIRED_FAILED')\n            ^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\amba\\scripts\\run_rv32_soc.py\", line 28, in require\n    if not ok: raise RuntimeError(why)\n               ^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: SOC_REQUIRED_FAILED\n",
+    "cause_chain": [],
+    "operation_context": null,
+    "structured_observations": null
+  },
+  "primary_worker_error": "CONTROLLED_WORKER_FAILURE",
+  "secondary_reporting_error": null,
+  "finalization_error": null,
+  "worker": {
+    "argv": [
+      "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "-B",
+      "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\amba\\scripts\\controller_fixture_worker.py",
+      "--mode",
+      "failure",
+      "--output",
+      "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\outputs\\targeted-nohdl-02\\expected_failure_finalization_ack_loss"
+    ],
+    "cwd": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\amba",
+    "log": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\outputs\\targeted-nohdl-02\\expected_failure_finalization_ack_loss\\worker.log",
+    "started_at": 3396397.7736133,
+    "deadline": 3404182.7736133,
+    "status": "COMPLETE",
+    "exit_code": 23,
+    "process_complete": true,
+    "events": [
+      {
+        "event": "created_suspended",
+        "at": 3396397.7971936,
+        "pid": 1948,
+        "creation_filetime": 134405333153354476,
+        "handle": 460
+      },
+      {
+        "event": "contained_before_resume",
+        "at": 3396397.7973301
+      },
+      {
+        "event": "resumed",
+        "at": 3396397.7973514
+      },
+      {
+        "event": "member_retained",
+        "at": 3396397.8182425,
+        "pid": 30188,
+        "creation_filetime": 134405333153633180,
+        "handle": 516
+      },
+      {
+        "event": "completion_confirmed",
+        "at": 3396398.5439266
+      },
+      {
+        "event": "job_closed",
+        "at": 3396398.5439875,
+        "api_success": true,
+        "error": 0
+      }
+    ],
+    "owned": [
+      {
+        "pid": 1948,
+        "creation_filetime": 134405333153354476,
+        "handle": 460,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 23,
+        "at": 3396398.5438705
+      },
+      {
+        "pid": 30188,
+        "creation_filetime": 134405333153633180,
+        "handle": 516,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 0,
+        "at": 3396398.5439065
+      }
+    ],
+    "error": null,
+    "job_active_observed": 0,
+    "observation_at": 3396398.5439139,
+    "finished_at": 3396398.552482,
+    "unresolved_owned": []
+  },
+  "worker_receipt_persisted": true,
+  "progress_reconciliation": {
+    "schema": "rv32i-run-journal-v1",
+    "authority": "NON_AUTHORITATIVE_PROGRESS_ONLY",
+    "selected_inventory": [
+      "controller_fixture_case"
+    ],
+    "cases": [
+      {
+        "case": "controller_fixture_case",
+        "planned": true,
+        "execution_observed": true,
+        "terminal": "FAIL",
+        "accepted_completed_result": false,
+        "reconciliation": "TERMINAL_FAIL_NOT_ACCEPTED"
+      }
+    ],
+    "pass_authorized_by_journal": false
+  },
+  "progress_sha256": "f494467b06aa0b41fc575a368775e937cf6d021be0d3cddbd177867df81be5f0",
+  "intent_sha256": "80f5980e0c6c142d2cc76fc94d1f52b07405f244c5d94640f5dc65fd3729e69b",
+  "acceptance": "CANDIDATE_ONLY",
+  "candidate_sha256": null
+}

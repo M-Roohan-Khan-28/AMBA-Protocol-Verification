@@ -1,3 +1,9 @@
+## Current bounded RV32I milestone ? candidate accepted, 5 December 2026
+
+The [new internal-drive evidence](reports/rv32i-internal-drive-2026-12-05/SUMMARY.md) records executor **32/32**, controller **5/5**, isolated W-first **1/1**, and complete SoC inventory **25/25 PASS**, with actual outer exits 0. The inventory includes 16 functional cases, 1 legal/11 negative assertion controls, seven intended fault detections, and the portable 24-run plus 1/8 checker baseline. Production inputs and original deadlines are unchanged; no USB root cause or general repeatability is claimed. Coverage, randomization and original advanced ALU/APB remain NOT RUN. Merged-source closeout is still pending. Earlier status paragraphs below are historical.
+
+---
+
 # AMBA Protocol Verification
 
 ## Separate deterministic WIDTH=8 ALU UVM/SVA milestone
@@ -183,3 +189,68 @@ Byte verification passed against immutable content `215f7e3958b46eb36dfd7fde09f0
 The [historical review report](reports/vga-uvm-2026-11-11/SUMMARY.md) and all earlier releases remain unchanged.
 Coverage, randomization and original advanced ALU/APB remain **NOT RUN**; no external
 SRAM, physical display/board clock, synthesis, timing, FPGA or hardware result is claimed.
+
+## Acceptance follow-up ? Stage 2 blocked, 30 November 2026
+
+The [new separate report](reports/execution-acceptance-2026-11-30/SUMMARY.md)
+records 15 focused and 31 complete execution controls passing at SoC
+`91c33f81f0f8817886a7618e25b2260efb01e540`, with actual worker/controller/
+observed-wrapper exits 0. These are execution controls, not HDL results.
+
+The actual AMBA prerequisite-rejection control at
+`8ebc14a6e898ddea77420622899db81d2bc70c1c` failed its precise-diagnostic check:
+old incomplete evidence was rejected and no simulator launched, but the error
+omitted the missing record's filename and labelled a read error as finalization.
+Worker/controller/observed-wrapper and parent validation exited 1. No retry.
+FINALIZATION_ONLY, fresh capability and full advanced SoC remain **NOT RUN**.
+The historical two-simulation capability attempt remains overall FAIL.
+Coverage/randomization/original advanced ALU/APB and physical milestones remain
+NOT RUN. Neither review PR is merged.
+
+
+## RV32I advanced execution follow-up ? 30 November 2026
+
+The corrected loader/prerequisite evidence is now in a separate report at
+[`reports/rv32i-advanced-continuation-2026-11-30/SUMMARY.md`](reports/rv32i-advanced-continuation-2026-11-30/SUMMARY.md).
+At SoC `4c50d2236e4a38057d9145457f3bb2c1a81ee1d5`, focused and full runner
+qualification passed 16/16 and 32/32; the actual prerequisite control passed,
+`FINALIZATION_ONLY` recorded zero HDL, and the fresh capability gate at AMBA
+`77d4e44a00bd17b00fb047b6ac755dcaa0dc1822` passed 2/2 with enclosing exits 0.
+These results do not complete the advanced SoC milestone.
+
+Targeted assertion plus smoke passed at AMBA
+`c91b4b5aa12bb06596a5e88ced95813c56d30223`: one legal plus eleven individual
+assertion detections; smoke 21 observations / 120 comparisons / 7 retired /
+2 accepted and completed CPU requests. The broader `advanced-faults-01` run
+then stopped producing evidence during Questa design optimization: it has a
+clean compile, one simulator launch, no marker, no result JSON, no VCD and no
+captured child/controller/outer exit. The 25-entry advanced inventory has no
+accepted outcome for this run; its first observed functional case is incomplete.
+Cause is unresolved. Stage 4 is **BLOCKED**; no unchanged retry was made. See
+[partial-run status and byte manifest](reports/rv32i-advanced-continuation-2026-11-30/advanced-faults-01/PARTIAL_RUN_STATE.json).
+
+## Current RV32I journal observation ? controller gate BLOCKED (3 December 2026)
+
+Unchanged tested candidate 446d531c0dcfc541bd8172aff830f9a7a79b05bd: one instrumented incomplete fixture passed with actual native exit 75 and all six operations accepted; historical append rejection NOT REPRODUCED. The production journal group passed 4/4, but the complete controller qualifier stopped at the intended-failure controller's enclosing log finalization: **2 PASS / 0 FAIL / 1 INCOMPLETE / 2 NOT RUN**, qualifier and outer exits 1. Worker exit 23, controller exit 1 and neutral marker were observed; enclosing log receipt remained FINALIZATION_UNCONFIRMED. No root cause established. W-first and full inventory NOT RUN. The earlier 3/3 synthetic controls use in-process worker return codes, with zero native child launches; 4/4 targeted and 32/32 executor qualification remain separate provenance-matched evidence. See [raw observations and reproduction](reports/rv32i-journal-append-observation-2026-12-03/SUMMARY.md). No production change or retry.
+
+### Historical status (prior continuation)
+
+## Current RV32I reporting correction ? controller gate BLOCKED (2 December 2026)
+
+Candidate 446d531c0dcfc541bd8172aff830f9a7a79b05bd retains command errors and receipts across reporting failures; three synthetic reporting controls and four actual targeted controller controls passed, each parent exit 0. The affected complete controller qualification failed its existing journal group (0 PASS / 1 FAIL / 4 NOT RUN, exit 1): the incomplete fixture failed a run_planned append acknowledgement before the intended abrupt-stop marker. The W-first diagnostic and fresh 25-entry inventory are NOT RUN. The earlier full attempt remains failed, executor/source lock unchanged. See [new evidence and reproduction](reports/rv32i-wfirst-reporting-2026-12-02/SUMMARY.md). No root-cause fix or repeatability is claimed.
+
+### Historical status (prior continuation)
+
+## Latest RV32I verification status — controller gates passed; inventory BLOCKED (2 December 2026)
+
+At candidate `bb30fa4a19d22a2c6d37ef9c93953f2e8490d1e0` with unchanged SoC/executor lock `4c50d2236e4a38057d9145457f3bb2c1a81ee1d5`, the actual four targeted controller controls and complete five-group controller qualification passed with qualifier/outer exits 0. One assertion-only diagnostic passed one legal and eleven expected negative controls at seed `682016495`, within the unchanged 120-second vsim cap. The instrumented enclosing-log close was accepted; its historical failure was not reproduced and no root-cause fix is claimed. The only production change records the journal group as attempted before launch and retains/classifies its actual receipt.
+
+The single conditional 25-entry inventory then stopped at `isa_w_first`: candidate rows **3 PASS / 1 FAIL / 0 INCOMPLETE / 21 NOT RUN**, worker/controller/observer exits 1. The command timed out during optimization, owned cleanup was unconfirmed at its bound, and journal/candidate-result acknowledgement failures followed. It is not an accepted aggregate PASS. See [new raw evidence and status](reports/rv32i-controller-close-observation-2026-12-02/SUMMARY.md) and the [highest successfully qualified reproduction scope](reports/rv32i-controller-close-observation-2026-12-02/REPRODUCTION.md). Both review PRs remain unmerged. Coverage, randomization, original advanced ALU/APB, full ISA/AXI compliance, synthesis, timing, FPGA and hardware remain NOT RUN or unverified. All earlier evidence is retained below and in its original report directories.
+
+### Historical 2 December ACK-scope follow-up
+
+The [new closeout report](reports/rv32i-controller-ack-closeout-2026-12-02/SUMMARY.md) records candidate `37ac62839f9899953137d08b4a34f0c088421855` with SoC lock `4c50d2236e4a38057d9145457f3bb2c1a81ee1d5`. The missing-ACK injection now targets only the `outer.json` save; candidate-result read/hash remains normal. Attempt 02 stopped at the enclosing log-finalization guard: **1 PASS / 0 FAIL / 1 INCOMPLETE / 2 NOT RUN**, qualifier exit 1, zero simulator launches. The worker exit 23 and process completion were confirmed, but the enclosing receipt reported `FINALIZATION_UNCONFIRMED`; the production parent marker validator was not reached. The complete current controller qualifier, new assertion diagnostic, and 25-entry inventory are NOT RUN. The earlier 5/5 controller qualification, 32-case SoC qualification, and isolated ISA PASS remain separate historical results. See the report's corrected external-bundle reproduction procedure. This does not establish lifecycle repeatability. Coverage/randomization, original advanced ALU/APB, full ISA/AXI compliance and physical implementation remain NOT RUN or unverified.
+
+### Historical 30 November controller acceptance result
+
+The [separate controller correction report](reports/rv32i-controller-acceptance-correction-2026-11-30/SUMMARY.md) records the tested AMBA source `915a5d640e636871ef3cbb96edc052945a5e9d93` and locked SoC source `4c50d2236e4a38057d9145457f3bb2c1a81ee1d5`. The no-HDL controller qualification passed 5/5 with zero simulator launches; the selected scenario-4 `isa_varying_stalls` case passed with seed `682016495`, all five channel stalls observed, and worker/controller exits 0. The subsequent 25-entry run stopped at its first `assertion_qualification` command deadline during Questa optimization: 0 PASS / 1 FAIL / 24 NOT RUN, wrapper exit 124 and controller/outer exits 1. It remains blocked; this is not a complete SoC suite result. The report includes raw attempts, source-input hashes, reused qualification inputs and reproduction commands. Historical reports and the locked eleven-project release remain unchanged. Coverage, constrained randomization, original advanced ALU/APB, complete ISA/protocol compliance, synthesis, timing, FPGA and hardware remain NOT RUN or unverified.

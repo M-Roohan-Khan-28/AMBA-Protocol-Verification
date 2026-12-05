@@ -1,0 +1,198 @@
+{
+  "diagnostic": {
+    "diagnostic": "unconfirmed:WORKER_RECEIPT_NOT_PERSISTED",
+    "type": "RuntimeError"
+  },
+  "worker_receipt_path": "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c2\\unconfirmed\\worker-receipt.json",
+  "worker_receipt_file_sha256": "0d5b28ff71e050ea352077420b1ff955342b992841809638c7ac123355b43b17",
+  "later_readability_not_acceptance": true,
+  "receipt_save_observation": {
+    "path": "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c2\\unconfirmed\\worker-receipt.json",
+    "events": [
+      {
+        "phase": "caller_start",
+        "at": 20753.1279643,
+        "deadline": 20758.1279611
+      },
+      {
+        "phase": "operation_start",
+        "at": 20753.1283308
+      },
+      {
+        "phase": "open_start",
+        "at": 20753.1283374
+      },
+      {
+        "phase": "wait_enter",
+        "at": 20753.1285408
+      },
+      {
+        "phase": "ack_received",
+        "at": 20758.1330977,
+        "received": false,
+        "thread_alive": true
+      },
+      {
+        "phase": "caller_decision",
+        "at": 20758.1331053,
+        "accepted": false
+      }
+    ],
+    "dropped": 0
+  },
+  "primary_worker_error": "COMMAND_DEADLINE",
+  "secondary_reporting_error": "WORKER_RECEIPT_PERSIST_FAILED:FinalizationError('FINALIZATION_UNCONFIRMED')",
+  "nested_worker_receipt": {
+    "argv": [
+      "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "-B",
+      "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\controller_fixture_worker.py",
+      "--mode",
+      "unconfirmed",
+      "--output",
+      "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c2\\unconfirmed"
+    ],
+    "cwd": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+    "log": "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c2\\unconfirmed\\worker.log",
+    "started_at": 20747.6142803,
+    "deadline": 20748.1142803,
+    "status": "FAIL",
+    "exit_code": 124,
+    "process_complete": false,
+    "events": [
+      {
+        "event": "created_suspended",
+        "at": 20747.6224857,
+        "pid": 22180,
+        "creation_filetime": 134409276913515169,
+        "handle": 536
+      },
+      {
+        "event": "contained_before_resume",
+        "at": 20747.6225146
+      },
+      {
+        "event": "resumed",
+        "at": 20747.6225192
+      },
+      {
+        "event": "member_retained",
+        "at": 20747.6430972,
+        "pid": 584,
+        "creation_filetime": 134409276913604782,
+        "handle": 544
+      },
+      {
+        "event": "cleanup_enter",
+        "at": 20748.1146584
+      },
+      {
+        "event": "termination_requested",
+        "at": 20748.1147823,
+        "api_success": true,
+        "error": 0
+      },
+      {
+        "event": "job_closed",
+        "at": 20753.127004,
+        "api_success": true,
+        "error": 0
+      }
+    ],
+    "owned": [
+      {
+        "pid": 22180,
+        "creation_filetime": 134409276913515169,
+        "handle": 536,
+        "wait": 258,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 124,
+        "at": 20753.10656
+      },
+      {
+        "pid": 584,
+        "creation_filetime": 134409276913604782,
+        "handle": 544,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 124,
+        "at": 20753.1065886
+      }
+    ],
+    "error": "COMMAND_DEADLINE",
+    "job_active_observed": 0,
+    "observation_at": 20753.1065955,
+    "before_cleanup": {
+      "owned": [
+        {
+          "pid": 22180,
+          "creation_filetime": 134409276913515169,
+          "handle": 536,
+          "wait": 258,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 259,
+          "at": 20748.0961402
+        },
+        {
+          "pid": 584,
+          "creation_filetime": 134409276913604782,
+          "handle": 544,
+          "wait": 258,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 259,
+          "at": 20748.0961716
+        }
+      ],
+      "job_count": 2,
+      "at": 20748.0961781
+    },
+    "cleanup_error": "OWNED_COMPLETION_UNCONFIRMED",
+    "finished_at": 20753.1277223,
+    "unresolved_owned": [
+      {
+        "pid": 22180,
+        "creation_filetime": 134409276913515169,
+        "handle": 536,
+        "wait": 258,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 124,
+        "at": 20753.10656
+      }
+    ]
+  },
+  "later_same_identity_completion": {
+    "source": "five-group unconfirmed controller receipt",
+    "observation": {
+      "pid": 22180,
+      "creation_filetime": 134409276913515169,
+      "handle": 528,
+      "wait": 0,
+      "wait_error": 0,
+      "exit_api_success": true,
+      "exit_value": 124,
+      "at": 20758.5376986
+    },
+    "meaning": "Later only; does not change original unconfirmed cleanup or failed receipt-save result"
+  },
+  "neutral_finalization": {
+    "marker": {
+      "controller_run_id": "36711792bbfe4cc786c5f6613e8d4a4b",
+      "finalizer_return_observed_monotonic": 20758.4911333,
+      "outer_exit": 1,
+      "outer_path": "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c2\\unconfirmed\\outer.json",
+      "outer_sha256": "a4662ca890e0af91d748f2df1684d1c65fe5666190cbbae004a410fcc48f28d3",
+      "outer_size_bytes": 27778,
+      "outer_status": "FAIL",
+      "output_identity": "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c2\\unconfirmed",
+      "schema": "rv32-controller-finalization-v1"
+    },
+    "marker_sha256": "102c7500579af6a5c24422f0851f23afcee9de5c9822306851461a6f18e7cec0",
+    "marker_log_count": 1,
+    "outer_sha256": "a4662ca890e0af91d748f2df1684d1c65fe5666190cbbae004a410fcc48f28d3"
+  }
+}

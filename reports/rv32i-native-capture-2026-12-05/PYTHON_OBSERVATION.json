@@ -1,0 +1,416 @@
+[
+  {
+    "calls": [
+      {
+        "callback": "save_json.<locals>.write",
+        "path": "D:\\rk-soc-261130-9d6c42\\capture-repair-20261205-d14fed\\capture-01\\focused-01\\controls.json",
+        "bound_seconds": 5.0,
+        "control": null,
+        "entry": 17957.4110346,
+        "events": [
+          {
+            "event": "callback_before_statement",
+            "at": 17957.4145136,
+            "line": 76,
+            "source": "note('open_start')"
+          },
+          {
+            "event": "callback_before_statement",
+            "at": 17957.4145236,
+            "line": 77,
+            "source": "with Path(path).open('x', encoding='utf-8', newline='\\n') as stream:"
+          },
+          {
+            "event": "python_c_call",
+            "at": 17957.4147895,
+            "operation": "open"
+          },
+          {
+            "event": "python_c_return",
+            "at": 17957.4152547,
+            "operation": "open"
+          },
+          {
+            "event": "callback_before_statement",
+            "at": 17957.4152632,
+            "line": 78,
+            "source": "note('open_complete')"
+          },
+          {
+            "event": "callback_before_statement",
+            "at": 17957.4152694,
+            "line": 79,
+            "source": "stream.write(data)"
+          },
+          {
+            "event": "python_c_call",
+            "at": 17957.4152716,
+            "operation": "write"
+          },
+          {
+            "event": "python_c_return",
+            "at": 17960.7194679,
+            "operation": "write"
+          },
+          {
+            "event": "callback_before_statement",
+            "at": 17960.7194789,
+            "line": 80,
+            "source": "note('write_complete')"
+          },
+          {
+            "event": "callback_before_statement",
+            "at": 17960.7194919,
+            "line": 81,
+            "source": "stream.flush()"
+          },
+          {
+            "event": "python_c_call",
+            "at": 17960.7194941,
+            "operation": "flush"
+          },
+          {
+            "event": "python_c_return",
+            "at": 17960.7194981,
+            "operation": "flush"
+          },
+          {
+            "event": "callback_before_statement",
+            "at": 17960.7194993,
+            "line": 82,
+            "source": "note('flush_complete')"
+          },
+          {
+            "event": "callback_before_statement",
+            "at": 17960.7195034,
+            "line": 83,
+            "source": "os.fsync(stream.fileno())"
+          },
+          {
+            "event": "python_c_call",
+            "at": 17960.7195134,
+            "operation": "fsync"
+          },
+          {
+            "event": "python_c_return",
+            "at": 17960.8402485,
+            "operation": "fsync"
+          },
+          {
+            "event": "callback_before_statement",
+            "at": 17960.8402675,
+            "line": 84,
+            "source": "note('fsync_complete')"
+          },
+          {
+            "event": "callback_before_statement",
+            "at": 17960.8403042,
+            "line": 77,
+            "source": "with Path(path).open('x', encoding='utf-8', newline='\\n') as stream:"
+          },
+          {
+            "event": "python_c_call",
+            "at": 17960.8403124,
+            "operation": "__exit__"
+          },
+          {
+            "event": "python_c_return",
+            "at": 17960.844622,
+            "operation": "__exit__"
+          },
+          {
+            "event": "callback_before_statement",
+            "at": 17960.8446395,
+            "line": 85,
+            "source": "note('close_complete')"
+          },
+          {
+            "event": "callback_return_boundary",
+            "at": 17960.8446686
+          }
+        ],
+        "dropped": 0,
+        "instrumentation_errors": [],
+        "payload": {
+          "bytes": 140095,
+          "sha256": "223db846249871592e5d13f793807dfea7e14cc1ffdb5d239e9e82386c6c3462",
+          "representation": "original callback data, UTF-8 for text; before timed write"
+        },
+        "decision": {
+          "at": 17960.8452751,
+          "deadline": 17962.4131208,
+          "received": true,
+          "decision_at": 17960.8451236,
+          "completed_at": 17960.8446859,
+          "ack_at": 17960.8447128,
+          "thread_alive": false,
+          "error": null,
+          "rejection_terms": {
+            "not_received": false,
+            "completion_missing_or_late": false,
+            "ack_missing_or_late": false,
+            "caller_late": false
+          }
+        },
+        "outcome": "ACCEPTED",
+        "return_boundary": 17960.8453837,
+        "at_decision_events": [
+          {
+            "event": "callback_before_statement",
+            "at": 17957.4145136,
+            "line": 76,
+            "source": "note('open_start')"
+          },
+          {
+            "event": "callback_before_statement",
+            "at": 17957.4145236,
+            "line": 77,
+            "source": "with Path(path).open('x', encoding='utf-8', newline='\\n') as stream:"
+          },
+          {
+            "event": "python_c_call",
+            "at": 17957.4147895,
+            "operation": "open"
+          },
+          {
+            "event": "python_c_return",
+            "at": 17957.4152547,
+            "operation": "open"
+          },
+          {
+            "event": "callback_before_statement",
+            "at": 17957.4152632,
+            "line": 78,
+            "source": "note('open_complete')"
+          },
+          {
+            "event": "callback_before_statement",
+            "at": 17957.4152694,
+            "line": 79,
+            "source": "stream.write(data)"
+          },
+          {
+            "event": "python_c_call",
+            "at": 17957.4152716,
+            "operation": "write"
+          },
+          {
+            "event": "python_c_return",
+            "at": 17960.7194679,
+            "operation": "write"
+          },
+          {
+            "event": "callback_before_statement",
+            "at": 17960.7194789,
+            "line": 80,
+            "source": "note('write_complete')"
+          },
+          {
+            "event": "callback_before_statement",
+            "at": 17960.7194919,
+            "line": 81,
+            "source": "stream.flush()"
+          },
+          {
+            "event": "python_c_call",
+            "at": 17960.7194941,
+            "operation": "flush"
+          },
+          {
+            "event": "python_c_return",
+            "at": 17960.7194981,
+            "operation": "flush"
+          },
+          {
+            "event": "callback_before_statement",
+            "at": 17960.7194993,
+            "line": 82,
+            "source": "note('flush_complete')"
+          },
+          {
+            "event": "callback_before_statement",
+            "at": 17960.7195034,
+            "line": 83,
+            "source": "os.fsync(stream.fileno())"
+          },
+          {
+            "event": "python_c_call",
+            "at": 17960.7195134,
+            "operation": "fsync"
+          },
+          {
+            "event": "python_c_return",
+            "at": 17960.8402485,
+            "operation": "fsync"
+          },
+          {
+            "event": "callback_before_statement",
+            "at": 17960.8402675,
+            "line": 84,
+            "source": "note('fsync_complete')"
+          },
+          {
+            "event": "callback_before_statement",
+            "at": 17960.8403042,
+            "line": 77,
+            "source": "with Path(path).open('x', encoding='utf-8', newline='\\n') as stream:"
+          },
+          {
+            "event": "python_c_call",
+            "at": 17960.8403124,
+            "operation": "__exit__"
+          },
+          {
+            "event": "python_c_return",
+            "at": 17960.844622,
+            "operation": "__exit__"
+          },
+          {
+            "event": "callback_before_statement",
+            "at": 17960.8446395,
+            "line": 85,
+            "source": "note('close_complete')"
+          },
+          {
+            "event": "callback_return_boundary",
+            "at": 17960.8446686
+          }
+        ],
+        "at_decision_executor": [
+          {
+            "phase": "caller_start",
+            "at": 17957.4131411,
+            "deadline": 17962.4131208
+          },
+          {
+            "phase": "operation_start",
+            "at": 17957.4144946
+          },
+          {
+            "phase": "open_start",
+            "at": 17957.4145191
+          },
+          {
+            "phase": "wait_enter",
+            "at": 17957.4149845
+          },
+          {
+            "phase": "open_complete",
+            "at": 17957.4152668
+          },
+          {
+            "phase": "write_complete",
+            "at": 17960.719488
+          },
+          {
+            "phase": "flush_complete",
+            "at": 17960.7195012
+          },
+          {
+            "phase": "fsync_complete",
+            "at": 17960.8402903
+          },
+          {
+            "phase": "close_complete",
+            "at": 17960.8446562
+          },
+          {
+            "phase": "operation_completed",
+            "at": 17960.8447035,
+            "error": null
+          },
+          {
+            "phase": "ack_emission_enter",
+            "at": 17960.8447206
+          },
+          {
+            "phase": "ack_emission_return",
+            "at": 17960.8448106
+          },
+          {
+            "phase": "ack_received",
+            "at": 17960.8452456,
+            "received": true,
+            "thread_alive": false
+          },
+          {
+            "phase": "caller_decision",
+            "at": 17960.8453442,
+            "accepted": true
+          }
+        ],
+        "later_executor_observation": [
+          {
+            "phase": "caller_start",
+            "at": 17957.4131411,
+            "deadline": 17962.4131208
+          },
+          {
+            "phase": "operation_start",
+            "at": 17957.4144946
+          },
+          {
+            "phase": "open_start",
+            "at": 17957.4145191
+          },
+          {
+            "phase": "wait_enter",
+            "at": 17957.4149845
+          },
+          {
+            "phase": "open_complete",
+            "at": 17957.4152668
+          },
+          {
+            "phase": "write_complete",
+            "at": 17960.719488
+          },
+          {
+            "phase": "flush_complete",
+            "at": 17960.7195012
+          },
+          {
+            "phase": "fsync_complete",
+            "at": 17960.8402903
+          },
+          {
+            "phase": "close_complete",
+            "at": 17960.8446562
+          },
+          {
+            "phase": "operation_completed",
+            "at": 17960.8447035,
+            "error": null
+          },
+          {
+            "phase": "ack_emission_enter",
+            "at": 17960.8447206
+          },
+          {
+            "phase": "ack_emission_return",
+            "at": 17960.8448106
+          },
+          {
+            "phase": "ack_received",
+            "at": 17960.8452456,
+            "received": true,
+            "thread_alive": false
+          },
+          {
+            "phase": "caller_decision",
+            "at": 17960.8453442,
+            "accepted": true
+          }
+        ],
+        "later_thread_observation": {
+          "at": 17971.8824242,
+          "alive": false,
+          "meaning": "nonblocking Python Thread.is_alive; no join or native/kernel observation"
+        }
+      }
+    ],
+    "dropped_calls": 0,
+    "snapshot_at": 17971.8824437,
+    "policy": "original decisions unchanged; at_decision and later observations distinct; trace timing effect possible; Python/C-call events are not Win32/kernel proof"
+  }
+]
