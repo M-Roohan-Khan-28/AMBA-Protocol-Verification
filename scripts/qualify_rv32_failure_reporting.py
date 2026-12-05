@@ -215,11 +215,14 @@ def main():
         report=run_inventory(lambda spec:execute_case(a,spec,bundle,qualify,source,amba,soc_exec,execution_evidence))
     except Exception as exc:
         report=run_inventory(lambda spec:(_ for _ in ()).throw(exc))
+    try:
+        # Keep observation active through the actual final report save. Diagnostic
+        # snapshots go to the enclosing log only, after the measured decision.
+        return finish_report(report,a.output/'qualification.json',soc_exec.save_json)
     finally:
         if observer:
             observer.restore()
-            if report is not None: report['io_observation']=observer.snapshot()
-    return finish_report(report,a.output/'qualification.json',soc_exec.save_json)
+            print('REPORTING_IO_OBSERVATION '+json.dumps(observer.snapshot()),flush=True)
 
 
 def finish_report(report,path,save):

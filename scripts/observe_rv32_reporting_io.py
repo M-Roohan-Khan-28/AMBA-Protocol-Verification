@@ -6,6 +6,7 @@ perturb timing; it cannot establish the cause of a historical failure.
 """
 import copy
 import inspect
+import hashlib
 import sys
 import threading
 import time
@@ -33,6 +34,13 @@ class ReportingObserver:
             path=getattr(owner,'progress_path' if fn.__name__!='write' else 'intent_path',None)
         rec={'callback':fn.__qualname__,'path':str(path),'bound_seconds':seconds,'control':_control,
              'entry':time.monotonic(),'events':[],'dropped':0,'instrumentation_errors':[]}
+        # The original save has already serialized data. Hash that exact payload
+        # before calling bounded_io; never add observations to the measured report.
+        data=closure.get('data')
+        if isinstance(data,(str,bytes)):
+            payload=data.encode('utf-8') if isinstance(data,str) else data
+            rec['payload']={'bytes':len(payload),'sha256':hashlib.sha256(payload).hexdigest(),
+                            'representation':'original callback data, UTF-8 for text; before timed write'}
         self.records.append(rec)
         original_obs=[] if observations is None else observations
         def note(event,**fields):
@@ -48,6 +56,7 @@ class ReportingObserver:
                     line=self.lines.get(frame.f_lineno,'')
                     if line.startswith('if (not received'):
                         local=frame.f_locals;result=local['result'];deadline=local['deadline']
+                        rec['_thread']=local['thread']
                         rec['decision']={'at':time.monotonic(),'deadline':deadline,'received':local['received'],
                             'decision_at':local['decision_at'],'completed_at':result.get('completed_at'),
                             'ack_at':result.get('ack_at'),'thread_alive':local['thread'].is_alive(),
@@ -67,7 +76,7 @@ class ReportingObserver:
                     (frame.f_code.co_name=='open' and frame.f_code.co_filename.endswith('__init__.py'))):
                     name=getattr(arg,'__name__','')
                     if name in ('open','write','flush','fsync','close','__exit__'):
-                        note('native_'+event,operation=name)
+                        note('python_'+event,operation=name)
             except Exception as exc:
                 if len(rec['instrumentation_errors'])<4:rec['instrumentation_errors'].append(repr(exc))
         previous=(sys.gettrace(),threading.gettrace(),sys.getprofile(),threading.getprofile())
@@ -93,8 +102,12 @@ class ReportingObserver:
         # Later callback observations remain diagnostic and cannot upgrade a rejection.
         rows=[]
         for rec in self.records:
-            row={k:copy.deepcopy(v) for k,v in rec.items() if k!='_live_executor'}
+            row={k:copy.deepcopy(v) for k,v in rec.items() if k not in ('_live_executor','_thread')}
             row['later_executor_observation']=copy.deepcopy(rec['_live_executor'])
+            thread=rec.get('_thread')
+            row['later_thread_observation']={'at':time.monotonic(),
+                'alive':thread.is_alive() if thread is not None else None,
+                'meaning':'nonblocking Python Thread.is_alive; no join or native/kernel observation'}
             rows.append(row)
         return {'calls':rows,'dropped_calls':self.dropped_calls,'snapshot_at':time.monotonic(),
-                'policy':'original decisions unchanged; at_decision and later observations distinct; trace timing effect possible'}
+                'policy':'original decisions unchanged; at_decision and later observations distinct; trace timing effect possible; Python/C-call events are not Win32/kernel proof'}
