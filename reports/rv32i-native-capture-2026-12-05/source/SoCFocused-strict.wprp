@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WindowsPerformanceRecorder Version="1.0"><Profiles>
+<EventCollector Id="SoCFocusedCollector" Name="RoohanSoCFocusedManifest"><BufferSize Value="128"/><Buffers Value="256"/></EventCollector>
+<EventProvider Id="SoCFocusedFile" Name="EDD08927-9CC4-4E65-B970-C2560FB5C289" Level="5" NonPagedMemory="true" Strict="true"><Keywords><Keyword Value="0x2F0"/></Keywords></EventProvider>
+<EventProvider Id="SoCFocusedProcess" Name="22FB2CD6-0E7B-422B-A0C7-2FAD1FD0E716" Level="5" NonPagedMemory="true" Strict="true"><Keywords><Keyword Value="0x30"/></Keywords></EventProvider>
+<Profile Id="SoCFocused.Verbose.Memory" Name="SoCFocused" Description="Bounded manifest file IO and process/thread lifetime; no scheduler claims" LoggingMode="Memory" DetailLevel="Verbose"><Collectors><EventCollectorId Value="SoCFocusedCollector"><EventProviders><EventProviderId Value="SoCFocusedFile"/><EventProviderId Value="SoCFocusedProcess"/></EventProviders></EventCollectorId></Collectors></Profile>
+<Profile Id="SoCFocused.Verbose.File" Name="SoCFocused" Description="Compatibility only; file mode is not authorized" LoggingMode="File" DetailLevel="Verbose"><Collectors><EventCollectorId Value="SoCFocusedCollector"><EventProviders><EventProviderId Value="SoCFocusedFile"/><EventProviderId Value="SoCFocusedProcess"/></EventProviders></EventCollectorId></Collectors></Profile>
+</Profiles></WindowsPerformanceRecorder>
