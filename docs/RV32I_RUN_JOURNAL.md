@@ -1,3 +1,11 @@
+## Current: actual focused report save observed, BLOCKED ? 5 December 2026
+
+Tested observation source `8becb65f9944ae459c2024f9ead5927a58534d0a`: one focused run produced 12 candidate PASS labels, but the five-second report save was rejected; native qualifier and outer exits were 1. The Python C-call entry for `os.fsync` was observed after write/flush, without return/completion/ACK by the deadline or later snapshot. Underlying cause remains unresolved; no persistence correction or repeatability claim. Three-control, five-group, W-first and 25-entry execution remain NOT RUN. Prior 16/4/32 qualifications are reused by exact-byte provenance.
+
+[New raw evidence and measured boundary](../reports/rv32i-focused-save-observation-2026-12-05/SUMMARY.md); [accepted-scope reproduction and exact failed command](../reports/rv32i-focused-save-observation-2026-12-05/REPRODUCTION.md). Earlier reports and release locks are unchanged.
+
+---
+
 ## Current: failure-reporting qualifier correction, focused qualification BLOCKED
 
 The reporting qualifier now preserves unexpected primary/persistence failures and accounts for all three controls without indexing an absent secondary error. Candidate `2df17d09159f200d77bec4f80b1d1f2ef038d4e7` has twelve candidate passing focused results, but their report-save ACK failed; qualifier and outer exits are 1. An earlier eleven-control development run passed with accepted finalization. The current candidate is not qualified. The fresh three-control run, complete controller gate, W-first and full SoC inventory remain NOT RUN. No runtime-I/O fix is claimed. [Raw records, exact source bytes and limitations](../reports/rv32i-failure-qualifier-2026-12-04/SUMMARY.md).
