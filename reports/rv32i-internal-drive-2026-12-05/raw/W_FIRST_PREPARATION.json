@@ -1,0 +1,36 @@
+{
+  "old_path": "D:\\rk-soc-261130-9d6c42\\wfirst-20261202-d62d17\\wfirst_diagnostic.py",
+  "old_sha256": "3158bb8ea4a676cf1da7d4f6bbf5d88ad6e4f420c9146dabfd956b7e3500edfc",
+  "new_path": "C:\\rk-soc-261205-f9ff5b\\wfirst_diagnostic.py",
+  "new_sha256": "5b007d2200f8064cc59cce406ece0dd8ee17c9282ee96b37cef1f8e17babcb7b",
+  "exact_diff": [
+    "--- \n",
+    "+++ \n",
+    "@@ -70,11 +70,12 @@\n",
+    "             rec['returned']=time.monotonic();rec['observation_cap_reached']=len(rec['observations'])>=48",
+    "             journal_events.append(rec)",
+    " ",
+    "-    def launch_worker(args_obj,budget,worker_argv_override=None,selected_override=None,controller_run_id=None,fixture_fault=None):",
+    "+    def launch_worker(args_obj,budget,worker_argv_override=None,selected_override=None,controller_run_id=None,fixture_fault=None,prelaunch_observations=None,source_validation_sink=None):",
+    "         if worker_argv_override is not None or fixture_fault is not None:",
+    "             raise RuntimeError('DIAGNOSTIC_ONLY_NONFIXTURE')",
+    "         argv=[sys.executable,'-B',str(Path(__file__).resolve()),*args,'--worker']",
+    "-        return prelaunch(args_obj,budget,argv,selected_override,controller_run_id,fixture_fault)",
+    "+        return prelaunch(args_obj,budget,argv,selected_override,controller_run_id,fixture_fault,",
+    "+                         prelaunch_observations=prelaunch_observations,source_validation_sink=source_validation_sink)",
+    " ",
+    "     def observe_command(session,journal,label,argv,cwd,seconds,**kwargs):",
+    "         if label=='isa_w_first':"
+  ],
+  "reason": "Current prelaunch caller passes two additional optional observation sinks; forward unchanged; no new acceptance or deadline",
+  "controller_counts": {
+    "PASS": 5,
+    "FAIL": 0,
+    "INCOMPLETE": 0,
+    "NOT RUN": 0
+  },
+  "native_qualifier_exit": 0,
+  "outer_exit": 0,
+  "space_free": 24676532224,
+  "next_peak_estimate_bytes": 262144000
+}

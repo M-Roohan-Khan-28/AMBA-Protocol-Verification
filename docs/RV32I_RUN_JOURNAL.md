@@ -1,3 +1,9 @@
+## Current bounded RV32I milestone ? candidate accepted, 5 December 2026
+
+The [new internal-drive evidence](../reports/rv32i-internal-drive-2026-12-05/SUMMARY.md) records executor **32/32**, controller **5/5**, isolated W-first **1/1**, and complete SoC inventory **25/25 PASS**, with actual outer exits 0. The inventory includes 16 functional cases, 1 legal/11 negative assertion controls, seven intended fault detections, and the portable 24-run plus 1/8 checker baseline. Production inputs and original deadlines are unchanged; no USB root cause or general repeatability is claimed. Coverage, randomization and original advanced ALU/APB remain NOT RUN. Merged-source closeout is still pending. Earlier status paragraphs below are historical.
+
+---
+
 ## Current: actual focused report save observed, BLOCKED ? 5 December 2026
 
 Tested observation source `8becb65f9944ae459c2024f9ead5927a58534d0a`: one focused run produced 12 candidate PASS labels, but the five-second report save was rejected; native qualifier and outer exits were 1. The Python C-call entry for `os.fsync` was observed after write/flush, without return/completion/ACK by the deadline or later snapshot. Underlying cause remains unresolved; no persistence correction or repeatability claim. Three-control, five-group, W-first and 25-entry execution remain NOT RUN. Prior 16/4/32 qualifications are reused by exact-byte provenance.
