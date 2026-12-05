@@ -1,0 +1,898 @@
+{
+  "status": "FAIL",
+  "outer_exit": 1,
+  "worker_exit": 124,
+  "error": "FINALIZATION_UNCONFIRMED",
+  "controller_run_id": "36711792bbfe4cc786c5f6613e8d4a4b",
+  "controller_phase": "FINALIZATION",
+  "worker_launch": {
+    "requested": true,
+    "observed": true,
+    "requested_monotonic": 20747.614233,
+    "observed_monotonic": 20753.1277502,
+    "argv_sha256": "89f39d947e9fa7fa955296641a5ed418df9825725707fe948ab86fa02ef4cf2a"
+  },
+  "primary_controller_error": {
+    "phase": "WORKER_EXECUTION",
+    "type": "FinalizationError",
+    "message": "FINALIZATION_UNCONFIRMED",
+    "repr": "FinalizationError('FINALIZATION_UNCONFIRMED')",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\run_rv32_soc.py\", line 686, in main\n    save_json(args.output/'worker-receipt.json',receipt)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\soc_exec.py\", line 87, in save_json\n    return bounded_io(write, observations=observations)\n  File \"D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked\\scripts\\soc_exec.py\", line 62, in bounded_io\n    raise FinalizationError('FINALIZATION_UNCONFIRMED', observations)\nsoc_exec.FinalizationError: FINALIZATION_UNCONFIRMED\n",
+    "cause_chain": [],
+    "operation_context": null,
+    "structured_observations": [
+      {
+        "phase": "caller_start",
+        "at": 20753.1279643,
+        "deadline": 20758.1279611
+      },
+      {
+        "phase": "operation_start",
+        "at": 20753.1283308
+      },
+      {
+        "phase": "open_start",
+        "at": 20753.1283374
+      },
+      {
+        "phase": "wait_enter",
+        "at": 20753.1285408
+      },
+      {
+        "phase": "ack_received",
+        "at": 20758.1330977,
+        "received": false,
+        "thread_alive": true
+      },
+      {
+        "phase": "caller_decision",
+        "at": 20758.1331053,
+        "accepted": false
+      }
+    ],
+    "prelaunch_git_observations": null
+  },
+  "primary_worker_error": "COMMAND_DEADLINE",
+  "secondary_reporting_error": "WORKER_RECEIPT_PERSIST_FAILED:FinalizationError('FINALIZATION_UNCONFIRMED')",
+  "finalization_error": null,
+  "prelaunch_git_observations": [
+    {
+      "sequence": 1,
+      "operation": "prelaunch-soc-head",
+      "command_identity": "f893c63d9ce81e713047126b352f2d8be27cc6fae13489e9254e474cbfd1a37f",
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+      "expected_log_path": "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c2\\unconfirmed\\prelaunch-soc-head.log",
+      "original_bound_seconds": 15,
+      "phase": "source_cleanliness_validation",
+      "phase_history": [
+        "command_receipt",
+        "log_read",
+        "utf8_decode",
+        "source_cleanliness_validation"
+      ],
+      "receipt_returned": true,
+      "receipt": {
+        "argv": [
+          "git",
+          "--no-optional-locks",
+          "-C",
+          "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+          "rev-parse",
+          "HEAD"
+        ],
+        "cwd": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+        "log": "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c2\\unconfirmed\\prelaunch-soc-head.log",
+        "started_at": 20747.284917,
+        "deadline": 20762.284917,
+        "status": "COMPLETE",
+        "exit_code": 0,
+        "process_complete": true,
+        "events": [
+          {
+            "event": "created_suspended",
+            "at": 20747.2923707,
+            "pid": 4924,
+            "creation_filetime": 134409276910251714,
+            "handle": 312
+          },
+          {
+            "event": "contained_before_resume",
+            "at": 20747.2924323
+          },
+          {
+            "event": "resumed",
+            "at": 20747.2924413
+          },
+          {
+            "event": "member_retained",
+            "at": 20747.3133097,
+            "pid": 13964,
+            "creation_filetime": 134409276910304406,
+            "handle": 464
+          },
+          {
+            "event": "member_retained",
+            "at": 20747.3133328,
+            "pid": 6924,
+            "creation_filetime": 134409276910459317,
+            "handle": 476
+          },
+          {
+            "event": "completion_confirmed",
+            "at": 20747.3341645
+          },
+          {
+            "event": "job_closed",
+            "at": 20747.3341891,
+            "api_success": true,
+            "error": 0
+          }
+        ],
+        "owned": [
+          {
+            "pid": 4924,
+            "creation_filetime": 134409276910251714,
+            "handle": 312,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 20747.3341388
+          },
+          {
+            "pid": 13964,
+            "creation_filetime": 134409276910304406,
+            "handle": 464,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 20747.3341478
+          },
+          {
+            "pid": 6924,
+            "creation_filetime": 134409276910459317,
+            "handle": 476,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 20747.3341548
+          }
+        ],
+        "error": null,
+        "job_active_observed": 0,
+        "observation_at": 20747.3341568,
+        "finished_at": 20747.340487,
+        "unresolved_owned": []
+      },
+      "acceptance_conditions": {
+        "status_complete": {
+          "actual": "COMPLETE",
+          "expected": "COMPLETE",
+          "passed": true
+        },
+        "process_complete": {
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        "zero_exit": {
+          "actual": 0,
+          "expected": 0,
+          "passed": true
+        },
+        "owned_processes_resolved": {
+          "actual": [],
+          "expected": [],
+          "passed": true
+        }
+      },
+      "failed_conditions": [],
+      "log_read": {
+        "path": "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c2\\unconfirmed\\prelaunch-soc-head.log",
+        "returned": true,
+        "bytes": 41,
+        "sha256": "bc59cdca3193b42542c03a0db8d980d447f9478d01e84162718721f4046af949"
+      },
+      "utf8_decode": {
+        "returned": true,
+        "text": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5"
+      },
+      "source_cleanliness_validation": {
+        "soc_head_matches_required_revision": {
+          "actual": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+          "expected": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+          "passed": true
+        },
+        "soc_worktree_clean": {
+          "actual_porcelain": "",
+          "expected_porcelain": "",
+          "passed": true
+        }
+      },
+      "receipt_availability": "RETURNED",
+      "receipt_log_path": "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c2\\unconfirmed\\prelaunch-soc-head.log",
+      "receipt_accepted": true,
+      "source_validation_failed_conditions": []
+    },
+    {
+      "sequence": 2,
+      "operation": "prelaunch-soc-clean",
+      "command_identity": "a4b2895efdd18c66ac89ddfd6d41ea364bd968588853b9bba8cbe7d757c73618",
+      "repository": "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+      "expected_log_path": "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c2\\unconfirmed\\prelaunch-soc-clean.log",
+      "original_bound_seconds": 15,
+      "phase": "source_cleanliness_validation",
+      "phase_history": [
+        "command_receipt",
+        "log_read",
+        "utf8_decode",
+        "source_cleanliness_validation"
+      ],
+      "receipt_returned": true,
+      "receipt": {
+        "argv": [
+          "git",
+          "--no-optional-locks",
+          "-C",
+          "D:\\rk-soc-261130-9d6c42\\controller-acceptance-20261130-6e9c76\\soc-locked",
+          "status",
+          "--porcelain"
+        ],
+        "cwd": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+        "log": "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c2\\unconfirmed\\prelaunch-soc-clean.log",
+        "started_at": 20747.3454629,
+        "deadline": 20762.3454629,
+        "status": "COMPLETE",
+        "exit_code": 0,
+        "process_complete": true,
+        "events": [
+          {
+            "event": "created_suspended",
+            "at": 20747.35234,
+            "pid": 21832,
+            "creation_filetime": 134409276910855575,
+            "handle": 312
+          },
+          {
+            "event": "contained_before_resume",
+            "at": 20747.3523723
+          },
+          {
+            "event": "resumed",
+            "at": 20747.3523782
+          },
+          {
+            "event": "member_retained",
+            "at": 20747.3728184,
+            "pid": 3204,
+            "creation_filetime": 134409276910900519,
+            "handle": 488
+          },
+          {
+            "event": "member_retained",
+            "at": 20747.3728538,
+            "pid": 1408,
+            "creation_filetime": 134409276911085104,
+            "handle": 192
+          },
+          {
+            "event": "completion_confirmed",
+            "at": 20747.4139776
+          },
+          {
+            "event": "job_closed",
+            "at": 20747.4140034,
+            "api_success": true,
+            "error": 0
+          }
+        ],
+        "owned": [
+          {
+            "pid": 21832,
+            "creation_filetime": 134409276910855575,
+            "handle": 312,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 20747.413951
+          },
+          {
+            "pid": 3204,
+            "creation_filetime": 134409276910900519,
+            "handle": 488,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 20747.4139609
+          },
+          {
+            "pid": 1408,
+            "creation_filetime": 134409276911085104,
+            "handle": 192,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 20747.413969
+          }
+        ],
+        "error": null,
+        "job_active_observed": 0,
+        "observation_at": 20747.4139714,
+        "finished_at": 20747.4172736,
+        "unresolved_owned": []
+      },
+      "acceptance_conditions": {
+        "status_complete": {
+          "actual": "COMPLETE",
+          "expected": "COMPLETE",
+          "passed": true
+        },
+        "process_complete": {
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        "zero_exit": {
+          "actual": 0,
+          "expected": 0,
+          "passed": true
+        },
+        "owned_processes_resolved": {
+          "actual": [],
+          "expected": [],
+          "passed": true
+        }
+      },
+      "failed_conditions": [],
+      "log_read": {
+        "path": "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c2\\unconfirmed\\prelaunch-soc-clean.log",
+        "returned": true,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "utf8_decode": {
+        "returned": true,
+        "text": ""
+      },
+      "source_cleanliness_validation": {
+        "soc_head_matches_required_revision": {
+          "actual": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+          "expected": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+          "passed": true
+        },
+        "soc_worktree_clean": {
+          "actual_porcelain": "",
+          "expected_porcelain": "",
+          "passed": true
+        }
+      },
+      "receipt_availability": "RETURNED",
+      "receipt_log_path": "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c2\\unconfirmed\\prelaunch-soc-clean.log",
+      "receipt_accepted": true,
+      "source_validation_failed_conditions": []
+    },
+    {
+      "sequence": 3,
+      "operation": "prelaunch-amba-head",
+      "command_identity": "a9172cdfa994e308a8f6b53e235bd3af7d072f17cecd82d847054c3edde30365",
+      "repository": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+      "expected_log_path": "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c2\\unconfirmed\\prelaunch-amba-head.log",
+      "original_bound_seconds": 15,
+      "phase": "source_cleanliness_validation",
+      "phase_history": [
+        "command_receipt",
+        "log_read",
+        "utf8_decode",
+        "source_cleanliness_validation"
+      ],
+      "receipt_returned": true,
+      "receipt": {
+        "argv": [
+          "git",
+          "--no-optional-locks",
+          "-C",
+          "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+          "rev-parse",
+          "HEAD"
+        ],
+        "cwd": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+        "log": "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c2\\unconfirmed\\prelaunch-amba-head.log",
+        "started_at": 20747.420217,
+        "deadline": 20762.420217,
+        "status": "COMPLETE",
+        "exit_code": 0,
+        "process_complete": true,
+        "events": [
+          {
+            "event": "created_suspended",
+            "at": 20747.4288165,
+            "pid": 17384,
+            "creation_filetime": 134409276911605408,
+            "handle": 508
+          },
+          {
+            "event": "contained_before_resume",
+            "at": 20747.4288549
+          },
+          {
+            "event": "resumed",
+            "at": 20747.4288636
+          },
+          {
+            "event": "member_retained",
+            "at": 20747.4495236,
+            "pid": 2368,
+            "creation_filetime": 134409276911666850,
+            "handle": 520
+          },
+          {
+            "event": "member_retained",
+            "at": 20747.4495366,
+            "pid": 8252,
+            "creation_filetime": 134409276911831256,
+            "handle": 308
+          },
+          {
+            "event": "completion_confirmed",
+            "at": 20747.469849
+          },
+          {
+            "event": "job_closed",
+            "at": 20747.4698678,
+            "api_success": true,
+            "error": 0
+          }
+        ],
+        "owned": [
+          {
+            "pid": 17384,
+            "creation_filetime": 134409276911605408,
+            "handle": 508,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 20747.4698269
+          },
+          {
+            "pid": 2368,
+            "creation_filetime": 134409276911666850,
+            "handle": 520,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 20747.4698356
+          },
+          {
+            "pid": 8252,
+            "creation_filetime": 134409276911831256,
+            "handle": 308,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 20747.4698423
+          }
+        ],
+        "error": null,
+        "job_active_observed": 0,
+        "observation_at": 20747.4698447,
+        "finished_at": 20747.4765227,
+        "unresolved_owned": []
+      },
+      "acceptance_conditions": {
+        "status_complete": {
+          "actual": "COMPLETE",
+          "expected": "COMPLETE",
+          "passed": true
+        },
+        "process_complete": {
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        "zero_exit": {
+          "actual": 0,
+          "expected": 0,
+          "passed": true
+        },
+        "owned_processes_resolved": {
+          "actual": [],
+          "expected": [],
+          "passed": true
+        }
+      },
+      "failed_conditions": [],
+      "log_read": {
+        "path": "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c2\\unconfirmed\\prelaunch-amba-head.log",
+        "returned": true,
+        "bytes": 41,
+        "sha256": "fd2ad02a47d36d1cdcc04acf98d670fa6fd728e8c8c23bf9a7416eb9a51204cc"
+      },
+      "utf8_decode": {
+        "returned": true,
+        "text": "76be845c294008dd816e0ad546f6b7e59fde4cf0"
+      },
+      "source_cleanliness_validation": {
+        "amba_worktree_clean": {
+          "actual_porcelain": "",
+          "expected_porcelain": "",
+          "passed": true
+        }
+      },
+      "receipt_availability": "RETURNED",
+      "receipt_log_path": "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c2\\unconfirmed\\prelaunch-amba-head.log",
+      "receipt_accepted": true,
+      "source_revision_output": {
+        "actual": "76be845c294008dd816e0ad546f6b7e59fde4cf0",
+        "validated_by_existing_predicate": false,
+        "meaning": "record current AMBA revision only; not a rejection condition"
+      },
+      "source_validation_failed_conditions": []
+    },
+    {
+      "sequence": 4,
+      "operation": "prelaunch-amba-clean",
+      "command_identity": "a82db6ea5f44f7a03d2339d06c350e560493d1149a862251dd24a37671b001f2",
+      "repository": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "-C",
+        "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+      "expected_log_path": "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c2\\unconfirmed\\prelaunch-amba-clean.log",
+      "original_bound_seconds": 15,
+      "phase": "source_cleanliness_validation",
+      "phase_history": [
+        "command_receipt",
+        "log_read",
+        "utf8_decode",
+        "source_cleanliness_validation"
+      ],
+      "receipt_returned": true,
+      "receipt": {
+        "argv": [
+          "git",
+          "--no-optional-locks",
+          "-C",
+          "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+          "status",
+          "--porcelain"
+        ],
+        "cwd": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+        "log": "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c2\\unconfirmed\\prelaunch-amba-clean.log",
+        "started_at": 20747.4812924,
+        "deadline": 20762.4812924,
+        "status": "COMPLETE",
+        "exit_code": 0,
+        "process_complete": true,
+        "events": [
+          {
+            "event": "created_suspended",
+            "at": 20747.4879789,
+            "pid": 20124,
+            "creation_filetime": 134409276912211846,
+            "handle": 476
+          },
+          {
+            "event": "contained_before_resume",
+            "at": 20747.4880054
+          },
+          {
+            "event": "resumed",
+            "at": 20747.4880095
+          },
+          {
+            "event": "member_retained",
+            "at": 20747.5086825,
+            "pid": 20528,
+            "creation_filetime": 134409276912256800,
+            "handle": 192
+          },
+          {
+            "event": "member_retained",
+            "at": 20747.5087001,
+            "pid": 7844,
+            "creation_filetime": 134409276912409802,
+            "handle": 464
+          },
+          {
+            "event": "completion_confirmed",
+            "at": 20747.5496718
+          },
+          {
+            "event": "job_closed",
+            "at": 20747.5496998,
+            "api_success": true,
+            "error": 0
+          }
+        ],
+        "owned": [
+          {
+            "pid": 20124,
+            "creation_filetime": 134409276912211846,
+            "handle": 476,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 20747.54964
+          },
+          {
+            "pid": 20528,
+            "creation_filetime": 134409276912256800,
+            "handle": 192,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 20747.5496564
+          },
+          {
+            "pid": 7844,
+            "creation_filetime": 134409276912409802,
+            "handle": 464,
+            "wait": 0,
+            "wait_error": 0,
+            "exit_api_success": true,
+            "exit_value": 0,
+            "at": 20747.5496642
+          }
+        ],
+        "error": null,
+        "job_active_observed": 0,
+        "observation_at": 20747.5496669,
+        "finished_at": 20747.5555563,
+        "unresolved_owned": []
+      },
+      "acceptance_conditions": {
+        "status_complete": {
+          "actual": "COMPLETE",
+          "expected": "COMPLETE",
+          "passed": true
+        },
+        "process_complete": {
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        "zero_exit": {
+          "actual": 0,
+          "expected": 0,
+          "passed": true
+        },
+        "owned_processes_resolved": {
+          "actual": [],
+          "expected": [],
+          "passed": true
+        }
+      },
+      "failed_conditions": [],
+      "log_read": {
+        "path": "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c2\\unconfirmed\\prelaunch-amba-clean.log",
+        "returned": true,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "utf8_decode": {
+        "returned": true,
+        "text": ""
+      },
+      "source_cleanliness_validation": {
+        "amba_worktree_clean": {
+          "actual_porcelain": "",
+          "expected_porcelain": "",
+          "passed": true
+        }
+      },
+      "receipt_availability": "RETURNED",
+      "receipt_log_path": "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c2\\unconfirmed\\prelaunch-amba-clean.log",
+      "receipt_accepted": true,
+      "source_validation_failed_conditions": []
+    }
+  ],
+  "prelaunch_source_validation": {
+    "phase": "source_cleanliness_validation",
+    "conditions": {
+      "soc_head_matches_required_revision": {
+        "actual": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+        "expected": "4c50d2236e4a38057d9145457f3bb2c1a81ee1d5",
+        "passed": true
+      },
+      "soc_worktree_clean": {
+        "actual_porcelain": "",
+        "expected_porcelain": "",
+        "passed": true
+      },
+      "amba_worktree_clean": {
+        "actual_porcelain": "",
+        "expected_porcelain": "",
+        "passed": true
+      }
+    },
+    "failed_conditions": [],
+    "passed": true
+  },
+  "worker": {
+    "argv": [
+      "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+      "-B",
+      "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba\\scripts\\controller_fixture_worker.py",
+      "--mode",
+      "unconfirmed",
+      "--output",
+      "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c2\\unconfirmed"
+    ],
+    "cwd": "D:\\rk-soc-261130-9d6c42\\observed-focused-20261205-d2a6ee\\amba",
+    "log": "D:\\rk-soc-261130-9d6c42\\observed-three-20261205-6d82ac\\stage-c2\\unconfirmed\\worker.log",
+    "started_at": 20747.6142803,
+    "deadline": 20748.1142803,
+    "status": "FAIL",
+    "exit_code": 124,
+    "process_complete": false,
+    "events": [
+      {
+        "event": "created_suspended",
+        "at": 20747.6224857,
+        "pid": 22180,
+        "creation_filetime": 134409276913515169,
+        "handle": 536
+      },
+      {
+        "event": "contained_before_resume",
+        "at": 20747.6225146
+      },
+      {
+        "event": "resumed",
+        "at": 20747.6225192
+      },
+      {
+        "event": "member_retained",
+        "at": 20747.6430972,
+        "pid": 584,
+        "creation_filetime": 134409276913604782,
+        "handle": 544
+      },
+      {
+        "event": "cleanup_enter",
+        "at": 20748.1146584
+      },
+      {
+        "event": "termination_requested",
+        "at": 20748.1147823,
+        "api_success": true,
+        "error": 0
+      },
+      {
+        "event": "job_closed",
+        "at": 20753.127004,
+        "api_success": true,
+        "error": 0
+      }
+    ],
+    "owned": [
+      {
+        "pid": 22180,
+        "creation_filetime": 134409276913515169,
+        "handle": 536,
+        "wait": 258,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 124,
+        "at": 20753.10656
+      },
+      {
+        "pid": 584,
+        "creation_filetime": 134409276913604782,
+        "handle": 544,
+        "wait": 0,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 124,
+        "at": 20753.1065886
+      }
+    ],
+    "error": "COMMAND_DEADLINE",
+    "job_active_observed": 0,
+    "observation_at": 20753.1065955,
+    "before_cleanup": {
+      "owned": [
+        {
+          "pid": 22180,
+          "creation_filetime": 134409276913515169,
+          "handle": 536,
+          "wait": 258,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 259,
+          "at": 20748.0961402
+        },
+        {
+          "pid": 584,
+          "creation_filetime": 134409276913604782,
+          "handle": 544,
+          "wait": 258,
+          "wait_error": 0,
+          "exit_api_success": true,
+          "exit_value": 259,
+          "at": 20748.0961716
+        }
+      ],
+      "job_count": 2,
+      "at": 20748.0961781
+    },
+    "cleanup_error": "OWNED_COMPLETION_UNCONFIRMED",
+    "finished_at": 20753.1277223,
+    "unresolved_owned": [
+      {
+        "pid": 22180,
+        "creation_filetime": 134409276913515169,
+        "handle": 536,
+        "wait": 258,
+        "wait_error": 0,
+        "exit_api_success": true,
+        "exit_value": 124,
+        "at": 20753.10656
+      }
+    ]
+  },
+  "progress_reconciliation": {
+    "schema": "rv32i-run-journal-v1",
+    "authority": "NON_AUTHORITATIVE_PROGRESS_ONLY",
+    "selected_inventory": [
+      "controller_fixture_case"
+    ],
+    "cases": [
+      {
+        "case": "controller_fixture_case",
+        "planned": true,
+        "execution_observed": true,
+        "terminal": null,
+        "accepted_completed_result": false,
+        "reconciliation": "INCOMPLETE_NO_TERMINAL"
+      }
+    ],
+    "pass_authorized_by_journal": false
+  },
+  "progress_sha256": "0d8170d93cc687ed715ba8889ac53e39b2d2d0c0fe7215fef655022cb3a6d227",
+  "intent_sha256": "abbc70253f141fc22e167d1e35b21ff71710e6646b8a80aab027d1ddc46dd0e7",
+  "acceptance": "CANDIDATE_ONLY",
+  "candidate_sha256": null
+}
