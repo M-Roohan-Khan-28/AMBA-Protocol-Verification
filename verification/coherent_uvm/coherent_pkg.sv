@@ -60,7 +60,7 @@ package coherent_pkg;
       foreach(ram[i])ram[i]=0;
       foreach(bell[i])bell[i]=0;
     endfunction
-    function void check(bit ok,string code,string detail="");
+    function void verify(bit ok,string code,string detail="");
       comparisons++;
       if(!ok) `uvm_fatal(code,$sformatf("time=%0t phase=%0d owner=%0d %s",$time,phase,owner,detail))
     endfunction
@@ -82,25 +82,25 @@ package coherent_pkg;
       if(phase==0 && |p.rv) er[g]=1;
       if(phase==1)begin ei[1-owner]=1;eia[(1-owner)*32+:32]=pending.addr;end
       if(phase==3)begin es[owner]=1;ee[owner]=error_request;ed[owner*32+:32]=response;end
-      check(p.rr===er,"COH_ARBITRATION");
-      check(p.iv===ei && p.iaa===eia,"COH_INVALIDATION_ORDER");
-      check(p.sv===es && p.se===ee,"COH_RESPONSE_ORDER");
-      check(p.sd===ed,"COH_READ_DATA",$sformatf("got=%016x expected=%016x",p.sd,ed));
+      verify(p.rr===er,"COH_ARBITRATION");
+      verify(p.iv===ei && p.iaa===eia,"COH_INVALIDATION_ORDER");
+      verify(p.sv===es && p.se===ee,"COH_RESPONSE_ORDER");
+      verify(p.sd===ed,"COH_READ_DATA",$sformatf("got=%016x expected=%016x",p.sd,ed));
       for(int c=0;c<2;c++)for(int i=0;i<4;i++)begin
-        check(p.cv[c*4+i]===valid[c][i] && p.cs[(c*4+i)*2+:2]===state[c][i],"COH_CACHE_STATE");
-        check(p.ct[(c*4+i)*28+:28]===tag[c][i],"COH_CACHE_TAG");
-        check(p.cd[(c*4+i)*32+:32]===line[c][i],"COH_CACHE_DATA");
+        verify(p.cv[c*4+i]===valid[c][i] && p.cs[(c*4+i)*2+:2]===state[c][i],"COH_CACHE_STATE");
+        verify(p.ct[(c*4+i)*28+:28]===tag[c][i],"COH_CACHE_TAG");
+        verify(p.cd[(c*4+i)*32+:32]===line[c][i],"COH_CACHE_DATA");
       end
     endfunction
     function void core_check(pins p);
       for(int c=0;c<2;c++)begin
-        check(p.rv[c]==(bridge_phase[c]==1),"COH_BRIDGE_CAPTURE");
-        check(p.sr[c]==(bridge_phase[c]==2),"COH_BRIDGE_RESPONSE_READY");
-        check(p.ca[c]==((bridge_phase[c]==2)&&p.sv[c]),"COH_BRIDGE_COMPLETION");
-        check(p.ce[c]===((bridge_phase[c]==2)&&p.sv[c]&&error_request),"COH_BRIDGE_ERROR");
-        if(p.ca[c])check(p.crdata[c*32+:32]===response,"COH_BRIDGE_READ_DATA");
+        verify(p.rv[c]==(bridge_phase[c]==1),"COH_BRIDGE_CAPTURE");
+        verify(p.sr[c]==(bridge_phase[c]==2),"COH_BRIDGE_RESPONSE_READY");
+        verify(p.ca[c]==((bridge_phase[c]==2)&&p.sv[c]),"COH_BRIDGE_COMPLETION");
+        verify(p.ce[c]===((bridge_phase[c]==2)&&p.sv[c]&&error_request),"COH_BRIDGE_ERROR");
+        if(p.ca[c])verify(p.crdata[c*32+:32]===response,"COH_BRIDGE_READ_DATA");
         if(bridge_phase[c]==1)begin
-          check(p.rw[c]===core_pending[c].wr && p.ra[c*32+:32]===core_pending[c].addr &&
+          verify(p.rw[c]===core_pending[c].wr && p.ra[c*32+:32]===core_pending[c].addr &&
                 p.wd[c*32+:32]===core_pending[c].data && p.mask[c*4+:4]===core_pending[c].mask,"COH_BRIDGE_HOLD");
         end
       end
@@ -110,26 +110,26 @@ package coherent_pkg;
       for(int c=0;c<2;c++)begin
         if(p.cq[c]) begin
           k=pulses[c];
-          check(bridge_phase[c]==0 && k<4,"COH_CORE_DUPLICATE");
+          verify(bridge_phase[c]==0 && k<4,"COH_CORE_DUPLICATE");
           expected_write=(k==0 || k==2);
           if(c==1 && scenario=="core_read_write")expected_write=!expected_write;
           expected_addr=k<2?0:4;expected_data=(c==0?17:29)+(k>=2?16:0);
-          check(p.cw[c]===expected_write && p.caddr[c*32+:32]===expected_addr && p.cmask[c*4+:4]===4'hf,"COH_CORE_REQUEST");
-          if(expected_write)check(p.cdata[c*32+:32]===expected_data,"COH_CORE_WRITE_DATA");
+          verify(p.cw[c]===expected_write && p.caddr[c*32+:32]===expected_addr && p.cmask[c*4+:4]===4'hf,"COH_CORE_REQUEST");
+          if(expected_write)verify(p.cdata[c*32+:32]===expected_data,"COH_CORE_WRITE_DATA");
           t=request::type_id::create("core_intent");t.lane=c;t.wr=expected_write;t.addr=expected_addr;
           // Read write-data is a held payload field, not expected response data.
           t.data=p.cdata[c*32+:32];t.mask=15;
           write_intent(t);core_pending[c]=t;bridge_phase[c]=1;pulses[c]++;
         end else if(p.rv[c]&&p.rr[c])bridge_phase[c]=2;
         else if(p.ca[c])begin
-          check(bridge_phase[c]==2 && phase==3 && owner==c,"COH_CORE_UNASSOCIATED_COMPLETION");
+          verify(bridge_phase[c]==2 && phase==3 && owner==c,"COH_CORE_UNASSOCIATED_COMPLETION");
           if(!core_pending[c].wr)begin
             if(core_pending[c].addr==0)reg3[c]=response;else reg4[c]=response;
           end
           bridge_phase[c]=0;
         end
-        if((p.cq[c] || p.rv[c] || p.sr[c]) && !p.ca[c])check(post.pc[c*32+:32]===p.pc[c*32+:32],"COH_CORE_STALL_PC");
-        check(post.x3[c*32+:32]===reg3[c] && post.x4[c*32+:32]===reg4[c],"COH_CORE_REGISTER");
+        if((p.cq[c] || p.rv[c] || p.sr[c]) && !p.ca[c])verify(post.pc[c*32+:32]===p.pc[c*32+:32],"COH_CORE_STALL_PC");
+        verify(post.x3[c*32+:32]===reg3[c] && post.x4[c*32+:32]===reg4[c],"COH_CORE_REGISTER");
       end
     endfunction
     function void write(event_sample ev);
@@ -155,9 +155,9 @@ package coherent_pkg;
       case(phase)
         0:if(|(p.rv&p.rr))begin
           owner=p.rv[1]&&p.rr[1];turn=1-owner;
-          if(owner==0)begin check(q0.size()==1,"COH_UNISSUED_REQUEST");expected=q0.pop_front();end
-          else begin check(q1.size()==1,"COH_UNISSUED_REQUEST");expected=q1.pop_front();end
-          check(expected.wr===p.rw[owner] && expected.addr===p.ra[owner*32+:32] &&
+          if(owner==0)begin verify(q0.size()==1,"COH_UNISSUED_REQUEST");expected=q0.pop_front();end
+          else begin verify(q1.size()==1,"COH_UNISSUED_REQUEST");expected=q1.pop_front();end
+          verify(expected.wr===p.rw[owner] && expected.addr===p.ra[owner*32+:32] &&
             expected.data===p.wd[owner*32+:32] && expected.mask===p.mask[owner*4+:4],"COH_REQUEST_PAYLOAD");
           pending=expected;accepted++;accepts[owner]++;if(p.mr)accept_with_memory++;
           mmio=pending.addr==32'h10000000;
@@ -186,7 +186,7 @@ package coherent_pkg;
             end else begin
               value=ram_word(pending.addr);response=value;
               hit=valid[owner][i] && tag[owner][i]==pending.addr[31:4] && state[owner][i]!=0;
-              if(hit)check(line[owner][i]===value,"COH_MODEL_COHERENCE");
+              if(hit)verify(line[owner][i]===value,"COH_MODEL_COHERENCE");
               else begin
                 line[owner][i]=value;tag[owner][i]=pending.addr[31:4];valid[owner][i]=1;state[owner][i]=1;
                 if(valid[c][i] && tag[c][i]==pending.addr[31:4] && state[c][i]==2)state[c][i]=1;
@@ -349,13 +349,13 @@ package coherent_pkg;
       if(b.core_mode)begin wait(env.model.completed==8);repeat(4)@(negedge b.clk);end
       else do_plan();
       #2;
-      env.model.check(env.model.phase==0 && env.model.q0.size()==0 && env.model.q1.size()==0,"COH_OUTSTANDING");
-      env.model.check(env.model.accepted==env.model.completed+env.model.aborted,"COH_ACCOUNT_ACCEPT");
-      env.model.check(env.model.issued==env.model.accepted+env.model.pre_cancel,"COH_ACCOUNT_ISSUED");
-      env.model.check(env.model.available==env.model.completed+env.model.aborted_response,"COH_ACCOUNT_RESPONSE");
-      env.model.check(env.model.committed==env.model.accepted-env.model.errors-env.model.aborted_before,"COH_ACCOUNT_COMMIT");
-      env.model.check(env.model.available==env.model.committed+env.model.errors,"COH_ACCOUNT_AVAILABILITY");
-      foreach(env.agents[c])env.model.check(env.agents[c].monitor.accepted==env.model.accepts[c] &&
+      env.model.verify(env.model.phase==0 && env.model.q0.size()==0 && env.model.q1.size()==0,"COH_OUTSTANDING");
+      env.model.verify(env.model.accepted==env.model.completed+env.model.aborted,"COH_ACCOUNT_ACCEPT");
+      env.model.verify(env.model.issued==env.model.accepted+env.model.pre_cancel,"COH_ACCOUNT_ISSUED");
+      env.model.verify(env.model.available==env.model.completed+env.model.aborted_response,"COH_ACCOUNT_RESPONSE");
+      env.model.verify(env.model.committed==env.model.accepted-env.model.errors-env.model.aborted_before,"COH_ACCOUNT_COMMIT");
+      env.model.verify(env.model.available==env.model.committed+env.model.errors,"COH_ACCOUNT_AVAILABILITY");
+      foreach(env.agents[c])env.model.verify(env.agents[c].monitor.accepted==env.model.accepts[c] &&
         env.agents[c].monitor.completed==env.model.consumes[c],"COH_MONITOR_RECONCILIATION");
       $display("COH_UVM_PASS scenario=%s issued=%0d accepted=%0d committed=%0d writes=%0d available=%0d completed=%0d aborted=%0d pre_cancel=%0d resets=%0d observations=%0d comparisons=%0d invalidations=%0d contention=%0d mem_waits=%0d inv_waits=%0d rsp_waits=%0d wrong_ack=%0d core_pulses=%0d outstanding=0 errors=%0d aborted_before=%0d aborted_response=%0d accept_mem=%0d ack_mem=%0d available_ready=%0d",
         scenario,env.model.issued,env.model.accepted,env.model.committed,env.model.write_commits,env.model.available,env.model.completed,
