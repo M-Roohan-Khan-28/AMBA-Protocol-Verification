@@ -135,7 +135,7 @@ def run(command, cwd, timeout, log, absolute_deadline=None):
         raise
 
 
-def validate_candidate(candidate, log, expected_revision, selected, expected_inputs):
+def validate_structure(candidate, log, expected_revision, selected, expected_inputs):
     import re
     names = [x['name'] for x in json.loads((ROOT / 'verification/coherent_uvm/inventory.json').read_bytes())['required_substeps']]
     required = selected or names
@@ -147,6 +147,8 @@ def validate_candidate(candidate, log, expected_revision, selected, expected_inp
         raise RuntimeError('COHERENT_CANDIDATE_CASES')
     if candidate.get('aggregate_exit_code') != 0 or not all(x.get('status') == 'PASS' for x in candidate['suites']):
         raise RuntimeError('COHERENT_REQUIRED_RESULT_FAILED')
+    if candidate.get('status')!='PASS' or candidate.get('counts')!={'PASS':len(required),'FAIL':0,'NOT RUN':0}:
+        raise RuntimeError('COHERENT_AGGREGATE_COUNTS')
     if candidate.get('milestone_pass') is not (selected is None):
         raise RuntimeError('COHERENT_MILESTONE_SCOPE')
     for key in ('environment_inputs_unchanged', 'environment_clean_after_execution', 'vendor_inputs_unchanged', 'within_global_budget'):
@@ -162,14 +164,66 @@ def validate_candidate(candidate, log, expected_revision, selected, expected_inp
                 or actual.get('execution_files_sha256') != lock['execution_sha256']
                 or actual.get('clean_after_execution') is not True):
             raise RuntimeError('COHERENT_CANDIDATE_DUT_LOCK')
-    for suite in candidate['suites']:
-        for record in suite.get('commands', []): validate_retained_command(record)
-        if suite.get('kind') == 'fault':
-            for record in suite['child_result']['command_attempts']: validate_retained_command(record)
     marker = ('COHERENT_AGGREGATE_RESULT run=' + candidate['run_id'] + ' required=' + str(len(required))
               + ' passed=' + str(len(required)) + ' exit=0 milestone_pass=' + str(selected is None).lower())
     if [line for line in log.splitlines() if line.startswith('COHERENT_AGGREGATE_RESULT')] != [marker]:
         raise RuntimeError('COHERENT_AGGREGATE_MARKER')
+    return True
+
+
+def validate_fault_child(entry, command, child, enclosing_log, expected_revision, expected_inputs):
+    from run_coherent_uvm import validate_suite_payload, clean
+    validate_retained_command(command)
+    if (command['exit_code'] != 1 or child.get('aggregate_exit_code') != 1
+            or child.get('status') != 'FAIL' or child.get('milestone_pass') is not False
+            or child.get('source_revision') != expected_revision or child.get('input_sha256') != expected_inputs
+            or child.get('required_selected') != [entry['name']]
+            or child.get('counts') != {'PASS':0,'FAIL':1,'NOT RUN':0}
+            or child.get('error') or child.get('preservation_error') or child.get('infrastructure_blocker')):
+        raise RuntimeError('COHERENT_FAULT_CHILD_REJECTED')
+    for k in ('environment_inputs_unchanged','environment_clean_after_execution','vendor_inputs_unchanged','within_global_budget'):
+        if child.get(k) is not True: raise RuntimeError('COHERENT_FAULT_PRESERVATION_'+k)
+    lock=json.loads((ROOT/'verification/coherent_uvm/sources.json').read_bytes())
+    actual=child.get('source_lock',{})
+    if (actual.get('observed_revision')!=lock['revision'] or actual.get('execution_files_sha256')!=lock['execution_sha256']
+            or actual.get('clean_after_execution') is not True):raise RuntimeError('COHERENT_FAULT_DUT_LOCK')
+    suites=child.get('suites',[])
+    if (len(suites)!=1 or suites[0].get('name')!=entry['name'] or suites[0].get('kind')!='fault'
+            or suites[0].get('status')!='FAIL' or suites[0].get('intended_fault') is not True):
+        raise RuntimeError('COHERENT_FAULT_SUITE')
+    expected_reason=('MISSING_OR_DUPLICATE_FUNCTIONAL_MARKER' if entry['fault']=='missing_marker' else 'INTENDED_FAULT:'+entry['diagnostic'])
+    if suites[0].get('reason')!=repr(RuntimeError(expected_reason)):raise RuntimeError('COHERENT_FAULT_REASON')
+    for rec in child.get('command_attempts',[]):validate_retained_command(rec)
+    records=suites[0].get('commands',[])
+    if len(records)!=1:raise RuntimeError('COHERENT_FAULT_COMMAND')
+    rec=records[0];validate_retained_command(rec)
+    text=soc_exec.read_log(rec['log']).decode('utf-8',errors='replace')
+    clean(rec,text,allow_fatal=True);validate_suite_payload(entry,suites[0],text,raw_fault=True)
+    marker=f"COHERENT_AGGREGATE_RESULT run={child['run_id']} required=1 passed=0 exit=1 milestone_pass=false"
+    if [x for x in enclosing_log.splitlines() if x.startswith('COHERENT_AGGREGATE_RESULT')] != [marker]:
+        raise RuntimeError('COHERENT_FAULT_AGGREGATE_MARKER')
+
+
+def validate_candidate(candidate, log, expected_revision, selected, expected_inputs):
+    from run_coherent_uvm import validate_suite_payload, clean
+    validate_structure(candidate,log,expected_revision,selected,expected_inputs)
+    inventory=json.loads((ROOT/'verification/coherent_uvm/inventory.json').read_bytes())['required_substeps']
+    entries={e['name']:e for e in inventory}
+    for suite in candidate['suites']:
+        entry=entries[suite['name']]
+        if suite.get('kind')!=entry['kind']:raise RuntimeError('COHERENT_SUITE_KIND')
+        if entry['kind']=='fault':
+            cmd=suite.get('child_command',{})
+            validate_fault_child(entry,cmd,suite['child_result'],soc_exec.read_log(cmd['log']).decode('utf-8',errors='replace'),expected_revision,expected_inputs)
+            if not any(r['name']==entry['passing_control'] and r['status']=='PASS' for r in candidate['suites']):
+                raise RuntimeError('COHERENT_FAULT_LEGAL_CONTROL_MISSING')
+        else:
+            records=suite.get('commands',[])
+            if len(records)!=1:raise RuntimeError('COHERENT_SUITE_COMMAND_MISSING')
+            rec=records[0];validate_retained_command(rec)
+            if rec not in candidate['command_attempts']:raise RuntimeError('COHERENT_SUITE_RECEIPT_UNBOUND')
+            text=soc_exec.read_log(rec['log']).decode('utf-8',errors='replace')
+            clean(rec,text);validate_suite_payload(entry,suite,text)
     return True
 
 

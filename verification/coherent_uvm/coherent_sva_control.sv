@@ -2,7 +2,7 @@
 module coherent_sva_control;
   bit clk=0;always #5 clk=~clk;
   coherent_if b(clk);
-  coherent_sva checker(b);
+  coherent_sva assertions(b);
   string name,property_name;bit negative;
   task tick();@(posedge clk);#1;endtask
   task drive();@(negedge clk);endtask
@@ -44,8 +44,8 @@ module coherent_sva_control;
       end
       default:$fatal(1,"UNKNOWN_PROPERTY");
     endcase
-    if(checker.detections!=(negative?1:0))$fatal(1,"COH_SVA_CONTROL_COUNT expected=%0d actual=%0d",negative?1:0,checker.detections);
-    $display("COH_SVA_PASS name=%s expected=%0d observed=%0d",name,negative?1:0,checker.detections);
+    if(assertions.detections!=(negative?1:0))$fatal(1,"COH_SVA_CONTROL_COUNT expected=%0d actual=%0d",negative?1:0,assertions.detections);
+    $display("COH_SVA_PASS name=%s expected=%0d observed=%0d",name,negative?1:0,assertions.detections);
     $finish;
   end
   initial begin #2000;$fatal(1,"COH_SVA_CONTROL_WATCHDOG");end

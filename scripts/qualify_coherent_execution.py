@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 import time
 from coherent_execution import (ROOT, VENDOR, run, json_write, input_hashes, verify_dependency,
-                           native_complete, require_runtime_command, validate_candidate,
+                           native_complete, require_runtime_command, validate_candidate, validate_structure,
                            soc_exec, execution_evidence)
 
 NAMES=['normal','intended_nonzero','timeout_owned_tree','startup_failure',
@@ -18,6 +18,7 @@ NAMES=['normal','intended_nonzero','timeout_owned_tree','startup_failure',
        'residual_library_lock_rejected','mandatory_persistence_suppresses','shared_absolute_deadline']
 NAMES += ['wrong_exit_binding','wrong_argv_binding','wrong_cwd_binding','wrong_log_binding',
           'result_ack_missing','finalization_marker_missing','candidate_wrong_inventory','candidate_wrong_dut_lock']
+NAMES += ['suite_legal','suite_missing_command','suite_wrong_kind','suite_wrong_count','suite_missing_marker','suite_wrong_simulator']
 
 
 def require(vcoherente,code):
@@ -103,6 +104,7 @@ def main():
                 row['kind']='synthetic COHERENT candidate acceptance; not HDL or native proof'
                 inv=json.loads((ROOT/'verification/coherent_uvm/inventory.json').read_bytes())['required_substeps']
                 c={'source_revision':a.expected_env_sha,'input_sha256':inputs,
+                   'status':'PASS','counts':{'PASS':1,'FAIL':0,'NOT RUN':0},
                    'expected_inventory':[x['name'] for x in inv], 'required_selected':['smoke'],
                    'suites':[{'name':'smoke','status':'PASS'}], 'aggregate_exit_code':0,'milestone_pass':False,
                    'environment_inputs_unchanged':True,'environment_clean_after_execution':True,
@@ -125,7 +127,7 @@ def main():
                 if n=='candidate_failed_case':c['suites'][0]['status']='FAIL'
                 if n=='candidate_wrong_inventory':c['expected_inventory']=[]
                 if n=='candidate_wrong_dut_lock':c['source_lock']['observed_revision']='0'*40
-                action=lambda:validate_candidate(c,log,a.expected_env_sha,['smoke'],inputs)
+                action=lambda:validate_structure(c,log,a.expected_env_sha,['smoke'],inputs)
                 if n in ('candidate_legal','candidate_crlf_legal'):action()
                 else:row['diagnostic']=expected_rejection(action,expected[n])
             elif n in ('timeout_suppresses_dependent','unconfirmed_suppresses_dependent'):
@@ -176,6 +178,22 @@ def main():
                 obs=json.loads((wd/'observation.json').read_bytes());obs['controller_log_sha256']=sha((wd/'controller.log').read_bytes())
                 json_write(wd/'observation.json',obs)
                 row['diagnostic']=expected_rejection(lambda:execution_evidence.load_bundle(wd),'EXECUTION_FINALIZATION_MARKER_MISSING')
+            elif n.startswith('suite_'):
+                row['kind']='synthetic Coherent suite predicate; no simulator execution claimed'
+                from run_coherent_uvm import validate_suite_payload
+                entry=next(x for x in json.loads((ROOT/'verification/coherent_uvm/inventory.json').read_bytes())['required_substeps'] if x['name']=='smoke')
+                counts={('pre_cancel' if k=='preaccept_cancelled' else k):v for k,v in entry['expected'].items()}
+                counts.update(outstanding=0,observations=100,comparisons=1000)
+                suite={'name':'smoke','kind':'functional','counts':dict(counts),'commands':[{'command':['vsim.exe','-c','-onfinish','exit','-sv_seed','682016495','-L','uvm','-ini','fixture.ini','work.coherent_top','+SCENARIO=smoke','-do','fixture']} ]}
+                log='# COH_UVM_PASS scenario=smoke '+' '.join(f'{k}={v}' for k,v in counts.items())+'\n'
+                if n=='suite_missing_command':suite['commands']=[]
+                if n=='suite_wrong_kind':suite['kind']='sva'
+                if n=='suite_wrong_count':suite['counts']['accepted']=15
+                if n=='suite_missing_marker':log=''
+                if n=='suite_wrong_simulator':suite['commands'][0]['command'][0]='python.exe'
+                action=lambda:validate_suite_payload(entry,suite,log)
+                if n=='suite_legal':action()
+                else:row['diagnostic']=expected_rejection(action,{'suite_missing_command':'SUITE_COMMAND_REQUIRED','suite_wrong_kind':'SUITE_IDENTITY','suite_wrong_count':'FUNCTIONAL_COUNTS','suite_missing_marker':'MISSING_OR_DUPLICATE_FUNCTIONAL_MARKER','suite_wrong_simulator':'SUITE_SIMULATOR_COMMAND'}[n])
             row.update(status='PASS',finished_at=time.monotonic())
             print('COHERENT_EXECUTION_CONTROL_PASS '+n,flush=True)
         require(input_hashes()==inputs,'QUALIFICATION_INPUTS_CHANGED')

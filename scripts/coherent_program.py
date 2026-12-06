@@ -71,12 +71,19 @@ def plans():
         pair('fixed_seed',a&1,b&1,(a%32)*4,(b%32)*4,c,d,(a>>8)&15,(b>>8)&15)
     return out
 def expectations(name,rows):
-    if name.startswith('core_'):return dict(issued=8,accepted=8,completed=8,aborted=0,preaccept_cancelled=0,resets=1,core_pulses=8)
+    if name.startswith('core_'):return dict(issued=8,accepted=8,completed=8,aborted=0,preaccept_cancelled=0,resets=1,core_pulses=8,
+        committed=8,writes=4,available=8,errors=0,aborted_before=0,aborted_response=0)
     issued=sum(len(r['requests']) for r in rows)
     pre=sum(len(r['requests']) for r in rows if r['action']==1)
     abort=sum(len(r['requests']) for r in rows if r['action'] in [2,3,5,7])
     resets=1+sum((2 if r['action']==8 else 1) for r in rows if r['action'] in [1,2,3,4,5,7,8])
-    return dict(issued=issued,accepted=issued-pre,completed=issued-pre-abort,aborted=abort,preaccept_cancelled=pre,resets=resets,core_pulses=0)
+    errors=sum(1 for row in rows for _,wr,addr,data,mask in row['requests'] if row['action']!=1 and (addr%4 or (addr>=4096 and addr!=0x10000000)))
+    before=sum(len(r['requests']) for r in rows if r['action'] in [2,5,7])
+    after=sum(len(r['requests']) for r in rows if r['action']==3)
+    commits=issued-pre-errors-before
+    writes=sum(1 for row in rows for _,wr,addr,data,mask in row['requests'] if wr and row['action'] not in [1,2,5,7] and not (addr%4 or (addr>=4096 and addr!=0x10000000)))
+    return dict(issued=issued,accepted=issued-pre,completed=issued-pre-abort,aborted=abort,preaccept_cancelled=pre,resets=resets,core_pulses=0,
+        committed=commits,writes=writes,available=commits+errors,errors=errors,aborted_before=before,aborted_response=after)
 def encode(rows):
     lines=[]
     for row in rows:

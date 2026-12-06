@@ -45,7 +45,8 @@ package coherent_pkg;
     bit error_request,mmio;
     bit[31:0] response;
     int issued=0,accepted=0,committed=0,write_commits=0,available=0,completed=0,aborted=0,pre_cancel=0,resets=0;
-    int aborted_before=0,aborted_response=0,comparisons=0,observations=0,invalidations=0,contention=0;
+    int aborted_before=0,aborted_response=0,errors=0,comparisons=0,observations=0,invalidations=0,contention=0;
+    int accept_with_memory=0,ack_with_memory=0,available_with_ready=0;
     int memory_waits=0,invalidation_waits=0,response_waits=0,wrong_ack=0;
     int accepts[2],consumes[2],bridge_phase[2],pulses[2];
     request core_pending[2];
@@ -96,6 +97,8 @@ package coherent_pkg;
         check(p.rv[c]==(bridge_phase[c]==1),"COH_BRIDGE_CAPTURE");
         check(p.sr[c]==(bridge_phase[c]==2),"COH_BRIDGE_RESPONSE_READY");
         check(p.ca[c]==((bridge_phase[c]==2)&&p.sv[c]),"COH_BRIDGE_COMPLETION");
+        check(p.ce[c]===((bridge_phase[c]==2)&&p.sv[c]&&error_request),"COH_BRIDGE_ERROR");
+        if(p.ca[c])check(p.crdata[c*32+:32]===response,"COH_BRIDGE_READ_DATA");
         if(bridge_phase[c]==1)begin
           check(p.rw[c]===core_pending[c].wr && p.ra[c*32+:32]===core_pending[c].addr &&
                 p.wd[c*32+:32]===core_pending[c].data && p.mask[c*4+:4]===core_pending[c].mask,"COH_BRIDGE_HOLD");
@@ -125,7 +128,7 @@ package coherent_pkg;
           end
           bridge_phase[c]=0;
         end
-        if((p.rv[c] || p.sr[c]) && !p.ca[c])check(post.pc[c*32+:32]===p.pc[c*32+:32],"COH_CORE_STALL_PC");
+        if((p.cq[c] || p.rv[c] || p.sr[c]) && !p.ca[c])check(post.pc[c*32+:32]===p.pc[c*32+:32],"COH_CORE_STALL_PC");
         check(post.x3[c*32+:32]===reg3[c] && post.x4[c*32+:32]===reg4[c],"COH_CORE_REGISTER");
       end
     endfunction
@@ -156,17 +159,17 @@ package coherent_pkg;
           else begin check(q1.size()==1,"COH_UNISSUED_REQUEST");expected=q1.pop_front();end
           check(expected.wr===p.rw[owner] && expected.addr===p.ra[owner*32+:32] &&
             expected.data===p.wd[owner*32+:32] && expected.mask===p.mask[owner*4+:4],"COH_REQUEST_PAYLOAD");
-          pending=expected;accepted++;accepts[owner]++;
+          pending=expected;accepted++;accepts[owner]++;if(p.mr)accept_with_memory++;
           mmio=pending.addr==32'h10000000;
           error_request=pending.addr[1:0]!=0 || (pending.addr>=4096 && !mmio);
-          if(error_request)begin phase=3;response=0;available++;end
+          if(error_request)begin phase=3;response=0;available++;errors++;if(p.sr[owner])available_with_ready++;end
           else if(pending.wr && !mmio && peer_hit(pending))begin phase=1;invalidations++;end
           else phase=2;
           $display("COH_ACCEPT lane=%0d ordinal=%0d address=%08x write=%0d error=%0d",owner,accepted,pending.addr,pending.wr,error_request);
         end
         1:begin
           if(p.ia[owner]&&!p.ia[1-owner])wrong_ack++;
-          if(p.ia[1-owner])begin valid[1-owner][pending.addr[3:2]]=0;state[1-owner][pending.addr[3:2]]=0;phase=2;end
+          if(p.ia[1-owner])begin if(p.mr)ack_with_memory++;valid[1-owner][pending.addr[3:2]]=0;state[1-owner][pending.addr[3:2]]=0;phase=2;end
           else invalidation_waits++;
         end
         2:if(p.mr)begin
@@ -190,7 +193,7 @@ package coherent_pkg;
               end
             end
           end
-          available++;phase=3;
+          available++;if(p.sr[owner])available_with_ready++;phase=3;
           $display("COH_COMMIT lane=%0d ordinal=%0d address=%08x response=%08x",owner,committed,pending.addr,response);
         end else memory_waits++;
         3:if(p.sr[owner])begin
@@ -350,13 +353,16 @@ package coherent_pkg;
       env.model.check(env.model.accepted==env.model.completed+env.model.aborted,"COH_ACCOUNT_ACCEPT");
       env.model.check(env.model.issued==env.model.accepted+env.model.pre_cancel,"COH_ACCOUNT_ISSUED");
       env.model.check(env.model.available==env.model.completed+env.model.aborted_response,"COH_ACCOUNT_RESPONSE");
+      env.model.check(env.model.committed==env.model.accepted-env.model.errors-env.model.aborted_before,"COH_ACCOUNT_COMMIT");
+      env.model.check(env.model.available==env.model.committed+env.model.errors,"COH_ACCOUNT_AVAILABILITY");
       foreach(env.agents[c])env.model.check(env.agents[c].monitor.accepted==env.model.accepts[c] &&
         env.agents[c].monitor.completed==env.model.consumes[c],"COH_MONITOR_RECONCILIATION");
-      $display("COH_UVM_PASS scenario=%s issued=%0d accepted=%0d committed=%0d writes=%0d available=%0d completed=%0d aborted=%0d pre_cancel=%0d resets=%0d observations=%0d comparisons=%0d invalidations=%0d contention=%0d mem_waits=%0d inv_waits=%0d rsp_waits=%0d wrong_ack=%0d core_pulses=%0d outstanding=0",
+      $display("COH_UVM_PASS scenario=%s issued=%0d accepted=%0d committed=%0d writes=%0d available=%0d completed=%0d aborted=%0d pre_cancel=%0d resets=%0d observations=%0d comparisons=%0d invalidations=%0d contention=%0d mem_waits=%0d inv_waits=%0d rsp_waits=%0d wrong_ack=%0d core_pulses=%0d outstanding=0 errors=%0d aborted_before=%0d aborted_response=%0d accept_mem=%0d ack_mem=%0d available_ready=%0d",
         scenario,env.model.issued,env.model.accepted,env.model.committed,env.model.write_commits,env.model.available,env.model.completed,
         env.model.aborted,env.model.pre_cancel,env.model.resets,env.model.observations,env.model.comparisons,
         env.model.invalidations,env.model.contention,env.model.memory_waits,env.model.invalidation_waits,env.model.response_waits,
-        env.model.wrong_ack,env.model.pulses[0]+env.model.pulses[1]);
+        env.model.wrong_ack,env.model.pulses[0]+env.model.pulses[1],env.model.errors,env.model.aborted_before,env.model.aborted_response,
+        env.model.accept_with_memory,env.model.ack_with_memory,env.model.available_with_ready);
       phase.drop_objection(this);
     endtask
   endclass

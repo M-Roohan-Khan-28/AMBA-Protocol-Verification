@@ -10,7 +10,7 @@ import time
 import uuid
 from coherent_execution import (ROOT, VENDOR, run, json_write as persisted_json_write,
     input_hashes, sha, verify_dependency, require_runtime_command,
-    validate_retained_command, command_infrastructure_failed, accept_coherent_qualification, soc_exec)
+    validate_retained_command, validate_fault_child, command_infrastructure_failed, accept_coherent_qualification, soc_exec)
 from coherent_faults import FAULTS
 
 SEED=682016495
@@ -65,6 +65,39 @@ def parse_functional(text,entry,marker='COH_UVM_PASS'):
     require(counts['observations']>0 and counts['comparisons']>counts['observations'],'EMPTY_ORACLE')
     require(not re.search(r'^# COH_ASSERT ',text,re.M),'FUNCTIONAL_ASSERTION_FAILURE')
     return counts
+
+def validate_suite_payload(entry,row,text,raw_fault=False):
+    """Same pure semantic checks used by parent acceptance and labelled controls."""
+    require(row.get('name')==entry['name'] and row.get('kind')==entry['kind'],'SUITE_IDENTITY')
+    records=row.get('commands',[]);require(len(records)==1,'SUITE_COMMAND_REQUIRED')
+    argv=records[0].get('command',[])
+    require(argv and Path(argv[0]).name.lower()=='vsim.exe','SUITE_SIMULATOR_COMMAND')
+    require('-ini' in argv and '-do' in argv and '-c' in argv and '-onfinish' in argv,'SUITE_ARGUMENTS')
+    require(argv[-2]=='-do','SUITE_DO_POSITION')
+    if entry['kind']!='portable':
+        require('-sv_seed' in argv and argv[argv.index('-sv_seed')+1]==str(SEED) and '-L' in argv,'SUITE_CONFIGURATION')
+    if entry['kind']=='sva':
+        require('work.coherent_sva_control' in argv and '+CONTROL='+entry['name'] in argv and '+PROPERTY='+entry['property'] in argv
+                and ('+NEGATIVE' in argv)==entry['negative'],'SVA_COMMAND')
+        detections=re.findall(r'^# COH_ASSERT (\w+) at=',text,re.M)
+        require(detections==([entry['property']] if entry['negative'] else []) and row.get('detections')==detections,'ASSERTION_DIAGNOSTICS')
+        marker=f"COH_SVA_PASS name={entry['name']} expected={int(entry['negative'])} observed={len(detections)}"
+        require(text.count(marker)==1 and '$finish' in text,'ASSERTION_COMPLETION')
+    elif entry['kind']=='portable':
+        require('work.'+entry['top'] in argv and all(x in argv for x in entry.get('plus',[])),'BASELINE_COMMAND')
+        markers=re.findall(entry['pattern'],text,re.M)
+        require(len(markers)==1 and row.get('marker')==markers[0] and '$finish' in text and 'Errors: 0, Warnings: 0' in text,'BASELINE_CONTRACT')
+        values={k:int(v) for k,v in re.findall(r'(contention_waits|waits|simultaneous|busy_waits|invalidation_waits)=(\d+)',markers[0])}
+        for k,v in entry.get('minimums',{}).items():require(values.get(k,-1)>=v,'BASELINE_'+k)
+    else:
+        require('work.coherent_top' in argv and '+SCENARIO='+entry['scenario'] in argv,'FUNCTIONAL_COMMAND')
+        if raw_fault and entry['fault']!='missing_marker':
+            require(re.findall(r'^# UVM_FATAL .*?\[(\w+)\]',text,re.M)==[entry['diagnostic']]
+                    and re.findall(r'^# UVM_FATAL\s*:\s*(\d+)\s*$',text,re.M)==['1']
+                    and 'COH_UVM_PASS' not in text,'FAULT_DIAGNOSTIC')
+        else:
+            counts=parse_functional(text,entry)
+            require(row.get('functional_counts' if raw_fault else 'counts')==counts,'FUNCTIONAL_COUNTS')
 
 def main():
     global WRITE_GATE
@@ -156,11 +189,8 @@ def main():
                         '--select',entry['name'],'--raw-fault',entry['fault'],'--source-cache',source],ROOT,wd/'child.log',300)
                     require(c['exit_code']==1,'EXPECTED_CHILD_NONZERO')
                     child=json.loads(soc_exec.read_log(wd/'child/results.json'))
-                    require(child['aggregate_exit_code']==1 and child['environment_inputs_unchanged'] and child['source_lock']['clean_after_execution'] and not child.get('infrastructure_blocker'),'CHILD_NOT_AN_INTENDED_FAILURE')
-                    require(len(child['suites'])==1 and child['suites'][0].get('intended_fault') is True,'EXACT_FAULT_NOT_DETECTED')
-                    require(child['input_sha256']==report['input_sha256'] and child['source_revision']==a.expected_env_sha,'CHILD_INPUT_IDENTITY')
-                    for command in child['command_attempts']:validate_retained_command(command)
-                    row.update(child_wrapper_exit=1,child_result=child)
+                    validate_fault_child(entry,c,child,t,a.expected_env_sha,report['input_sha256'])
+                    row.update(child_wrapper_exit=1,child_command=c,child_result=child)
                 else:
                     if entry['kind']=='fault':
                         fault=entry['fault']
@@ -202,6 +232,7 @@ def main():
                     else:row['counts']=parse_functional(t,entry)
                     if entry.get('capture') and not a.raw_fault:
                         data=(wd/'capture.vcd').read_bytes();require(bool(data),'MISSING_CAPTURE');row['waveform']={'path':str(wd/'capture.vcd'),'bytes':len(data),'sha256':sha(data)}
+                if entry['kind']!='fault':validate_suite_payload(entry,row,t)
                 row['status']='PASS'
             except Exception as exc:row['reason']=repr(exc);failure=entry['name']+': '+repr(exc)
             row['finished_at']=time.monotonic();print('COHERENT_STEP '+row['name']+' '+row['status']+' '+row.get('reason',''),flush=True)
