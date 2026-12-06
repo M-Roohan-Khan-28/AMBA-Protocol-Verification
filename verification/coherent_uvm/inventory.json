@@ -1,0 +1,705 @@
+{
+  "required_substeps": [
+    {
+      "name": "assert_request_hold_legal",
+      "kind": "sva",
+      "property": "REQUEST_HOLD",
+      "negative": false
+    },
+    {
+      "name": "assert_request_hold_negative",
+      "kind": "sva",
+      "property": "REQUEST_HOLD",
+      "negative": true
+    },
+    {
+      "name": "assert_response_hold_legal",
+      "kind": "sva",
+      "property": "RESPONSE_HOLD",
+      "negative": false
+    },
+    {
+      "name": "assert_response_hold_negative",
+      "kind": "sva",
+      "property": "RESPONSE_HOLD",
+      "negative": true
+    },
+    {
+      "name": "assert_inv_hold_legal",
+      "kind": "sva",
+      "property": "INV_HOLD",
+      "negative": false
+    },
+    {
+      "name": "assert_inv_hold_negative",
+      "kind": "sva",
+      "property": "INV_HOLD",
+      "negative": true
+    },
+    {
+      "name": "assert_response_owner_legal",
+      "kind": "sva",
+      "property": "RESPONSE_OWNER",
+      "negative": false
+    },
+    {
+      "name": "assert_response_owner_negative",
+      "kind": "sva",
+      "property": "RESPONSE_OWNER",
+      "negative": true
+    },
+    {
+      "name": "assert_response_eligible_legal",
+      "kind": "sva",
+      "property": "RESPONSE_ELIGIBLE",
+      "negative": false
+    },
+    {
+      "name": "assert_response_eligible_negative",
+      "kind": "sva",
+      "property": "RESPONSE_ELIGIBLE",
+      "negative": true
+    },
+    {
+      "name": "assert_inv_owner_legal",
+      "kind": "sva",
+      "property": "INV_OWNER",
+      "negative": false
+    },
+    {
+      "name": "assert_inv_owner_negative",
+      "kind": "sva",
+      "property": "INV_OWNER",
+      "negative": true
+    },
+    {
+      "name": "assert_reset_response_legal",
+      "kind": "sva",
+      "property": "RESET_RESPONSE",
+      "negative": false
+    },
+    {
+      "name": "assert_reset_response_negative",
+      "kind": "sva",
+      "property": "RESET_RESPONSE",
+      "negative": true
+    },
+    {
+      "name": "assert_progress_legal",
+      "kind": "sva",
+      "property": "PROGRESS",
+      "negative": false
+    },
+    {
+      "name": "assert_progress_negative",
+      "kind": "sva",
+      "property": "PROGRESS",
+      "negative": true
+    },
+    {
+      "name": "smoke",
+      "kind": "functional",
+      "scenario": "smoke",
+      "expected": {
+        "issued": 16,
+        "accepted": 16,
+        "completed": 16,
+        "aborted": 0,
+        "preaccept_cancelled": 0,
+        "resets": 1,
+        "core_pulses": 0,
+        "committed": 16,
+        "writes": 8,
+        "available": 16,
+        "errors": 0,
+        "aborted_before": 0,
+        "aborted_response": 0
+      },
+      "capture": false,
+      "minimums": {
+        "accept_mem": 1,
+        "ack_mem": 1,
+        "available_ready": 1,
+        "mem_waits": 1,
+        "inv_waits": 1,
+        "rsp_waits": 1,
+        "wrong_ack": 1
+      }
+    },
+    {
+      "name": "ram_matrix",
+      "kind": "functional",
+      "scenario": "ram_matrix",
+      "expected": {
+        "issued": 1088,
+        "accepted": 1088,
+        "completed": 1088,
+        "aborted": 0,
+        "preaccept_cancelled": 0,
+        "resets": 1,
+        "core_pulses": 0,
+        "committed": 1088,
+        "writes": 32,
+        "available": 1088,
+        "errors": 0,
+        "aborted_before": 0,
+        "aborted_response": 0
+      },
+      "capture": false
+    },
+    {
+      "name": "strobes",
+      "kind": "functional",
+      "scenario": "strobes",
+      "expected": {
+        "issued": 128,
+        "accepted": 128,
+        "completed": 128,
+        "aborted": 0,
+        "preaccept_cancelled": 0,
+        "resets": 1,
+        "core_pulses": 0,
+        "committed": 128,
+        "writes": 64,
+        "available": 128,
+        "errors": 0,
+        "aborted_before": 0,
+        "aborted_response": 0
+      },
+      "capture": true
+    },
+    {
+      "name": "coherence",
+      "kind": "functional",
+      "scenario": "coherence",
+      "expected": {
+        "issued": 56,
+        "accepted": 56,
+        "completed": 56,
+        "aborted": 0,
+        "preaccept_cancelled": 0,
+        "resets": 1,
+        "core_pulses": 0,
+        "committed": 56,
+        "writes": 28,
+        "available": 56,
+        "errors": 0,
+        "aborted_before": 0,
+        "aborted_response": 0
+      },
+      "capture": true,
+      "minimums": {
+        "contention": 1,
+        "invalidations": 1,
+        "ack_mem": 1,
+        "wrong_ack": 1
+      }
+    },
+    {
+      "name": "errors_doorbell",
+      "kind": "functional",
+      "scenario": "errors_doorbell",
+      "expected": {
+        "issued": 1115,
+        "accepted": 1115,
+        "completed": 1115,
+        "aborted": 0,
+        "preaccept_cancelled": 0,
+        "resets": 1,
+        "core_pulses": 0,
+        "committed": 1091,
+        "writes": 34,
+        "available": 1115,
+        "errors": 24,
+        "aborted_before": 0,
+        "aborted_response": 0
+      },
+      "capture": false
+    },
+    {
+      "name": "reset_edges",
+      "kind": "functional",
+      "scenario": "reset_edges",
+      "expected": {
+        "issued": 18,
+        "accepted": 17,
+        "completed": 13,
+        "aborted": 4,
+        "preaccept_cancelled": 1,
+        "resets": 9,
+        "core_pulses": 0,
+        "committed": 14,
+        "writes": 4,
+        "available": 14,
+        "errors": 0,
+        "aborted_before": 3,
+        "aborted_response": 1
+      },
+      "capture": true
+    },
+    {
+      "name": "fixed_seed",
+      "kind": "functional",
+      "scenario": "fixed_seed",
+      "expected": {
+        "issued": 128,
+        "accepted": 128,
+        "completed": 128,
+        "aborted": 0,
+        "preaccept_cancelled": 0,
+        "resets": 1,
+        "core_pulses": 0,
+        "committed": 128,
+        "writes": 66,
+        "available": 128,
+        "errors": 0,
+        "aborted_before": 0,
+        "aborted_response": 0
+      },
+      "capture": false
+    },
+    {
+      "name": "core_stores",
+      "kind": "functional",
+      "scenario": "core_stores",
+      "expected": {
+        "issued": 8,
+        "accepted": 8,
+        "completed": 8,
+        "aborted": 0,
+        "preaccept_cancelled": 0,
+        "resets": 1,
+        "core_pulses": 8,
+        "committed": 8,
+        "writes": 4,
+        "available": 8,
+        "errors": 0,
+        "aborted_before": 0,
+        "aborted_response": 0
+      },
+      "capture": true,
+      "minimums": {
+        "contention": 1,
+        "invalidations": 1,
+        "ack_mem": 1
+      }
+    },
+    {
+      "name": "core_read_write",
+      "kind": "functional",
+      "scenario": "core_read_write",
+      "expected": {
+        "issued": 8,
+        "accepted": 8,
+        "completed": 8,
+        "aborted": 0,
+        "preaccept_cancelled": 0,
+        "resets": 1,
+        "core_pulses": 8,
+        "committed": 8,
+        "writes": 4,
+        "available": 8,
+        "errors": 0,
+        "aborted_before": 0,
+        "aborted_response": 0
+      },
+      "capture": false,
+      "minimums": {
+        "contention": 1
+      }
+    },
+    {
+      "name": "fault_read_data",
+      "fault": "read_data",
+      "kind": "fault",
+      "scenario": "smoke",
+      "passing_control": "smoke",
+      "expected": {
+        "issued": 16,
+        "accepted": 16,
+        "completed": 16,
+        "aborted": 0,
+        "preaccept_cancelled": 0,
+        "resets": 1,
+        "core_pulses": 0,
+        "committed": 16,
+        "writes": 8,
+        "available": 16,
+        "errors": 0,
+        "aborted_before": 0,
+        "aborted_response": 0
+      },
+      "diagnostic": "COH_READ_DATA"
+    },
+    {
+      "name": "fault_mask",
+      "fault": "mask",
+      "kind": "fault",
+      "scenario": "strobes",
+      "passing_control": "strobes",
+      "expected": {
+        "issued": 128,
+        "accepted": 128,
+        "completed": 128,
+        "aborted": 0,
+        "preaccept_cancelled": 0,
+        "resets": 1,
+        "core_pulses": 0,
+        "committed": 128,
+        "writes": 64,
+        "available": 128,
+        "errors": 0,
+        "aborted_before": 0,
+        "aborted_response": 0
+      },
+      "diagnostic": "COH_READ_DATA"
+    },
+    {
+      "name": "fault_skip_invalidation",
+      "fault": "skip_invalidation",
+      "kind": "fault",
+      "scenario": "coherence",
+      "passing_control": "coherence",
+      "expected": {
+        "issued": 56,
+        "accepted": 56,
+        "completed": 56,
+        "aborted": 0,
+        "preaccept_cancelled": 0,
+        "resets": 1,
+        "core_pulses": 0,
+        "committed": 56,
+        "writes": 28,
+        "available": 56,
+        "errors": 0,
+        "aborted_before": 0,
+        "aborted_response": 0
+      },
+      "diagnostic": "COH_INVALIDATION_ORDER"
+    },
+    {
+      "name": "fault_wrong_ack",
+      "fault": "wrong_ack",
+      "kind": "fault",
+      "scenario": "coherence",
+      "passing_control": "coherence",
+      "expected": {
+        "issued": 56,
+        "accepted": 56,
+        "completed": 56,
+        "aborted": 0,
+        "preaccept_cancelled": 0,
+        "resets": 1,
+        "core_pulses": 0,
+        "committed": 56,
+        "writes": 28,
+        "available": 56,
+        "errors": 0,
+        "aborted_before": 0,
+        "aborted_response": 0
+      },
+      "diagnostic": "COH_INVALIDATION_ORDER"
+    },
+    {
+      "name": "fault_wrong_owner",
+      "fault": "wrong_owner",
+      "kind": "fault",
+      "scenario": "smoke",
+      "passing_control": "smoke",
+      "expected": {
+        "issued": 16,
+        "accepted": 16,
+        "completed": 16,
+        "aborted": 0,
+        "preaccept_cancelled": 0,
+        "resets": 1,
+        "core_pulses": 0,
+        "committed": 16,
+        "writes": 8,
+        "available": 16,
+        "errors": 0,
+        "aborted_before": 0,
+        "aborted_response": 0
+      },
+      "diagnostic": "COH_RESPONSE_ORDER"
+    },
+    {
+      "name": "fault_duplicate_response",
+      "fault": "duplicate_response",
+      "kind": "fault",
+      "scenario": "smoke",
+      "passing_control": "smoke",
+      "expected": {
+        "issued": 16,
+        "accepted": 16,
+        "completed": 16,
+        "aborted": 0,
+        "preaccept_cancelled": 0,
+        "resets": 1,
+        "core_pulses": 0,
+        "committed": 16,
+        "writes": 8,
+        "available": 16,
+        "errors": 0,
+        "aborted_before": 0,
+        "aborted_response": 0
+      },
+      "diagnostic": "COH_RESPONSE_ORDER"
+    },
+    {
+      "name": "fault_reset_ram",
+      "fault": "reset_ram",
+      "kind": "fault",
+      "scenario": "reset_edges",
+      "passing_control": "reset_edges",
+      "expected": {
+        "issued": 18,
+        "accepted": 17,
+        "completed": 13,
+        "aborted": 4,
+        "preaccept_cancelled": 1,
+        "resets": 9,
+        "core_pulses": 0,
+        "committed": 14,
+        "writes": 4,
+        "available": 14,
+        "errors": 0,
+        "aborted_before": 3,
+        "aborted_response": 1
+      },
+      "diagnostic": "COH_READ_DATA"
+    },
+    {
+      "name": "fault_reset_commit",
+      "fault": "reset_commit",
+      "kind": "fault",
+      "scenario": "reset_edges",
+      "passing_control": "reset_edges",
+      "expected": {
+        "issued": 18,
+        "accepted": 17,
+        "completed": 13,
+        "aborted": 4,
+        "preaccept_cancelled": 1,
+        "resets": 9,
+        "core_pulses": 0,
+        "committed": 14,
+        "writes": 4,
+        "available": 14,
+        "errors": 0,
+        "aborted_before": 3,
+        "aborted_response": 1
+      },
+      "diagnostic": "COH_READ_DATA"
+    },
+    {
+      "name": "fault_doorbell_reset",
+      "fault": "doorbell_reset",
+      "kind": "fault",
+      "scenario": "reset_edges",
+      "passing_control": "reset_edges",
+      "expected": {
+        "issued": 18,
+        "accepted": 17,
+        "completed": 13,
+        "aborted": 4,
+        "preaccept_cancelled": 1,
+        "resets": 9,
+        "core_pulses": 0,
+        "committed": 14,
+        "writes": 4,
+        "available": 14,
+        "errors": 0,
+        "aborted_before": 3,
+        "aborted_response": 1
+      },
+      "diagnostic": "COH_READ_DATA"
+    },
+    {
+      "name": "fault_bridge_capture",
+      "fault": "bridge_capture",
+      "kind": "fault",
+      "scenario": "core_stores",
+      "passing_control": "core_stores",
+      "expected": {
+        "issued": 8,
+        "accepted": 8,
+        "completed": 8,
+        "aborted": 0,
+        "preaccept_cancelled": 0,
+        "resets": 1,
+        "core_pulses": 8,
+        "committed": 8,
+        "writes": 4,
+        "available": 8,
+        "errors": 0,
+        "aborted_before": 0,
+        "aborted_response": 0
+      },
+      "diagnostic": "COH_BRIDGE_CAPTURE"
+    },
+    {
+      "name": "fault_bridge_hold",
+      "fault": "bridge_hold",
+      "kind": "fault",
+      "scenario": "core_stores",
+      "passing_control": "core_stores",
+      "expected": {
+        "issued": 8,
+        "accepted": 8,
+        "completed": 8,
+        "aborted": 0,
+        "preaccept_cancelled": 0,
+        "resets": 1,
+        "core_pulses": 8,
+        "committed": 8,
+        "writes": 4,
+        "available": 8,
+        "errors": 0,
+        "aborted_before": 0,
+        "aborted_response": 0
+      },
+      "diagnostic": "COH_BRIDGE_HOLD"
+    },
+    {
+      "name": "fault_bridge_early_ack",
+      "fault": "bridge_early_ack",
+      "kind": "fault",
+      "scenario": "core_stores",
+      "passing_control": "core_stores",
+      "expected": {
+        "issued": 8,
+        "accepted": 8,
+        "completed": 8,
+        "aborted": 0,
+        "preaccept_cancelled": 0,
+        "resets": 1,
+        "core_pulses": 8,
+        "committed": 8,
+        "writes": 4,
+        "available": 8,
+        "errors": 0,
+        "aborted_before": 0,
+        "aborted_response": 0
+      },
+      "diagnostic": "COH_BRIDGE_COMPLETION"
+    },
+    {
+      "name": "fault_progress",
+      "fault": "progress",
+      "kind": "fault",
+      "scenario": "smoke",
+      "passing_control": "smoke",
+      "expected": {
+        "issued": 16,
+        "accepted": 16,
+        "completed": 16,
+        "aborted": 0,
+        "preaccept_cancelled": 0,
+        "resets": 1,
+        "core_pulses": 0,
+        "committed": 16,
+        "writes": 8,
+        "available": 16,
+        "errors": 0,
+        "aborted_before": 0,
+        "aborted_response": 0
+      },
+      "diagnostic": "COH_RESPONSE_ORDER"
+    },
+    {
+      "name": "fault_missing_marker",
+      "fault": "missing_marker",
+      "kind": "fault",
+      "scenario": "smoke",
+      "passing_control": "smoke",
+      "expected": {
+        "issued": 16,
+        "accepted": 16,
+        "completed": 16,
+        "aborted": 0,
+        "preaccept_cancelled": 0,
+        "resets": 1,
+        "core_pulses": 0,
+        "committed": 16,
+        "writes": 8,
+        "available": 16,
+        "errors": 0,
+        "aborted_before": 0,
+        "aborted_response": 0
+      },
+      "diagnostic": "MISSING_OR_DUPLICATE_FUNCTIONAL_MARKER"
+    },
+    {
+      "name": "baseline_subsystem",
+      "kind": "portable",
+      "top": "tb_coherent_word_memory",
+      "pattern": "^# (PASS COHERENT cases=71 checks=1477 accepted=82 completed=81 aborted=1 contention_waits=\\d+ seed=0x28a6beef)\\s*$",
+      "plus": [],
+      "minimums": {
+        "contention_waits": 10
+      }
+    },
+    {
+      "name": "baseline_staged",
+      "kind": "portable",
+      "top": "tb_two_core_programs",
+      "pattern": "^# (PASS TWO_CORE_PROGRAMS checks=135 accepted=6 completed=6 waits=\\d+)\\s*$",
+      "plus": [],
+      "minimums": {
+        "waits": 6
+      }
+    },
+    {
+      "name": "baseline_concurrent",
+      "kind": "portable",
+      "top": "tb_two_core_concurrent",
+      "pattern": "^# (PASS TWO_CORE_CONCURRENT checks=106 accepted=2/2 completed=2/2 simultaneous=\\d+ busy_waits=\\d+)\\s*$",
+      "plus": [],
+      "minimums": {
+        "simultaneous": 1,
+        "busy_waits": 2
+      }
+    },
+    {
+      "name": "baseline_bridge",
+      "kind": "portable",
+      "top": "tb_core_request_bridge",
+      "pattern": "^# (BRIDGE_CONTRACT_PASS checks=159 accepted=4 completed=3 aborted=1 stalls=14)\\s*$",
+      "plus": []
+    },
+    {
+      "name": "baseline_reset_commit",
+      "kind": "portable",
+      "top": "tb_coherent_reset_commit",
+      "pattern": "^# (RESET_COMMIT_PASS checks=163 accepted=8 completed=5 aborted=3 commits=3 resets=5)\\s*$",
+      "plus": []
+    },
+    {
+      "name": "baseline_shared_stores",
+      "kind": "portable",
+      "top": "tb_two_core_shared",
+      "pattern": "^# (PASS TWO_CORE_SHARED mode=store_store checks=106 accepted=2/2 completed=2/2 simultaneous=\\d+ busy_waits=\\d+ invalidation_waits=\\d+ final=\\d+ load0=\\d+ load1=\\d+)\\s*$",
+      "plus": [],
+      "minimums": {
+        "simultaneous": 1,
+        "busy_waits": 2,
+        "invalidation_waits": 1
+      }
+    },
+    {
+      "name": "baseline_shared_read_write",
+      "kind": "portable",
+      "top": "tb_two_core_shared",
+      "pattern": "^# (PASS TWO_CORE_SHARED mode=read_write checks=106 accepted=2/2 completed=2/2 simultaneous=\\d+ busy_waits=\\d+ invalidation_waits=\\d+ final=\\d+ load0=\\d+ load1=\\d+)\\s*$",
+      "plus": [
+        "+READ_WRITE"
+      ],
+      "minimums": {
+        "simultaneous": 1,
+        "busy_waits": 2,
+        "invalidation_waits": 1
+      }
+    }
+  ]
+}
