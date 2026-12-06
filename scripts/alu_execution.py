@@ -36,7 +36,7 @@ def input_hashes():
         'run_alu_owned.py', 'qualify_alu_execution.py', 'run_alu_portable_owned.py',
         'advanced_sim.py', 'render_alu_uvm_waves.py')]
     paths += [ROOT / 'tools/vcd_to_svg.py', VENDOR / 'SOURCE_PROVENANCE.json']
-    paths += list((VENDOR / 'scripts').glob('*'))
+    paths += list((VENDOR / 'scripts').glob('*')) + list((VENDOR / 'tb').glob('*'))
     return {p.relative_to(ROOT).as_posix(): sha(p.read_bytes()) for p in paths if p.is_file()}
 
 

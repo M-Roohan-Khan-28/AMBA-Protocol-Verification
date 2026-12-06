@@ -6,7 +6,7 @@ predicates, WIDTH=8 RTL lock `d87cb160e86f50f74b2836d247d3384e0c03fdba`, and
 all HDL/expected counts. No completed SoC source, lock or shared helper changes.
 
 `scripts/alu_executor/SOURCE_PROVENANCE.json` pins eight exact executor and
-qualification files from SoC `5fa85d0db3ec959defdf602d9c614fd145dfcb14`.
+qualification files plus three unchanged checker-preflight input fixtures from SoC `5fa85d0db3ec959defdf602d9c614fd145dfcb14`.
 They retain the existing native Job Object containment, process identities,
 retained signalled-handle requirements, bounded I/O acknowledgement and external
 hash-linked acceptance mechanism. This dependency is copied, not redesigned.
