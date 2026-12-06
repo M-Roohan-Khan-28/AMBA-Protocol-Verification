@@ -63,6 +63,7 @@ def parse_functional(text,entry,marker='COH_UVM_PASS'):
     require(counts['issued']==counts['accepted']+counts['pre_cancel'] and
             counts['accepted']==counts['completed']+counts['aborted'] and counts['outstanding']==0,'ACCOUNTING_RECONCILIATION')
     require(counts['observations']>0 and counts['comparisons']>counts['observations'],'EMPTY_ORACLE')
+    for field,minimum in entry.get('minimums',{}).items():require(counts.get(field,-1)>=minimum,'REQUIRED_OBSERVATION_'+field)
     require(not re.search(r'^# COH_ASSERT ',text,re.M),'FUNCTIONAL_ASSERTION_FAILURE')
     return counts
 
@@ -176,6 +177,9 @@ def main():
         require(actual==lock['execution_sha256'],'DUT_BYTES')
         report['source_lock']={'observed_revision':lock['revision'],'execution_files_sha256':actual}
         report['tools']={}
+        vendor_files=[SIM/'vsim.exe',SIM/'vlog.exe',SIM.parent/'modelsim.ini',INCLUDE/'uvm_pkg.sv',INCLUDE/'uvm_macros.svh']
+        vendor_files += [f for f in UVM.rglob('*') if f.is_file()]
+        report['installed_input_sha256']={str(f):sha(f.read_bytes()) for f in vendor_files}
         for name,bin in [('questa',SIM),('modelsim',PORTABLE)]:
             c,t=invoke([bin/'vsim.exe','-version'],out,out/(name+'-version.log'),15);clean(c,t);report['tools'][name]=t.strip()
         for row,entry in zip(report['suites'],entries):
@@ -244,6 +248,7 @@ def main():
         report['environment_inputs_unchanged']=input_hashes()==report['input_sha256'] and git(ROOT,'rev-parse','HEAD')==a.expected_env_sha
         report['environment_clean_after_execution']=not git(ROOT,'status','--porcelain')
         verify_dependency();report['vendor_inputs_unchanged']=True
+        require(all(sha(Path(f).read_bytes())==h for f,h in report.get('installed_input_sha256',{}).items()),'INSTALLED_INPUT_CHANGED')
     except Exception as exc:report['preservation_error']=repr(exc);failure=failure or repr(exc)
     report['within_global_budget']=time.monotonic()<deadline
     if gate.blocker:report['infrastructure_blocker']=gate.blocker

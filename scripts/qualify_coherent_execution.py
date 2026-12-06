@@ -184,6 +184,7 @@ def main():
                 entry=next(x for x in json.loads((ROOT/'verification/coherent_uvm/inventory.json').read_bytes())['required_substeps'] if x['name']=='smoke')
                 counts={('pre_cancel' if k=='preaccept_cancelled' else k):v for k,v in entry['expected'].items()}
                 counts.update(outstanding=0,observations=100,comparisons=1000)
+                counts.update(entry.get('minimums',{}))
                 suite={'name':'smoke','kind':'functional','counts':dict(counts),'commands':[{'command':['vsim.exe','-c','-onfinish','exit','-sv_seed','682016495','-L','uvm','-ini','fixture.ini','work.coherent_top','+SCENARIO=smoke','-do','fixture']} ]}
                 log='# COH_UVM_PASS scenario=smoke '+' '.join(f'{k}={v}' for k,v in counts.items())+'\n'
                 if n=='suite_missing_command':suite['commands']=[]

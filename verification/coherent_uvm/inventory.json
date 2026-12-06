@@ -115,7 +115,16 @@
         "aborted_before": 0,
         "aborted_response": 0
       },
-      "capture": false
+      "capture": false,
+      "minimums": {
+        "accept_mem": 1,
+        "ack_mem": 1,
+        "available_ready": 1,
+        "mem_waits": 1,
+        "inv_waits": 1,
+        "rsp_waits": 1,
+        "wrong_ack": 1
+      }
     },
     {
       "name": "ram_matrix",
@@ -178,7 +187,13 @@
         "aborted_before": 0,
         "aborted_response": 0
       },
-      "capture": true
+      "capture": true,
+      "minimums": {
+        "contention": 1,
+        "invalidations": 1,
+        "ack_mem": 1,
+        "wrong_ack": 1
+      }
     },
     {
       "name": "errors_doorbell",
@@ -262,7 +277,12 @@
         "aborted_before": 0,
         "aborted_response": 0
       },
-      "capture": true
+      "capture": true,
+      "minimums": {
+        "contention": 1,
+        "invalidations": 1,
+        "ack_mem": 1
+      }
     },
     {
       "name": "core_read_write",
@@ -283,7 +303,10 @@
         "aborted_before": 0,
         "aborted_response": 0
       },
-      "capture": false
+      "capture": false,
+      "minimums": {
+        "contention": 1
+      }
     },
     {
       "name": "fault_read_data",

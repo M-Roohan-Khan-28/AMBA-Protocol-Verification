@@ -34,6 +34,7 @@ def input_hashes():
     paths += [ROOT / 'scripts' / n for n in (
         'run_coherent_uvm.py', 'coherent_execution.py', 'coherent_program.py',
         'run_coherent_owned.py', 'qualify_coherent_execution.py', 'coherent_faults.py')]
+    paths += [ROOT/'scripts/run_coherent_milestone.ps1']
     paths += [ROOT / 'tools/vcd_to_svg.py', VENDOR / 'SOURCE_PROVENANCE.json']
     paths += list((VENDOR / 'scripts').glob('*')) + list((VENDOR / 'tb').glob('*'))
     return {p.relative_to(ROOT).as_posix(): sha(p.read_bytes()) for p in paths if p.is_file()}
@@ -174,6 +175,14 @@ def validate_structure(candidate, log, expected_revision, selected, expected_inp
 def validate_fault_child(entry, command, child, enclosing_log, expected_revision, expected_inputs):
     from run_coherent_uvm import validate_suite_payload, clean
     validate_retained_command(command)
+    argv=command['command']
+    names=[e['name'] for e in json.loads((ROOT/'verification/coherent_uvm/inventory.json').read_bytes())['required_substeps']]
+    if (child.get('expected_inventory')!=names or '--raw-fault' not in argv or argv[argv.index('--raw-fault')+1]!=entry['fault']
+            or '--expected-env-sha' not in argv or argv[argv.index('--expected-env-sha')+1]!=expected_revision
+            or '--select' not in argv or argv[argv.index('--select')+1]!=entry['name'] or '--output' not in argv):
+        raise RuntimeError('COHERENT_FAULT_INVOCATION')
+    if child!=json.loads(soc_exec.read_log(Path(argv[argv.index('--output')+1])/'results.json')):
+        raise RuntimeError('COHERENT_FAULT_RESULT_BINDING')
     if (command['exit_code'] != 1 or child.get('aggregate_exit_code') != 1
             or child.get('status') != 'FAIL' or child.get('milestone_pass') is not False
             or child.get('source_revision') != expected_revision or child.get('input_sha256') != expected_inputs
@@ -197,6 +206,7 @@ def validate_fault_child(entry, command, child, enclosing_log, expected_revision
     records=suites[0].get('commands',[])
     if len(records)!=1:raise RuntimeError('COHERENT_FAULT_COMMAND')
     rec=records[0];validate_retained_command(rec)
+    if rec not in child.get('command_attempts',[]):raise RuntimeError('COHERENT_FAULT_RECEIPT_UNBOUND')
     text=soc_exec.read_log(rec['log']).decode('utf-8',errors='replace')
     clean(rec,text,allow_fatal=True);validate_suite_payload(entry,suites[0],text,raw_fault=True)
     marker=f"COHERENT_AGGREGATE_RESULT run={child['run_id']} required=1 passed=0 exit=1 milestone_pass=false"
@@ -214,6 +224,7 @@ def validate_candidate(candidate, log, expected_revision, selected, expected_inp
         if suite.get('kind')!=entry['kind']:raise RuntimeError('COHERENT_SUITE_KIND')
         if entry['kind']=='fault':
             cmd=suite.get('child_command',{})
+            if cmd not in candidate['command_attempts']:raise RuntimeError('COHERENT_FAULT_CHILD_UNBOUND')
             validate_fault_child(entry,cmd,suite['child_result'],soc_exec.read_log(cmd['log']).decode('utf-8',errors='replace'),expected_revision,expected_inputs)
             if not any(r['name']==entry['passing_control'] and r['status']=='PASS' for r in candidate['suites']):
                 raise RuntimeError('COHERENT_FAULT_LEGAL_CONTROL_MISSING')
