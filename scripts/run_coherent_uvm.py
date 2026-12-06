@@ -73,7 +73,8 @@ def validate_suite_payload(entry,row,text,raw_fault=False):
     records=row.get('commands',[]);require(len(records)==1,'SUITE_COMMAND_REQUIRED')
     argv=records[0].get('command',[])
     require(argv and Path(argv[0]).name.lower()=='vsim.exe','SUITE_SIMULATOR_COMMAND')
-    require('-ini' in argv and '-do' in argv and '-c' in argv and '-onfinish' in argv,'SUITE_ARGUMENTS')
+    ini_option='-modelsimini' if entry['kind']=='portable' else '-ini'
+    require(ini_option in argv and '-do' in argv and '-c' in argv and '-onfinish' in argv,'SUITE_ARGUMENTS')
     require(argv[-2]=='-do','SUITE_DO_POSITION')
     if entry['kind']!='portable':
         require('-sv_seed' in argv and argv[argv.index('-sv_seed')+1]==str(SEED) and '-L' in argv,'SUITE_CONFIGURATION')
@@ -158,7 +159,7 @@ def main():
             do='onerror {quit -force -code 1}; vcd file capture.vcd; vcd add '+signals+'; run -all; vcd flush; quit -force -code 0'
         argv=[b['bin']/'vsim.exe','-c','-onfinish','exit']
         if sv:argv+=['-voptargs=+acc','-sv_seed',str(SEED),'-L',UVM]
-        argv+=['-ini',b['ini'].as_posix(),'work.'+top,*plus,'-do',do]
+        argv+=['-ini' if sv else '-modelsimini',b['ini'].as_posix(),'work.'+top,*plus,'-do',do]
         c,t=invoke(argv,wd,wd/'simulation.log');clean(c,t,allow_fatal=bool(a.raw_fault))
         require_usable_library(b['directory']/'work')
         return c,t
