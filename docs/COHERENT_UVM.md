@@ -120,3 +120,7 @@ Functional coverage, constrained randomization and the original licence-blocked
 advanced ALU/APB environments remain NOT RUN. Scenario counters are not covergroup
 results. Full coherence/AXI/ISA compliance, coverage closure, synthesis, timing,
 FPGA and hardware remain separate milestones.
+
+## Accepted candidate evidence
+
+The [fresh detached candidate report](../reports/coherent-owned-2026-12-06/SUMMARY.md) records executor 32/32, integration 35/35 and full required 46/46, with actual enclosing exits 0 at `887a66d886f717dd655540ee3aff667adc092f69`. The implementation must still receive exact-head review and normal merge, followed by fresh merged-source verification.

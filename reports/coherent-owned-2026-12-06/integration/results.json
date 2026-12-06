@@ -1,0 +1,859 @@
+{
+  "status": "PASS",
+  "source_revision": "887a66d886f717dd655540ee3aff667adc092f69",
+  "input_sha256": {
+    "verification/coherent_uvm/coherence.plan": "4c98339f566da6b6258ffbb815e72a43bc03cf8635d316d0cf5e211b9317a465",
+    "verification/coherent_uvm/coherent_if.sv": "b00863d9a56d11527ae1b924a7f43d1f6140cbd94412f0f97664271fd2172e35",
+    "verification/coherent_uvm/coherent_pkg.sv": "6c7dbe2ef0e83e095ce9c1f4c656ed58cadefa8b33c21cd7ab183c8db97f08cc",
+    "verification/coherent_uvm/coherent_sva.sv": "ee0cb7067286c6e2759483adfa8e019926dd6f23c56763876ba423fc165cc94a",
+    "verification/coherent_uvm/coherent_sva_control.sv": "107606de58c42617a649ed1054ef675b661753ad6f931242ac355f83f6ad05f4",
+    "verification/coherent_uvm/coherent_top.sv": "fb67d50c574771c9bb50ded893c344d757b1f03e216750eb4f84abf25213b892",
+    "verification/coherent_uvm/core_read_write.plan": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "verification/coherent_uvm/core_stores.plan": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "verification/coherent_uvm/errors_doorbell.plan": "af6b4c966dad620db207e2f15eba6376dde71cde22ab1128195cf1684ef0d36d",
+    "verification/coherent_uvm/fixed_seed.plan": "068a167728c8e388b97bfe7e0da02691761ff7eb81a95d253ba3fae632baf5a7",
+    "verification/coherent_uvm/functional_inventory.json": "01eb2fe9da86b87420a1d769fc1648ce3343793c20d6299cf75b6b408470c579",
+    "verification/coherent_uvm/inventory.json": "33ec4413e8843be1c38747907383b7d76f02c21bba8ac2944b511e9cc655634f",
+    "verification/coherent_uvm/ram_matrix.plan": "b948ab18f7c41545baebc7e4db410765c282cb765704aacfbf573af494cb9a90",
+    "verification/coherent_uvm/reset_edges.plan": "7de9e8588068ce8506967f3d9258f92d351fad2dd01aed3a29374bb25475c6e1",
+    "verification/coherent_uvm/smoke.plan": "24c752709040b5b7e545a1c2998cd40e615985ef550d0e8e98ab4ed2004a5b95",
+    "verification/coherent_uvm/sources.json": "58988af2f3c96996759c0ecdfc11a17be5f009d62444e22a7aacd4e3d9c4f602",
+    "verification/coherent_uvm/strobes.plan": "267b894020a8afe8ad42a474ea85eeaa8310d2c08e0552fbed5514fdad36632f",
+    "scripts/run_coherent_uvm.py": "b0227a14e415a31db2a9e3a6ac4c43d57944d3c34bc0c153420a302bbfe37adf",
+    "scripts/coherent_execution.py": "5563c13d1b251774394ec04feb5be0293cfec05d8a2cd95a9b1c84d1b9cd8ff4",
+    "scripts/coherent_program.py": "ab936175b6f1d5288a3c008fe2a43591697bea9bb8df81393387c0902ad6d42a",
+    "scripts/run_coherent_owned.py": "586ec052b22829f45063f09afbbf029f21320153eee753dbee81cefece19dc3d",
+    "scripts/qualify_coherent_execution.py": "c4504a3e11381b8d6da4b3511f8e86cd1d59e619a6d97ae93492c2af65cdf635",
+    "scripts/coherent_faults.py": "076ab029ed0f63807207beab75f3bfb7ba4184758bf8dc482e1a31678c42d74a",
+    "scripts/run_coherent_milestone.ps1": "6b3aa0682a7feb86975ad37e2880375aef84d996a4d2a1d95d56ba6bbfb6806d",
+    "tools/vcd_to_svg.py": "1bd16fc3708dfc41a2c0c157f59f955c11a3c4dc4918109716b8f790903c917e",
+    "scripts/alu_executor/SOURCE_PROVENANCE.json": "100e93955a119e47c7ec7c8980d78e886e7e3c93837ac2f87953b46d89710752",
+    "scripts/alu_executor/scripts/acceptance_controls.py": "463b47111b4ed4ff827fd0ebe9de9429973b29c0146d206b2c1e2fd0a3599b9a",
+    "scripts/alu_executor/scripts/execution_evidence.py": "2b5ba19e925f8cee2ce6925a94a981115f74c30fc9b0fbc2d075ab964869b2b1",
+    "scripts/alu_executor/scripts/observe_execution.py": "c238ded377b796dfe6d72b221cd16ef0f2e276de7708256790fd04099c53020f",
+    "scripts/alu_executor/scripts/qualification_inventory.json": "b5db3fd7bea79d1a8291db5e9ba277bfe699e987d003cd35dd4f66752e1df322",
+    "scripts/alu_executor/scripts/qualify_soc_exec.py": "b5117ed04a8696fd49f8206ae6f06160018847d66b4827f14bc65d234eff6b5e",
+    "scripts/alu_executor/scripts/run_checker_response_order.py": "9e0252517d8b1feabceafd8584a63a82f6378aeaec1453a4bf3a482fa6d45c10",
+    "scripts/alu_executor/scripts/soc_exec.py": "fbcb3c75cad6ec520952093de37ce17217f57fcc0c6a320cb777c134bb5b33b1",
+    "scripts/alu_executor/scripts/soc_runner.py": "35692fe663fedc8bd707a9f7f8f1cc7eec74c590439746d262b5823d982904f4",
+    "scripts/alu_executor/tb/axi_lite_if.sv": "7e8d906167077405525085b29e4f7fdd8aee5b18007102b1d982fb65dec43466",
+    "scripts/alu_executor/tb/axi_protocol_checker.sv": "ee3b33c9c4d0e345b0b9b4b0e8466e156318885935e76861c90ce71e74141d58",
+    "scripts/alu_executor/tb/checker_response_order_test.sv": "d6b0c83b758cee4d564d07a627f279e533f59f511da2ca36de9d1c7f59be50ca"
+  },
+  "cases": [
+    {
+      "name": "normal",
+      "status": "PASS",
+      "started_at": 116483.9364484,
+      "kind": "native COHERENT command adapter",
+      "command": {
+        "command": [
+          "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "-B",
+          "C:\\rk-coh-261206-62112a\\candidate\\scripts\\qualify_coherent_execution.py",
+          "--fixture",
+          "normal"
+        ],
+        "cwd": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\normal",
+        "log": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\normal\\command.log",
+        "exit_code": 0,
+        "timed_out": false,
+        "native_receipt": {
+          "argv": [
+            "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "-B",
+            "C:\\rk-coh-261206-62112a\\candidate\\scripts\\qualify_coherent_execution.py",
+            "--fixture",
+            "normal"
+          ],
+          "cwd": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\normal",
+          "log": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\normal\\command.log",
+          "started_at": 116483.9383392,
+          "deadline": 116488.9383392,
+          "status": "COMPLETE",
+          "exit_code": 0,
+          "process_complete": true,
+          "events": [
+            {
+              "event": "created_suspended",
+              "at": 116483.9483502,
+              "pid": 2712,
+              "creation_filetime": 134410234183939198,
+              "handle": 536
+            },
+            {
+              "event": "contained_before_resume",
+              "at": 116483.9483829
+            },
+            {
+              "event": "resumed",
+              "at": 116483.9483881
+            },
+            {
+              "event": "member_retained",
+              "at": 116483.9687796,
+              "pid": 25008,
+              "creation_filetime": 134410234184038966,
+              "handle": 544
+            },
+            {
+              "event": "completion_confirmed",
+              "at": 116484.0920112
+            },
+            {
+              "event": "job_closed",
+              "at": 116484.092057,
+              "api_success": true,
+              "error": 0
+            }
+          ],
+          "owned": [
+            {
+              "pid": 2712,
+              "creation_filetime": 134410234183939198,
+              "handle": 536,
+              "wait": 0,
+              "wait_error": 0,
+              "exit_api_success": true,
+              "exit_value": 0,
+              "at": 116484.0919716
+            },
+            {
+              "pid": 25008,
+              "creation_filetime": 134410234184038966,
+              "handle": 544,
+              "wait": 0,
+              "wait_error": 0,
+              "exit_api_success": true,
+              "exit_value": 0,
+              "at": 116484.0919966
+            }
+          ],
+          "error": null,
+          "job_active_observed": 0,
+          "observation_at": 116484.0920021,
+          "finished_at": 116484.0931764,
+          "unresolved_owned": []
+        },
+        "process_tree_complete": true,
+        "infrastructure_failure": false,
+        "persistence_complete": true,
+        "sha256": "af4bad447398e09df6b7678771bd5aa2cf06d7e7783f0cf0ce1faf69ac235b62",
+        "receipt_path": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\normal\\command.log.receipt.json",
+        "receipt_sha256": "6d642c1d7a82b3c40784986bcb004800bddbe65ee1c7103ea76dddf36c8a4c58"
+      },
+      "finished_at": 116484.1189002
+    },
+    {
+      "name": "intended_nonzero",
+      "status": "PASS",
+      "started_at": 116484.1189294,
+      "kind": "native COHERENT command adapter",
+      "command": {
+        "command": [
+          "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "-B",
+          "C:\\rk-coh-261206-62112a\\candidate\\scripts\\qualify_coherent_execution.py",
+          "--fixture",
+          "nonzero"
+        ],
+        "cwd": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\intended_nonzero",
+        "log": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\intended_nonzero\\command.log",
+        "exit_code": 7,
+        "timed_out": false,
+        "native_receipt": {
+          "argv": [
+            "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "-B",
+            "C:\\rk-coh-261206-62112a\\candidate\\scripts\\qualify_coherent_execution.py",
+            "--fixture",
+            "nonzero"
+          ],
+          "cwd": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\intended_nonzero",
+          "log": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\intended_nonzero\\command.log",
+          "started_at": 116484.1209536,
+          "deadline": 116489.1209536,
+          "status": "COMPLETE",
+          "exit_code": 7,
+          "process_complete": true,
+          "events": [
+            {
+              "event": "created_suspended",
+              "at": 116484.1277643,
+              "pid": 25324,
+              "creation_filetime": 134410234185759734,
+              "handle": 544
+            },
+            {
+              "event": "contained_before_resume",
+              "at": 116484.1277982
+            },
+            {
+              "event": "resumed",
+              "at": 116484.127809
+            },
+            {
+              "event": "member_retained",
+              "at": 116484.1482293,
+              "pid": 28128,
+              "creation_filetime": 134410234185832091,
+              "handle": 532
+            },
+            {
+              "event": "completion_confirmed",
+              "at": 116484.2713177
+            },
+            {
+              "event": "job_closed",
+              "at": 116484.271355,
+              "api_success": true,
+              "error": 0
+            }
+          ],
+          "owned": [
+            {
+              "pid": 25324,
+              "creation_filetime": 134410234185759734,
+              "handle": 544,
+              "wait": 0,
+              "wait_error": 0,
+              "exit_api_success": true,
+              "exit_value": 7,
+              "at": 116484.2712859
+            },
+            {
+              "pid": 28128,
+              "creation_filetime": 134410234185832091,
+              "handle": 532,
+              "wait": 0,
+              "wait_error": 0,
+              "exit_api_success": true,
+              "exit_value": 0,
+              "at": 116484.2713058
+            }
+          ],
+          "error": null,
+          "job_active_observed": 0,
+          "observation_at": 116484.2713102,
+          "finished_at": 116484.2721342,
+          "unresolved_owned": []
+        },
+        "process_tree_complete": true,
+        "infrastructure_failure": false,
+        "persistence_complete": true,
+        "sha256": "63bc592f656a7a9d9bbfc986c4f093c78787fca063c5560397d7c4cb89d3c799",
+        "receipt_path": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\intended_nonzero\\command.log.receipt.json",
+        "receipt_sha256": "996e3813494dae1986d284ea7c0f330e7bacc9aa85357115253b2433465d8d62"
+      },
+      "finished_at": 116484.2931247
+    },
+    {
+      "name": "timeout_owned_tree",
+      "status": "PASS",
+      "started_at": 116484.2931562,
+      "kind": "native COHERENT command adapter",
+      "command": {
+        "command": [
+          "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "-B",
+          "C:\\rk-coh-261206-62112a\\candidate\\scripts\\qualify_coherent_execution.py",
+          "--fixture",
+          "tree"
+        ],
+        "cwd": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\timeout_owned_tree",
+        "log": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\timeout_owned_tree\\command.log",
+        "exit_code": 124,
+        "timed_out": true,
+        "native_receipt": {
+          "argv": [
+            "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "-B",
+            "C:\\rk-coh-261206-62112a\\candidate\\scripts\\qualify_coherent_execution.py",
+            "--fixture",
+            "tree"
+          ],
+          "cwd": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\timeout_owned_tree",
+          "log": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\timeout_owned_tree\\command.log",
+          "started_at": 116484.295082,
+          "deadline": 116485.795082,
+          "status": "FAIL",
+          "exit_code": 124,
+          "process_complete": true,
+          "events": [
+            {
+              "event": "created_suspended",
+              "at": 116484.3052629,
+              "pid": 21716,
+              "creation_filetime": 134410234187507753,
+              "handle": 540
+            },
+            {
+              "event": "contained_before_resume",
+              "at": 116484.3053121
+            },
+            {
+              "event": "resumed",
+              "at": 116484.305318
+            },
+            {
+              "event": "member_retained",
+              "at": 116484.3258156,
+              "pid": 30700,
+              "creation_filetime": 134410234187611677,
+              "handle": 536
+            },
+            {
+              "event": "member_retained",
+              "at": 116484.4489405,
+              "pid": 25932,
+              "creation_filetime": 134410234188864045,
+              "handle": 532
+            },
+            {
+              "event": "cleanup_enter",
+              "at": 116485.7957861
+            },
+            {
+              "event": "termination_requested",
+              "at": 116485.7960183,
+              "api_success": true,
+              "error": 0
+            },
+            {
+              "event": "cleanup_completion_confirmed",
+              "at": 116485.8166367
+            },
+            {
+              "event": "job_closed",
+              "at": 116485.8166824,
+              "api_success": true,
+              "error": 0
+            }
+          ],
+          "owned": [
+            {
+              "pid": 21716,
+              "creation_filetime": 134410234187507753,
+              "handle": 540,
+              "wait": 0,
+              "wait_error": 0,
+              "exit_api_success": true,
+              "exit_value": 124,
+              "at": 116485.8165845
+            },
+            {
+              "pid": 30700,
+              "creation_filetime": 134410234187611677,
+              "handle": 536,
+              "wait": 0,
+              "wait_error": 0,
+              "exit_api_success": true,
+              "exit_value": 124,
+              "at": 116485.8166058
+            },
+            {
+              "pid": 25932,
+              "creation_filetime": 134410234188864045,
+              "handle": 532,
+              "wait": 0,
+              "wait_error": 0,
+              "exit_api_success": true,
+              "exit_value": 124,
+              "at": 116485.8166221
+            }
+          ],
+          "error": "COMMAND_DEADLINE",
+          "job_active_observed": 0,
+          "observation_at": 116485.8166269,
+          "before_cleanup": {
+            "owned": [
+              {
+                "pid": 21716,
+                "creation_filetime": 134410234187507753,
+                "handle": 540,
+                "wait": 258,
+                "wait_error": 0,
+                "exit_api_success": true,
+                "exit_value": 259,
+                "at": 116485.774753
+              },
+              {
+                "pid": 30700,
+                "creation_filetime": 134410234187611677,
+                "handle": 536,
+                "wait": 258,
+                "wait_error": 0,
+                "exit_api_success": true,
+                "exit_value": 259,
+                "at": 116485.7747848
+              },
+              {
+                "pid": 25932,
+                "creation_filetime": 134410234188864045,
+                "handle": 532,
+                "wait": 258,
+                "wait_error": 0,
+                "exit_api_success": true,
+                "exit_value": 259,
+                "at": 116485.7748092
+              }
+            ],
+            "job_count": 3,
+            "at": 116485.774815
+          },
+          "finished_at": 116485.8175646,
+          "unresolved_owned": []
+        },
+        "process_tree_complete": true,
+        "infrastructure_failure": true,
+        "persistence_complete": true,
+        "sha256": "426f4f14c21c9e17cdc268691a12b26f4d71465a35ba2ccff9128747dcc153e6",
+        "receipt_path": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\timeout_owned_tree\\command.log.receipt.json",
+        "receipt_sha256": "4a5af8b41ce8ab3f6e89f6a3aadd14678b9047cd8f822f7d34b9b720cf5b93de"
+      },
+      "finished_at": 116485.855087
+    },
+    {
+      "name": "startup_failure",
+      "status": "PASS",
+      "started_at": 116485.8551152,
+      "kind": "native COHERENT command adapter",
+      "command": {
+        "command": [
+          "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\startup_failure\\missing.exe"
+        ],
+        "cwd": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\startup_failure",
+        "log": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\startup_failure\\command.log",
+        "exit_code": null,
+        "timed_out": false,
+        "native_receipt": {
+          "argv": [
+            "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\startup_failure\\missing.exe"
+          ],
+          "cwd": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\startup_failure",
+          "log": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\startup_failure\\command.log",
+          "started_at": 116485.8568329,
+          "deadline": 116490.8568329,
+          "status": "FAIL",
+          "exit_code": null,
+          "process_complete": false,
+          "events": [],
+          "owned": [],
+          "error": "Missing executable: C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\startup_failure\\missing.exe",
+          "finished_at": 116485.8571675,
+          "unresolved_owned": []
+        },
+        "process_tree_complete": false,
+        "infrastructure_failure": true,
+        "persistence_complete": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "receipt_path": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\startup_failure\\command.log.receipt.json",
+        "receipt_sha256": "811d595f48d69b336e911123da100c2c4528de47914183d2cb0528cc88dcd847"
+      },
+      "finished_at": 116485.8772398
+    },
+    {
+      "name": "native_receipt_required",
+      "status": "PASS",
+      "started_at": 116485.8772752,
+      "kind": "synthetic mutation of an actual retained receipt",
+      "diagnostic": "RuntimeError('COHERENT_COMMAND_NOT_ACCEPTED')",
+      "finished_at": 116485.8777923
+    },
+    {
+      "name": "unconfirmed_receipt_rejected",
+      "status": "PASS",
+      "started_at": 116485.8778295,
+      "kind": "synthetic mutation of an actual retained receipt",
+      "diagnostic": "RuntimeError('COHERENT_COMMAND_NOT_ACCEPTED')",
+      "finished_at": 116485.878242
+    },
+    {
+      "name": "receipt_persistence_failure",
+      "status": "PASS",
+      "started_at": 116485.8782632,
+      "kind": "native completed child then actual sidecar creation failure",
+      "diagnostic": "FinalizationError(\"FINALIZATION_ERROR: PermissionError(13, 'Permission denied')\")",
+      "finished_at": 116486.0554839
+    },
+    {
+      "name": "replaceable_result_persistence",
+      "status": "PASS",
+      "started_at": 116486.0555023,
+      "kind": "real COHERENT bounded overwrite, flush/fsync/close/ACK",
+      "first": {
+        "path": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\replaceable_result_persistence\\result.json",
+        "sha256": "71b3a594425d93166031f12ce217bc8d62fae9fa0c4d5ebe27f79c5a1cc583b6",
+        "accepted_at": 116486.0582805
+      },
+      "second": {
+        "path": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\replaceable_result_persistence\\result.json",
+        "sha256": "0ff3755085ddc38b3671ef6c9b0926adb53eba7199683e84ad485ebd8e0804b0",
+        "accepted_at": 116486.0604536
+      },
+      "finished_at": 116486.0649026
+    },
+    {
+      "name": "result_persistence_failure",
+      "status": "PASS",
+      "started_at": 116486.0649339,
+      "kind": "actual invalid result target, no late acceptance",
+      "diagnostic": "FinalizationError(\"FINALIZATION_ERROR: PermissionError(13, 'Permission denied')\")",
+      "finished_at": 116486.06631
+    },
+    {
+      "name": "candidate_legal",
+      "status": "PASS",
+      "started_at": 116486.066324,
+      "kind": "synthetic COHERENT candidate acceptance; not HDL or native proof",
+      "finished_at": 116486.0774765
+    },
+    {
+      "name": "candidate_crlf_legal",
+      "status": "PASS",
+      "started_at": 116486.0775026,
+      "kind": "synthetic COHERENT candidate acceptance; not HDL or native proof",
+      "finished_at": 116486.0891188
+    },
+    {
+      "name": "candidate_missing_marker",
+      "status": "PASS",
+      "started_at": 116486.0891468,
+      "kind": "synthetic COHERENT candidate acceptance; not HDL or native proof",
+      "diagnostic": "RuntimeError('COHERENT_AGGREGATE_MARKER')",
+      "finished_at": 116486.0997014
+    },
+    {
+      "name": "candidate_duplicate_marker",
+      "status": "PASS",
+      "started_at": 116486.0997275,
+      "kind": "synthetic COHERENT candidate acceptance; not HDL or native proof",
+      "diagnostic": "RuntimeError('COHERENT_AGGREGATE_MARKER')",
+      "finished_at": 116486.1101789
+    },
+    {
+      "name": "candidate_missing_case",
+      "status": "PASS",
+      "started_at": 116486.1102216,
+      "kind": "synthetic COHERENT candidate acceptance; not HDL or native proof",
+      "diagnostic": "RuntimeError('COHERENT_CANDIDATE_CASES')",
+      "finished_at": 116486.1112808
+    },
+    {
+      "name": "candidate_changed_input",
+      "status": "PASS",
+      "started_at": 116486.1113007,
+      "kind": "synthetic COHERENT candidate acceptance; not HDL or native proof",
+      "diagnostic": "RuntimeError('COHERENT_CANDIDATE_SOURCE_MISMATCH')",
+      "finished_at": 116486.1122352
+    },
+    {
+      "name": "candidate_failed_case",
+      "status": "PASS",
+      "started_at": 116486.1122504,
+      "kind": "synthetic COHERENT candidate acceptance; not HDL or native proof",
+      "diagnostic": "RuntimeError('COHERENT_REQUIRED_RESULT_FAILED')",
+      "finished_at": 116486.1133682
+    },
+    {
+      "name": "timeout_suppresses_dependent",
+      "status": "PASS",
+      "started_at": 116486.1133896,
+      "kind": "production InfrastructureGate over actual or explicitly mutated receipt; no dependent launch",
+      "diagnostic": "RuntimeError('COMMAND_INFRASTRUCTURE_FAILURE')",
+      "dependent_launches": 0,
+      "finished_at": 116486.1238145
+    },
+    {
+      "name": "unconfirmed_suppresses_dependent",
+      "status": "PASS",
+      "started_at": 116486.1238535,
+      "kind": "production InfrastructureGate over actual or explicitly mutated receipt; no dependent launch",
+      "diagnostic": "RuntimeError('COMMAND_INFRASTRUCTURE_FAILURE')",
+      "dependent_launches": 0,
+      "finished_at": 116486.1243927
+    },
+    {
+      "name": "residual_library_lock_rejected",
+      "status": "PASS",
+      "started_at": 116486.1244202,
+      "kind": "real disposable file with production library predicate",
+      "diagnostic": "RuntimeError('RESIDUAL_WORK_LIBRARY_LOCK')",
+      "finished_at": 116486.1258191
+    },
+    {
+      "name": "mandatory_persistence_suppresses",
+      "status": "PASS",
+      "started_at": 116486.1258523,
+      "kind": "actual mandatory COHERENT write error closes production launch gate",
+      "write_diagnostic": "FinalizationError(\"FINALIZATION_ERROR: PermissionError(13, 'Permission denied')\")",
+      "diagnostic": "RuntimeError('MANDATORY_PERSISTENCE_FAILURE')",
+      "dependent_launches": 0,
+      "finished_at": 116486.1273792
+    },
+    {
+      "name": "shared_absolute_deadline",
+      "status": "PASS",
+      "started_at": 116486.127388,
+      "kind": "native COHERENT command cut off by earlier enclosing deadline; unchanged cleanup",
+      "command": {
+        "command": [
+          "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "-B",
+          "C:\\rk-coh-261206-62112a\\candidate\\scripts\\qualify_coherent_execution.py",
+          "--fixture",
+          "sleep"
+        ],
+        "cwd": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\shared_absolute_deadline",
+        "log": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\shared_absolute_deadline\\command.log",
+        "exit_code": 124,
+        "timed_out": true,
+        "native_receipt": {
+          "argv": [
+            "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "-B",
+            "C:\\rk-coh-261206-62112a\\candidate\\scripts\\qualify_coherent_execution.py",
+            "--fixture",
+            "sleep"
+          ],
+          "cwd": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\shared_absolute_deadline",
+          "log": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\shared_absolute_deadline\\command.log",
+          "started_at": 116486.129777,
+          "deadline": 116487.6277926,
+          "status": "FAIL",
+          "exit_code": 124,
+          "process_complete": true,
+          "events": [
+            {
+              "event": "created_suspended",
+              "at": 116486.1410351,
+              "pid": 20344,
+              "creation_filetime": 134410234205853445,
+              "handle": 532
+            },
+            {
+              "event": "contained_before_resume",
+              "at": 116486.1410715
+            },
+            {
+              "event": "resumed",
+              "at": 116486.1410809
+            },
+            {
+              "event": "member_retained",
+              "at": 116486.1615168,
+              "pid": 24504,
+              "creation_filetime": 134410234205968494,
+              "handle": 564
+            },
+            {
+              "event": "cleanup_enter",
+              "at": 116487.6280545
+            },
+            {
+              "event": "termination_requested",
+              "at": 116487.6281959,
+              "api_success": true,
+              "error": 0
+            },
+            {
+              "event": "cleanup_completion_confirmed",
+              "at": 116487.648834
+            },
+            {
+              "event": "job_closed",
+              "at": 116487.648893,
+              "api_success": true,
+              "error": 0
+            }
+          ],
+          "owned": [
+            {
+              "pid": 20344,
+              "creation_filetime": 134410234205853445,
+              "handle": 532,
+              "wait": 0,
+              "wait_error": 0,
+              "exit_api_success": true,
+              "exit_value": 124,
+              "at": 116487.6487819
+            },
+            {
+              "pid": 24504,
+              "creation_filetime": 134410234205968494,
+              "handle": 564,
+              "wait": 0,
+              "wait_error": 0,
+              "exit_api_success": true,
+              "exit_value": 124,
+              "at": 116487.6488128
+            }
+          ],
+          "error": "COMMAND_DEADLINE",
+          "job_active_observed": 0,
+          "observation_at": 116487.6488204,
+          "before_cleanup": {
+            "owned": [
+              {
+                "pid": 20344,
+                "creation_filetime": 134410234205853445,
+                "handle": 532,
+                "wait": 258,
+                "wait_error": 0,
+                "exit_api_success": true,
+                "exit_value": 259,
+                "at": 116487.6084418
+              },
+              {
+                "pid": 24504,
+                "creation_filetime": 134410234205968494,
+                "handle": 564,
+                "wait": 258,
+                "wait_error": 0,
+                "exit_api_success": true,
+                "exit_value": 259,
+                "at": 116487.6084772
+              }
+            ],
+            "job_count": 2,
+            "at": 116487.6084842
+          },
+          "finished_at": 116487.6502396,
+          "unresolved_owned": []
+        },
+        "process_tree_complete": true,
+        "infrastructure_failure": true,
+        "persistence_complete": true,
+        "sha256": "5adaf35013472e045a805c63654ffef9bbfc9b61cdeb1175d2b796ba98cd386c",
+        "receipt_path": "C:\\rk-coh-261206-62112a\\records\\candidate-full\\integration\\worker\\shared_absolute_deadline\\command.log.receipt.json",
+        "receipt_sha256": "ec1e5835c6f54f43469313a0ead409663aae5cc3acad41a8b0a5d2ba400a4546"
+      },
+      "finished_at": 116487.6920755
+    },
+    {
+      "name": "wrong_exit_binding",
+      "status": "PASS",
+      "started_at": 116487.6921193,
+      "kind": "synthetic field mismatch against actual retained native receipt",
+      "diagnostic": "RuntimeError('COHERENT_COMMAND_BINDING')",
+      "finished_at": 116487.6927387
+    },
+    {
+      "name": "wrong_argv_binding",
+      "status": "PASS",
+      "started_at": 116487.6927699,
+      "kind": "synthetic field mismatch against actual retained native receipt",
+      "diagnostic": "RuntimeError('COHERENT_COMMAND_BINDING')",
+      "finished_at": 116487.6931825
+    },
+    {
+      "name": "wrong_cwd_binding",
+      "status": "PASS",
+      "started_at": 116487.6932027,
+      "kind": "synthetic field mismatch against actual retained native receipt",
+      "diagnostic": "RuntimeError('COHERENT_COMMAND_BINDING')",
+      "finished_at": 116487.6939602
+    },
+    {
+      "name": "wrong_log_binding",
+      "status": "PASS",
+      "started_at": 116487.6939783,
+      "kind": "synthetic field mismatch against actual retained native receipt",
+      "diagnostic": "RuntimeError('COHERENT_COMMAND_BINDING')",
+      "finished_at": 116487.6948941
+    },
+    {
+      "name": "result_ack_missing",
+      "status": "PASS",
+      "started_at": 116487.6949091,
+      "kind": "real bounded persistence with intentionally absent ACK; unchanged five seconds",
+      "diagnostic": "FinalizationError('FINALIZATION_UNCONFIRMED')",
+      "finished_at": 116492.7012689
+    },
+    {
+      "name": "finalization_marker_missing",
+      "status": "PASS",
+      "started_at": 116492.7013174,
+      "kind": "existing accepted dependency bundle copied and deliberately stripped of its finalization marker",
+      "diagnostic": "RuntimeError('EXECUTION_FINALIZATION_MARKER_MISSING')",
+      "finished_at": 116492.8526755
+    },
+    {
+      "name": "candidate_wrong_inventory",
+      "status": "PASS",
+      "started_at": 116492.8527068,
+      "kind": "synthetic COHERENT candidate acceptance; not HDL or native proof",
+      "diagnostic": "RuntimeError('COHERENT_CANDIDATE_INVENTORY')",
+      "finished_at": 116492.8537766
+    },
+    {
+      "name": "candidate_wrong_dut_lock",
+      "status": "PASS",
+      "started_at": 116492.853797,
+      "kind": "synthetic COHERENT candidate acceptance; not HDL or native proof",
+      "diagnostic": "RuntimeError('COHERENT_CANDIDATE_DUT_LOCK')",
+      "finished_at": 116492.8731357
+    },
+    {
+      "name": "suite_legal",
+      "status": "PASS",
+      "started_at": 116492.8731598,
+      "kind": "synthetic Coherent suite predicate; no simulator execution claimed",
+      "finished_at": 116492.8739855
+    },
+    {
+      "name": "suite_missing_command",
+      "status": "PASS",
+      "started_at": 116492.8740039,
+      "kind": "synthetic Coherent suite predicate; no simulator execution claimed",
+      "diagnostic": "RuntimeError('SUITE_COMMAND_REQUIRED')",
+      "finished_at": 116492.8746003
+    },
+    {
+      "name": "suite_wrong_kind",
+      "status": "PASS",
+      "started_at": 116492.8746148,
+      "kind": "synthetic Coherent suite predicate; no simulator execution claimed",
+      "diagnostic": "RuntimeError('SUITE_IDENTITY')",
+      "finished_at": 116492.8751132
+    },
+    {
+      "name": "suite_wrong_count",
+      "status": "PASS",
+      "started_at": 116492.8751271,
+      "kind": "synthetic Coherent suite predicate; no simulator execution claimed",
+      "diagnostic": "RuntimeError('FUNCTIONAL_COUNTS')",
+      "finished_at": 116492.8757048
+    },
+    {
+      "name": "suite_missing_marker",
+      "status": "PASS",
+      "started_at": 116492.8757193,
+      "kind": "synthetic Coherent suite predicate; no simulator execution claimed",
+      "diagnostic": "RuntimeError('MISSING_OR_DUPLICATE_FUNCTIONAL_MARKER')",
+      "finished_at": 116492.8762764
+    },
+    {
+      "name": "suite_wrong_simulator",
+      "status": "PASS",
+      "started_at": 116492.8762907,
+      "kind": "synthetic Coherent suite predicate; no simulator execution claimed",
+      "diagnostic": "RuntimeError('SUITE_SIMULATOR_COMMAND')",
+      "finished_at": 116492.8768562
+    }
+  ],
+  "acceptance": "CANDIDATE_ONLY",
+  "scope": "Finite native COHERENT adapter controls plus labelled synthetic acceptance controls; no HDL",
+  "executor_qualification": {
+    "revision": "887a66d886f717dd655540ee3aff667adc092f69",
+    "cases": 32,
+    "candidate_sha256": "b1a85c785718c633e24cfaf709d00d9a4099c1ea7cb231d3d86a10bc9957e5e3",
+    "controller_sha256": "5d767763744c78b84df862c65f7a97cf448d8cfd47c7230e9c11212f89980199",
+    "observed_controller_exit": 0
+  },
+  "counts": {
+    "PASS": 35,
+    "FAIL": 0,
+    "NOT RUN": 0
+  }
+}
