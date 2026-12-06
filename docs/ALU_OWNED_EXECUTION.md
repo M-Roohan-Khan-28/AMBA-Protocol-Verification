@@ -11,7 +11,7 @@ They retain the existing native Job Object containment, process identities,
 retained signalled-handle requirements, bounded I/O acknowledgement and external
 hash-linked acceptance mechanism. This dependency is copied, not redesigned.
 Its generic 32-control qualification is rerun in the ALU environment. Those
-controls alone do not qualify the adapter: 20 separate ALU controls exercise
+controls alone do not qualify the adapter: 21 separate ALU controls exercise
 normal/nonzero completion, timeout/tree cleanup, invalid evidence, persistence,
 suppression, library locks and the shared absolute deadline. Both prerequisites
 remain separate from the 26 semantic entries.

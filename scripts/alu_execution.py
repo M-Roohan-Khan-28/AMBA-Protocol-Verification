@@ -164,7 +164,7 @@ def validate_candidate(candidate, log, expected_revision, selected, expected_inp
             for record in suite['child_result']['command_attempts']: validate_retained_command(record)
     marker = ('ALU_AGGREGATE_RESULT run=' + candidate['run_id'] + ' required=' + str(len(required))
               + ' passed=' + str(len(required)) + ' exit=0 milestone_pass=' + str(selected is None).lower())
-    if re.findall(r'^ALU_AGGREGATE_RESULT .*$', log, re.M) != [marker]:
+    if [line for line in log.splitlines() if line.startswith('ALU_AGGREGATE_RESULT')] != [marker]:
         raise RuntimeError('ALU_AGGREGATE_MARKER')
     return True
 

@@ -12,7 +12,7 @@ from alu_execution import (ROOT, VENDOR, run, json_write, input_hashes, verify_d
 NAMES=['normal','intended_nonzero','timeout_owned_tree','startup_failure',
        'native_receipt_required','unconfirmed_receipt_rejected','receipt_persistence_failure',
        'replaceable_result_persistence','result_persistence_failure',
-       'candidate_legal','candidate_missing_marker','candidate_duplicate_marker',
+       'candidate_legal','candidate_crlf_legal','candidate_missing_marker','candidate_duplicate_marker',
        'candidate_missing_case','candidate_changed_input','candidate_failed_case',
        'timeout_suppresses_dependent','unconfirmed_suppresses_dependent',
        'residual_library_lock_rejected','mandatory_persistence_suppresses','shared_absolute_deadline']
@@ -114,12 +114,13 @@ def main():
                           'candidate_missing_case':'ALU_CANDIDATE_CASES','candidate_changed_input':'ALU_CANDIDATE_SOURCE_MISMATCH',
                           'candidate_failed_case':'ALU_REQUIRED_RESULT_FAILED'}
                 if n=='candidate_missing_marker':log=''
+                if n=='candidate_crlf_legal':log=log.replace('\n','\r\n')
                 if n=='candidate_duplicate_marker':log+=log
                 if n=='candidate_missing_case':c['suites']=[]
                 if n=='candidate_changed_input':c['input_sha256']={}
                 if n=='candidate_failed_case':c['suites'][0]['status']='FAIL'
                 action=lambda:validate_candidate(c,log,a.expected_env_sha,['smoke'],inputs)
-                if n=='candidate_legal':action()
+                if n in ('candidate_legal','candidate_crlf_legal'):action()
                 else:row['diagnostic']=expected_rejection(action,expected[n])
             elif n in ('timeout_suppresses_dependent','unconfirmed_suppresses_dependent'):
                 row['kind']='production InfrastructureGate over actual or explicitly mutated receipt; no dependent launch'
