@@ -7,8 +7,7 @@ original repositories. The two adapters use the full SHA locks in
 [`sources.json`](../verification/apb_uvm/sources.json), with fresh detached
 source clones and expected/observed revision checks.
 
-[Actual execution evidence and limitations](../reports/advanced-apb-2026-11-08/SUMMARY.md)
-are recorded separately from the source implementation.
+[Accepted merged-source evidence and tested reproduction](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/d826c798bc7c1d07204a2db414128f6f0774d0fe/reports/advanced-apb-merged-2026-11-08/SUMMARY.md) records **9/9 required substeps**, actual project/wrapper exits **0**, at AMBA `8b9e32171408eaa71fc8e5008128c8b0a8ee6709`. The two real DUT adapters share these nine substeps; they are not two separate nine-test releases. The [original capability/fault report](../reports/advanced-apb-2026-11-08/SUMMARY.md) remains historical and separate. See the [current evidence index](VERIFIED_MILESTONES.md#apb-shared).
 
 ## Architecture and supported contracts
 

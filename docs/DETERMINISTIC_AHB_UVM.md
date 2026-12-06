@@ -1,5 +1,7 @@
 # Deterministic AHB-Lite RAM UVM/SVA milestone
 
+Current accepted result: [merged-source 44/44 and tested reproduction](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/b41b309ec887c58c7187c96de4452741c9bee115/reports/ahb-uvm-merged-2026-11-10/SUMMARY.md). Use that report's detached revision for current reproduction; earlier candidate examples below retain their historical context.
+
 This separate milestone targets the public pins of the 16-word RAM at DUT lock
 `659fba67ce85a01643cceca2c8d1e67ea3903995`. It does not replace the completed
 APB, AXI4-Lite, DMA or eleven-project releases. The DUT RTL is unchanged.
