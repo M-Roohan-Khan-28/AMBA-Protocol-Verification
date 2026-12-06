@@ -1,0 +1,7 @@
+# Independent candidate merge review
+
+Two separate read-only agents, /root/coherent_oracle_review and /root/coherent_executor_review, approved exact AMBA head 587080731a12b1757a8942be03fea9a0d8afed48 and Coherent documentation head cc51453a773dd2f9f254a0c77b5247ac2534fb65 with no unresolved blocking finding. They did not execute tests or edit files. This is independent agent review, not a fabricated GitHub user review.
+
+They checked candidate source887a66d886f717dd655540ee3aff667adc092f69, accepted32/35/46, worker/controller/enclosing0, all14 intended child1 outcomes, seven unchanged baseline counts, eight isolated assertion detections,37 unchanged execution inputs,230 command records,604 exact evidence copies and four captured/committed waveform identities. Oracle review verified2565/2564/2537/2561/2560 issued/accepted/committed/available/consumed with4aborted and1preacceptcancel,1392273 functional comparisons.
+
+The initial method collision and ModelSim -ini rejection remain preserved failures. The final reviewed source corrected them without DUT changes. GitHub live checks showed matching heads/bases, no unresolved threads, no changes-requested reviews, no required checks/rules and CLEAN/MERGEABLE. Owner was verifiedM-Roohan-Khan-28/270144410 immediately before normal merge ofAMBA26 using --match-head-commit587080731a12b1757a8942be03fea9a0d8afed48. Actual merge7d9ddd743248532fb390c48d6dff6425803e4492. Fresh merged-source verification remains a separate required gate; Coherent8 remains open pending final documentation update.

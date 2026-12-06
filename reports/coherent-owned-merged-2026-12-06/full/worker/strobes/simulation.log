@@ -1,0 +1,602 @@
+Reading pref.tcl
+
+# 2025.2
+
+# ** Note: (vsim-220) 'C:/rk-coh-261206-62112a/records/merged-full/full/worker/build-uvm/modelsim.ini' is used as the ini file.
+# vsim -c -onfinish exit -voptargs="+acc" -sv_seed 682016495 -L C:\MXR\Quartus\25.1\questa_fse\uvm-1.2 -ini C:/rk-coh-261206-62112a/records/merged-full/full/worker/build-uvm/modelsim.ini work.coherent_top "+SCENARIO=strobes" "+PLAN=C:/rk-coh-261206-62112a/merged/verification/coherent_uvm/strobes.plan" -do "onerror {quit -force -code 1}; vcd file capture.vcd; vcd add /coherent_top/b/clk /coherent_top/b/rst_n /coherent_top/b/req_valid /coherent_top/b/req_ready /coherent_top/b/req_write /coherent_top/b/req_addr /coherent_top/b/req_wdata /coherent_top/b/req_strb /coherent_top/b/rsp_valid /coherent_top/b/rsp_ready /coherent_top/b/rsp_rdata /coherent_top/b/mem_ready /coherent_top/b/inv_valid /coherent_top/b/inv_ack /coherent_top/b/core_req /coherent_top/b/core_ack /coherent_top/b/core_pc; run -all; vcd flush; quit -force -code 0" 
+# Start time: 14:54:13 on Dec 06,2026
+# Loading C:/rk-coh-261206-62112a/records/merged-full/full/worker/tmp\CG@DESKTOP-9KOU2NO_dpi_4408\win64_gcc-7.4.0\export_tramp.dll
+# ** Note: (vsim-8009) Loading existing optimized design _opt1
+# //  Questa Altera Starter FPGA Edition-64
+# //  Version 2025.2 win64 May 31 2025
+# //
+# // Unpublished work. Copyright 2025 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# Loading sv_std.std
+# Loading work.coherent_if(fast)
+# Loading C:\MXR\Quartus\25.1\questa_fse\uvm-1.2.uvm_pkg(fast)
+# Loading work.coherent_pkg(fast)
+# Loading C:\MXR\Quartus\25.1\questa_fse\uvm-1.2.questa_uvm_pkg(fast)
+# Loading work.coherent_top(fast)
+# Loading work.coherent_if(fast__2)
+# Loading work.rv32i_core(fast)
+# Loading work.reg_file(fast)
+# Loading work.control_unit(fast)
+# Loading work.alu(fast)
+# Loading work.core_request_bridge(fast)
+# Loading work.coherent_word_memory(fast)
+# Loading work.coherent_sva(fast)
+# Compiling C:/rk-coh-261206-62112a/records/merged-full/full/worker/tmp\CG@DESKTOP-9KOU2NO_dpi_4408\win64_gcc-7.4.0\exportwrapper.c
+# Loading C:/rk-coh-261206-62112a/records/merged-full/full/worker/tmp\CG@DESKTOP-9KOU2NO_dpi_4408\win64_gcc-7.4.0\vsim_auto_compile.dll
+# Loading C:/MXR/Quartus/25.1/questa_fse/uvm-1.2\win64\uvm_dpi.dll
+# onerror {quit -force -code 1}
+#  Warning: onerror command for use within macro
+#  vcd file capture.vcd
+#  vcd add /coherent_top/b/clk /coherent_top/b/rst_n /coherent_top/b/req_valid /coherent_top/b/req_ready /coherent_top/b/req_write /coherent_top/b/req_addr /coherent_top/b/req_wdata /coherent_top/b/req_strb /coherent_top/b/rsp_valid /coherent_top/b/rsp_ready /coherent_top/b/rsp_rdata /coherent_top/b/mem_ready /coherent_top/b/inv_valid /coherent_top/b/inv_ack /coherent_top/b/core_req /coherent_top/b/core_ack /coherent_top/b/core_pc
+#  run -all
+# UVM_INFO verilog_src/uvm-1.2/src/base/uvm_root.svh(392) @ 0: reporter [UVM/RELNOTES] 
+# ----------------------------------------------------------------
+# UVM-1.2
+# (C) 2007-2014 Mentor Graphics Corporation
+# (C) 2007-2014 Cadence Design Systems, Inc.
+# (C) 2006-2014 Synopsys, Inc.
+# (C) 2011-2013 Cypress Semiconductor Corp.
+# (C) 2013-2014 NVIDIA Corporation
+# ----------------------------------------------------------------
+# 
+#   ***********       IMPORTANT RELEASE NOTES         ************
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_NO_DEPRECATED undefined.
+#   See http://www.eda.org/svdb/view.php?id=3313 for more details.
+# 
+#   You are using a version of the UVM library that has been compiled
+#   with `UVM_OBJECT_DO_NOT_NEED_CONSTRUCTOR undefined.
+#   See http://www.eda.org/svdb/view.php?id=3770 for more details.
+# 
+#       (Specify +UVM_NO_RELNOTES to turn off this notice)
+# 
+# UVM_INFO verilog_src/questa_uvm_pkg-1.2/src/questa_uvm_pkg.sv(277) @ 0: reporter [Questa UVM] QUESTA_UVM-1.2.3
+# UVM_INFO verilog_src/questa_uvm_pkg-1.2/src/questa_uvm_pkg.sv(278) @ 0: reporter [Questa UVM]  questa_uvm::init(+struct)
+# UVM_INFO @ 0: reporter [RNTST] Running test coherent_test...
+# COH_ISSUE lane=0 write=1 address=00000000 data=12345678 mask=f
+# COH_ACCEPT lane=0 ordinal=1 address=00000000 write=1 error=0
+# COH_COMMIT lane=0 ordinal=1 address=00000000 response=00000000
+# COH_CONSUME lane=0 ordinal=1
+# COH_ISSUE lane=1 write=0 address=00000000 data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=2 address=00000000 write=0 error=0
+# COH_COMMIT lane=1 ordinal=2 address=00000000 response=12345678
+# COH_CONSUME lane=1 ordinal=2
+# COH_ISSUE lane=0 write=1 address=00000000 data=deadbeef mask=0
+# COH_ACCEPT lane=0 ordinal=3 address=00000000 write=1 error=0
+# COH_COMMIT lane=0 ordinal=3 address=00000000 response=00000000
+# COH_CONSUME lane=0 ordinal=3
+# COH_ISSUE lane=1 write=0 address=00000000 data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=4 address=00000000 write=0 error=0
+# COH_COMMIT lane=1 ordinal=4 address=00000000 response=12345678
+# COH_CONSUME lane=1 ordinal=4
+# COH_ISSUE lane=0 write=1 address=00000004 data=12345678 mask=f
+# COH_ACCEPT lane=0 ordinal=5 address=00000004 write=1 error=0
+# COH_COMMIT lane=0 ordinal=5 address=00000004 response=00000000
+# COH_CONSUME lane=0 ordinal=5
+# COH_ISSUE lane=1 write=0 address=00000004 data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=6 address=00000004 write=0 error=0
+# COH_COMMIT lane=1 ordinal=6 address=00000004 response=12345678
+# COH_CONSUME lane=1 ordinal=6
+# COH_ISSUE lane=0 write=1 address=00000004 data=deadbeef mask=1
+# COH_ACCEPT lane=0 ordinal=7 address=00000004 write=1 error=0
+# COH_COMMIT lane=0 ordinal=7 address=00000004 response=00000000
+# COH_CONSUME lane=0 ordinal=7
+# COH_ISSUE lane=1 write=0 address=00000004 data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=8 address=00000004 write=0 error=0
+# COH_COMMIT lane=1 ordinal=8 address=00000004 response=123456ef
+# COH_CONSUME lane=1 ordinal=8
+# COH_ISSUE lane=0 write=1 address=00000008 data=12345678 mask=f
+# COH_ACCEPT lane=0 ordinal=9 address=00000008 write=1 error=0
+# COH_COMMIT lane=0 ordinal=9 address=00000008 response=00000000
+# COH_CONSUME lane=0 ordinal=9
+# COH_ISSUE lane=1 write=0 address=00000008 data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=10 address=00000008 write=0 error=0
+# COH_COMMIT lane=1 ordinal=10 address=00000008 response=12345678
+# COH_CONSUME lane=1 ordinal=10
+# COH_ISSUE lane=0 write=1 address=00000008 data=deadbeef mask=2
+# COH_ACCEPT lane=0 ordinal=11 address=00000008 write=1 error=0
+# COH_COMMIT lane=0 ordinal=11 address=00000008 response=00000000
+# COH_CONSUME lane=0 ordinal=11
+# COH_ISSUE lane=1 write=0 address=00000008 data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=12 address=00000008 write=0 error=0
+# COH_COMMIT lane=1 ordinal=12 address=00000008 response=1234be78
+# COH_CONSUME lane=1 ordinal=12
+# COH_ISSUE lane=0 write=1 address=0000000c data=12345678 mask=f
+# COH_ACCEPT lane=0 ordinal=13 address=0000000c write=1 error=0
+# COH_COMMIT lane=0 ordinal=13 address=0000000c response=00000000
+# COH_CONSUME lane=0 ordinal=13
+# COH_ISSUE lane=1 write=0 address=0000000c data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=14 address=0000000c write=0 error=0
+# COH_COMMIT lane=1 ordinal=14 address=0000000c response=12345678
+# COH_CONSUME lane=1 ordinal=14
+# COH_ISSUE lane=0 write=1 address=0000000c data=deadbeef mask=3
+# COH_ACCEPT lane=0 ordinal=15 address=0000000c write=1 error=0
+# COH_COMMIT lane=0 ordinal=15 address=0000000c response=00000000
+# COH_CONSUME lane=0 ordinal=15
+# COH_ISSUE lane=1 write=0 address=0000000c data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=16 address=0000000c write=0 error=0
+# COH_COMMIT lane=1 ordinal=16 address=0000000c response=1234beef
+# COH_CONSUME lane=1 ordinal=16
+# COH_ISSUE lane=0 write=1 address=00000000 data=12345678 mask=f
+# COH_ACCEPT lane=0 ordinal=17 address=00000000 write=1 error=0
+# COH_COMMIT lane=0 ordinal=17 address=00000000 response=00000000
+# COH_CONSUME lane=0 ordinal=17
+# COH_ISSUE lane=1 write=0 address=00000000 data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=18 address=00000000 write=0 error=0
+# COH_COMMIT lane=1 ordinal=18 address=00000000 response=12345678
+# COH_CONSUME lane=1 ordinal=18
+# COH_ISSUE lane=0 write=1 address=00000000 data=deadbeef mask=4
+# COH_ACCEPT lane=0 ordinal=19 address=00000000 write=1 error=0
+# COH_COMMIT lane=0 ordinal=19 address=00000000 response=00000000
+# COH_CONSUME lane=0 ordinal=19
+# COH_ISSUE lane=1 write=0 address=00000000 data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=20 address=00000000 write=0 error=0
+# COH_COMMIT lane=1 ordinal=20 address=00000000 response=12ad5678
+# COH_CONSUME lane=1 ordinal=20
+# COH_ISSUE lane=0 write=1 address=00000004 data=12345678 mask=f
+# COH_ACCEPT lane=0 ordinal=21 address=00000004 write=1 error=0
+# COH_COMMIT lane=0 ordinal=21 address=00000004 response=00000000
+# COH_CONSUME lane=0 ordinal=21
+# COH_ISSUE lane=1 write=0 address=00000004 data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=22 address=00000004 write=0 error=0
+# COH_COMMIT lane=1 ordinal=22 address=00000004 response=12345678
+# COH_CONSUME lane=1 ordinal=22
+# COH_ISSUE lane=0 write=1 address=00000004 data=deadbeef mask=5
+# COH_ACCEPT lane=0 ordinal=23 address=00000004 write=1 error=0
+# COH_COMMIT lane=0 ordinal=23 address=00000004 response=00000000
+# COH_CONSUME lane=0 ordinal=23
+# COH_ISSUE lane=1 write=0 address=00000004 data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=24 address=00000004 write=0 error=0
+# COH_COMMIT lane=1 ordinal=24 address=00000004 response=12ad56ef
+# COH_CONSUME lane=1 ordinal=24
+# COH_ISSUE lane=0 write=1 address=00000008 data=12345678 mask=f
+# COH_ACCEPT lane=0 ordinal=25 address=00000008 write=1 error=0
+# COH_COMMIT lane=0 ordinal=25 address=00000008 response=00000000
+# COH_CONSUME lane=0 ordinal=25
+# COH_ISSUE lane=1 write=0 address=00000008 data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=26 address=00000008 write=0 error=0
+# COH_COMMIT lane=1 ordinal=26 address=00000008 response=12345678
+# COH_CONSUME lane=1 ordinal=26
+# COH_ISSUE lane=0 write=1 address=00000008 data=deadbeef mask=6
+# COH_ACCEPT lane=0 ordinal=27 address=00000008 write=1 error=0
+# COH_COMMIT lane=0 ordinal=27 address=00000008 response=00000000
+# COH_CONSUME lane=0 ordinal=27
+# COH_ISSUE lane=1 write=0 address=00000008 data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=28 address=00000008 write=0 error=0
+# COH_COMMIT lane=1 ordinal=28 address=00000008 response=12adbe78
+# COH_CONSUME lane=1 ordinal=28
+# COH_ISSUE lane=0 write=1 address=0000000c data=12345678 mask=f
+# COH_ACCEPT lane=0 ordinal=29 address=0000000c write=1 error=0
+# COH_COMMIT lane=0 ordinal=29 address=0000000c response=00000000
+# COH_CONSUME lane=0 ordinal=29
+# COH_ISSUE lane=1 write=0 address=0000000c data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=30 address=0000000c write=0 error=0
+# COH_COMMIT lane=1 ordinal=30 address=0000000c response=12345678
+# COH_CONSUME lane=1 ordinal=30
+# COH_ISSUE lane=0 write=1 address=0000000c data=deadbeef mask=7
+# COH_ACCEPT lane=0 ordinal=31 address=0000000c write=1 error=0
+# COH_COMMIT lane=0 ordinal=31 address=0000000c response=00000000
+# COH_CONSUME lane=0 ordinal=31
+# COH_ISSUE lane=1 write=0 address=0000000c data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=32 address=0000000c write=0 error=0
+# COH_COMMIT lane=1 ordinal=32 address=0000000c response=12adbeef
+# COH_CONSUME lane=1 ordinal=32
+# COH_ISSUE lane=0 write=1 address=00000000 data=12345678 mask=f
+# COH_ACCEPT lane=0 ordinal=33 address=00000000 write=1 error=0
+# COH_COMMIT lane=0 ordinal=33 address=00000000 response=00000000
+# COH_CONSUME lane=0 ordinal=33
+# COH_ISSUE lane=1 write=0 address=00000000 data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=34 address=00000000 write=0 error=0
+# COH_COMMIT lane=1 ordinal=34 address=00000000 response=12345678
+# COH_CONSUME lane=1 ordinal=34
+# COH_ISSUE lane=0 write=1 address=00000000 data=deadbeef mask=8
+# COH_ACCEPT lane=0 ordinal=35 address=00000000 write=1 error=0
+# COH_COMMIT lane=0 ordinal=35 address=00000000 response=00000000
+# COH_CONSUME lane=0 ordinal=35
+# COH_ISSUE lane=1 write=0 address=00000000 data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=36 address=00000000 write=0 error=0
+# COH_COMMIT lane=1 ordinal=36 address=00000000 response=de345678
+# COH_CONSUME lane=1 ordinal=36
+# COH_ISSUE lane=0 write=1 address=00000004 data=12345678 mask=f
+# COH_ACCEPT lane=0 ordinal=37 address=00000004 write=1 error=0
+# COH_COMMIT lane=0 ordinal=37 address=00000004 response=00000000
+# COH_CONSUME lane=0 ordinal=37
+# COH_ISSUE lane=1 write=0 address=00000004 data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=38 address=00000004 write=0 error=0
+# COH_COMMIT lane=1 ordinal=38 address=00000004 response=12345678
+# COH_CONSUME lane=1 ordinal=38
+# COH_ISSUE lane=0 write=1 address=00000004 data=deadbeef mask=9
+# COH_ACCEPT lane=0 ordinal=39 address=00000004 write=1 error=0
+# COH_COMMIT lane=0 ordinal=39 address=00000004 response=00000000
+# COH_CONSUME lane=0 ordinal=39
+# COH_ISSUE lane=1 write=0 address=00000004 data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=40 address=00000004 write=0 error=0
+# COH_COMMIT lane=1 ordinal=40 address=00000004 response=de3456ef
+# COH_CONSUME lane=1 ordinal=40
+# COH_ISSUE lane=0 write=1 address=00000008 data=12345678 mask=f
+# COH_ACCEPT lane=0 ordinal=41 address=00000008 write=1 error=0
+# COH_COMMIT lane=0 ordinal=41 address=00000008 response=00000000
+# COH_CONSUME lane=0 ordinal=41
+# COH_ISSUE lane=1 write=0 address=00000008 data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=42 address=00000008 write=0 error=0
+# COH_COMMIT lane=1 ordinal=42 address=00000008 response=12345678
+# COH_CONSUME lane=1 ordinal=42
+# COH_ISSUE lane=0 write=1 address=00000008 data=deadbeef mask=a
+# COH_ACCEPT lane=0 ordinal=43 address=00000008 write=1 error=0
+# COH_COMMIT lane=0 ordinal=43 address=00000008 response=00000000
+# COH_CONSUME lane=0 ordinal=43
+# COH_ISSUE lane=1 write=0 address=00000008 data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=44 address=00000008 write=0 error=0
+# COH_COMMIT lane=1 ordinal=44 address=00000008 response=de34be78
+# COH_CONSUME lane=1 ordinal=44
+# COH_ISSUE lane=0 write=1 address=0000000c data=12345678 mask=f
+# COH_ACCEPT lane=0 ordinal=45 address=0000000c write=1 error=0
+# COH_COMMIT lane=0 ordinal=45 address=0000000c response=00000000
+# COH_CONSUME lane=0 ordinal=45
+# COH_ISSUE lane=1 write=0 address=0000000c data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=46 address=0000000c write=0 error=0
+# COH_COMMIT lane=1 ordinal=46 address=0000000c response=12345678
+# COH_CONSUME lane=1 ordinal=46
+# COH_ISSUE lane=0 write=1 address=0000000c data=deadbeef mask=b
+# COH_ACCEPT lane=0 ordinal=47 address=0000000c write=1 error=0
+# COH_COMMIT lane=0 ordinal=47 address=0000000c response=00000000
+# COH_CONSUME lane=0 ordinal=47
+# COH_ISSUE lane=1 write=0 address=0000000c data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=48 address=0000000c write=0 error=0
+# COH_COMMIT lane=1 ordinal=48 address=0000000c response=de34beef
+# COH_CONSUME lane=1 ordinal=48
+# COH_ISSUE lane=0 write=1 address=00000000 data=12345678 mask=f
+# COH_ACCEPT lane=0 ordinal=49 address=00000000 write=1 error=0
+# COH_COMMIT lane=0 ordinal=49 address=00000000 response=00000000
+# COH_CONSUME lane=0 ordinal=49
+# COH_ISSUE lane=1 write=0 address=00000000 data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=50 address=00000000 write=0 error=0
+# COH_COMMIT lane=1 ordinal=50 address=00000000 response=12345678
+# COH_CONSUME lane=1 ordinal=50
+# COH_ISSUE lane=0 write=1 address=00000000 data=deadbeef mask=c
+# COH_ACCEPT lane=0 ordinal=51 address=00000000 write=1 error=0
+# COH_COMMIT lane=0 ordinal=51 address=00000000 response=00000000
+# COH_CONSUME lane=0 ordinal=51
+# COH_ISSUE lane=1 write=0 address=00000000 data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=52 address=00000000 write=0 error=0
+# COH_COMMIT lane=1 ordinal=52 address=00000000 response=dead5678
+# COH_CONSUME lane=1 ordinal=52
+# COH_ISSUE lane=0 write=1 address=00000004 data=12345678 mask=f
+# COH_ACCEPT lane=0 ordinal=53 address=00000004 write=1 error=0
+# COH_COMMIT lane=0 ordinal=53 address=00000004 response=00000000
+# COH_CONSUME lane=0 ordinal=53
+# COH_ISSUE lane=1 write=0 address=00000004 data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=54 address=00000004 write=0 error=0
+# COH_COMMIT lane=1 ordinal=54 address=00000004 response=12345678
+# COH_CONSUME lane=1 ordinal=54
+# COH_ISSUE lane=0 write=1 address=00000004 data=deadbeef mask=d
+# COH_ACCEPT lane=0 ordinal=55 address=00000004 write=1 error=0
+# COH_COMMIT lane=0 ordinal=55 address=00000004 response=00000000
+# COH_CONSUME lane=0 ordinal=55
+# COH_ISSUE lane=1 write=0 address=00000004 data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=56 address=00000004 write=0 error=0
+# COH_COMMIT lane=1 ordinal=56 address=00000004 response=dead56ef
+# COH_CONSUME lane=1 ordinal=56
+# COH_ISSUE lane=0 write=1 address=00000008 data=12345678 mask=f
+# COH_ACCEPT lane=0 ordinal=57 address=00000008 write=1 error=0
+# COH_COMMIT lane=0 ordinal=57 address=00000008 response=00000000
+# COH_CONSUME lane=0 ordinal=57
+# COH_ISSUE lane=1 write=0 address=00000008 data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=58 address=00000008 write=0 error=0
+# COH_COMMIT lane=1 ordinal=58 address=00000008 response=12345678
+# COH_CONSUME lane=1 ordinal=58
+# COH_ISSUE lane=0 write=1 address=00000008 data=deadbeef mask=e
+# COH_ACCEPT lane=0 ordinal=59 address=00000008 write=1 error=0
+# COH_COMMIT lane=0 ordinal=59 address=00000008 response=00000000
+# COH_CONSUME lane=0 ordinal=59
+# COH_ISSUE lane=1 write=0 address=00000008 data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=60 address=00000008 write=0 error=0
+# COH_COMMIT lane=1 ordinal=60 address=00000008 response=deadbe78
+# COH_CONSUME lane=1 ordinal=60
+# COH_ISSUE lane=0 write=1 address=0000000c data=12345678 mask=f
+# COH_ACCEPT lane=0 ordinal=61 address=0000000c write=1 error=0
+# COH_COMMIT lane=0 ordinal=61 address=0000000c response=00000000
+# COH_CONSUME lane=0 ordinal=61
+# COH_ISSUE lane=1 write=0 address=0000000c data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=62 address=0000000c write=0 error=0
+# COH_COMMIT lane=1 ordinal=62 address=0000000c response=12345678
+# COH_CONSUME lane=1 ordinal=62
+# COH_ISSUE lane=0 write=1 address=0000000c data=deadbeef mask=f
+# COH_ACCEPT lane=0 ordinal=63 address=0000000c write=1 error=0
+# COH_COMMIT lane=0 ordinal=63 address=0000000c response=00000000
+# COH_CONSUME lane=0 ordinal=63
+# COH_ISSUE lane=1 write=0 address=0000000c data=00000000 mask=f
+# COH_ACCEPT lane=1 ordinal=64 address=0000000c write=0 error=0
+# COH_COMMIT lane=1 ordinal=64 address=0000000c response=deadbeef
+# COH_CONSUME lane=1 ordinal=64
+# COH_ISSUE lane=1 write=1 address=00000000 data=12345678 mask=f
+# COH_ACCEPT lane=1 ordinal=65 address=00000000 write=1 error=0
+# COH_COMMIT lane=1 ordinal=65 address=00000000 response=00000000
+# COH_CONSUME lane=1 ordinal=65
+# COH_ISSUE lane=0 write=0 address=00000000 data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=66 address=00000000 write=0 error=0
+# COH_COMMIT lane=0 ordinal=66 address=00000000 response=12345678
+# COH_CONSUME lane=0 ordinal=66
+# COH_ISSUE lane=1 write=1 address=00000000 data=deadbeef mask=0
+# COH_ACCEPT lane=1 ordinal=67 address=00000000 write=1 error=0
+# COH_COMMIT lane=1 ordinal=67 address=00000000 response=00000000
+# COH_CONSUME lane=1 ordinal=67
+# COH_ISSUE lane=0 write=0 address=00000000 data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=68 address=00000000 write=0 error=0
+# COH_COMMIT lane=0 ordinal=68 address=00000000 response=12345678
+# COH_CONSUME lane=0 ordinal=68
+# COH_ISSUE lane=1 write=1 address=00000004 data=12345678 mask=f
+# COH_ACCEPT lane=1 ordinal=69 address=00000004 write=1 error=0
+# COH_COMMIT lane=1 ordinal=69 address=00000004 response=00000000
+# COH_CONSUME lane=1 ordinal=69
+# COH_ISSUE lane=0 write=0 address=00000004 data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=70 address=00000004 write=0 error=0
+# COH_COMMIT lane=0 ordinal=70 address=00000004 response=12345678
+# COH_CONSUME lane=0 ordinal=70
+# COH_ISSUE lane=1 write=1 address=00000004 data=deadbeef mask=1
+# COH_ACCEPT lane=1 ordinal=71 address=00000004 write=1 error=0
+# COH_COMMIT lane=1 ordinal=71 address=00000004 response=00000000
+# COH_CONSUME lane=1 ordinal=71
+# COH_ISSUE lane=0 write=0 address=00000004 data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=72 address=00000004 write=0 error=0
+# COH_COMMIT lane=0 ordinal=72 address=00000004 response=123456ef
+# COH_CONSUME lane=0 ordinal=72
+# COH_ISSUE lane=1 write=1 address=00000008 data=12345678 mask=f
+# COH_ACCEPT lane=1 ordinal=73 address=00000008 write=1 error=0
+# COH_COMMIT lane=1 ordinal=73 address=00000008 response=00000000
+# COH_CONSUME lane=1 ordinal=73
+# COH_ISSUE lane=0 write=0 address=00000008 data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=74 address=00000008 write=0 error=0
+# COH_COMMIT lane=0 ordinal=74 address=00000008 response=12345678
+# COH_CONSUME lane=0 ordinal=74
+# COH_ISSUE lane=1 write=1 address=00000008 data=deadbeef mask=2
+# COH_ACCEPT lane=1 ordinal=75 address=00000008 write=1 error=0
+# COH_COMMIT lane=1 ordinal=75 address=00000008 response=00000000
+# COH_CONSUME lane=1 ordinal=75
+# COH_ISSUE lane=0 write=0 address=00000008 data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=76 address=00000008 write=0 error=0
+# COH_COMMIT lane=0 ordinal=76 address=00000008 response=1234be78
+# COH_CONSUME lane=0 ordinal=76
+# COH_ISSUE lane=1 write=1 address=0000000c data=12345678 mask=f
+# COH_ACCEPT lane=1 ordinal=77 address=0000000c write=1 error=0
+# COH_COMMIT lane=1 ordinal=77 address=0000000c response=00000000
+# COH_CONSUME lane=1 ordinal=77
+# COH_ISSUE lane=0 write=0 address=0000000c data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=78 address=0000000c write=0 error=0
+# COH_COMMIT lane=0 ordinal=78 address=0000000c response=12345678
+# COH_CONSUME lane=0 ordinal=78
+# COH_ISSUE lane=1 write=1 address=0000000c data=deadbeef mask=3
+# COH_ACCEPT lane=1 ordinal=79 address=0000000c write=1 error=0
+# COH_COMMIT lane=1 ordinal=79 address=0000000c response=00000000
+# COH_CONSUME lane=1 ordinal=79
+# COH_ISSUE lane=0 write=0 address=0000000c data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=80 address=0000000c write=0 error=0
+# COH_COMMIT lane=0 ordinal=80 address=0000000c response=1234beef
+# COH_CONSUME lane=0 ordinal=80
+# COH_ISSUE lane=1 write=1 address=00000000 data=12345678 mask=f
+# COH_ACCEPT lane=1 ordinal=81 address=00000000 write=1 error=0
+# COH_COMMIT lane=1 ordinal=81 address=00000000 response=00000000
+# COH_CONSUME lane=1 ordinal=81
+# COH_ISSUE lane=0 write=0 address=00000000 data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=82 address=00000000 write=0 error=0
+# COH_COMMIT lane=0 ordinal=82 address=00000000 response=12345678
+# COH_CONSUME lane=0 ordinal=82
+# COH_ISSUE lane=1 write=1 address=00000000 data=deadbeef mask=4
+# COH_ACCEPT lane=1 ordinal=83 address=00000000 write=1 error=0
+# COH_COMMIT lane=1 ordinal=83 address=00000000 response=00000000
+# COH_CONSUME lane=1 ordinal=83
+# COH_ISSUE lane=0 write=0 address=00000000 data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=84 address=00000000 write=0 error=0
+# COH_COMMIT lane=0 ordinal=84 address=00000000 response=12ad5678
+# COH_CONSUME lane=0 ordinal=84
+# COH_ISSUE lane=1 write=1 address=00000004 data=12345678 mask=f
+# COH_ACCEPT lane=1 ordinal=85 address=00000004 write=1 error=0
+# COH_COMMIT lane=1 ordinal=85 address=00000004 response=00000000
+# COH_CONSUME lane=1 ordinal=85
+# COH_ISSUE lane=0 write=0 address=00000004 data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=86 address=00000004 write=0 error=0
+# COH_COMMIT lane=0 ordinal=86 address=00000004 response=12345678
+# COH_CONSUME lane=0 ordinal=86
+# COH_ISSUE lane=1 write=1 address=00000004 data=deadbeef mask=5
+# COH_ACCEPT lane=1 ordinal=87 address=00000004 write=1 error=0
+# COH_COMMIT lane=1 ordinal=87 address=00000004 response=00000000
+# COH_CONSUME lane=1 ordinal=87
+# COH_ISSUE lane=0 write=0 address=00000004 data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=88 address=00000004 write=0 error=0
+# COH_COMMIT lane=0 ordinal=88 address=00000004 response=12ad56ef
+# COH_CONSUME lane=0 ordinal=88
+# COH_ISSUE lane=1 write=1 address=00000008 data=12345678 mask=f
+# COH_ACCEPT lane=1 ordinal=89 address=00000008 write=1 error=0
+# COH_COMMIT lane=1 ordinal=89 address=00000008 response=00000000
+# COH_CONSUME lane=1 ordinal=89
+# COH_ISSUE lane=0 write=0 address=00000008 data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=90 address=00000008 write=0 error=0
+# COH_COMMIT lane=0 ordinal=90 address=00000008 response=12345678
+# COH_CONSUME lane=0 ordinal=90
+# COH_ISSUE lane=1 write=1 address=00000008 data=deadbeef mask=6
+# COH_ACCEPT lane=1 ordinal=91 address=00000008 write=1 error=0
+# COH_COMMIT lane=1 ordinal=91 address=00000008 response=00000000
+# COH_CONSUME lane=1 ordinal=91
+# COH_ISSUE lane=0 write=0 address=00000008 data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=92 address=00000008 write=0 error=0
+# COH_COMMIT lane=0 ordinal=92 address=00000008 response=12adbe78
+# COH_CONSUME lane=0 ordinal=92
+# COH_ISSUE lane=1 write=1 address=0000000c data=12345678 mask=f
+# COH_ACCEPT lane=1 ordinal=93 address=0000000c write=1 error=0
+# COH_COMMIT lane=1 ordinal=93 address=0000000c response=00000000
+# COH_CONSUME lane=1 ordinal=93
+# COH_ISSUE lane=0 write=0 address=0000000c data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=94 address=0000000c write=0 error=0
+# COH_COMMIT lane=0 ordinal=94 address=0000000c response=12345678
+# COH_CONSUME lane=0 ordinal=94
+# COH_ISSUE lane=1 write=1 address=0000000c data=deadbeef mask=7
+# COH_ACCEPT lane=1 ordinal=95 address=0000000c write=1 error=0
+# COH_COMMIT lane=1 ordinal=95 address=0000000c response=00000000
+# COH_CONSUME lane=1 ordinal=95
+# COH_ISSUE lane=0 write=0 address=0000000c data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=96 address=0000000c write=0 error=0
+# COH_COMMIT lane=0 ordinal=96 address=0000000c response=12adbeef
+# COH_CONSUME lane=0 ordinal=96
+# COH_ISSUE lane=1 write=1 address=00000000 data=12345678 mask=f
+# COH_ACCEPT lane=1 ordinal=97 address=00000000 write=1 error=0
+# COH_COMMIT lane=1 ordinal=97 address=00000000 response=00000000
+# COH_CONSUME lane=1 ordinal=97
+# COH_ISSUE lane=0 write=0 address=00000000 data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=98 address=00000000 write=0 error=0
+# COH_COMMIT lane=0 ordinal=98 address=00000000 response=12345678
+# COH_CONSUME lane=0 ordinal=98
+# COH_ISSUE lane=1 write=1 address=00000000 data=deadbeef mask=8
+# COH_ACCEPT lane=1 ordinal=99 address=00000000 write=1 error=0
+# COH_COMMIT lane=1 ordinal=99 address=00000000 response=00000000
+# COH_CONSUME lane=1 ordinal=99
+# COH_ISSUE lane=0 write=0 address=00000000 data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=100 address=00000000 write=0 error=0
+# COH_COMMIT lane=0 ordinal=100 address=00000000 response=de345678
+# COH_CONSUME lane=0 ordinal=100
+# COH_ISSUE lane=1 write=1 address=00000004 data=12345678 mask=f
+# COH_ACCEPT lane=1 ordinal=101 address=00000004 write=1 error=0
+# COH_COMMIT lane=1 ordinal=101 address=00000004 response=00000000
+# COH_CONSUME lane=1 ordinal=101
+# COH_ISSUE lane=0 write=0 address=00000004 data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=102 address=00000004 write=0 error=0
+# COH_COMMIT lane=0 ordinal=102 address=00000004 response=12345678
+# COH_CONSUME lane=0 ordinal=102
+# COH_ISSUE lane=1 write=1 address=00000004 data=deadbeef mask=9
+# COH_ACCEPT lane=1 ordinal=103 address=00000004 write=1 error=0
+# COH_COMMIT lane=1 ordinal=103 address=00000004 response=00000000
+# COH_CONSUME lane=1 ordinal=103
+# COH_ISSUE lane=0 write=0 address=00000004 data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=104 address=00000004 write=0 error=0
+# COH_COMMIT lane=0 ordinal=104 address=00000004 response=de3456ef
+# COH_CONSUME lane=0 ordinal=104
+# COH_ISSUE lane=1 write=1 address=00000008 data=12345678 mask=f
+# COH_ACCEPT lane=1 ordinal=105 address=00000008 write=1 error=0
+# COH_COMMIT lane=1 ordinal=105 address=00000008 response=00000000
+# COH_CONSUME lane=1 ordinal=105
+# COH_ISSUE lane=0 write=0 address=00000008 data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=106 address=00000008 write=0 error=0
+# COH_COMMIT lane=0 ordinal=106 address=00000008 response=12345678
+# COH_CONSUME lane=0 ordinal=106
+# COH_ISSUE lane=1 write=1 address=00000008 data=deadbeef mask=a
+# COH_ACCEPT lane=1 ordinal=107 address=00000008 write=1 error=0
+# COH_COMMIT lane=1 ordinal=107 address=00000008 response=00000000
+# COH_CONSUME lane=1 ordinal=107
+# COH_ISSUE lane=0 write=0 address=00000008 data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=108 address=00000008 write=0 error=0
+# COH_COMMIT lane=0 ordinal=108 address=00000008 response=de34be78
+# COH_CONSUME lane=0 ordinal=108
+# COH_ISSUE lane=1 write=1 address=0000000c data=12345678 mask=f
+# COH_ACCEPT lane=1 ordinal=109 address=0000000c write=1 error=0
+# COH_COMMIT lane=1 ordinal=109 address=0000000c response=00000000
+# COH_CONSUME lane=1 ordinal=109
+# COH_ISSUE lane=0 write=0 address=0000000c data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=110 address=0000000c write=0 error=0
+# COH_COMMIT lane=0 ordinal=110 address=0000000c response=12345678
+# COH_CONSUME lane=0 ordinal=110
+# COH_ISSUE lane=1 write=1 address=0000000c data=deadbeef mask=b
+# COH_ACCEPT lane=1 ordinal=111 address=0000000c write=1 error=0
+# COH_COMMIT lane=1 ordinal=111 address=0000000c response=00000000
+# COH_CONSUME lane=1 ordinal=111
+# COH_ISSUE lane=0 write=0 address=0000000c data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=112 address=0000000c write=0 error=0
+# COH_COMMIT lane=0 ordinal=112 address=0000000c response=de34beef
+# COH_CONSUME lane=0 ordinal=112
+# COH_ISSUE lane=1 write=1 address=00000000 data=12345678 mask=f
+# COH_ACCEPT lane=1 ordinal=113 address=00000000 write=1 error=0
+# COH_COMMIT lane=1 ordinal=113 address=00000000 response=00000000
+# COH_CONSUME lane=1 ordinal=113
+# COH_ISSUE lane=0 write=0 address=00000000 data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=114 address=00000000 write=0 error=0
+# COH_COMMIT lane=0 ordinal=114 address=00000000 response=12345678
+# COH_CONSUME lane=0 ordinal=114
+# COH_ISSUE lane=1 write=1 address=00000000 data=deadbeef mask=c
+# COH_ACCEPT lane=1 ordinal=115 address=00000000 write=1 error=0
+# COH_COMMIT lane=1 ordinal=115 address=00000000 response=00000000
+# COH_CONSUME lane=1 ordinal=115
+# COH_ISSUE lane=0 write=0 address=00000000 data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=116 address=00000000 write=0 error=0
+# COH_COMMIT lane=0 ordinal=116 address=00000000 response=dead5678
+# COH_CONSUME lane=0 ordinal=116
+# COH_ISSUE lane=1 write=1 address=00000004 data=12345678 mask=f
+# COH_ACCEPT lane=1 ordinal=117 address=00000004 write=1 error=0
+# COH_COMMIT lane=1 ordinal=117 address=00000004 response=00000000
+# COH_CONSUME lane=1 ordinal=117
+# COH_ISSUE lane=0 write=0 address=00000004 data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=118 address=00000004 write=0 error=0
+# COH_COMMIT lane=0 ordinal=118 address=00000004 response=12345678
+# COH_CONSUME lane=0 ordinal=118
+# COH_ISSUE lane=1 write=1 address=00000004 data=deadbeef mask=d
+# COH_ACCEPT lane=1 ordinal=119 address=00000004 write=1 error=0
+# COH_COMMIT lane=1 ordinal=119 address=00000004 response=00000000
+# COH_CONSUME lane=1 ordinal=119
+# COH_ISSUE lane=0 write=0 address=00000004 data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=120 address=00000004 write=0 error=0
+# COH_COMMIT lane=0 ordinal=120 address=00000004 response=dead56ef
+# COH_CONSUME lane=0 ordinal=120
+# COH_ISSUE lane=1 write=1 address=00000008 data=12345678 mask=f
+# COH_ACCEPT lane=1 ordinal=121 address=00000008 write=1 error=0
+# COH_COMMIT lane=1 ordinal=121 address=00000008 response=00000000
+# COH_CONSUME lane=1 ordinal=121
+# COH_ISSUE lane=0 write=0 address=00000008 data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=122 address=00000008 write=0 error=0
+# COH_COMMIT lane=0 ordinal=122 address=00000008 response=12345678
+# COH_CONSUME lane=0 ordinal=122
+# COH_ISSUE lane=1 write=1 address=00000008 data=deadbeef mask=e
+# COH_ACCEPT lane=1 ordinal=123 address=00000008 write=1 error=0
+# COH_COMMIT lane=1 ordinal=123 address=00000008 response=00000000
+# COH_CONSUME lane=1 ordinal=123
+# COH_ISSUE lane=0 write=0 address=00000008 data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=124 address=00000008 write=0 error=0
+# COH_COMMIT lane=0 ordinal=124 address=00000008 response=deadbe78
+# COH_CONSUME lane=0 ordinal=124
+# COH_ISSUE lane=1 write=1 address=0000000c data=12345678 mask=f
+# COH_ACCEPT lane=1 ordinal=125 address=0000000c write=1 error=0
+# COH_COMMIT lane=1 ordinal=125 address=0000000c response=00000000
+# COH_CONSUME lane=1 ordinal=125
+# COH_ISSUE lane=0 write=0 address=0000000c data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=126 address=0000000c write=0 error=0
+# COH_COMMIT lane=0 ordinal=126 address=0000000c response=12345678
+# COH_CONSUME lane=0 ordinal=126
+# COH_ISSUE lane=1 write=1 address=0000000c data=deadbeef mask=f
+# COH_ACCEPT lane=1 ordinal=127 address=0000000c write=1 error=0
+# COH_COMMIT lane=1 ordinal=127 address=0000000c response=00000000
+# COH_CONSUME lane=1 ordinal=127
+# COH_ISSUE lane=0 write=0 address=0000000c data=00000000 mask=f
+# COH_ACCEPT lane=0 ordinal=128 address=0000000c write=0 error=0
+# COH_COMMIT lane=0 ordinal=128 address=0000000c response=deadbeef
+# COH_CONSUME lane=0 ordinal=128
+# COH_UVM_PASS scenario=strobes issued=128 accepted=128 committed=128 writes=64 available=128 completed=128 aborted=0 pre_cancel=0 resets=1 observations=1269 comparisons=71132 invalidations=60 contention=0 mem_waits=130 inv_waits=121 rsp_waits=314 wrong_ack=31 core_pulses=0 outstanding=0 errors=0 aborted_before=0 aborted_response=0 accept_mem=127 ack_mem=32 available_ready=93
+# UVM_INFO verilog_src/uvm-1.2/src/base/uvm_objection.svh(1270) @ 12682000: reporter [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+# UVM_INFO verilog_src/uvm-1.2/src/base/uvm_report_server.svh(847) @ 12682000: reporter [UVM/REPORT/SERVER] 
+# --- UVM Report Summary ---
+# 
+# ** Report counts by severity
+# UVM_INFO :    5
+# UVM_WARNING :    0
+# UVM_ERROR :    0
+# UVM_FATAL :    0
+# ** Report counts by id
+# [Questa UVM]     2
+# [RNTST]     1
+# [TEST_DONE]     1
+# [UVM/RELNOTES]     1
+# 
+# ** Note: $finish    : C:/MXR/Quartus/25.1/questa_fse/win64/../verilog_src/uvm-1.2/src/base/uvm_root.svh(517)
+#    Time: 12682 ns  Iteration: 68  Instance: /coherent_top
+# End time: 14:54:16 on Dec 06,2026, Elapsed time: 0:00:03
+# Errors: 0, Warnings: 0
