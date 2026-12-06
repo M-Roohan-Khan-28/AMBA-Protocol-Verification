@@ -1,6 +1,8 @@
 # Locked portfolio regression — 8 November 2026
 
-## Current merged-main release
+## Original locked merged-main release
+
+This is the original eleven-suite portable release, not a combined aggregate of the later [individually executed advanced milestones](VERIFIED_MILESTONES.md). Its executable inventory and locks remain unchanged.
 
 The [technical release summary](../reports/technical-release-2026-11-08/RELEASE_SUMMARY.md), [raw suite logs and JSON](../reports/technical-release-2026-11-08/portfolio-merged-main/), and [waveform byte audit](../reports/technical-release-2026-11-08/merged-waveform-byte-audit.json) document the clean detached runner `9820035daf9a63f5bbf4fa14c2621a65a746cd85`. Inventory revision `bc9197700d29e1e7291adf78975d8eaa1ce04acb` pins all eleven merged source main commits; runner script revision `d6a0c6129eee66e05cc19f67a6341e4ed6acec24` remains separate. Fresh source clones matched every full-SHA lock: eleven required PASS, all required exits 0, aggregate exit 0. AXI4-Lite and RV32I SoC each include a required one-positive/eight-expected-negative checker qualification beyond their seven and 24 functional tests. The two original advanced ALU/APB suites remain **NOT RUN** because the `svverification` licence is unavailable.
 
@@ -122,7 +124,11 @@ and console](../reports/longpath-2026-11-07/) are retained alongside the
 failed run. The fix changes checkout configuration only; the tested project
 source locks and expected counts remain unchanged.
 
-## Verification backlog (nonblocking)
+## Addressed verification backlog
+
+**Completed by existing evidence, not a new execution:** the AXI4 same-edge B and R cases were split into reset-isolated scenarios with individual expected detections at source `4fd419cadb62713e91580739d2978cb551513157`. The [accepted locked simulation log](https://github.com/M-Roohan-Khan-28/AMBA-Protocol-Verification/blob/73e948a3f9f200b590421afe5893d055a000d33b/reports/technical-release-2026-11-08/portfolio-merged-main/amba-reusable-verification/output/axi4-response-negative/simulation.log) records both named cases; [separate old/masked controls](RESPONSE_ORDER_QUALIFICATION.md) qualify each missing detection. This closes that specific backlog item without adding a new suite or coverage claim.
+
+The original request below is retained as historical wording:
 
 Split the AXI4 same-edge B and R response-order negative cases into separate,
 reset-isolated scenarios with an individual expected detection for each.

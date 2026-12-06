@@ -1,5 +1,7 @@
 # Technical completion: locked eleven-project regression
 
+> Historical record. This document records the earlier 7–8 November branch-locked technical run. The later [original merged-main release](PORTFOLIO_REGRESSION.md) and [individually executed UVM/SVA milestones](VERIFIED_MILESTONES.md) are separate. Feature-probe limitations below describe the historical configuration; they do not negate later qualified deterministic UVM/SVA execution.
+
 The tested runner checkout and inventory revision are
 `5d29d752dd05f9a5b299b3499873f2146b388489`; the runner script revision
 remains `35239784a519f163cb71104e088c952e3d4a69fc`. The inventory locks

@@ -1,5 +1,7 @@
 # Results
 
+> Historical record. These are historical portable AMBA results. The accepted original merged-main portable release and later separately executed deterministic UVM/SVA environments are indexed in [VERIFIED_MILESTONES.md](VERIFIED_MILESTONES.md). Statements about features not executed below apply to their dated run, not all later environments.
+
 The technical source `1f0d5491cd084a95c5137ad7072a621ea059b2e3`
 passed all 11 internal simulations against pinned APB, AHB, AXI4-Lite and DMA
 revisions, including the strengthened AHB master-wait source. The DMA adapter
