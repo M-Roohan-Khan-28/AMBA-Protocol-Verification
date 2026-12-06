@@ -86,6 +86,16 @@ outside this bounded milestone.
 
 ## Runner and evidence
 
+The current public entry point is `scripts/run_alu_owned.py`, with separately
+required executor and ALU integration qualification. See the
+[owned-execution contract](ALU_OWNED_EXECUTION.md) and [accepted candidate evidence](../reports/alu-owned-2026-12-06/SUMMARY.md).
+The original 26-entry inventory, HDL, DUT lock and semantic expectations are
+unchanged. The earlier direct-run command below is historical and is not the
+current accepted execution path. New work uses fresh internal-drive directories;
+historical USB outputs and optimizer locks remain untouched.
+
+### Historical direct runner (November 2026)
+
 The named inventory is `verification/alu_uvm/inventory.json`; the one-command
 entry point is `scripts/run_alu_uvm.py`. Complete execution requires a clean
 detached environment at the explicitly supplied full SHA and a fresh output

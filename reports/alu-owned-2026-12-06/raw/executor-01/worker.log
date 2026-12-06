@@ -1,0 +1,18 @@
+QUALIFICATION_CASE_PASS success_exit
+QUALIFICATION_CASE_PASS intentional_nonzero
+QUALIFICATION_CASE_PASS startup_failure
+QUALIFICATION_CASE_PASS compiler_timeout
+QUALIFICATION_CASE_PASS root_exit_descendant
+QUALIFICATION_CASE_PASS descendant_output
+QUALIFICATION_CASE_PASS missing_marker
+QUALIFICATION_CASE_PASS unexpected_fatal
+FINALIZATION_OBSERVATION {"path": "C:\\rk-alu-261206-afddab\\executor-01\\finalization_error", "events": [{"phase": "caller_start", "at": 110102.7993792, "deadline": 110107.7993772}, {"phase": "operation_start", "at": 110102.7996093}, {"phase": "open_start", "at": 110102.7996109}, {"phase": "wait_enter", "at": 110102.7996725}, {"phase": "operation_completed", "at": 110102.8022195, "error": "PermissionError(13, 'Permission denied')"}, {"phase": "ack_emission_enter", "at": 110102.8022244}, {"phase": "ack_emission_return", "at": 110102.802233}, {"phase": "ack_received", "at": 110102.8023264, "received": true, "thread_alive": false}, {"phase": "caller_decision", "at": 110102.8023315, "accepted": false}], "dropped": 0}
+QUALIFICATION_CASE_PASS finalization_error
+QUALIFICATION_CASE_PASS suppressed_inventory
+QUALIFICATION_CASE_PASS aggregate_deadline
+QUALIFICATION_CASE_PASS unconfirmed_completion_decision
+QUALIFICATION_CASE_PASS short_descendant_completion
+QUALIFICATION_CASE_PASS stage_preflight
+QUALIFICATION_FAIL RuntimeError('wrong preflight error')
+FINALIZATION_OBSERVATION {"path": "C:\\rk-alu-261206-afddab\\executor-01\\results.json", "events": [{"phase": "caller_start", "at": 110106.562028, "deadline": 110111.5620258}, {"phase": "operation_start", "at": 110106.562235}, {"phase": "open_start", "at": 110106.5622372}, {"phase": "wait_enter", "at": 110106.5622919}, {"phase": "open_complete", "at": 110106.5627397}, {"phase": "write_complete", "at": 110106.562789}, {"phase": "flush_complete", "at": 110106.5629087}, {"phase": "fsync_complete", "at": 110106.5636769}, {"phase": "close_complete", "at": 110106.5637802}, {"phase": "operation_completed", "at": 110106.5637866, "error": null}, {"phase": "ack_emission_enter", "at": 110106.5637885}, {"phase": "ack_emission_return", "at": 110106.5637981}, {"phase": "ack_received", "at": 110106.5638964, "received": true, "thread_alive": false}, {"phase": "caller_decision", "at": 110106.5639, "accepted": true}], "dropped": 0}
+{"status": "FAIL", "counts": {"PASS": 14, "FAIL": 1, "NOT RUN": 17}}

@@ -12,10 +12,14 @@ import sys
 import time
 import uuid
 
-from advanced_sim import digest, run, tool
+from advanced_sim import digest, tool
+from alu_execution import (run, command_infrastructure_failed, json_write as persisted_json_write, input_hashes,
+                           require_runtime_command, accept_alu_qualification, soc_exec)
 
 SEED = 682016495
 DO = 'onerror {quit -force -code 1}; run -all; quit -force -code 0'
+GIT_CONTEXT = None
+WRITE_GATE = None
 
 
 def require(condition, message):
@@ -23,15 +27,79 @@ def require(condition, message):
         raise ValueError(message)
 
 
+class InfrastructureBlocked(ValueError):
+    pass
+
+
+class InfrastructureGate:
+    """A failed command/library permanently closes this run's launch gate."""
+    def __init__(self):
+        self.blocker = None
+
+    def block(self, reason):
+        if self.blocker is None:
+            self.blocker = str(reason)
+
+    def observe(self, command):
+        if command_infrastructure_failed(command):
+            self.block('COMMAND_INFRASTRUCTURE_FAILURE: ' + str(command.get('receipt_path', command.get('log'))))
+
+    def check(self):
+        if self.blocker is not None:
+            raise InfrastructureBlocked(self.blocker)
+
+
+def require_usable_library(directory):
+    """A byte-identical residual lock is still an unusable library."""
+    directory = Path(directory)
+    if not directory.is_dir():
+        raise InfrastructureBlocked('WORK_LIBRARY_MISSING: ' + str(directory))
+    locks = [str(p) for p in directory.rglob('*')
+             if p.is_file() and (p.name.lower() == '_lockfile' or p.name.lower().endswith(('_lock', '.lock')))]
+    if locks:
+        raise InfrastructureBlocked('RESIDUAL_WORK_LIBRARY_LOCK: ' + ', '.join(locks))
+
+
 def git(repo, *args):
-    p = subprocess.run(['git', '--no-optional-locks', '-C', str(repo), *args],
-                       capture_output=True, text=True, timeout=30)
-    require(p.returncode == 0, 'GIT_FAILURE: ' + p.stderr)
-    return p.stdout.strip()
+    require(GIT_CONTEXT is not None, 'GIT_RECEIPT_CONTEXT_REQUIRED')
+    context = GIT_CONTEXT
+    context['gate'].check()
+    remaining = context['remaining']()
+    if remaining <= 0:
+        context['gate'].block('GLOBAL_TIMEOUT')
+        context['gate'].check()
+    context['ordinal'] += 1
+    logfile = context['directory'] / ('git-%03d.log' % context['ordinal'])
+    record, text = context['invoke'](['git', '--no-optional-locks', '-C', str(repo), *args],
+                                     repo, logfile, min(30, remaining))
+    context['gate'].check()
+    require(record['exit_code'] == 0, 'GIT_FAILURE: ' + text)
+    return text.strip()
 
 
 def json_write(path, value):
-    Path(path).write_text(json.dumps(value, indent=2) + '\n', encoding='utf-8')
+    try:
+        return persisted_json_write(path, value)
+    except Exception as error:
+        if WRITE_GATE is not None:
+            WRITE_GATE.block('MANDATORY_PERSISTENCE_FAILURE: ' + repr(error))
+        raise
+
+
+def read_result(path):
+    try:
+        return json.loads(soc_exec.read_log(path))
+    except Exception as error:
+        if WRITE_GATE is not None: WRITE_GATE.block('REQUIRED_RESULT_READ_FAILURE: ' + repr(error))
+        raise
+
+
+def read_transcript(path):
+    try:
+        return soc_exec.read_log(path).decode('utf-8', errors='replace')
+    except Exception as error:
+        if WRITE_GATE is not None: WRITE_GATE.block('REQUIRED_LOG_READ_FAILURE: ' + repr(error))
+        raise
 
 
 def canonical_hash(value):
@@ -39,6 +107,7 @@ def canonical_hash(value):
 
 
 def clean_command(command, log, allow_uvm_fatal=False):
+    require(not command_infrastructure_failed(command), 'COMMAND_INFRASTRUCTURE_FAILURE')
     require(command['exit_code'] == 0 and not command['timed_out'], 'TOOL_EXIT_OR_TIMEOUT')
     require(not re.search(r'\*\*\s*(?:Error|Fatal)\b|(?:Errors)\s*:\s*[1-9]|licen[cs]e.*(?:fail|unavailable)|svverification', log, re.I), 'SIMULATOR_DIAGNOSTIC')
     require(not re.search(r'^# UVM_ERROR .*?@|UVM_ERROR\s*:\s*[1-9]', log, re.M), 'UVM_ERROR')
@@ -100,6 +169,7 @@ def validate_sva(command, log, entry, run_id):
 
 
 def validate_fault(entry, outer, child, log, parent, build):
+    require(not command_infrastructure_failed(outer) and not child.get('infrastructure_blocker'), 'CHILD_INFRASTRUCTURE_FAILURE')
     require(outer['exit_code'] == 1 and not outer['timed_out'], 'CHILD_WRAPPER_NOT_FAILURE')
     require(child['aggregate_exit_code'] == 1 and child['raw_fault'] and not child['milestone_pass'], 'CHILD_RESULT_STATUS')
     require(child['source_revision'] == parent['source_revision'] and child['input_sha256'] == parent['input_sha256'], 'CHILD_INPUTS')
@@ -147,9 +217,12 @@ def mutation_receipt(entry, inputs, lock, build):
 
 
 def main():
+    global GIT_CONTEXT, WRITE_GATE
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--expected-env-sha', required=True)
+    parser.add_argument('--execution-qualification', type=Path)
+    parser.add_argument('--absolute-deadline', type=float, help=argparse.SUPPRESS)
     parser.add_argument('--select', nargs='+')
     parser.add_argument('--source-cache', type=Path)
     parser.add_argument('--raw-fault', action='store_true', help=argparse.SUPPRESS)
@@ -174,6 +247,7 @@ def main():
     require(names and len(names) == len(set(names)), 'INVENTORY_NAMES')
     require(not args.select or len(set(args.select)) == len(args.select) and set(args.select) <= set(names), 'INVALID_SELECTION')
     selected = [x for x in entries if not args.select or x['name'] in args.select]
+    qualification_only = bool(args.select) and all(x['kind'] in ('runner',) for x in selected)
     require(not args.raw_fault or len(selected) == 1 and selected[0]['kind'] == 'fault' and args.compiled_build and args.build_snapshot and args.source_cache, 'RAW_FAULT_ARGUMENTS')
     require(not args.compiled_build or args.raw_fault, 'BUILD_REUSE_ONLY_CHILD')
     require(not args.source_cache or args.select, 'FULL_RUN_REQUIRES_REMOTE_DUT_CLONE')
@@ -182,31 +256,64 @@ def main():
     (out / 'tmp').mkdir()
     os.environ.update(TEMP=str(out/'tmp'), TMP=str(out/'tmp'), PYTHONOPTIMIZE='0', PYTHONDONTWRITEBYTECODE='1', GIT_OPTIONAL_LOCKS='0', GIT_NO_LAZY_FETCH='1')
     started = time.monotonic()
+    global_deadline = min(started + args.global_timeout, args.absolute_deadline if args.absolute_deadline is not None else float('inf'))
     run_id = args.run_id or uuid.uuid4().hex
     report = {'run_id': run_id, 'started_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
-              'command': [sys.executable, *sys.argv], 'source_revision': git(repo, 'rev-parse', 'HEAD'),
-              'source_dirty': bool(git(repo, 'status', '--porcelain')), 'expected_environment_revision': args.expected_env_sha,
+              'command': [sys.executable, *sys.argv], 'source_revision': None,
+              'source_dirty': None, 'expected_environment_revision': args.expected_env_sha,
               'serial_execution': True, 'raw_fault': args.raw_fault, 'selection': args.select,
+              'qualification_only': qualification_only,
               'expected_inventory': names,
-              'required_selected': [x['name'] for x in selected], 'suites': [], 'builds': {},
+              'required_selected': [x['name'] for x in selected],
+              'suites': [{'name': x['name'], 'kind': x['kind'], 'status': 'NOT RUN', 'commands': []} for x in selected],
+              'builds': {}, 'command_attempts': [],
               'aggregate_exit_code': 1, 'milestone_pass': False, 'seed': SEED, 'seed_hex': '0x28A6BEEF',
               'functional_coverage': 'NOT RUN', 'constrained_randomization': 'NOT RUN', 'original_advanced_alu_apb': 'NOT RUN'}
-    files = [*src.glob('*'), Path(__file__), repo/'scripts/qualify_alu_runner.py', repo/'scripts/advanced_sim.py', repo/'scripts/render_alu_uvm_waves.py', repo/'tools/vcd_to_svg.py']
-    report['input_sha256'] = {p.relative_to(repo).as_posix(): digest(p) for p in files if p.is_file()}
-    for kind, path in [('runner', 'scripts/run_alu_uvm.py'), ('inventory', 'verification/alu_uvm/inventory.json')]:
-        report[kind + '_revision'] = git(repo, 'log', '-1', '--format=%H', '--', path) or 'UNCOMMITTED_DEBUG'
-    vendor_files = [args.uvm_include/'uvm_pkg.sv', args.uvm_include/'uvm_macros.svh', tool(args.sim_bin,'vlog'), tool(args.sim_bin,'vsim'), args.sim_bin.parent/'modelsim.ini']
+    report['input_sha256'] = input_hashes()
+    vendor_files = [] if qualification_only else [args.uvm_include/'uvm_pkg.sv', args.uvm_include/'uvm_macros.svh', tool(args.sim_bin,'vlog'), tool(args.sim_bin,'vsim'), args.sim_bin.parent/'modelsim.ini']
     report['configuration'] = {'sim_bin': str(args.sim_bin), 'uvm_lib': str(args.uvm_lib), 'uvm_include': str(args.uvm_include),
                                'timeout_per_command': args.timeout, 'exhaustive_timeout': args.exhaustive_timeout,
                                'global_timeout': args.global_timeout, 'python_version': sys.version,
+                               'vendor_validation_scope': 'NOT RUN: process/predicate qualification only' if qualification_only else 'qualified installed simulator/UVM inputs',
                                'vendor_input_sha256': {str(p): digest(p) for p in vendor_files if p.is_file()}}
+    gate = InfrastructureGate()
+    WRITE_GATE = gate
     def save():
+        if gate.blocker:
+            report['infrastructure_blocker'] = gate.blocker
         report['elapsed_seconds'] = time.monotonic() - started
         json_write(out/'results.json', report)
     def invoke(command, cwd, logfile, bound=None):
-        remaining = args.global_timeout - (time.monotonic() - started)
-        require(remaining > 0, 'GLOBAL_TIMEOUT')
-        return run(command, cwd, min(bound or args.timeout, remaining), logfile)
+        gate.check()
+        remaining = global_deadline - time.monotonic()
+        if remaining <= 0:
+            gate.block('GLOBAL_TIMEOUT')
+            gate.check()
+        try:
+            record, text = run(command, cwd, min(bound or args.timeout, remaining), logfile, absolute_deadline=global_deadline - 10)
+        except Exception as error:
+            # A receipt/I/O/helper exception never licenses another launch.
+            record = dict(command=[str(x) for x in command], cwd=str(cwd),
+                          log=str(logfile), exit_code=None, timed_out=False,
+                          process_tree_complete=False, infrastructure_failure=True,
+                          exception=repr(error), native_exit_observed=False,
+                          note='Helper exception; consult partial log/sidecar, process state unresolved')
+            report['command_attempts'].append(record)
+            gate.block('COMMAND_RECEIPT_OR_LIFECYCLE_EXCEPTION: ' + repr(error))
+            save()
+            gate.check()
+        report['command_attempts'].append(record)
+        gate.observe(record)
+        if time.monotonic() >= global_deadline:
+            gate.block('GLOBAL_TIMEOUT_AFTER_COMMAND_OR_PERSISTENCE')
+        gate.check()
+        require_runtime_command(record)
+        return record, text
+    (out/'git-inspection').mkdir()
+    GIT_CONTEXT = dict(gate=gate, directory=out/'git-inspection', ordinal=0, invoke=invoke,
+                       commands=report['command_attempts'], save=save,
+                       remaining=lambda: args.global_timeout - (time.monotonic()-started))
+    save()
     def build(kind, source):
         wd = out/('build-' + kind)
         wd.mkdir()
@@ -222,25 +329,39 @@ def main():
         result = {'kind': kind, 'environment_revision': report['source_revision'], 'input_sha256': report['input_sha256'],
                   'compiled_input_sha256': {str(p): digest(p) for p in sv}, 'commands': [], 'work_library': str(wd/'work'),
                   'modelsim_ini':str(ini),'modelsim_ini_sha256':digest(ini)}
+        json_write(wd/'build.json', result)
         for label, cmd in [('vlib', [tool(args.sim_bin,'vlib'), str(wd/'work')]),
                            ('vlog', [tool(args.sim_bin,'vlog'), '-sv', '-ini',ini.as_posix(),'-work', 'work', *extra, *sv])]:
             command, log = invoke(cmd, wd, wd/(label+'.log'))
             result['commands'].append(command)
+            json_write(wd/'build.json', result)
             clean_command(command, log)
+        require_usable_library(wd/'work')
         result['compiled_library_sha256'] = library_hashes(wd/'work')
         json_write(wd/'build.json', result)
         return {**result, 'receipt_path': str(wd/'build.json'), 'receipt_sha256': digest(wd/'build.json')}
     source = args.source_cache.resolve() if args.source_cache else out/'source'
     prereq = None
     try:
+        report['source_revision'] = git(repo, 'rev-parse', 'HEAD')
+        report['source_dirty'] = bool(git(repo, 'status', '--porcelain'))
+        for kind, path in [('runner', 'scripts/run_alu_uvm.py'), ('inventory', 'verification/alu_uvm/inventory.json')]:
+            report[kind + '_revision'] = git(repo, 'log', '-1', '--format=%H', '--', path) or 'UNCOMMITTED_DEBUG'
         require(sys.flags.optimize == 0, 'PYTHONOPTIMIZE_MUST_BE_ZERO')
         require(re.fullmatch('[0-9a-f]{40}', args.expected_env_sha) and report['source_revision'] == args.expected_env_sha, 'ENVIRONMENT_SHA_MISMATCH')
         require(not report['source_dirty'], 'DIRTY_ENVIRONMENT')
         require(args.select or not git(repo, 'branch', '--show-current'), 'FULL_RUN_REQUIRES_DETACHED_HEAD')
-        c, t = invoke([tool(args.sim_bin,'vsim'), '-version'], out, out/'version.log')
-        clean_command(c,t)
-        report['version_command'], report['simulator_version'] = c, t.strip()
-        require(len(report['configuration']['vendor_input_sha256']) == 5, 'MISSING_QUALIFIED_VENDOR_INPUT')
+        if not qualification_only:
+            require(args.execution_qualification is not None, 'ALU_EXECUTION_QUALIFICATION_REQUIRED')
+            report['execution_qualification'] = accept_alu_qualification(args.execution_qualification, report['source_revision'])
+        if qualification_only:
+            report['simulator_version'] = 'NOT RUN: qualification-only selection launches no simulator'
+            report['version_command'] = None
+        else:
+            c, t = invoke([tool(args.sim_bin,'vsim'), '-version'], out, out/'version.log')
+            clean_command(c,t)
+            report['version_command'], report['simulator_version'] = c, t.strip()
+            require(len(report['configuration']['vendor_input_sha256']) == 5, 'MISSING_QUALIFIED_VENDOR_INPUT')
         if any(x['kind'] in ('functional', 'fault', 'portable') for x in selected):
             url = 'https://github.com/' + lock['owner'] + '/' + lock['repository'] + '.git'
             receipt = {**lock, 'supplier': str(args.source_cache) if args.source_cache else url, 'commands': []}
@@ -259,12 +380,14 @@ def main():
             require(git(source,'remote','get-url','origin') == url, 'DUT_ORIGIN_MISMATCH')
         if args.compiled_build:
             p = args.compiled_build.resolve()
-            b = json.loads(p.read_bytes())
+            b = read_result(p)
             require(b['environment_revision'] == report['source_revision'] and b['input_sha256'] == report['input_sha256'], 'REUSED_BUILD_INPUT_MISMATCH')
             require(digest(Path(b['modelsim_ini']))==b['modelsim_ini_sha256'],'REUSED_LIBRARY_MAPPING_CHANGED')
             require(all(digest(Path(p)) == h for p,h in b['compiled_input_sha256'].items()), 'COMPILED_SOURCE_CHANGED')
             require(len(b['commands']) == 2 and all(c['exit_code'] == 0 and not c['timed_out'] for c in b['commands']), 'REUSED_BUILD_TOOL_FAILURE')
-            snapshot=json.loads(args.build_snapshot.read_bytes())
+            require(all(not command_infrastructure_failed(c) for c in b['commands']), 'REUSED_BUILD_INFRASTRUCTURE_FAILURE')
+            require_usable_library(b['work_library'])
+            snapshot=read_result(args.build_snapshot)
             require(snapshot['receipt_sha256']==digest(p) and snapshot['library_sha256']==library_hashes(Path(b['work_library'])), 'REUSED_BUILD_BINARY_MISMATCH')
             report['builds']['uvm'] = {**b, 'receipt_path': str(p), 'receipt_sha256': digest(p), 'reused': True}
         elif any(x['kind'] in ('functional','fault') for x in selected):
@@ -272,52 +395,59 @@ def main():
         if any(x['kind'] == 'sva' for x in selected):
             report['builds']['sva'] = build('sva', source)
     except Exception as error:
+        if isinstance(error, InfrastructureBlocked): gate.block(error)
         prereq = str(error)
         report['prerequisite_failure'] = prereq
     save()
-    for entry in selected:
+    for entry, s in zip(selected, report['suites']):
         wd = out/entry['name']; wd.mkdir()
-        s = {'name': entry['name'], 'kind': entry['kind'], 'status': 'NOT RUN', 'commands': []}
-        report['suites'].append(s)
-        if prereq:
-            s['reason'] = prereq; save(); continue
+        if prereq or gate.blocker:
+            s['reason'] = gate.blocker or prereq; save(); continue
         try:
             if entry['kind'] == 'runner':
                 c,t = invoke([sys.executable,'-B',repo/'scripts/qualify_alu_runner.py','--output',wd/'fixtures'],repo,wd/'fixtures.log')
                 s['commands'].append(c); clean_command(c,t)
-                r = json.loads((wd/'fixtures/results.json').read_bytes())
+                r = read_result(wd/'fixtures/results.json')
                 require(r['status'] == 'PASS' and r['exit_code'] == 0 and r['checks'] == len(r['cases']) == 79 and len({x['name'] for x in r['cases']}) == 79 and all(x['passed'] for x in r['cases']), 'SYNTHETIC_FIXTURES')
                 require(r['production_sha256'] == digest(Path(__file__)) and r['qualification_sha256'] == digest(repo/'scripts/qualify_alu_runner.py'), 'SYNTHETIC_SOURCE_IDENTITY')
                 require(re.findall(r'^ALU_RUNNER_QUALIFICATION_PASS checks=(\d+) failures=0\s*$',t,re.M) == [str(r['checks'])], 'SYNTHETIC_MARKER')
                 s.update(status='PASS',reason='SYNTHETIC_PREDICATE_FIXTURES',result=r)
             elif entry['kind'] == 'portable':
                 os.environ['MODELSIM_BIN'] = 'C:/intelFPGA/20.1/modelsim_ase/win32aloem'
-                c,t = invoke([sys.executable,'-B',source/'scripts/run_exhaustive.py','--output-dir',wd/'run'],source,wd/'wrapper.log',600)
+                c,t = invoke([sys.executable,'-B',repo/'scripts/run_alu_portable_owned.py','--source',source,'--output-dir',wd/'run'],source,wd/'wrapper.log',600)
                 s['commands'].append(c);clean_command(c,t)
-                r=json.loads((wd/'run/results.json').read_bytes())
+                r=read_result(wd/'run/results.json')
                 require(r['overall']=='PASS' and r['source_revision']==lock['revision'] and not r['source_dirty'], 'PORTABLE_RESULT')
                 actual=[(x['name'],x['status'],x['simulator_exit_code'],x['marker']) for x in r['simulations']]
                 expected=[('portable','PASS',0,'PORTABLE_TEST_PASS ALU checks=1380'),('exhaustive','PASS',0,'ALU_EXHAUSTIVE_PASS tuples=524288 directed=254 identities=1792 comparisons=1579002')]
                 require(actual==expected,'PORTABLE_CASES')
                 for name,_,_,marker in expected:
-                    data=(wd/'run'/f'{name}.log').read_text(errors='replace')
+                    data=read_transcript(wd/'run'/f'{name}.log')
                     require(len(re.findall(re.escape(marker),data))==1 and '# Errors: 0, Warnings: 0' in data and '$finish' in data,'PORTABLE_RAW_LOG')
                 require(re.findall(r'^PASS ([^\r\n]+)\s*$',t,re.M)==['portable '+expected[0][3],'exhaustive '+expected[1][3]],'PORTABLE_WRAPPER_MARKERS')
                 s.update(status='PASS',reason='PRESERVED_PORTABLE_AND_EXHAUSTIVE',result=r)
             elif entry['kind']=='fault' and not args.raw_fault:
+                require_usable_library(report['builds']['uvm']['work_library'])
+                require(any(x['name']==entry['passing_control'] and x['status']=='PASS' for x in report['suites']), 'PASSING_CONTROL_NOT_EXECUTED')
                 child_nonce=uuid.uuid4().hex
                 snapshot={'receipt_sha256':report['builds']['uvm']['receipt_sha256'],'library_sha256':library_hashes(Path(report['builds']['uvm']['work_library']))}
                 json_write(wd/'build-snapshot.json',snapshot)
-                cmd=[sys.executable,'-B',Path(__file__),'--output',wd/'child','--expected-env-sha',report['source_revision'],'--select',entry['name'],'--raw-fault','--source-cache',source,'--compiled-build',report['builds']['uvm']['receipt_path'],'--build-snapshot',wd/'build-snapshot.json','--run-id',child_nonce,'--sim-bin',args.sim_bin,'--uvm-lib',args.uvm_lib,'--uvm-include',args.uvm_include,'--timeout',str(args.timeout),'--global-timeout',str(max(1,int(args.global_timeout-(time.monotonic()-started))))]
+                cmd=[sys.executable,'-B',Path(__file__),'--output',wd/'child','--expected-env-sha',report['source_revision'],'--execution-qualification',args.execution_qualification,'--select',entry['name'],'--raw-fault','--source-cache',source,'--compiled-build',report['builds']['uvm']['receipt_path'],'--build-snapshot',wd/'build-snapshot.json','--run-id',child_nonce,'--sim-bin',args.sim_bin,'--uvm-lib',args.uvm_lib,'--uvm-include',args.uvm_include,'--timeout',str(args.timeout),'--global-timeout',str(max(1,int(global_deadline-time.monotonic()))),'--absolute-deadline',str(global_deadline)]
                 c,t=invoke(cmd,repo,wd/'child-wrapper.log',args.timeout+60)
                 c['child_run_id']=child_nonce;c['expected_library_sha256']=snapshot['library_sha256'];s['commands'].append(c)
-                child=json.loads((wd/'child/results.json').read_bytes())
-                log=(wd/'child'/entry['name']/'simulation.log').read_text(errors='replace')
+                gate.check()
+                child=read_result(wd/'child/results.json')
+                if child.get('infrastructure_blocker'):
+                    gate.block('CHILD_INFRASTRUCTURE_FAILURE: ' + child['infrastructure_blocker'])
+                    gate.check()
+                require_usable_library(report['builds']['uvm']['work_library'])
+                log=read_transcript(wd/'child'/entry['name']/'simulation.log')
                 s.update(validate_fault(entry,c,child,log,report,report['builds']['uvm']))
                 s['passing_control']=entry['passing_control']
             else:
                 is_sva=entry['kind']=='sva'
                 build_info=report['builds']['sva' if is_sva else 'uvm']
+                require_usable_library(build_info['work_library'])
                 top='alu_sva_control' if is_sva else 'alu_uvm_top'
                 plus=['+RUN_ID='+run_id]
                 if is_sva:
@@ -340,12 +470,14 @@ def main():
                 s['library_before_sha256']=library_hashes(Path(build_info['work_library']))
                 c,t=invoke(cmd,wd,wd/'simulation.log',args.exhaustive_timeout if entry.get('case')=='exhaustive' else args.timeout)
                 s['commands'].append(c)
+                gate.check()
+                require_usable_library(build_info['work_library'])
                 s['library_after_sha256']=library_hashes(Path(build_info['work_library']))
                 require(c['command']==s['expected_command'],'EXACT_SIMULATOR_COMMAND')
                 if is_sva:s['counts']=validate_sva(c,t,entry,run_id)
                 else:
                     clean_command(c,t)
-                    row=json.loads((wd/'case.json').read_bytes())
+                    row=read_result(wd/'case.json')
                     s['functional_result']=validate_functional(c,t,row,entry,run_id)
                     if entry.get('fault')=='missing_marker':
                         validate_functional(c,t,row,entry,run_id,marker_label='ALU_INTENTIONALLY_MISSING_REQUIRED_COMPLETION')
@@ -354,6 +486,8 @@ def main():
                         s['waveform']={'file':str(vcd),'bytes':vcd.stat().st_size,'sha256':digest(vcd)}
                 s.update(status='PASS',reason='EXECUTED')
         except Exception as error:
+            if isinstance(error, InfrastructureBlocked): gate.block(error)
+            prereq = 'PRIOR_REQUIRED_FAILURE: ' + entry['name'] + ': ' + str(error)
             s.update(status='FAIL',reason=str(error))
         print(entry['name'],s['status'],s.get('reason'),flush=True)
         save()
@@ -366,12 +500,17 @@ def main():
         if not args.select:
             passed={s['name'] for s in report['suites'] if s['status']=='PASS'}
             for s in report['suites']:
-                if s['kind']=='fault' and s.get('passing_control') not in passed:s.update(status='FAIL',reason='PASSING_CONTROL_NOT_EXECUTED')
-        ok=(len(report['suites'])==len(selected) and all(s['status']=='PASS' for s in report['suites']) and report['environment_inputs_unchanged'] and report['vendor_inputs_unchanged'] and report.get('source_lock',{}).get('clean_after_execution',True) and report['environment_clean_after_execution'])
+                if s['kind']=='fault' and s['status']=='PASS' and s.get('passing_control') not in passed:s.update(status='FAIL',reason='PASSING_CONTROL_NOT_EXECUTED')
+        report['within_global_budget'] = time.monotonic() < global_deadline
+        if not report['within_global_budget']:
+            gate.block('GLOBAL_TIMEOUT_BEFORE_AGGREGATE_COMPLETION')
+        ok=(not gate.blocker and len(report['suites'])==len(selected) and all(s['status']=='PASS' for s in report['suites']) and report['environment_inputs_unchanged'] and report['vendor_inputs_unchanged'] and report.get('source_lock',{}).get('clean_after_execution',True) and report['environment_clean_after_execution'])
         report['aggregate_exit_code']=int(not ok)
         report['milestone_pass']=bool(ok and not args.select and not args.raw_fault)
     except Exception as error:
         report['final_validation_failure']=str(error)
+    report['status'] = 'PASS' if report['aggregate_exit_code'] == 0 else 'FAIL'
+    report['acceptance'] = 'CANDIDATE_ONLY'
     report['finished_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat()
     save()
     print('ALU_AGGREGATE_RESULT run='+run_id+' required='+str(len(selected))+' passed='+str(sum(s['status']=='PASS' for s in report['suites']))+' exit='+str(report['aggregate_exit_code'])+' milestone_pass='+str(report['milestone_pass']).lower(),flush=True)
