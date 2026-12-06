@@ -86,6 +86,8 @@ outside this bounded milestone.
 
 ## Runner and evidence
 
+Current closeout: [fresh merged-source26/26 with32/21 execution prerequisites](../reports/alu-owned-merged-2026-12-06/SUMMARY.md), tested at `ea923ec7984a1bcf3936c2317245de5191f4392e`. Use the [serial reproduction script](../reports/alu-owned-merged-2026-12-06/REPRODUCE.md). All original semantic expectations and NOT RUN limitations below remain.
+
 The current public entry point is `scripts/run_alu_owned.py`, with separately
 required executor and ALU integration qualification. See the
 [owned-execution contract](ALU_OWNED_EXECUTION.md) and [accepted candidate evidence](../reports/alu-owned-2026-12-06/SUMMARY.md).

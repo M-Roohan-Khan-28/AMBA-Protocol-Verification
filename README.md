@@ -8,14 +8,15 @@ The [new internal-drive evidence](reports/rv32i-internal-drive-2026-12-05/SUMMAR
 
 ## Separate deterministic WIDTH=8 ALU UVM/SVA milestone
 
-Current ALU-only recovery: the [owned execution adapter](docs/ALU_OWNED_EXECUTION.md)
-passed its separate 32 executor and 21 integration controls, then all original
-26 semantic entries from clean detached source `32a7120bed14a24d77906f61bf710afd927494d5`.
-[New raw results and measured figures](reports/alu-owned-2026-12-06/SUMMARY.md)
-record aggregate/worker/controller/outer exits 0. The old failed merged-source
-and lifecycle records remain historical; their causes are not claimed fixed.
-Merged-source validation of this correction is still pending. The earlier
-release paragraph below describes its historical premerge result.
+Current ALU closeout is **complete** at merged source
+`ea923ec7984a1bcf3936c2317245de5191f4392e`: fresh detached execution passed
+32 executor controls, 21 ALU integration controls and all original 26 semantic
+entries, including 79 predicates, with actual aggregate/outer exits 0.
+[Accepted merged-source evidence and measured figures](reports/alu-owned-merged-2026-12-06/SUMMARY.md)
+and [tested reproduction](reports/alu-owned-merged-2026-12-06/REPRODUCE.md)
+retain exact inputs, native receipts and fault outcomes. Historical blocked
+attempts remain valid; no historical USB/native root cause is claimed fixed.
+The earlier paragraph below records the original premerge milestone.
 
 The [bounded ALU guide](docs/DETERMINISTIC_ALU_UVM.md) describes the new
 intent-aware deterministic UVM environment, sampled assertions and strict

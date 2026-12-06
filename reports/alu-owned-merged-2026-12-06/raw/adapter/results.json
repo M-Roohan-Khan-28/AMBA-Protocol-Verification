@@ -1,0 +1,739 @@
+{
+  "status": "PASS",
+  "source_revision": "ea923ec7984a1bcf3936c2317245de5191f4392e",
+  "input_sha256": {
+    "verification/alu_uvm/alu_assertions.sv": "0c3d1cd748b23d0e42bb729514c83643609599d51ef8721befea24b5ad2f7b3b",
+    "verification/alu_uvm/alu_bus.sv": "4d3462ba44d2c1bd064b2f35e300a2b8befa752a982597c130d117045645aca1",
+    "verification/alu_uvm/alu_sva_control.sv": "553b06429f5a57a0c298302deb280013c6395384a63d6ef5dc05b15f4d16c5a0",
+    "verification/alu_uvm/alu_uvm_pkg.sv": "87d7d83d03ae2eb3f496e7fc50a2c5cd8f70d7741b4caad646900d785f76f36b",
+    "verification/alu_uvm/alu_uvm_top.sv": "c1df0707164991f14904bd25740890aa3bd0cd3cf700f1b1fdd8914b5e0d03d1",
+    "verification/alu_uvm/inventory.json": "787937163c9ed7a67587e62500cddf407fd32be677874a1656cfa0858478e329",
+    "verification/alu_uvm/sources.json": "3ff037f08447662dc17a8182c709ae4aa962be4c7c11f3fc81f47b0261bb52df",
+    "scripts/run_alu_uvm.py": "0066d771d600341a81cbb238e229a82c899852af2e09de0cc7888056a0fffb44",
+    "scripts/qualify_alu_runner.py": "e4e4c3b6e3fd0367b7e76d9b67a4d09376811c3000746f6ea23d35aaed82b621",
+    "scripts/alu_execution.py": "ed064818a5eeb1d405df0190aec0878b3e180eef21f0b62899c48a6e1ba8d11f",
+    "scripts/run_alu_owned.py": "2b560601dcb382b3b77d609a5acf48df5c4567d5310b884dda47e2ed01c958a4",
+    "scripts/qualify_alu_execution.py": "01322ef4ff90b2ddf46b36aae5904e3420a36667f2fa71704a09a7035d763812",
+    "scripts/run_alu_portable_owned.py": "dfd2974b82d1adabdd84919c4bec398aba80c89adb5b1d1847b549973b4883cd",
+    "scripts/advanced_sim.py": "94170c9d30d48fb96ab698832062d078a7659f66b6b23c82c711d50b7d163d93",
+    "scripts/render_alu_uvm_waves.py": "888070f2291cb5877f78e4debe56a76b803333a7bb0cf5fcf8a56ff6dc08c34f",
+    "tools/vcd_to_svg.py": "1bd16fc3708dfc41a2c0c157f59f955c11a3c4dc4918109716b8f790903c917e",
+    "scripts/alu_executor/SOURCE_PROVENANCE.json": "100e93955a119e47c7ec7c8980d78e886e7e3c93837ac2f87953b46d89710752",
+    "scripts/alu_executor/scripts/acceptance_controls.py": "463b47111b4ed4ff827fd0ebe9de9429973b29c0146d206b2c1e2fd0a3599b9a",
+    "scripts/alu_executor/scripts/execution_evidence.py": "2b5ba19e925f8cee2ce6925a94a981115f74c30fc9b0fbc2d075ab964869b2b1",
+    "scripts/alu_executor/scripts/observe_execution.py": "c238ded377b796dfe6d72b221cd16ef0f2e276de7708256790fd04099c53020f",
+    "scripts/alu_executor/scripts/qualification_inventory.json": "b5db3fd7bea79d1a8291db5e9ba277bfe699e987d003cd35dd4f66752e1df322",
+    "scripts/alu_executor/scripts/qualify_soc_exec.py": "b5117ed04a8696fd49f8206ae6f06160018847d66b4827f14bc65d234eff6b5e",
+    "scripts/alu_executor/scripts/run_checker_response_order.py": "9e0252517d8b1feabceafd8584a63a82f6378aeaec1453a4bf3a482fa6d45c10",
+    "scripts/alu_executor/scripts/soc_exec.py": "fbcb3c75cad6ec520952093de37ce17217f57fcc0c6a320cb777c134bb5b33b1",
+    "scripts/alu_executor/scripts/soc_runner.py": "35692fe663fedc8bd707a9f7f8f1cc7eec74c590439746d262b5823d982904f4",
+    "scripts/alu_executor/tb/axi_lite_if.sv": "7e8d906167077405525085b29e4f7fdd8aee5b18007102b1d982fb65dec43466",
+    "scripts/alu_executor/tb/axi_protocol_checker.sv": "ee3b33c9c4d0e345b0b9b4b0e8466e156318885935e76861c90ce71e74141d58",
+    "scripts/alu_executor/tb/checker_response_order_test.sv": "d6b0c83b758cee4d564d07a627f279e533f59f511da2ca36de9d1c7f59be50ca"
+  },
+  "cases": [
+    {
+      "name": "normal",
+      "status": "PASS",
+      "started_at": 111296.7870582,
+      "kind": "native ALU command adapter",
+      "command": {
+        "command": [
+          "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "-B",
+          "C:\\rk-alu-261206-afddab\\merged\\scripts\\qualify_alu_execution.py",
+          "--fixture",
+          "normal"
+        ],
+        "cwd": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\normal",
+        "log": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\normal\\command.log",
+        "exit_code": 0,
+        "timed_out": false,
+        "native_receipt": {
+          "argv": [
+            "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "-B",
+            "C:\\rk-alu-261206-afddab\\merged\\scripts\\qualify_alu_execution.py",
+            "--fixture",
+            "normal"
+          ],
+          "cwd": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\normal",
+          "log": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\normal\\command.log",
+          "started_at": 111296.7896102,
+          "deadline": 111301.7896102,
+          "status": "COMPLETE",
+          "exit_code": 0,
+          "process_complete": true,
+          "events": [
+            {
+              "event": "created_suspended",
+              "at": 111296.798285,
+              "pid": 23616,
+              "creation_filetime": 134410182312452831,
+              "handle": 168
+            },
+            {
+              "event": "contained_before_resume",
+              "at": 111296.7983374
+            },
+            {
+              "event": "resumed",
+              "at": 111296.7983458
+            },
+            {
+              "event": "member_retained",
+              "at": 111296.8188148,
+              "pid": 13168,
+              "creation_filetime": 134410182312543878,
+              "handle": 472
+            },
+            {
+              "event": "completion_confirmed",
+              "at": 111296.9626915
+            },
+            {
+              "event": "job_closed",
+              "at": 111296.9627172,
+              "api_success": true,
+              "error": 0
+            }
+          ],
+          "owned": [
+            {
+              "pid": 23616,
+              "creation_filetime": 134410182312452831,
+              "handle": 168,
+              "wait": 0,
+              "wait_error": 0,
+              "exit_api_success": true,
+              "exit_value": 0,
+              "at": 111296.9626708
+            },
+            {
+              "pid": 13168,
+              "creation_filetime": 134410182312543878,
+              "handle": 472,
+              "wait": 0,
+              "wait_error": 0,
+              "exit_api_success": true,
+              "exit_value": 0,
+              "at": 111296.9626834
+            }
+          ],
+          "error": null,
+          "job_active_observed": 0,
+          "observation_at": 111296.9626863,
+          "finished_at": 111296.963416,
+          "unresolved_owned": []
+        },
+        "process_tree_complete": true,
+        "infrastructure_failure": false,
+        "persistence_complete": true,
+        "sha256": "9771e043b349012be2ecd7bfda8a1980b5b0a1bfeb971d79277f2e71e9e92770",
+        "receipt_path": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\normal\\command.log.receipt.json",
+        "receipt_sha256": "179fff604002c9ef5d7f005e5d6badf5176ffdf0a8200c838d01fe8a6e614117"
+      },
+      "finished_at": 111296.9939582
+    },
+    {
+      "name": "intended_nonzero",
+      "status": "PASS",
+      "started_at": 111296.9939961,
+      "kind": "native ALU command adapter",
+      "command": {
+        "command": [
+          "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "-B",
+          "C:\\rk-alu-261206-afddab\\merged\\scripts\\qualify_alu_execution.py",
+          "--fixture",
+          "nonzero"
+        ],
+        "cwd": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\intended_nonzero",
+        "log": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\intended_nonzero\\command.log",
+        "exit_code": 7,
+        "timed_out": false,
+        "native_receipt": {
+          "argv": [
+            "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "-B",
+            "C:\\rk-alu-261206-afddab\\merged\\scripts\\qualify_alu_execution.py",
+            "--fixture",
+            "nonzero"
+          ],
+          "cwd": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\intended_nonzero",
+          "log": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\intended_nonzero\\command.log",
+          "started_at": 111296.9966259,
+          "deadline": 111301.9966259,
+          "status": "COMPLETE",
+          "exit_code": 7,
+          "process_complete": true,
+          "events": [
+            {
+              "event": "created_suspended",
+              "at": 111297.0066754,
+              "pid": 22284,
+              "creation_filetime": 134410182314526661,
+              "handle": 496
+            },
+            {
+              "event": "contained_before_resume",
+              "at": 111297.0067384
+            },
+            {
+              "event": "resumed",
+              "at": 111297.0067452
+            },
+            {
+              "event": "member_retained",
+              "at": 111297.0273134,
+              "pid": 13440,
+              "creation_filetime": 134410182314626374,
+              "handle": 192
+            },
+            {
+              "event": "completion_confirmed",
+              "at": 111297.1497692
+            },
+            {
+              "event": "job_closed",
+              "at": 111297.1497914,
+              "api_success": true,
+              "error": 0
+            }
+          ],
+          "owned": [
+            {
+              "pid": 22284,
+              "creation_filetime": 134410182314526661,
+              "handle": 496,
+              "wait": 0,
+              "wait_error": 0,
+              "exit_api_success": true,
+              "exit_value": 7,
+              "at": 111297.1497529
+            },
+            {
+              "pid": 13440,
+              "creation_filetime": 134410182314626374,
+              "handle": 192,
+              "wait": 0,
+              "wait_error": 0,
+              "exit_api_success": true,
+              "exit_value": 0,
+              "at": 111297.1497626
+            }
+          ],
+          "error": null,
+          "job_active_observed": 0,
+          "observation_at": 111297.1497651,
+          "finished_at": 111297.1502652,
+          "unresolved_owned": []
+        },
+        "process_tree_complete": true,
+        "infrastructure_failure": false,
+        "persistence_complete": true,
+        "sha256": "0eb2068ddca21ced905e5ad181840e2178d04bca79bf27f1e1447a590b0481fd",
+        "receipt_path": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\intended_nonzero\\command.log.receipt.json",
+        "receipt_sha256": "e39c3ed4dcc336094063fc5cba782f1fb496de3e51ddbf8c19656f06e1760e18"
+      },
+      "finished_at": 111297.1722012
+    },
+    {
+      "name": "timeout_owned_tree",
+      "status": "PASS",
+      "started_at": 111297.1722654,
+      "kind": "native ALU command adapter",
+      "command": {
+        "command": [
+          "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "-B",
+          "C:\\rk-alu-261206-afddab\\merged\\scripts\\qualify_alu_execution.py",
+          "--fixture",
+          "tree"
+        ],
+        "cwd": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\timeout_owned_tree",
+        "log": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\timeout_owned_tree\\command.log",
+        "exit_code": 124,
+        "timed_out": true,
+        "native_receipt": {
+          "argv": [
+            "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "-B",
+            "C:\\rk-alu-261206-afddab\\merged\\scripts\\qualify_alu_execution.py",
+            "--fixture",
+            "tree"
+          ],
+          "cwd": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\timeout_owned_tree",
+          "log": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\timeout_owned_tree\\command.log",
+          "started_at": 111297.175208,
+          "deadline": 111298.675208,
+          "status": "FAIL",
+          "exit_code": 124,
+          "process_complete": true,
+          "events": [
+            {
+              "event": "created_suspended",
+              "at": 111297.1839812,
+              "pid": 23108,
+              "creation_filetime": 134410182316309764,
+              "handle": 192
+            },
+            {
+              "event": "contained_before_resume",
+              "at": 111297.184018
+            },
+            {
+              "event": "resumed",
+              "at": 111297.1840246
+            },
+            {
+              "event": "member_retained",
+              "at": 111297.2046988,
+              "pid": 28924,
+              "creation_filetime": 134410182316394526,
+              "handle": 296
+            },
+            {
+              "event": "member_retained",
+              "at": 111297.3273678,
+              "pid": 4828,
+              "creation_filetime": 134410182317636806,
+              "handle": 496
+            },
+            {
+              "event": "cleanup_enter",
+              "at": 111298.67573
+            },
+            {
+              "event": "termination_requested",
+              "at": 111298.675912,
+              "api_success": true,
+              "error": 0
+            },
+            {
+              "event": "cleanup_completion_confirmed",
+              "at": 111298.6968504
+            },
+            {
+              "event": "job_closed",
+              "at": 111298.6969127,
+              "api_success": true,
+              "error": 0
+            }
+          ],
+          "owned": [
+            {
+              "pid": 23108,
+              "creation_filetime": 134410182316309764,
+              "handle": 192,
+              "wait": 0,
+              "wait_error": 0,
+              "exit_api_success": true,
+              "exit_value": 124,
+              "at": 111298.6967782
+            },
+            {
+              "pid": 28924,
+              "creation_filetime": 134410182316394526,
+              "handle": 296,
+              "wait": 0,
+              "wait_error": 0,
+              "exit_api_success": true,
+              "exit_value": 124,
+              "at": 111298.6968083
+            },
+            {
+              "pid": 4828,
+              "creation_filetime": 134410182317636806,
+              "handle": 496,
+              "wait": 0,
+              "wait_error": 0,
+              "exit_api_success": true,
+              "exit_value": 124,
+              "at": 111298.6968308
+            }
+          ],
+          "error": "COMMAND_DEADLINE",
+          "job_active_observed": 0,
+          "observation_at": 111298.6968368,
+          "before_cleanup": {
+            "owned": [
+              {
+                "pid": 23108,
+                "creation_filetime": 134410182316309764,
+                "handle": 192,
+                "wait": 258,
+                "wait_error": 0,
+                "exit_api_success": true,
+                "exit_value": 259,
+                "at": 111298.6740229
+              },
+              {
+                "pid": 28924,
+                "creation_filetime": 134410182316394526,
+                "handle": 296,
+                "wait": 258,
+                "wait_error": 0,
+                "exit_api_success": true,
+                "exit_value": 259,
+                "at": 111298.674056
+              },
+              {
+                "pid": 4828,
+                "creation_filetime": 134410182317636806,
+                "handle": 496,
+                "wait": 258,
+                "wait_error": 0,
+                "exit_api_success": true,
+                "exit_value": 259,
+                "at": 111298.6740818
+              }
+            ],
+            "job_count": 3,
+            "at": 111298.6740891
+          },
+          "finished_at": 111298.6978455,
+          "unresolved_owned": []
+        },
+        "process_tree_complete": true,
+        "infrastructure_failure": true,
+        "persistence_complete": true,
+        "sha256": "86b05af745b6e136b0169b2aac084e1459697fc581b2767e2d4fc69359d2ece9",
+        "receipt_path": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\timeout_owned_tree\\command.log.receipt.json",
+        "receipt_sha256": "fa381bf7558a7124ec9324c2406374c2645718badb08a8070f645007aa7912f6"
+      },
+      "finished_at": 111298.7360139
+    },
+    {
+      "name": "startup_failure",
+      "status": "PASS",
+      "started_at": 111298.7360506,
+      "kind": "native ALU command adapter",
+      "command": {
+        "command": [
+          "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\startup_failure\\missing.exe"
+        ],
+        "cwd": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\startup_failure",
+        "log": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\startup_failure\\command.log",
+        "exit_code": null,
+        "timed_out": false,
+        "native_receipt": {
+          "argv": [
+            "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\startup_failure\\missing.exe"
+          ],
+          "cwd": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\startup_failure",
+          "log": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\startup_failure\\command.log",
+          "started_at": 111298.7381387,
+          "deadline": 111303.7381387,
+          "status": "FAIL",
+          "exit_code": null,
+          "process_complete": false,
+          "events": [],
+          "owned": [],
+          "error": "Missing executable: C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\startup_failure\\missing.exe",
+          "finished_at": 111298.7385407,
+          "unresolved_owned": []
+        },
+        "process_tree_complete": false,
+        "infrastructure_failure": true,
+        "persistence_complete": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "receipt_path": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\startup_failure\\command.log.receipt.json",
+        "receipt_sha256": "d6887b9746b380786f411a8f9cba8122ec1e309239dbcd1745a5e2a1b5a6e4de"
+      },
+      "finished_at": 111298.7528503
+    },
+    {
+      "name": "native_receipt_required",
+      "status": "PASS",
+      "started_at": 111298.7529361,
+      "kind": "synthetic mutation of an actual retained receipt",
+      "diagnostic": "RuntimeError('ALU_COMMAND_NOT_ACCEPTED')",
+      "finished_at": 111298.7534363
+    },
+    {
+      "name": "unconfirmed_receipt_rejected",
+      "status": "PASS",
+      "started_at": 111298.7534785,
+      "kind": "synthetic mutation of an actual retained receipt",
+      "diagnostic": "RuntimeError('ALU_COMMAND_NOT_ACCEPTED')",
+      "finished_at": 111298.7538152
+    },
+    {
+      "name": "receipt_persistence_failure",
+      "status": "PASS",
+      "started_at": 111298.7538326,
+      "kind": "native completed child then actual sidecar creation failure",
+      "diagnostic": "FinalizationError(\"FINALIZATION_ERROR: PermissionError(13, 'Permission denied')\")",
+      "finished_at": 111298.9300243
+    },
+    {
+      "name": "replaceable_result_persistence",
+      "status": "PASS",
+      "started_at": 111298.9300484,
+      "kind": "real ALU bounded overwrite, flush/fsync/close/ACK",
+      "first": {
+        "path": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\replaceable_result_persistence\\result.json",
+        "sha256": "6bb1b9dd0e4bc676b1627469d12c2187c08145f30f557ebed8cfc3415f7d4f9c",
+        "accepted_at": 111298.932593
+      },
+      "second": {
+        "path": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\replaceable_result_persistence\\result.json",
+        "sha256": "eb8fd8d93731b4b3658a905f46a22133950c3d0109b694ad1993a030e4f8514c",
+        "accepted_at": 111298.9343561
+      },
+      "finished_at": 111298.9393711
+    },
+    {
+      "name": "result_persistence_failure",
+      "status": "PASS",
+      "started_at": 111298.9394079,
+      "kind": "actual invalid result target, no late acceptance",
+      "diagnostic": "FinalizationError(\"FINALIZATION_ERROR: PermissionError(13, 'Permission denied')\")",
+      "finished_at": 111298.9408219
+    },
+    {
+      "name": "candidate_legal",
+      "status": "PASS",
+      "started_at": 111298.9408314,
+      "kind": "synthetic ALU candidate acceptance; not HDL or native proof",
+      "finished_at": 111298.950828
+    },
+    {
+      "name": "candidate_crlf_legal",
+      "status": "PASS",
+      "started_at": 111298.9508702,
+      "kind": "synthetic ALU candidate acceptance; not HDL or native proof",
+      "finished_at": 111298.9610857
+    },
+    {
+      "name": "candidate_missing_marker",
+      "status": "PASS",
+      "started_at": 111298.9611286,
+      "kind": "synthetic ALU candidate acceptance; not HDL or native proof",
+      "diagnostic": "RuntimeError('ALU_AGGREGATE_MARKER')",
+      "finished_at": 111298.9711632
+    },
+    {
+      "name": "candidate_duplicate_marker",
+      "status": "PASS",
+      "started_at": 111298.9711923,
+      "kind": "synthetic ALU candidate acceptance; not HDL or native proof",
+      "diagnostic": "RuntimeError('ALU_AGGREGATE_MARKER')",
+      "finished_at": 111298.9811828
+    },
+    {
+      "name": "candidate_missing_case",
+      "status": "PASS",
+      "started_at": 111298.9812178,
+      "kind": "synthetic ALU candidate acceptance; not HDL or native proof",
+      "diagnostic": "RuntimeError('ALU_CANDIDATE_CASES')",
+      "finished_at": 111298.9824231
+    },
+    {
+      "name": "candidate_changed_input",
+      "status": "PASS",
+      "started_at": 111298.9824525,
+      "kind": "synthetic ALU candidate acceptance; not HDL or native proof",
+      "diagnostic": "RuntimeError('ALU_CANDIDATE_SOURCE_MISMATCH')",
+      "finished_at": 111298.9835712
+    },
+    {
+      "name": "candidate_failed_case",
+      "status": "PASS",
+      "started_at": 111298.9835937,
+      "kind": "synthetic ALU candidate acceptance; not HDL or native proof",
+      "diagnostic": "RuntimeError('ALU_REQUIRED_RESULT_FAILED')",
+      "finished_at": 111298.9847365
+    },
+    {
+      "name": "timeout_suppresses_dependent",
+      "status": "PASS",
+      "started_at": 111298.9847553,
+      "kind": "production InfrastructureGate over actual or explicitly mutated receipt; no dependent launch",
+      "diagnostic": "InfrastructureBlocked('COMMAND_INFRASTRUCTURE_FAILURE: C:\\\\rk-alu-261206-afddab\\\\merged-validation\\\\adapter\\\\worker\\\\timeout_owned_tree\\\\command.log.receipt.json')",
+      "dependent_launches": 0,
+      "finished_at": 111298.99981
+    },
+    {
+      "name": "unconfirmed_suppresses_dependent",
+      "status": "PASS",
+      "started_at": 111298.999842,
+      "kind": "production InfrastructureGate over actual or explicitly mutated receipt; no dependent launch",
+      "diagnostic": "InfrastructureBlocked('COMMAND_INFRASTRUCTURE_FAILURE: C:\\\\rk-alu-261206-afddab\\\\merged-validation\\\\adapter\\\\worker\\\\normal\\\\command.log.receipt.json')",
+      "dependent_launches": 0,
+      "finished_at": 111299.0003144
+    },
+    {
+      "name": "residual_library_lock_rejected",
+      "status": "PASS",
+      "started_at": 111299.0003371,
+      "kind": "real disposable file with production library predicate",
+      "diagnostic": "InfrastructureBlocked('RESIDUAL_WORK_LIBRARY_LOCK: C:\\\\rk-alu-261206-afddab\\\\merged-validation\\\\adapter\\\\worker\\\\residual_library_lock_rejected\\\\_lockfile')",
+      "finished_at": 111299.0015281
+    },
+    {
+      "name": "mandatory_persistence_suppresses",
+      "status": "PASS",
+      "started_at": 111299.0015483,
+      "kind": "actual mandatory ALU write error closes production launch gate",
+      "write_diagnostic": "FinalizationError(\"FINALIZATION_ERROR: PermissionError(13, 'Permission denied')\")",
+      "diagnostic": "InfrastructureBlocked('MANDATORY_PERSISTENCE_FAILURE: FinalizationError(\"FINALIZATION_ERROR: PermissionError(13, \\'Permission denied\\')\")')",
+      "dependent_launches": 0,
+      "finished_at": 111299.0029315
+    },
+    {
+      "name": "shared_absolute_deadline",
+      "status": "PASS",
+      "started_at": 111299.002944,
+      "kind": "native ALU command cut off by earlier enclosing deadline; unchanged cleanup",
+      "command": {
+        "command": [
+          "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+          "-B",
+          "C:\\rk-alu-261206-afddab\\merged\\scripts\\qualify_alu_execution.py",
+          "--fixture",
+          "sleep"
+        ],
+        "cwd": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\shared_absolute_deadline",
+        "log": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\shared_absolute_deadline\\command.log",
+        "exit_code": 124,
+        "timed_out": true,
+        "native_receipt": {
+          "argv": [
+            "C:\\Users\\CG\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe",
+            "-B",
+            "C:\\rk-alu-261206-afddab\\merged\\scripts\\qualify_alu_execution.py",
+            "--fixture",
+            "sleep"
+          ],
+          "cwd": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\shared_absolute_deadline",
+          "log": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\shared_absolute_deadline\\command.log",
+          "started_at": 111299.0058676,
+          "deadline": 111300.5033411,
+          "status": "FAIL",
+          "exit_code": 124,
+          "process_complete": true,
+          "events": [
+            {
+              "event": "created_suspended",
+              "at": 111299.0138594,
+              "pid": 9608,
+              "creation_filetime": 134410182334614271,
+              "handle": 580
+            },
+            {
+              "event": "contained_before_resume",
+              "at": 111299.0139012
+            },
+            {
+              "event": "resumed",
+              "at": 111299.0139073
+            },
+            {
+              "event": "member_retained",
+              "at": 111299.0346654,
+              "pid": 26856,
+              "creation_filetime": 134410182334696188,
+              "handle": 588
+            },
+            {
+              "event": "cleanup_enter",
+              "at": 111300.5037624
+            },
+            {
+              "event": "termination_requested",
+              "at": 111300.503892,
+              "api_success": true,
+              "error": 0
+            },
+            {
+              "event": "cleanup_completion_confirmed",
+              "at": 111300.5246397
+            },
+            {
+              "event": "job_closed",
+              "at": 111300.5246949,
+              "api_success": true,
+              "error": 0
+            }
+          ],
+          "owned": [
+            {
+              "pid": 9608,
+              "creation_filetime": 134410182334614271,
+              "handle": 580,
+              "wait": 0,
+              "wait_error": 0,
+              "exit_api_success": true,
+              "exit_value": 124,
+              "at": 111300.5245881
+            },
+            {
+              "pid": 26856,
+              "creation_filetime": 134410182334696188,
+              "handle": 588,
+              "wait": 0,
+              "wait_error": 0,
+              "exit_api_success": true,
+              "exit_value": 124,
+              "at": 111300.5246185
+            }
+          ],
+          "error": "COMMAND_DEADLINE",
+          "job_active_observed": 0,
+          "observation_at": 111300.5246253,
+          "before_cleanup": {
+            "owned": [
+              {
+                "pid": 9608,
+                "creation_filetime": 134410182334614271,
+                "handle": 580,
+                "wait": 258,
+                "wait_error": 0,
+                "exit_api_success": true,
+                "exit_value": 259,
+                "at": 111300.4863573
+              },
+              {
+                "pid": 26856,
+                "creation_filetime": 134410182334696188,
+                "handle": 588,
+                "wait": 258,
+                "wait_error": 0,
+                "exit_api_success": true,
+                "exit_value": 259,
+                "at": 111300.4863884
+              }
+            ],
+            "job_count": 2,
+            "at": 111300.4863956
+          },
+          "finished_at": 111300.5257436,
+          "unresolved_owned": []
+        },
+        "process_tree_complete": true,
+        "infrastructure_failure": true,
+        "persistence_complete": true,
+        "sha256": "61decfbdfb4d7ed5b4e8d087a0746d1901455df35b16c3b004e6efadbf98edb3",
+        "receipt_path": "C:\\rk-alu-261206-afddab\\merged-validation\\adapter\\worker\\shared_absolute_deadline\\command.log.receipt.json",
+        "receipt_sha256": "1828755235a36bf7f5014c859d69c65060352ef52341afefc6c3e66bd41c77cf"
+      },
+      "finished_at": 111300.5479414
+    }
+  ],
+  "acceptance": "CANDIDATE_ONLY",
+  "scope": "Finite native ALU adapter controls plus labelled synthetic acceptance controls; no HDL",
+  "executor_qualification": {
+    "revision": "ea923ec7984a1bcf3936c2317245de5191f4392e",
+    "cases": 32,
+    "candidate_sha256": "d254b04b05f54b321086de0100bfb0313a213cb04f2ecc78b4b28c9dea54e1ed",
+    "controller_sha256": "49ffa9b2d8859d598746ab07f1753c7c80b6c29fd1c6c7a958372c7182ffab9f",
+    "observed_controller_exit": 0
+  },
+  "counts": {
+    "PASS": 21,
+    "FAIL": 0,
+    "NOT RUN": 0
+  }
+}
