@@ -123,4 +123,8 @@ FPGA and hardware remain separate milestones.
 
 ## Accepted candidate evidence
 
-The [fresh detached candidate report](../reports/coherent-owned-2026-12-06/SUMMARY.md) records executor 32/32, integration 35/35 and full required 46/46, with actual enclosing exits 0 at `887a66d886f717dd655540ee3aff667adc092f69`. The implementation must still receive exact-head review and normal merge, followed by fresh merged-source verification.
+The [fresh detached candidate report](../reports/coherent-owned-2026-12-06/SUMMARY.md) records executor 32/32, integration 35/35 and full required 46/46, with actual enclosing exits 0 at `887a66d886f717dd655540ee3aff667adc092f69`. That candidate received independent exact-head oracle/executor review and merged normally through PR #26. The separate merged-source result follows.
+
+## Accepted merged-source release
+
+The [fresh detached merged-source report](../reports/coherent-owned-merged-2026-12-06/SUMMARY.md) records executor **32/32**, integration **35/35** and required inventory **46/46**, with worker/controller/enclosing and actual one-command launcher exits **0** at `7d9ddd743248532fb390c48d6dff6425803e4492`. All 37 execution inputs match the reviewed implementation. The nine functional scenarios made **1,392,273 comparisons**; all 14 fault children produced their intended exit **1**, and all seven unchanged baselines passed. Counts are separate measures, not coverage. [Source identities](../reports/coherent-owned-merged-2026-12-06/SOURCE_IDENTITIES.json), [one-command reproduction](../reports/coherent-owned-merged-2026-12-06/REPRODUCTION.md) and [measured VCD figures](../reports/coherent-owned-merged-2026-12-06/WAVEFORMS.md) retain exact inputs, outputs and bytes.

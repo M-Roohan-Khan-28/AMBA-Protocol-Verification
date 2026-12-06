@@ -267,4 +267,4 @@ The [separate controller correction report](reports/rv32i-controller-acceptance-
 
 ## Bounded coherent-memory UVM/SVA
 
-The separate [Coherent environment](docs/COHERENT_UVM.md) uses two requester agents, an independent byte-memory/cache oracle, passive actual-core checks and qualified assertions. Its owned runner preserves the seven original baselines and requires explicit full-SHA source locks. Functional coverage and constrained randomization remain NOT RUN. See the linked contract for the bounded scope and reproduction entry point.
+The separate [Coherent environment](docs/COHERENT_UVM.md) uses two requester agents, an independent byte-memory/cache oracle, passive actual-core checks and qualified assertions. Its [accepted merged-source release](reports/coherent-owned-merged-2026-12-06/SUMMARY.md) passed 32/32 executor controls, 35/35 integration controls and 46/46 required substeps, with enclosing exits 0. Its owned runner preserves the seven original baselines and requires explicit full-SHA source locks. Functional coverage and constrained randomization remain NOT RUN. See the linked contract for the bounded scope and reproduction entry point.
