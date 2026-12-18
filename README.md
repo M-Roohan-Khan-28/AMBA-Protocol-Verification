@@ -1,5 +1,7 @@
 # AMBA Protocol Verification
 
+[Open-source constrained ALU and APB study](studies/alu_apb/README.md) runs 256 solver-generated draws and independently reconciles 19 exported functional counters. It is separate from the locked UVM/SVA milestones.
+
 Reusable verification for bounded RTL interfaces and memory systems. The accepted deterministic UVM/SVA milestones are complete within their documented contracts. [Verified milestones, exact source locks, raw evidence and tested reproduction](docs/VERIFIED_MILESTONES.md) is the authoritative current index.
 
 ## Two distinct evidence layers

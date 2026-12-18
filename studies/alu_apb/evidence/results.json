@@ -1,0 +1,147 @@
+{
+  "status": "PASS",
+  "inputs": {
+    "run.py": "8d55e88b54052b397ab5ed3de91b706c6ce791d2db8d089222cc5bbd2d3ecd84",
+    "exercise.sv": "d0f4e7885aa000aad61f0e25677927bc174da4021f8203dd98ef2819835b8ff6"
+  },
+  "commands": [
+    {
+      "name": "verilator",
+      "command": [
+        "verilator",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "z3",
+      "command": [
+        "z3",
+        "-version"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "g++",
+      "command": [
+        "g++",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "build",
+      "command": [
+        "verilator",
+        "--binary",
+        "-j",
+        "2",
+        "--coverage-user",
+        "--assert",
+        "--timing",
+        "--top-module",
+        "exercise",
+        "alu.sv",
+        "ram.sv",
+        "exercise.sv"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "positive",
+      "command": [
+        "./obj_dir/Vexercise",
+        "+verilator+seed+2812"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "export",
+      "command": [
+        "verilator_coverage",
+        "--write-info",
+        "exercise.info",
+        "coverage.dat"
+      ],
+      "exit": 0
+    },
+    {
+      "name": "flip_alu",
+      "command": [
+        "./obj_dir/Vexercise",
+        "+verilator+seed+2812",
+        "+flip_alu",
+        "+verilator+coverage+file+flip_alu.dat"
+      ],
+      "exit": 1
+    },
+    {
+      "name": "flip_read",
+      "command": [
+        "./obj_dir/Vexercise",
+        "+verilator+seed+2812",
+        "+flip_read",
+        "+verilator+coverage+file+flip_read.dat"
+      ],
+      "exit": 1
+    }
+  ],
+  "seed": 2812,
+  "locks": {
+    "alu": [
+      "8fd70ec675ff91707d707e19340fd98dd2928243",
+      "326336abda3260fbe79991f3e851ef2eb492f0d449704906b3fba56496c49c4f"
+    ],
+    "ram": [
+      "f74d1f6796f782319e984b9dc956c1d0fe28e256",
+      "7990d218af15cf5573dd7e2e71e3a9a5f6b2fb1061f42828dee13affeb5c56ec"
+    ]
+  },
+  "tools": {
+    "verilator": "Verilator 5.044 2026-01-01 rev v5.040",
+    "z3": "Z3 version 4.8.12 - 64 bit",
+    "g++": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "measurements": {
+    "hits": {
+      "alu_add": 81,
+      "alu_sub": 66,
+      "alu_and": 31,
+      "alu_or": 28,
+      "alu_xor": 25,
+      "alu_lsl": 11,
+      "alu_lsr": 7,
+      "alu_xnor": 15,
+      "alu_overflow": 3,
+      "alu_zero": 28,
+      "alu_sub_wrap": 32,
+      "alu_shift_max": 2,
+      "ram_write": 322,
+      "ram_read": 578,
+      "ram_alias": 386,
+      "ram_first": 242,
+      "ram_last": 8,
+      "ram_read_zero": 64,
+      "ram_read_nonzero": 514
+    },
+    "random_operations": {
+      "0": 80,
+      "3": 27,
+      "2": 30,
+      "4": 24,
+      "1": 65,
+      "5": 10,
+      "6": 6,
+      "7": 14
+    },
+    "random_words": 25,
+    "random_draws": 256,
+    "alu_checks": 264,
+    "ram_transfers": 900,
+    "resets": 2,
+    "directed_words": 64,
+    "directed_byte_addresses": 256
+  },
+  "exercise.info": "2e9a3cdfe2bb04a99aa19829d781459f1260cbfca1dfd224b8529b4adb5fe246",
+  "coverage.dat": "0ed682c1b4c5c0313dc648c65165775e248fce6396fe2a0f0b3bdd80d95df67a"
+}

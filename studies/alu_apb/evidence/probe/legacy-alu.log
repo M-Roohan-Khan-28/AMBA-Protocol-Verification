@@ -1,0 +1,35 @@
+%Warning-CONSTRAINTIGN: ../alu/tb/tb_top.sv:15:12: Constraint expression ignored (imperfect distribution)
+                                                 : ... note: In instance 'tb_alu.dut'
+   15 |         op dist {
+      |            ^~~~
+                        ... For warning description see https://verilator.org/warn/CONSTRAINTIGN?v=5.044
+                        ... Use "/* verilator lint_off CONSTRAINTIGN */" and lint_on around source to disable this message.
+%Warning-CONSTRAINTIGN: ../alu/tb/tb_top.sv:29:11: Constraint expression ignored (imperfect distribution)
+                                                 : ... note: In instance 'tb_alu.dut'
+   29 |         a dist {8'h00 := 5, 8'hFF := 5, [8'h01:8'hFE] := 1};
+      |           ^~~~
+%Warning-CONSTRAINTIGN: ../alu/tb/tb_top.sv:30:11: Constraint expression ignored (imperfect distribution)
+                                                 : ... note: In instance 'tb_alu.dut'
+   30 |         b dist {8'h00 := 5, 8'hFF := 5, [8'h01:8'hFE] := 1};
+      |           ^~~~
+%Warning-WIDTHEXPAND: ../alu/tb/tb_top.sv:140:43: Operator EQ expects 32 bits on the LHS, but LHS's MEMBERSEL 'op' generates 3 bits.
+                                                : ... note: In instance 'tb_alu'
+  140 |             if (!tr.randomize() with { op == k; }) begin
+      |                                           ^~
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.044
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: ../alu/tb/tb_top.sv:140:17: Logical operator LOGNOT expects 1 bit on the LHS, but LHS's METHODCALL 'randomize' generates 32 bits.
+                                               : ... note: In instance 'tb_alu'
+  140 |             if (!tr.randomize() with { op == k; }) begin
+      |                 ^
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.044
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: ../alu/tb/tb_top.sv:149:17: Logical operator LOGNOT expects 1 bit on the LHS, but LHS's METHODCALL 'randomize' generates 32 bits.
+                                               : ... note: In instance 'tb_alu'
+  149 |             if (!tr.randomize()) begin
+      |                 ^
+%Warning-WIDTHTRUNC: ../alu/tb/tb_top.sv:157:13: Logical operator LOGNOT expects 1 bit on the LHS, but LHS's METHODCALL 'randomize' generates 32 bits.
+                                               : ... note: In instance 'tb_alu'
+  157 |         if (!tr.randomize() with { a == b; op == 3'd4; }) begin
+      |             ^
+%Error: Exiting due to 7 warning(s)

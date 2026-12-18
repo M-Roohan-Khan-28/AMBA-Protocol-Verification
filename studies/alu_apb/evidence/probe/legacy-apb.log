@@ -1,0 +1,100 @@
+%Warning-COVERIGN: ../../APB-Interface-Verification/tb/tb_top.sv:187:24: Ignoring unsupported: cover bin specification
+  187 |             bins read  = {0};
+      |                        ^
+                   ... For warning description see https://verilator.org/warn/COVERIGN?v=5.044
+                   ... Use "/* verilator lint_off COVERIGN */" and lint_on around source to disable this message.
+%Warning-COVERIGN: ../../APB-Interface-Verification/tb/tb_top.sv:188:24: Ignoring unsupported: cover bin specification
+  188 |             bins write = {1};
+      |                        ^
+%Warning-COVERIGN: ../../APB-Interface-Verification/tb/tb_top.sv:186:23: Ignoring unsupported: coverpoint
+  186 |         cp_direction: coverpoint wr {
+      |                       ^~~~~~~~~~
+%Warning-COVERIGN: ../../APB-Interface-Verification/tb/tb_top.sv:192:23: Ignoring unsupported: cover bin specification
+  192 |             bins low  = {[8'h00:8'h3C]};
+      |                       ^
+%Warning-COVERIGN: ../../APB-Interface-Verification/tb/tb_top.sv:193:23: Ignoring unsupported: cover bin specification
+  193 |             bins mid  = {[8'h40:8'hBC]};
+      |                       ^
+%Warning-COVERIGN: ../../APB-Interface-Verification/tb/tb_top.sv:194:23: Ignoring unsupported: cover bin specification
+  194 |             bins high = {[8'hC0:8'hFC]};
+      |                       ^
+%Warning-COVERIGN: ../../APB-Interface-Verification/tb/tb_top.sv:191:25: Ignoring unsupported: coverpoint
+  191 |         cp_addr_region: coverpoint addr {
+      |                         ^~~~~~~~~~
+%Warning-COVERIGN: ../../APB-Interface-Verification/tb/tb_top.sv:198:27: Ignoring unsupported: cover bin specification
+  198 |             bins first    = {8'h00};
+      |                           ^
+%Warning-COVERIGN: ../../APB-Interface-Verification/tb/tb_top.sv:199:27: Ignoring unsupported: cover bin specification
+  199 |             bins last     = {8'hFC};
+      |                           ^
+%Warning-COVERIGN: ../../APB-Interface-Verification/tb/tb_top.sv:200:29: Ignoring unsupported: cover bin 'default'
+  200 |             bins interior = default;
+      |                             ^~~~~~~
+%Warning-COVERIGN: ../../APB-Interface-Verification/tb/tb_top.sv:197:22: Ignoring unsupported: coverpoint
+  197 |         cp_boundary: coverpoint addr {
+      |                      ^~~~~~~~~~
+%Warning-COVERIGN: ../../APB-Interface-Verification/tb/tb_top.sv:204:24: Ignoring unsupported: cover bin specification
+  204 |             bins zero  = {32'h0000_0000};
+      |                        ^
+%Warning-COVERIGN: ../../APB-Interface-Verification/tb/tb_top.sv:205:24: Ignoring unsupported: cover bin specification
+  205 |             bins ones  = {32'hFFFF_FFFF};
+      |                        ^
+%Warning-COVERIGN: ../../APB-Interface-Verification/tb/tb_top.sv:206:26: Ignoring unsupported: cover bin 'default'
+  206 |             bins other = default;
+      |                          ^~~~~~~
+%Warning-COVERIGN: ../../APB-Interface-Verification/tb/tb_top.sv:203:24: Ignoring unsupported: coverpoint
+  203 |         cp_data_class: coverpoint observed_data {
+      |                        ^~~~~~~~~~
+%Warning-COVERIGN: ../../APB-Interface-Verification/tb/tb_top.sv:209:29: Ignoring unsupported: cover cross
+  209 |         direction_x_region: cross cp_direction, cp_addr_region;
+      |                             ^~~~~
+%Warning-COVERIGN: ../../APB-Interface-Verification/tb/tb_top.sv:179:5: Ignoring unsupported: covergroup
+  179 |     covergroup apb_cg with function sample(
+      |     ^~~~~~~~~~
+%Warning-CONSTRAINTIGN: ../../APB-Interface-Verification/tb/tb_top.sv:29:15: Constraint expression ignored (imperfect distribution)
+                                                                           : ... note: In instance 'tb_apb.dut'
+   29 |         write dist {1'b1 := 55, 1'b0 := 45};
+      |               ^~~~
+                        ... For warning description see https://verilator.org/warn/CONSTRAINTIGN?v=5.044
+                        ... Use "/* verilator lint_off CONSTRAINTIGN */" and lint_on around source to disable this message.
+%Warning-CONSTRAINTIGN: ../../APB-Interface-Verification/tb/tb_top.sv:33:14: Constraint expression ignored (imperfect distribution)
+                                                                           : ... note: In instance 'tb_apb.dut'
+   33 |         addr dist {
+      |              ^~~~
+%Warning-WIDTHTRUNC: ../../APB-Interface-Verification/tb/tb_top.sv:75:24: Logical operator LOGNOT expects 1 bit on the LHS, but LHS's METHODCALL 'randomize' generates 32 bits.
+                                                                        : ... note: In instance 'tb_apb.dut'
+   75 |                 0: if (!tr.randomize() with {write == 1; addr == 8'h00; data == 32'h0000_0000;}) $fatal(1, "Directed randomization failed: case 0");
+      |                        ^
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.044
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHTRUNC: ../../APB-Interface-Verification/tb/tb_top.sv:76:24: Logical operator LOGNOT expects 1 bit on the LHS, but LHS's METHODCALL 'randomize' generates 32 bits.
+                                                                        : ... note: In instance 'tb_apb.dut'
+   76 |                 1: if (!tr.randomize() with {write == 0; addr == 8'h00;})                         $fatal(1, "Directed randomization failed: case 1");
+      |                        ^
+%Warning-WIDTHTRUNC: ../../APB-Interface-Verification/tb/tb_top.sv:77:24: Logical operator LOGNOT expects 1 bit on the LHS, but LHS's METHODCALL 'randomize' generates 32 bits.
+                                                                        : ... note: In instance 'tb_apb.dut'
+   77 |                 2: if (!tr.randomize() with {write == 1; addr == 8'h80; data == 32'hFFFF_FFFF;}) $fatal(1, "Directed randomization failed: case 2");
+      |                        ^
+%Warning-WIDTHTRUNC: ../../APB-Interface-Verification/tb/tb_top.sv:78:24: Logical operator LOGNOT expects 1 bit on the LHS, but LHS's METHODCALL 'randomize' generates 32 bits.
+                                                                        : ... note: In instance 'tb_apb.dut'
+   78 |                 3: if (!tr.randomize() with {write == 0; addr == 8'h80;})                         $fatal(1, "Directed randomization failed: case 3");
+      |                        ^
+%Warning-WIDTHTRUNC: ../../APB-Interface-Verification/tb/tb_top.sv:79:24: Logical operator LOGNOT expects 1 bit on the LHS, but LHS's METHODCALL 'randomize' generates 32 bits.
+                                                                        : ... note: In instance 'tb_apb.dut'
+   79 |                 4: if (!tr.randomize() with {write == 1; addr == 8'hFC; data == 32'hA5A5_A5A5;}) $fatal(1, "Directed randomization failed: case 4");
+      |                        ^
+%Warning-WIDTHTRUNC: ../../APB-Interface-Verification/tb/tb_top.sv:80:24: Logical operator LOGNOT expects 1 bit on the LHS, but LHS's METHODCALL 'randomize' generates 32 bits.
+                                                                        : ... note: In instance 'tb_apb.dut'
+   80 |                 5: if (!tr.randomize() with {write == 0; addr == 8'hFC;})                         $fatal(1, "Directed randomization failed: case 5");
+      |                        ^
+%Warning-WIDTHTRUNC: ../../APB-Interface-Verification/tb/tb_top.sv:82:25: Logical operator LOGNOT expects 1 bit on the LHS, but LHS's METHODCALL 'randomize' generates 32 bits.
+                                                                        : ... note: In instance 'tb_apb.dut'
+   82 |                     if (!tr.randomize())
+      |                         ^
+%Warning-WIDTHEXPAND: ../../APB-Interface-Verification/tb/tb_top.sv:261:17: Operator ASSIGN expects 32 bits on the Assign RHS, but Assign RHS's SEL generates 6 bits.
+                                                                          : ... note: In instance 'tb_apb.dut'
+  261 |             idx = tr.addr[7:2];
+      |                 ^
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.044
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Error: Exiting due to 27 warning(s)
